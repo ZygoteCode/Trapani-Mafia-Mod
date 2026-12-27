@@ -248,3 +248,19 @@ Contro un colpo non c'è niente, perché un colpo non fa male a nessuno. Giubbot
 - sei macchie e si è fuori. Il foglio finale mostra il campo dall'alto, la strada fatta e dove si è stati presi.
 
 Nei giorni di memoria (`Ricordi`) non c'è né l'una né l'altra.
+
+## Due mestieri [AR-40, AR-41]
+
+**Il garzone dell'armeria** (`Garzone`, `usi/Maestri`, voce `armiere` in `mestieri/catalogo.json`): si chiede al mastro, dietro il bancone. Turni di due ore, tre gradi, paga come gli altri mestieri. Nel catalogo questo mestiere ha un `luogo` al posto del `mastro`: chi tiene l'armeria non ha una professione sua nel censimento, e `Maestri` permette a qualunque luogo di insegnare qualcosa.
+
+- **Al banco** arriva un cliente per volta, sei in un turno. Chiede una cosa e mostra un foglio, o niente. Tre risposte: si può, oppure no con il motivo: manca, è scaduto, è di un altro, non è quello giusto. Le regole sono quelle di `Vendita`, le stesse che valgono per chi gioca.
+- **Nel registro**: quello che va scritto si scrive, e di tre righe una sola è giusta.
+- Una risposta giusta vale otto minuti e mezzo di turno; spolverare gli scaffali e rileggere il registro, sei. Dopo tre sbagli il mastro ti toglie dal banco.
+
+**La guardia giurata** (`Giurata`, `Porta`, `Giurato`, `armi/giurata.json`): dall'app Documenti, o da chi lavora in una banca o in una gioielleria. Serve la fedina pulita; il Prefetto firma in due giorni e il decreto sta fra i documenti per due cicli. Non è una licenza: con quel foglio nessuno compra niente.
+
+- Dal lunedì al venerdì, di mattina, davanti alla porta: sei persone, una per volta, arrivano a piedi e si fermano. Dodici casi, tre risposte ciascuno, ognuna con due punteggi: cortesia e controllo. La risposta migliore è sempre gentile e attenta insieme.
+- Alla fine si scrive il rapporto: quello che si è visto; «giornata tranquilla»; «sventato un gravissimo tentativo di qualcosa». Anche il rapporto conta.
+- La paga cresce con i turni; se è andata bene c'è un premio, se è andata male c'è una lettera di reclamo e la paga resta quella.
+- **La fondina** è un pezzo della divisa, chiusa e vuota. Nessuna risposta ne parla, e una prova lo controlla in tre lingue.
+- Quando non sei tu, alla porta c'è una guardia dell'istituto. Si può salutare.

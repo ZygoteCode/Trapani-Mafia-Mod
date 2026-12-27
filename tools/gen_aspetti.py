@@ -148,6 +148,15 @@ def uniforms():
     epaulettes(l, (32, 38, 60))
     add("guardia_costiera", l, cold=[uniform_jacket(Layer("divisa_guardia_costiera_giacca"), dyed((32, 38, 60), 3), GOLD)])
 
+    # who stands at the door of a bank (phase 29 [AR-41]): grey, with the coral of an institute that does not exist
+    steel, coral = (104, 118, 130), (214, 92, 74)
+    l = trousers(shirt(Layer("divisa_guardia_giurata"), dyed((208, 213, 216), 3), 5, button=WHITE), dyed(steel, 5), stripe=coral)
+    epaulettes(l, coral)
+    l.part("body", where(lambda side, i, j, w, h: side in WALLS and j == 10, flat((52, 47, 45))))
+    l.rows("body", "front", 5, 3, ["oo"], {"o": coral})
+    holster(l, (56, 50, 47), SILVER)
+    add("guardia_giurata", l, parts=("fondina",), cold=[uniform_jacket(Layer("divisa_guardia_giurata_giacca"), dyed(steel, 3), belt=(52, 47, 45))])
+
     def coat(name, mark, cloth=WHITE, lapel=(206, 206, 202)):
         l = Layer(name)
         white = dyed(cloth, 3)

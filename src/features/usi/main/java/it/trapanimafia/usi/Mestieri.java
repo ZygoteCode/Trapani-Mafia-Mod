@@ -43,7 +43,7 @@ final class Mestieri implements DialogueOptions.Provider {
 	static final double SHIFT_HOURS = 2;
 	static final int STAY = 14, LEAVE = 30;
 
-	/** A trade of the catalogue. */
+	/** A trade of the catalogue; {@code master} is null when it is taught at a place that is of no profession ({@link Maestri}). */
 	record Mestiere(String id, Profession master, List<String> grades, int[] shifts, long[] pay, String tool, List<String> gestures) {
 		/** The grade after so many shifts. */
 		int grade(int done) {
@@ -128,7 +128,7 @@ final class Mestieri implements DialogueOptions.Provider {
 				if (o.has("gesti")) {
 					o.getAsJsonArray("gesti").forEach(g -> gestures.add(g.getAsString()));
 				}
-				out.add(new Mestiere(o.get("id").getAsString(), Profession.valueOf(o.get("mastro").getAsString()), List.copyOf(grades), shifts, pay,
+				out.add(new Mestiere(o.get("id").getAsString(), o.has("mastro") ? Profession.valueOf(o.get("mastro").getAsString()) : null, List.copyOf(grades), shifts, pay,
 						o.get("attrezzo").getAsString(), List.copyOf(gestures)));
 			}
 		} catch (Exception e) {
@@ -143,6 +143,10 @@ final class Mestieri implements DialogueOptions.Provider {
 
 	/** The trade somebody can teach at this hour: that of their shop; or, on the quay, that of who mends the nets and that of the shipwright at his yard. */
 	static Mestiere di(Resident r, long clock) {
+		Maestri.Bottega other = Maestri.di(r);
+		if (other != null) {
+			return byId(other.mestiere());
+		}
 		long day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		if (it.trapanimafia.personaggi.vita.Scalo.lavora(r, day, hour)) {
@@ -152,6 +156,19 @@ final class Mestieri implements DialogueOptions.Provider {
 			return it.trapanimafia.personaggi.vita.Reti.rammenda(r, day, hour) ? byId("retaio") : null;
 		}
 		return r.work().poiRef() == 0 ? null : of(r.profession());
+	}
+
+	/** The trade somebody is at work in now, or null. */
+	static String inTurno(ServerPlayer p) {
+		Turno t = SHIFTS.get(p.getUUID());
+		return t == null || Math.hypot(p.getX() - t.x, p.getZ() - t.z) > STAY ? null : t.trade;
+	}
+
+	static void avanza(ServerPlayer p, int ticks) {
+		Turno t = SHIFTS.get(p.getUUID());
+		if (t != null) {
+			t.ticks += ticks;
+		}
 	}
 
 	static Mestiere byId(String id) {
@@ -174,7 +191,7 @@ final class Mestieri implements DialogueOptions.Provider {
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
 		Mestiere m = di(r, p.level().getOverworldClockTime());
-		if (m == null || npc.activity() != Activity.WORK) {
+		if (m == null || npc.activity() != Activity.WORK && Maestri.di(r) == null) {
 			return;
 		}
 		String[] l = learning(FactionsFeature.profile(p));
@@ -202,8 +219,9 @@ final class Mestieri implements DialogueOptions.Provider {
 			}
 			case "mestiere_turno" -> {
 				boolean quay = m.id().equals("mastro_dascia") || m.id().equals("retaio"); // where he works is where he is
-				Turno shift = new Turno(m.id(), quay ? npc.blockPosition().getX() : r.work().x(), quay ? npc.blockPosition().getZ() : r.work().z(), CityCalendar.day(p.level().getOverworldClockTime()));
-				shift.ref = r.work().poiRef();
+				Maestri.Bottega other = Maestri.di(r);
+				Turno shift = new Turno(m.id(), other != null ? other.x() : quay ? npc.blockPosition().getX() : r.work().x(), other != null ? other.z() : quay ? npc.blockPosition().getZ() : r.work().z(), CityCalendar.day(p.level().getOverworldClockTime()));
+				shift.ref = other != null ? other.ref() : r.work().poiRef();
 				shift.from = CityCalendar.hour(p.level().getOverworldClockTime());
 				SHIFTS.put(p.getUUID(), shift);
 				p.sendSystemMessage(Component.translatable("trapani_mafia.mestieri.inizio", (int) SHIFT_HOURS).withStyle(ChatFormatting.AQUA));

@@ -64,6 +64,8 @@ final class Portafoglio {
 					return;
 				} else if (action.startsWith("carta/") || action.equals("caccia") || action.equals("tiro") || action.equals("regole") || action.equals("quaderno") || action.startsWith("manuale")) {
 					Pagine.apri(p, "documenti:" + action);
+				} else if (action.equals("giurata")) {
+					Pagine.apri(p, "giurata:");
 				} else if (action.startsWith("stampa/")) {
 					stampa(p, documento(action.substring(7)));
 				} else if (action.equals("prenota")) {

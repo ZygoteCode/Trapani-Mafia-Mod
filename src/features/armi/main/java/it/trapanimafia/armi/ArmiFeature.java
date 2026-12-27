@@ -87,6 +87,8 @@ public final class ArmiFeature implements ModInitializer {
 		Piattelli.register();
 		Gare.register();
 		Armerie.register();
+		Garzone.register();
+		Giurata.register();
 		Caccia.register();
 		Sospensione.register();
 		Carniere.register();
@@ -140,6 +142,8 @@ public final class ArmiFeature implements ModInitializer {
 			Indagini.clear();
 			Paura.clear();
 			Piattelli.clear();
+			Garzone.clear();
+			Giurata.clear();
 		});
 		comandi();
 	}
@@ -178,6 +182,7 @@ public final class ArmiFeature implements ModInitializer {
 			Licenze.tick(city, day, hour);
 			Ventobasso.tick(city, day, hour);
 			Armerie.tick(city, day, hour);
+			Giurata.tick(city, day, hour);
 			for (ServerPlayer p : city.players()) {
 				Accertamenti.tick(city, p, day, hour);
 				if (now % 100 == 13) {
@@ -191,6 +196,7 @@ public final class ArmiFeature implements ModInitializer {
 					Squadra.avvisa(p, day, hour);
 					Vigilanza.giro(p, day, hour);
 					Volontari.tick(p, day, hour);
+					Giurata.tick(p, day, hour);
 					Perquisizione.tick(p, day, hour);
 					Revoca.tick(p, day, hour);
 					Capodanno.tick(p, day, hour);

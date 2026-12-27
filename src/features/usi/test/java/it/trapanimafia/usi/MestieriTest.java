@@ -20,7 +20,7 @@ class MestieriTest {
 		assertTrue(Mestieri.CATALOGUE.size() >= 5, "the trades of the catalogue: " + Mestieri.CATALOGUE);
 		Set<Profession> masters = new HashSet<>();
 		for (Mestieri.Mestiere m : Mestieri.CATALOGUE) {
-			assertTrue(masters.add(m.master()), "one trade per master: " + m.id());
+			assertTrue(m.master() == null || masters.add(m.master()), "one trade per master: " + m.id());
 			assertEquals(m.grades().size() - 1, m.shifts().length, m.id() + ": a threshold for every grade after the first");
 			assertEquals(m.grades().size(), m.pay().length, m.id() + ": a pay for every grade");
 			assertTrue(!m.gestures().isEmpty(), m.id() + ": the furniture of the gestures");
@@ -31,6 +31,21 @@ class MestieriTest {
 		assertEquals(0, baker.grade(3));
 		assertEquals(1, baker.grade(4), "after four shifts, the second grade");
 		assertEquals(2, baker.grade(40), "never beyond the last");
+	}
+
+	/** A trade that is taught at a place and not by somebody of a profession (phase 29 [AR-40]): no profession finds it, whoever keeps the place does; its gestures are the furniture one dusts and the book, never what is behind steel. */
+	@Test
+	void theTradeOfAPlace() {
+		Mestieri.Mestiere m = Mestieri.byId("armiere");
+		assertNotNull(m);
+		assertNull(m.master());
+		assertEquals(3, m.grades().size());
+		for (Profession p : Profession.values()) {
+			Mestieri.Mestiere of = Mestieri.of(p);
+			assertTrue(of == null || !of.id().equals("armiere"), p + " does not teach it");
+		}
+		assertTrue(m.gestures().contains("registro_armeria") && m.gestures().stream().noneMatch(g -> g.startsWith("armadio") || g.startsWith("banco")), "the counter has its own way: " + m.gestures());
+		assertEquals(1, Mestieri.CATALOGUE.stream().filter(o -> o.master() == null).count());
 	}
 
 	@Test

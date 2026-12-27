@@ -1,5 +1,5 @@
 {
- "_": "Il catalogo dei mestieri trapanesi che si imparano a bottega (fase 16 [NC-40-43]): chi è il mastro, i gradi, i turni per passare di grado, la paga di un turno per grado, l'attrezzo numerato che il mastro consegna a ogni grado. I gesti: gli arredi della bottega su cui il lavoro si fa con le mani; ogni gesto durante il turno vale sei minuti.",
+ "_": "Il catalogo dei mestieri trapanesi che si imparano a bottega (fase 16 [NC-40-43]): chi è il mastro (o il luogo, dove il mastro non ha un mestiere suo: l'armeria, fase 29 [AR-40]), i gradi, i turni per passare di grado, la paga di un turno per grado, l'attrezzo numerato che il mastro consegna a ogni grado. I gesti: gli arredi della bottega su cui il lavoro si fa con le mani; ogni gesto durante il turno vale sei minuti.",
  "mestieri": [
   {
    "id": "panettiere",
@@ -197,6 +197,31 @@
    "gesti": [
     "rete_pesca",
     "stenditoio_reti"
+   ]
+  },
+  {
+   "id": "armiere",
+   "luogo": "armeria",
+   "gradi": [
+    "garzone",
+    "commesso",
+    "mastro_armiere"
+   ],
+   "turni": [
+    4,
+    12
+   ],
+   "paga": [
+    600,
+    1000,
+    1500
+   ],
+   "attrezzo": "trapani_mafia:timbro",
+   "gesti": [
+    "registro_armeria",
+    "scaffale_armeria",
+    "manichino_giubbotto",
+    "avviso_armeria"
    ]
   }
  ]

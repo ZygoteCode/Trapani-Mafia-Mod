@@ -114,6 +114,9 @@ final class Armerie {
 				return true;
 			}
 			who.face(p, 80);
+			if (Garzone.serve(p)) { // who works there does not buy: they serve
+				return true;
+			}
 			Pagine.mostra(p, "armeria:" + b.id);
 			return true;
 		}, "banco_armeria");

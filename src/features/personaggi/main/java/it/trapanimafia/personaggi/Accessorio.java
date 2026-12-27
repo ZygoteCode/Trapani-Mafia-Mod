@@ -65,7 +65,9 @@ public enum Accessorio {
 	/** For who is out hunting (phase 29 [AR-25, AR-27]): the gun open on the arm, as one carries it when there is somebody about; the orange cap of a drive in a team. */
 	DOPPIETTA_APERTA(false), CAPPELLINO_ARANCIO(true),
 	/** For the training ground (phase 29 [AR-38, AR-39]): the toy one paints with, the piece of wood one throws into a hole. */
-	MARCATORE_VERNICE(false), SIMULACRO_LANCIO(false);
+	MARCATORE_VERNICE(false), SIMULACRO_LANCIO(false),
+	/** The cap of who stands at the door of a bank (phase 29 [AR-41]). */
+	BERRETTO_GUARDIA(true);
 
 	private final boolean worn;
 

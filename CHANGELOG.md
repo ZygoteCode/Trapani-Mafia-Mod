@@ -48,6 +48,8 @@
 - **Giubbotto ed elmetto**: chi serve li riceve con la divisa. Cadere sul percorso, prendere un urto, finire sotto la vernice fa meno male, e basta: non sono un'armatura.
 - **La buca del lancio** a Terrequiete: sei pezzi di legno verde, tre buche nella sabbia, sempre più in là. Tieni premuto, lascia, e una bandierina dice dov'è caduto.
 - **Esercitazione a vernice**: lunedì, mercoledì e venerdì mattina il campo del poligono si riempie di ripari. Di là ci sono tre compagni con il marcatore azzurro, tu hai quello arancione. Da un riparo all'altro fino alla bandiera; chi si prende la vernice se la ritrova sugli occhiali.
+- **Garzone in armeria**: due ore al banco, come negli altri mestieri. Arriva qualcuno, chiede, mette giù un foglio: è scaduto? è suo? è quello giusto? Quello che si vende va nel registro, sulla riga giusta. Dopo tre sbagli il mastro ti dà il panno.
+- **Guardia giurata**: il Prefetto firma, l'istituto Occhio di Triglia ti dà giacca e berretto, e la mattina sei alla porta di una banca o di una gioielleria. Il ragazzo col casco, la nonna con la spesa, «sono un amico del direttore». Contano l'educazione e gli occhi aperti; la fondina è chiusa e vuota. Alla fine si scrive il rapporto, e si legge anche quello.
 - **Lo sportello del cittadino a Palazzo D'Alì**: numero, panca, due impiegati. Il tesserino si ritira lì, e negli altri comuni.
 - **Sotto chiave**: un armadietto verde con la chiave, o una cassaforte dietro al quadro delle saline. Quello che lasci in giro la notte, qualcuno in casa lo nota. La terza volta può non esserci più.
 - **Il baule**: la custodia ci sta, e al posto di blocco la guardano. «Tutto in ordine.» Quasi con dispiacere.

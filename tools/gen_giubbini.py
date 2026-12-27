@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-What one puts on in the places of the licences (phase 29 [AR-12, AR-25]): the orange vest that one sees from afar. Drawn as the clothes of gen_vestiti; no writing, no badge.
+What one puts on in the places of the licences (phase 29 [AR-12, AR-25, AR-41]): the orange vest that one sees from afar, the grey jacket of who stands at the door of a bank. Drawn as the clothes of gen_vestiti; no writing, no badge.
 
     python tools/gen_giubbini.py          textures, equipment files, item files; and reports/giubbini.png
 """
@@ -41,9 +41,39 @@ def giubbino(face, x, y, w, h):
     return mul(c, pieghe(x, y, w, h, 0.05))
 
 
+def giacca_guardia(face, x, y, w, h):
+    """The jacket of who stands at the door of a bank (phase 29 [AR-41]): grey, coral on the shoulders and over the pocket, a belt; at the right hip the holster, shut, with nothing in it."""
+    grey, coral, dark, hide = hexc("#68767F"), hexc("#D65C4A"), hexc("#34302E"), hexc("#3A3432")
+    c = grey
+    if face == "spalla":
+        c = coral if 4 <= x <= 12 else grey
+    if face == "davanti":
+        mid = abs(x - w / 2 + 0.5)
+        if y < 8 and mid < (8 - y) * 0.7:
+            return None
+        if y < 11 and 0 <= mid - (11 - y) * 0.55 < 3:
+            c = mul(grey, 0.76)
+        elif mid < 0.8:
+            c = mul(grey, 0.6)
+        elif y % 9 == 4 and 1 <= mid < 2.6 and y > 11:
+            c = hexc("#D5DADC")
+        if w * 0.62 < x < w * 0.88 and 13 <= y <= 20:
+            c = mul(grey, 0.8) if y in (13, 20) else coral if y == 15 else c
+    if face in ("davanti", "dietro", "destra", "sinistra"):
+        if 34 <= y <= 37:
+            c = dark if not (face == "davanti" and abs(x - w / 2 + 0.5) < 3) else hexc("#C9CCD0")
+        if face == "destra" and 4 <= x <= 12 and 33 <= y <= 47:
+            c = mul(hide, 1.5 if y in (38, 39) else 0.75 if x in (4, 12) else 1.15 if y < 42 else 1.0)
+            if y == 41 and x == 8:
+                c = hexc("#C9CCD0")
+    if face == "polso":
+        c = coral if y % 3 == 0 else grey
+    return mul(c, pieghe(x, y, w, h, 0.06))
+
+
 v.SAGOME["gilet"] = ["................", "...BBB....BBB...", "...BBBB..BBBB...", "...BBBBBBBBBB...", "...BBBBBBBBBB...", *["...BBBBBBBBBB..."] * 9, "................", "................"]
 v.FORMA["giubbino_alta_visibilita"] = "gilet"
-CAPI = {"giubbino_alta_visibilita": ("chest", sopra(giubbino, neck=1.9))}
+CAPI = {"giubbino_alta_visibilita": ("chest", sopra(giubbino, neck=1.9)), "giacca_guardia": ("chest", sopra(giacca_guardia, neck=1.8))}
 
 
 def main():

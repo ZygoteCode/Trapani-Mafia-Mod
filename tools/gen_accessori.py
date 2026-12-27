@@ -109,6 +109,12 @@ def berretto_vvf():
 
 
 @thing
+def berretto_guardia():
+    """The cap of who stands at the door of a bank (phase 29 [AR-41]): grey, a coral band; the institute does not exist, and it has no badge."""
+    return cap("berretto_guardia", 2173, "#68767F", "#D65C4A", button="#C9CCD0")
+
+
+@thing
 def berretto_banda():
     return cap("berretto_banda", 2108, "#26427E", "#D4AC48", button="#F0D890", piping="#D4AC48")
 
@@ -1910,7 +1916,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("berretto_guardia", "fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cappellino_arancio", "cuffie_antirumore", "cuffie_tiro", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {

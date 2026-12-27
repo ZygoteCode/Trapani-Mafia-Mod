@@ -25,6 +25,7 @@ final class Vestiti {
 
 	static {
 		CAPI.put("giubbino_alta_visibilita", EquipmentSlot.CHEST);
+		CAPI.put("giacca_guardia", EquipmentSlot.CHEST);
 	}
 
 	private Vestiti() {

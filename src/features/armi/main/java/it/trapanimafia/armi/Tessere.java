@@ -18,6 +18,7 @@ final class Tessere {
 			case CERTIFICATO_MEDICO -> 0x3E8FB0;
 			case ASSICURAZIONE -> 0x2C8A4B;
 			case TRASPORTO -> 0xB0607E;
+			case DECRETO_GUARDIA -> 0x68767F;
 		};
 	}
 
@@ -34,6 +35,7 @@ final class Tessere {
 			case TESSERINO -> "TESSERINO VENATORIO";
 			case ASSICURAZIONE -> "POLIZZA";
 			case TRASPORTO -> "CARTA DI TRASPORTO";
+			case DECRETO_GUARDIA -> "GUARDIA GIURATA - DECRETO";
 		};
 	}
 

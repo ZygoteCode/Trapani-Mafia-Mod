@@ -58,6 +58,15 @@ public final class ArmiGente {
 				out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Integer.parseInt(w[3]) * 90f - 180f, Abito.FORESTALE, null, k == 0 ? null : Accessorio.TACCUINO, null, k == 0 ? null : Gesto.SCRIVE, 30, 50, false));
 			}
 		}
+		if (what.startsWith("porta/")) { // the door of a bank with who stands at it and who comes up to it, "porta/x/z/way", the pavement before the leaf
+			String[] w = what.split("/");
+			int x = Integer.parseInt(w[1]), z = Integer.parseInt(w[2]), way = Integer.parseInt(w[3]), dx = way == 1 ? 1 : way == 3 ? -1 : 0, dz = way == 2 ? 1 : way == 0 ? -1 : 0;
+			Giurata.Uscio u = new Giurata.Uscio(1, x - dx, z - dz, x, z, way);
+			Porta.Caso c = Porta.casi().stream().filter(k -> k.id().equals(w.length > 4 ? w[4] : "amico")).findFirst().orElseThrow();
+			int[] a = u.fianco((i, j) -> it.trapanimafia.world.CityTerrain.standY(i, j)), b = u.davanti();
+			out.add(new Uno(a[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(a[0], a[1]), a[1] + 0.5, way * 90f - 180f + 30, Abito.GUARDIA_GIURATA, Accessorio.BERRETTO_GUARDIA, null, null, Gesto.MANI_DIETRO, 30, 55, false));
+			out.add(new Uno(b[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(b[0], b[1]), b[1] + 0.5, way * 90f, c.abito(), c.testa(), c.mano(), null, c.gesto(), c.da(), c.a(), false));
+		}
 		if (what.startsWith("battuta/")) { // "battuta/salemi"
 			Uscite.Terreno t = Uscite.terreni().stream().filter(x -> x.id().equals(what.substring(8))).findFirst().orElseThrow();
 			for (Squadra.Posto p : Squadra.schiera(t, Battuta.fase(hour), hour)) {

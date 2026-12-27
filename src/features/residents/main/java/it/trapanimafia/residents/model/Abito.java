@@ -16,6 +16,7 @@ public enum Abito {
 	VIGILE("divisa_vigile", "divisa_vigile_giacca", ""),
 	FINANZA("divisa_finanza", "divisa_finanza_giacca", "", Parte.FONDINA),
 	GUARDIA_COSTIERA("divisa_guardia_costiera", "divisa_guardia_costiera_giacca", ""),
+	GUARDIA_GIURATA("divisa_guardia_giurata", "divisa_guardia_giurata_giacca", "", Parte.FONDINA),
 	MEDICO("divisa_medico", "", "sopra sotto scarpe", Parte.GONNA),
 	FARMACISTA("divisa_farmacista", "", "sopra sotto scarpe", Parte.GONNA),
 	ARMIERE("divisa_armiere", "", "sopra sotto scarpe", Parte.GONNA),

@@ -827,7 +827,8 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md)) Protezioni come oggetti semplici, il fodero degli agenti, i simulacri e l'esercitazione a fuoco simulato dell'addestramento militare [AR-36, AR-37, AR-38, AR-39]. Scelte: il giubbotto non riduce i colpi perché in questa mod un colpo non fa male a nessuno, nemmeno con `harmToPeople` acceso (resta il reato): conta nelle cadute del percorso, negli urti e nella vernice; la fondina ce l'hanno polizia, carabinieri e finanza, non la polizia municipale né i forestali; tutto a Terrequiete, che è inventata, e solo per chi è in servizio.
 
 **Società e mestieri**
-⏳ L'armiere e la guardia giurata, le associazioni dei cacciatori e quelle ambientaliste, la stagione in tutta la provincia, l'elicottero della Forestale, la storia del tiro a segno nel bene confiscato [AR-40, AR-41, AR-42, AR-44, AR-45, AR-46].
+✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md)) L'armiere e la guardia giurata come mestieri [AR-40, AR-41]. Scelte: dietro il bancone dell'armeria non c'è una professione del censimento, quindi il catalogo dei mestieri accetta anche un luogo al posto del mastro (`Maestri`); l'istituto di vigilanza si chiama Occhio di Triglia ed è inventato; tempi e durata del decreto sono del gioco (`verificato: false`), perché la durata vera non l'abbiamo trovata in una fonte; la fondina di chi gioca è disegnata sulla giacca, chiusa e vuota.
+⏳ Le associazioni dei cacciatori e quelle ambientaliste, l'elicottero della Forestale, la storia del tiro a segno nel bene confiscato [AR-42, AR-44, AR-46].
 
 ## Fase 30 — Droghe e dipendenze ⏳ (richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
 

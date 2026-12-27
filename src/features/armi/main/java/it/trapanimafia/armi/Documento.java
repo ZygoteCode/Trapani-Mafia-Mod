@@ -26,11 +26,13 @@ public enum Documento {
 	/** For the damage one may do: without it one does not go out. */
 	ASSICURAZIONE(28, Genere.CACCIA),
 	/** To take it from home to the range and back. */
-	TRASPORTO(28, Genere.TIRO);
+	TRASPORTO(28, Genere.TIRO),
+	/** To stand at the door of a bank (phase 29 [AR-41]): signed by the Prefect, two cycles. It is no licence, and gives nothing to carry. */
+	DECRETO_GUARDIA(56, Genere.LAVORO);
 
 	/** What one does with it. */
 	public enum Genere {
-		CACCIA, TIRO, TUTTI
+		CACCIA, TIRO, TUTTI, LAVORO
 	}
 
 	/** For how many days it is good; 0 when it does not run out by days. */
