@@ -39,6 +39,8 @@ public final class Serd {
 	}
 
 	private static volatile List<Sede> sedi;
+	/** Whether the armchair of who listens is somebody else's now, by the name of the place: a player's, who is at work there (phase 30 [DD-32]). */
+	public static volatile java.util.function.Predicate<String> occupata = id -> false;
 
 	private Serd() {
 	}
@@ -114,6 +116,10 @@ public final class Serd {
 		for (Sede s : sedi()) {
 			double y = CityTerrain.standY(s.x, s.z);
 			int[] who = s.ascolta(), desk = s.sportello();
+			if (occupata.test(s.id)) {
+				Custodi.lascia("serd/ascolto/" + s.id);
+				continue;
+			}
 			Custodi.tiene(city, "serd/ascolto/" + s.id, 5_000, r -> Custodi.ADULTI.test(r) && r.identity().age() >= 32, who[0], y, who[1], who[2], null, null, null, Gesto.LEGGE);
 			if (desk != null) {
 				Custodi.tiene(city, "serd/sportello/" + s.id, 5_000, r -> Custodi.ADULTI.test(r) && r.identity().age() >= 26, desk[0], y, desk[1], desk[2], null, null, null, Gesto.SCRIVE);

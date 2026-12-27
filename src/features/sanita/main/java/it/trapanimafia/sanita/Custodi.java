@@ -120,6 +120,22 @@ public final class Custodi {
 		return e;
 	}
 
+	/** Whoever is at a place walks along with a player for a while: they stay who they are, dressed as they were (phase 30 [DD-31]). To be asked for again every second. @return their entity, or null when they are not about */
+	public static CittadinoEntity accompagna(ServerLevel city, String key, net.minecraft.server.level.ServerPlayer p, Abito dress, Accessorio head, Accessorio hand) {
+		Uno u = TUTTI.get(key);
+		CittadinoEntity e = u == null || u.chi == null ? null : ResidentsFeature.director().entityOf(u.chi);
+		if (e == null || e.distanceTo(p) > 70) {
+			return null;
+		}
+		u.visto = city.getGameTime();
+		if (e.place() != null) {
+			e.setTarget(e.getBlockX(), e.getBlockZ(), e.activity(), 0);
+		}
+		e.follow(p, 1.0, 60);
+		CitizenAccessories.part(e, dress, head, hand, null, null);
+		return e;
+	}
+
 	/** What somebody is doing now: the key of their place, or null. */
 	public static String chiave(UUID who) {
 		for (Map.Entry<String, Uno> e : TUTTI.entrySet()) {

@@ -105,8 +105,11 @@ final class Emergenze {
 		if (out != null && s != null) {
 			s.chiamato = true;
 			s.soccorso = out;
-			if (caller != null && city.getPlayerByUUID(caller) != null) {
+			if (caller != null && city.getPlayerByUUID(caller) instanceof ServerPlayer p) {
 				s.aiuto = caller;
+				if (Malori.sa.test(p)) {
+					out.chiara();
+				}
 			}
 		}
 		return out;

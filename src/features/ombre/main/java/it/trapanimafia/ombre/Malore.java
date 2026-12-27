@@ -116,7 +116,7 @@ final class Malore {
 			return;
 		}
 		if (u.cade == Long.MAX_VALUE) { // the first sign: there is time to call
-			u.cade = now + Allarme.SEGNI;
+			u.cade = now + Allarme.segni(Taccuino.corso(p).fatto());
 			Malori.sente(p, Malori.MALORE);
 			Pagine.mostra(p, "aiuto:adesso");
 			return;
@@ -137,7 +137,7 @@ final class Malore {
 			u.fiala = true;
 			p.sendSystemMessage(Component.translatable(T + "fiala").withStyle(ChatFormatting.AQUA));
 		}
-		if (how == 1 && !u.aggravato && now - u.terra > Allarme.TARDI) {
+		if (how == 1 && !u.aggravato && now - u.terra > Allarme.tardi(Taccuino.corso(p).fatto())) {
 			u.aggravato = true;
 			Malori.aggrava(p, Malori.GRAVE);
 			p.sendSystemMessage(Component.translatable("trapani_mafia.sanita.senti.malore_grave").withStyle(ChatFormatting.DARK_RED));

@@ -23,6 +23,20 @@ import java.util.List;
 public final class Carriere {
 	static final String K = "trapani_mafia.mestiere.";
 	private static AttachmentType<Curriculum> curriculum;
+
+	/** Whoever has shifts of its own for one of the trades (phase 30 [DD-32]): where they are done, how they begin, whether one is at it. The pay stays here. */
+	public interface Altrove {
+		boolean luogo(ServerPlayer p);
+
+		boolean inTurno(java.util.UUID who);
+
+		void inizia(ServerPlayer p, ServerLevel city, Mestiere m);
+
+		void smette(ServerPlayer p);
+	}
+
+	/** That of the public service; null while nobody has said it. */
+	public static volatile Altrove servizio;
 	/** How near the door of a hospital, a post of the 118 or the pad one must be to begin. */
 	static final double OSPEDALE = 70, POSTAZIONE = 45, PISTA = 45;
 
@@ -148,7 +162,7 @@ public final class Carriere {
 	// ------------------------------------------------------------------ the shifts
 
 	static boolean inTurno(ServerPlayer p) {
-		return TurnoCorsia.di(p.getUUID()) || TurnoMezzo.di(p.getUUID()) || SalaOperatoria.di(p.getUUID()) || TurnoVolo.di(p.getUUID());
+		return servizio != null && servizio.inTurno(p.getUUID()) || TurnoCorsia.di(p.getUUID()) || TurnoMezzo.di(p.getUUID()) || SalaOperatoria.di(p.getUUID()) || TurnoVolo.di(p.getUUID());
 	}
 
 	/** Why one cannot begin a shift now, as the end of a key; null when one can. */
@@ -168,9 +182,9 @@ public final class Carriere {
 			return "malato";
 		}
 		if (hour < m.dalle() || hour >= m.alle()) {
-			return "ora";
+			return m.servizio() ? "ora.servizio" : "ora";
 		}
-		return luogo(p, m) ? null : m.corsia() ? "luogo.corsia" : m.strada() ? "luogo.strada" : m.volo() ? "luogo.volo" : "luogo.sala";
+		return luogo(p, m) ? null : m.servizio() ? "luogo.servizio" : m.corsia() ? "luogo.corsia" : m.strada() ? "luogo.strada" : m.volo() ? "luogo.volo" : "luogo.sala";
 	}
 
 	static Presidio ospedale(ServerPlayer p) {
@@ -178,6 +192,9 @@ public final class Carriere {
 	}
 
 	private static boolean luogo(ServerPlayer p, Mestiere m) {
+		if (m.servizio()) {
+			return servizio != null && servizio.luogo(p);
+		}
 		if (m.strada()) {
 			return Postazione.tutte().stream().anyMatch(o -> o.km(p.getX(), p.getZ()) * 1000 < POSTAZIONE);
 		}
@@ -199,7 +216,9 @@ public final class Carriere {
 			return;
 		}
 		Mestiere m = Mestiere.di(di(p).mestiere());
-		if (m.corsia()) {
+		if (m.servizio()) {
+			servizio.inizia(p, city, m);
+		} else if (m.corsia()) {
 			TurnoCorsia.inizia(p, city, m, ospedale(p));
 		} else if (m.strada()) {
 			TurnoMezzo.inizia(p, city, m);
@@ -211,13 +230,16 @@ public final class Carriere {
 	}
 
 	static void smette(ServerPlayer p, ServerLevel city) {
+		if (servizio != null) {
+			servizio.smette(p);
+		}
 		TurnoCorsia.smette(p);
 		TurnoMezzo.smette(p, city);
 		TurnoVolo.smette(p, city);
 	}
 
 	/** A shift is over: the pay, the rest, a word of whoever has seen it. */
-	static void smonta(ServerPlayer p, Mestiere m, int how) {
+	public static void smonta(ServerPlayer p, Mestiere m, int how) {
 		Curriculum before = di(p), after = before.smonta(m.id(), how, SaluteServer.ora(p));
 		metti(p, after);
 		long pay = m.paga(how);

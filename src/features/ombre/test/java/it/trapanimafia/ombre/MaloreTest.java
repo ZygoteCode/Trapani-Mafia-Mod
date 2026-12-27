@@ -156,7 +156,7 @@ class MaloreTest {
 				assertTrue(peak[0] > 0.2 && peak[0] < 0.995 && count[0] > 44_100, name + ": " + peak[0] + " " + count[0]);
 			}
 		}
-		assertEquals(9, n);
+		assertEquals(10, n);
 	}
 
 	@Test

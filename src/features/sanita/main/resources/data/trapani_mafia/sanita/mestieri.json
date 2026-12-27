@@ -9,6 +9,9 @@
 		{"id": "medico", "dopo": {"infermiere": 3, "soccorritore": 3}, "esame": true, "lezioni": 4, "certificato": true, "patente": true, "paga": 9200, "quanti": 3, "dalle": 0, "alle": 24},
 		{"id": "chirurgo", "dopo": {"medico": 4}, "esame": false, "lezioni": 0, "certificato": true, "patente": false, "paga": 12000, "quanti": 2, "dalle": 7, "alle": 20},
 		{"id": "bordo", "dopo": {"soccorritore": 3, "infermiere": 3}, "esame": false, "lezioni": 0, "certificato": true, "patente": false, "paga": 7400, "quanti": 1, "dalle": 7, "alle": 20},
-		{"id": "pilota", "dopo": {"bordo": 3}, "esame": false, "lezioni": 2, "certificato": true, "patente": false, "paga": 11000, "quanti": 1, "dalle": 7, "alle": 20}
+		{"id": "pilota", "dopo": {"bordo": 3}, "esame": false, "lezioni": 2, "certificato": true, "patente": false, "paga": 11000, "quanti": 1, "dalle": 7, "alle": 20},
+		{"id": "accoglienza", "dopo": {}, "esame": false, "lezioni": 0, "certificato": true, "patente": false, "paga": 4000, "quanti": 2, "dalle": 8, "alle": 17},
+		{"id": "educatore", "dopo": {"accoglienza": 3}, "esame": true, "lezioni": 0, "certificato": true, "patente": false, "paga": 5400, "quanti": 3, "dalle": 8, "alle": 17},
+		{"id": "referente", "dopo": {"educatore": 4}, "esame": false, "lezioni": 0, "certificato": true, "patente": false, "paga": 6800, "quanti": 4, "dalle": 8, "alle": 17}
 	]
 }

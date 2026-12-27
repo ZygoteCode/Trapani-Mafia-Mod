@@ -68,6 +68,7 @@ public enum Abito {
 	MARINAIO("divisa_marinaio", "", ""),
 	TUTA_VOLO("divisa_tuta_volo", "", ""),
 	SERVIZIO_CIVILE("divisa_servizio_civile", "", "sotto scarpe"),
+	PASSO_ACCANTO("divisa_passo", "", "sopra sotto scarpe"),
 	FORESTALE("divisa_forestale", "", ""),
 	ISTRUTTORE_TIRO("divisa_istruttore_tiro", "", "sopra sotto scarpe"),
 	CACCIATORE("divisa_cacciatore", "", ""),

@@ -18,7 +18,7 @@ final class MezzoFermoRenderer extends EntityRenderer<MezzoFermoEntity, MezzoFer
 		int quale;
 	}
 
-	private static final String[] QUALI = {"furgone_cinofili"};
+	private static final String[] QUALI = {"furgone_cinofili", "camper_prevenzione"};
 	private final Mezzo<Stato>[] models;
 
 	@SuppressWarnings("unchecked")

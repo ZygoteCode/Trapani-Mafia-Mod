@@ -1,0 +1,30 @@
+{
+ "_": "Dove e quando si parla di prevenzione (fase 30 [DD-27...DD-33]): il camper, le scuole, i manifesti, le uscite della sera, il corso. Giorni e orari sono regole di gioco, non quelli di un servizio vero; i posti sono spiazzi liberi trovati sulla mappa. Giorni della settimana da 0 (lunedi') a 6; giorni dell'anno del gioco da 0 a 27.",
+ "verificato": false,
+ "camper": [
+  {"id": "piazza", "giorno": 1, "dalle": 16, "alle": 20, "x": 306.13, "z": -99.2, "yaw": -117.5},
+  {"id": "scarlatti", "giorno": 3, "dalle": 16, "alle": 20, "x": -322.5, "z": 349.0, "yaw": 90},
+  {"id": "lungomare", "giorno": 4, "dalle": 17, "alle": 21, "x": 216.33, "z": -248.96, "yaw": -111.0}
+ ],
+ "comuni": {"giorno": 5, "dalle": 10, "alle": 14, "posti": [
+  {"id": "alcamo", "x": 39053.5, "z": 4518.0, "yaw": 90},
+  {"id": "marsala", "x": -1914.0, "z": 24539.5, "yaw": 0},
+  {"id": "mazara", "x": 6499.5, "z": 40313.0, "yaw": 90},
+  {"id": "castelvetrano", "x": 24080.5, "z": 38904.0, "yaw": 90}
+ ]},
+ "giornata": {"giorno_anno": 12, "posto": "piazza", "dalle": 18, "alle": 21, "messaggio": 20},
+ "scuole": {"giorni_anno": [21, 2, 10], "dalle": 10, "alle": 11.5, "posti": [
+  {"id": "vinci", "x": 1080, "z": -479, "largo": 8, "fondo": 10},
+  {"id": "fardella", "x": -410, "z": 206, "largo": 10, "fondo": 8},
+  {"id": "salvo", "x": 243, "z": 197, "largo": 10, "fondo": 8},
+  {"id": "nasi", "x": 2635, "z": 97, "largo": 10, "fondo": 8}
+ ]},
+ "manifesti": {"temi": [0, 3, 2, 3, 2, 0, 1, 1, 2, 3, 2, 0], "posti": [
+  [466, -199, 0], [178, -8, 0], [314, 415, 1], [876, -147, 1], [680, -510, 0], [-322, 113, 1], [1035, -417, 1], [-318, 431, 1], [1311, -517, 0], [-758, 139, 1], [1398, -243, 1], [424, 82, 0], [948, 294, 1], [1296, 287, 1]
+ ]},
+ "strada": {"dalle": 21, "alle": 23, "giri": [
+  {"id": "torrearsa", "giorno": 4, "posti": [[-331, 228, 1], [-331, 264, 3], [-346, 311, 1], [-347, 342, 3], [-353, 373, 3]]},
+  {"id": "lungomare", "giorno": 5, "posti": [[1092, -890, 0], [1068, -868, 0], [1043, -847, 0], [1011, -813, 3], [982, -813, 0]]}
+ ]},
+ "corso": {"giorno": 1, "dalle": 18, "alle": 19.5, "sere": 2}
+}

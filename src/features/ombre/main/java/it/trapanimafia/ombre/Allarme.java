@@ -16,6 +16,15 @@ final class Allarme {
 	private Allarme() {
 	}
 
+	/** The same for whoever has been to the course (phase 30 [DD-33]): the first sign is known for what it is, there is half as much time again. */
+	static int segni(boolean learnt) {
+		return learnt ? SEGNI * 3 / 2 : SEGNI;
+	}
+
+	static int tardi(boolean learnt) {
+		return learnt ? TARDI * 4 / 3 : TARDI;
+	}
+
 	/** How likely it is this time, out of a hundred. {@code before} how one was, a moment ago. */
 	static int rischio(Stato before, long now, long day) {
 		int r = SEMPRE + VICINE * before.volteIn(day, 2) + Math.max(0, 60 - before.forze()) / 2;

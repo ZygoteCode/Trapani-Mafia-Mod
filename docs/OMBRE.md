@@ -159,6 +159,49 @@ La mattina dopo una ricaduta si apre una pagina: i giorni tornano a zero, la str
 
 Diciotto adulti su mille, un numero del gioco e non di una statistica. Dipende solo da chi sono: non dal quartiere, dal mestiere, dai soldi (`PercorsoTest` li conta in dieci censimenti). Quasi due terzi ne sono fuori. Nessuno lo dice al posto loro.
 
+## Il calendario di chi gira [DD-27…DD-33]
+
+Tutto in `ombre/prevenzione.json`: giorni, orari, posti. Sono regole del gioco. Vale a ogni livello, anche a scuola, e **non parla mai di sostanze**: solo di come si dice di no e di che cosa si fa per un amico.
+
+| cosa | quando | dove |
+|---|---|---|
+| il camper | martedì e giovedì 16-20, venerdì 17-21 | Piazza Vittorio Emanuele, Piazza Scarlatti, Lungomare Dante Alighieri |
+| il camper in provincia | sabato 10-14, un comune per volta | Alcamo, Marsala, Mazara del Vallo, Castelvetrano |
+| la mattina a scuola | tre l'anno (febbraio, giugno, ottobre), 10-11:30 | quattro cortili, a turno |
+| il sabato di giugno | il 27 giugno, 18-21; il messaggio alle 20 | Piazza Vittorio Emanuele |
+| Passo Accanto | venerdì e sabato 21-23 | via Torrearsa, Lungomare |
+| il corso | martedì 18-19:30, due sere | la stanza delle sedie |
+
+Nei giorni che hanno già qualcosa di loro (la Memoria, i Misteri, la Madonna) non c'è niente di tutto questo. Nell'app «Aiuto», alla voce «dove e quando», ci sono le prossime date e «Portami».
+
+### La ruota [DD-28]
+
+Cinque giri su dodici domande: quanti sono «tutti», che cosa chiede il 118, come si chiama una persona che ha una dipendenza (con il suo nome). Tre risposte, un pensiero dopo ognuna, nessun punteggio e nessun premio. Chi la gira una volta al giorno trova un poco prima la parola «no».
+
+### Tre no [DD-27]
+
+Dieci ragazzi, due che recitano. Si chiede di saltare la scuola, di salire su un muro, di prendere in giro qualcuno: **mai una sostanza, mai una cosa da portare**. Il no può essere secco, con la battuta, sincero. Funzionano tutti e tre, ed è quello il punto.
+
+### La campagna [DD-29]
+
+Lo slogan «Un no stasera, cento sere in più» è della mod: nessuna campagna vera è stata copiata, e i manifesti lo scrivono in fondo. Quattro soggetti: le sere (fine della scuola, Capodanno), l'amico che sta male (l'estate), la porta aperta, le sedie. Quattordici totem alle fermate; ogni tanto due righe tra un programma e l'altro e tra due dischi.
+
+### Il sabato di giugno [DD-30]
+
+La Giornata vera è il 26 giugno. Qui si fa il sabato più vicino e chi legge il messaggio lo dice. Il messaggio è inventato e non contiene numeri.
+
+### Passo Accanto [DD-31]
+
+Nome inventato, cercato sul web. Due persone e una borsa: acqua, una coperta, un telefono, un cartellino con l'indirizzo. In mezzo ci sei tu, con quattro persone per sera. Nessuna chiede: si capisce. Se si sbaglia lo dicono con garbo e si riprova. Una sera su tre qualcuno non sta bene, e allora arriva un'ambulanza vera del gioco. **Non si dà e non si mostra niente che abbia a che fare con le sostanze.** La paga è un'arancina.
+
+### La poltrona [DD-32]
+
+Tre gradi, tra i mestieri della sanità: accoglienza (due persone), educatore (tre, dopo un esame), referente (quattro). Un turno sono quattro ore di gioco, poco più di tre minuti. Di ognuno si decidono **quanto tempo dargli** e **che cosa viene dopo**: un'altra data, casa, una collega, le sedie. Mai una medicina. Chi viene si siede davvero di fronte e parla per il tempo che gli hai dato. Dieci storie; chi capisce arriva a 100, chi tira a indovinare intorno a 63, e nessuno ne esce peggio. La paga la dà la sanità (`Carriere.smonta`): il modulo continua a non dare un soldo a nessuno.
+
+### Il corso [DD-33]
+
+Prima sera, tre cose: guardarsi intorno e fare spazio, chiamare e non riattaccare per primi, restare. Seconda sera le quattro mosse in ordine, su un manichino senza faccia. Niente di medico: «quello che c'è da fare lo dicono loro, per telefono». Dopo, i segni si riconoscono con metà tempo in più (`Allarme.segni`) e l'ambulanza chiamata da chi ha fatto il corso arriva in due terzi del tempo.
+
 ## L'app «Aiuto» e la Linea Ascolto [DD-3, DD-19, DD-20]
 
 Sul telefono, a ogni livello, anche a scuola (dove non c'è «Come stai»). Chi la apre quando non sta bene trova prima una cosa sola da fare.
@@ -171,7 +214,7 @@ Sul telefono, a ogni livello, anche a scuola (dove non c'è «Come stai»). Chi 
 
 ## I suoni [DD-4, DD-6]
 
-Nove, fatti dal niente con `tools/gen_suoni.py`: per l'inquadratura stoffa, un respiro, un tonfo e un telefono che vibra; per i tre veli un ronzio diverso ciascuno; per la caduta un vento basso. La musica del gioco tace. Con gli effetti ridotti non si sente niente di tutto questo.
+Dieci, fatti dal niente con `tools/gen_suoni.py`: la ruota del camper, che rallenta; per l'inquadratura stoffa, un respiro, un tonfo e un telefono che vibra; per i tre veli un ronzio diverso ciascuno; per la caduta un vento basso. La musica del gioco tace. Con gli effetti ridotti non si sente niente di tutto questo.
 
 ## Quello che si trova per terra [DD-5]
 
@@ -209,6 +252,12 @@ Una scala con le cassette della posta, una panchina davanti alle isole, una stan
 | lavorare di nuovo | `Borsa` (regole), `Reinserimento`, `core/TerraRitrovata.quota` |
 | chi sta accanto | `Vicino` (regole), `Familiari` |
 | l'amico | `Amico` (regole), `Storia`, `PaginaAmico` |
+| chi gira, e quando | `Prevenzione` (calendario), `ombre/prevenzione.json` |
+| il camper, la ruota, il sabato di giugno | `Ruota` (regole), `Camper`, `MezzoFermoEntity`, `PaginaPrevenzione`, `tools/mezzi_furgoni.py` |
+| la scuola, la campagna | `TreNo` (regole), `Laboratorio`, `Campagna` |
+| Passo Accanto | `Uscita` (regole), `Passo`, `PaginaStrada`, `sanita/Custodi.accompagna`, `sanita/Malori.perStrada` |
+| la poltrona | `Colloqui` (regole), `TurnoServizio`, `sanita/Mestiere`, `sanita/Carriere.Altrove` |
+| il corso | `Corso` (regole), `SeraCorso`, `sanita/Malori.sa` |
 | quello che si trova | `Ritrovati`, `Tasca`, `tools/gen_ombre.py` |
 | l'app | `Aiuto`, `PaginaAiuto`; quello che si tiene di ognuno: `Taccuino` |
 | lo schermo | `client/Velo`, `client/Cinema`, `Ripresa`, `Riprese`, `ombre/modulo/riprese.json` |

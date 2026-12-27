@@ -18,6 +18,8 @@ import java.util.Map;
  * @param quanti  how many things there are to do in a shift
  */
 public record Mestiere(String id, Map<String, Integer> dopo, boolean esame, int lezioni, boolean certificato, boolean patente, long paga, int quanti, double dalle, double alle) {
+	/** The three of the public service for the addictions (phase 30 [DD-32]). */
+	public static final String ACCOGLIENZA = "accoglienza", EDUCATORE = "educatore", REFERENTE = "referente";
 	public static final String OSS = "oss", INFERMIERE = "infermiere", SOCCORRITORE = "soccorritore", MEDICO = "medico", CHIRURGO = "chirurgo", BORDO = "bordo", PILOTA = "pilota";
 
 	private static List<Mestiere> all;
@@ -60,6 +62,11 @@ public record Mestiere(String id, Map<String, Integer> dopo, boolean esame, int 
 
 	public boolean volo() {
 		return id.equals(BORDO) || id.equals(PILOTA);
+	}
+
+	/** Whether one listens to people at the public service for the addictions. */
+	public boolean servizio() {
+		return id.equals(ACCOGLIENZA) || id.equals(EDUCATORE) || id.equals(REFERENTE);
 	}
 
 	/** What a shift is paid by how it went, from 0 to 100: a little less than the whole of it when badly, a little more when well. */

@@ -58,6 +58,12 @@ public final class OmbreFeature implements ModInitializer {
 		Reinserimento.register();
 		Familiari.register();
 		Storia.register();
+		Camper.register();
+		Laboratorio.register();
+		Campagna.register();
+		Passo.register();
+		SeraCorso.register();
+		TurnoServizio.register();
 		Banchina.register();
 		Traffico.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -67,6 +73,7 @@ public final class OmbreFeature implements ModInitializer {
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && ResidentsFeature.census() != null) {
 				Cinofili.tick(level);
+				Camper.musica(level);
 			}
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 7) {
 				boolean five = level.getGameTime() % 100 == 7;
@@ -80,6 +87,7 @@ public final class OmbreFeature implements ModInitializer {
 					Casa.gente(level, p);
 					Maestrale.tick(p, level);
 					Storia.gente(level, p);
+					Passo.tick(p, level);
 					if (five) {
 						Domani.tick(p);
 						Casa.tick(p);
@@ -96,6 +104,11 @@ public final class OmbreFeature implements ModInitializer {
 					Banchina.gente(level, day, CityCalendar.hour(clock));
 					Cerchio.gente(level, day, CityCalendar.hour(clock));
 					Maestrale.gente(level, day, CityCalendar.hour(clock));
+					Camper.gente(level, day, CityCalendar.hour(clock));
+					Laboratorio.gente(level, day, CityCalendar.hour(clock));
+					Passo.gente(level, day, CityCalendar.hour(clock));
+					SeraCorso.gente(level, day, CityCalendar.hour(clock));
+					TurnoServizio.tick(level, day, CityCalendar.hour(clock));
 				}
 				if (five) {
 					Traffico.tick(level.getServer());
@@ -117,6 +130,11 @@ public final class OmbreFeature implements ModInitializer {
 			Cerchio.clear();
 			Maestrale.clear();
 			Storia.clear();
+			Camper.clear();
+			Laboratorio.clear();
+			Passo.clear();
+			SeraCorso.clear();
+			TurnoServizio.clear();
 		});
 		comandi();
 	}

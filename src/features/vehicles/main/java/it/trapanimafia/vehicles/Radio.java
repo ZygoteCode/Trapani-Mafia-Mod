@@ -106,6 +106,22 @@ public final class Radio {
 		});
 	}
 
+	/** What Radio Tramontana says between two pieces, now and then: by day, a key, or null (phase 30 [DD-29]). */
+	public static final java.util.List<java.util.function.LongFunction<String>> MESSAGGI = new java.util.concurrent.CopyOnWriteArrayList<>();
+	private static final int OGNI = 7;
+
+	private static void messaggio(VehicleEntity v, long n) {
+		long day = CityCalendar.day(v.level().getOverworldClockTime());
+		String key = n % OGNI != OGNI - 2 ? null : MESSAGGI.stream().map(f -> f.apply(day)).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+		if (key != null) {
+			v.getPassengers().forEach(e -> {
+				if (e instanceof ServerPlayer on) {
+					on.sendOverlayMessage(Component.translatable(key));
+				}
+			});
+		}
+	}
+
 	/** Every half second, on the server: the next piece when one is over; off when nobody is there to hear it, and on again, on the same station, when somebody gets in. */
 	static void tick(VehicleEntity v) {
 		long now = v.level().getGameTime();
@@ -141,6 +157,9 @@ public final class Radio {
 			lasts = (int) (song.song().value().lengthInSeconds() * 20);
 		} else {
 			Brano[] all = on == Stazione.TRAMONTANA ? TRAMONTANA : FICODINDIA;
+			if (on == Stazione.TRAMONTANA) {
+				messaggio(v, n);
+			}
 			Brano b = n % 2 == 0 ? on == Stazione.TRAMONTANA ? Brano.SIGLA : Brano.FICODINDIA : all[Giro.di(v.getUUID().getLeastSignificantBits(), n / 2, all.length)];
 			sound = "trapani_mafia:" + b.suono;
 			lasts = b.dura;

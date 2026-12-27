@@ -518,6 +518,21 @@ def uniforms():
     l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) and j < 2 else (240, 240, 234) if side in WALLS and j == 5 else (244, 202, 60) if side in WALLS and j == 6 else azure(side, i, j, w, h))
     sleeves(l, azure, 9, "right_sleeve")
     add("servizio_civile", l, keeps="sotto scarpe")
+    l = Layer("divisa_passo")  # whoever goes round to listen (phase 30 [DD-27…DD-31]): a waistcoat the colour of the sun on the van over one's own clothes, a band of its sea round it, half a sun on the back; no word on it
+    sun = dyed((244, 185, 62), 4)
+
+    def waistcoat(side, i, j, w, h):
+        if side == "down" or side == "front" and i in (3, 4) and j < 9:
+            return None
+        if side in WALLS and j in (8, 9):
+            return (47, 167, 155) if j == 8 else (31, 127, 124)
+        if side == "back" and 2 <= j <= 5 and (i - 3.5) ** 2 + (j - 5.5) ** 2 < 9:
+            return (251, 244, 226)
+        if side == "back" and j == 6 and 0 < i < 7 or side == "front" and j == 3 and i in (5, 6):
+            return (31, 127, 124)
+        return sun(side, i, j, w, h)
+    l.part("jacket", waistcoat)
+    add("passo_accanto", l, keeps="sopra sotto scarpe")
     l = Layer("divisa_forestale")  # the foresters of the Region in the woods: grey-green, the darker shoulders, a belt, boots; no badge (phase 26 [VF-15])
     moss, dark = dyed((92, 104, 82), 4), dyed((62, 74, 58), 3)
     l.part("body", dyed((112, 120, 98), 2))

@@ -44,6 +44,54 @@ final class TuttoCiSta {
 		return s.replaceAll("-?\\d+", "#");
 	}
 
+	/** Two things of the city in the same column, on the same day, at the same hour: whichever comes second finds it taken. Only for those whose names one asks for, {@code TRAPANI_SCONTRI=camper/,passo/}; with them, what stands within a few steps. */
+	private static void scontri() throws Exception {
+		String asked = System.getenv("TRAPANI_SCONTRI");
+		if (asked == null) {
+			return;
+		}
+		List<String> names = List.of(asked.split(","));
+		Map<String, java.util.Set<Long>> found = new TreeMap<>();
+		for (long day = 0; day < 28; day++) {
+			List<SetUps.SetUp> today = new ArrayList<>();
+			for (Object o : registrati("PROVIDERS")) {
+				try {
+					List<SetUps.SetUp> some = ((SetUps.Provider) o).of(day);
+					today.addAll(some == null ? List.of() : some);
+				} catch (Throwable t) {
+					// it needs a game that is going on: said below
+				}
+			}
+			for (SetUps.SetUp s : today) {
+				if (names.stream().noneMatch(s.id()::startsWith)) {
+					continue;
+				}
+				java.util.Set<Long> mine = colonne(s);
+				for (SetUps.SetUp t : today) {
+					if (t == s || t.id().equals(s.id()) || Math.hypot(t.x() - s.x(), t.z() - s.z()) > 40 || t.from() >= s.to() || s.from() >= t.to()) {
+						continue;
+					}
+					java.util.Set<Long> theirs = colonne(t);
+					boolean on = theirs.stream().anyMatch(mine::contains), near = !on && theirs.stream().anyMatch(c -> mine.stream().anyMatch(m -> Math.abs(BlockPos.getX(m) - BlockPos.getX(c)) <= 4 && Math.abs(BlockPos.getZ(m) - BlockPos.getZ(c)) <= 4));
+					if (on || near && names.stream().noneMatch(t.id()::startsWith)) {
+						found.computeIfAbsent((on ? "SCONTRO " : "accanto ") + s.id() + " ~ " + t.id(), k -> new java.util.TreeSet<>()).add(day);
+					}
+				}
+			}
+		}
+		found.forEach((what, days) -> System.out.println("CISTA " + what + " nei giorni " + days));
+	}
+
+	private static java.util.Set<Long> colonne(SetUps.SetUp s) {
+		java.util.Set<Long> out = new java.util.HashSet<>();
+		try {
+			s.blocks().get().keySet().forEach(p -> out.add(BlockPos.asLong(p.getX(), 0, p.getZ())));
+		} catch (Throwable e) {
+			// it needs a game that is going on
+		}
+		return out;
+	}
+
 	static void prova() throws Exception {
 		GameBlocks.containers();
 		Map<String, SetUps.SetUp> all = new ConcurrentHashMap<>();
@@ -61,8 +109,25 @@ final class TuttoCiSta {
 				stops.add(nome(o) + ": " + t + " " + (t.getStackTrace().length > 0 ? t.getStackTrace()[0] : ""));
 			}
 		}
+		if (System.getenv("TRAPANI_SCONTRI") != null) { // the next three years too, for what one has asked for: some places have their turn once in a while
+			List<String> names = List.of(System.getenv("TRAPANI_SCONTRI").split(","));
+			for (Object o : registrati("PROVIDERS")) {
+				try {
+					for (long day = 28; day < 112; day++) {
+						for (SetUps.SetUp s : ((SetUps.Provider) o).of(day)) {
+							if (names.stream().anyMatch(s.id()::startsWith)) {
+								all.putIfAbsent(s.id() + "@" + s.x() + "," + s.z(), s);
+							}
+						}
+					}
+				} catch (Throwable t) {
+					// said above
+				}
+			}
+		}
 		int daily = all.size();
 		System.out.println("CISTA ogni giorno: " + daily);
+		scontri();
 		java.util.Set<String> dormono = ConcurrentHashMap.newKeySet();
 		List<?> around = registrati("AROUND");
 		Comuni.all().parallelStream().forEach(c -> {

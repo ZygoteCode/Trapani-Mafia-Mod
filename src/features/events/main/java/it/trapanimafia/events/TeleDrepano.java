@@ -38,6 +38,8 @@ public final class TeleDrepano {
 	public record Programma(double from, String key) {
 	}
 
+	/** What is said between one programme and the next: by day, a key, or null; one time out of four that somebody asks what is on (phase 30 [DD-29]). */
+	public static final List<java.util.function.LongFunction<String>> SPOT = new java.util.concurrent.CopyOnWriteArrayList<>();
 	private static final int VICINI = 9;
 	private static final Map<UUID, Long> VISTA = new HashMap<>();
 	private static double prima = -1;
@@ -101,8 +103,10 @@ public final class TeleDrepano {
 		}
 		VISTA.put(p.getUUID(), now);
 		double hour = CityCalendar.hour(clock);
-		String on = adesso(day, hour);
-		if (on.equals("partita")) {
+		String on = adesso(day, hour), spot = Math.floorMod(now / 60 + pos.hashCode(), 4L) != 0 || on.equals("partita") ? null : SPOT.stream().map(f -> f.apply(day)).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+		if (spot != null) {
+			p.sendOverlayMessage(Component.translatable(spot));
+		} else if (on.equals("partita")) {
 			Granata.Partita m = Granata.of(day);
 			int[] score = Granata.punteggio(day, hour);
 			Component other = Component.translatable("trapani_mafia.granata.squadra." + m.opponent());

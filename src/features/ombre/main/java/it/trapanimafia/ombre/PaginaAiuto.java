@@ -29,7 +29,7 @@ final class PaginaAiuto {
 		if (bad) {
 			w.avviso(t("adesso")).tasto(t("parte.adesso"), "aiuto:adesso").riga();
 		}
-		w.tasto(t("parte.numeri"), "aiuto:numeri").tasto(t("parte.dove"), "aiuto:dove").tasto(t("parte.amico"), "aiuto:amico");
+		w.tasto(t("parte.numeri"), "aiuto:numeri").tasto(t("parte.dove"), "aiuto:dove").tasto(t("parte.amico"), "aiuto:amico").tasto(t("parte.giro"), "aiuto:giro");
 		if (!school) {
 			w.tasto(t("parte.come"), "aiuto:come").tasto(t("parte.percorso"), "aiuto:percorso");
 			if (q.fase() == Procedimento.Fase.CONVOCATO || q.fase() == Procedimento.Fase.SCELTA) {

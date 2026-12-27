@@ -626,6 +626,13 @@ PIECES = {
     "banco_impagliatore": dict(names=("Banco dell'impagliatore", "Chair Mender's Bench", "Bancu di cu mpagghia li seggi"), parts=LONG, sound="wood", hard=0.8, shape=[0.6, 0, 2.6, 16, 10.4, 13.4]),
     "chitarra_sedia": dict(names=("Chitarra sulla sedia", "Guitar on a Chair", "Chitarra supra la seggia"), parts=TALL, sound="wood", hard=0.5, soft=True),
     "borsa_ingresso": dict(names=("Borsa di chi arriva", "Newcomer's Bag", "Burza di cu arriva"), sound="wool", hard=0.4, soft=True),
+    # out in the streets: the campaign, the camper, the schools, the course (phase 30 [DD-27…DD-33]): tools/gen_ombre.py
+    **{"totem_campagna_%d" % k: dict(names=("Manifesto della campagna", "Campaign Poster", "Manifestu di la campagna"), parts=TALL, sound="metal", hard=1, shape=[1, 0, 5, 15, 16, 11]) for k in range(4)},
+    "ruota_domande": dict(names=("Ruota delle domande", "Wheel of Questions", "Rota di li dumanni"), parts=BIG, sound="wood", hard=0.8, soft=True),
+    "tavolo_opuscoli": dict(names=("Tavolo degli opuscoli", "Leaflet Table", "Tàvula di l'opùsculi"), parts=LONG, sound="wood", hard=0.8, shape=[0.4, 0, 1.4, 16, 12.4, 14.4]),
+    "cartello_prevenzione": dict(names=("Cartello del camper", "Camper Sandwich Board", "Cartellu di lu camper"), parts=TALL, sound="wood", hard=0.4, soft=True),
+    "lavagna_no": dict(names=("Lavagna dei tre no", "Three No's Board", "Lavagna di li tri no"), parts=BIG, sound="wood", hard=0.6, soft=True),
+    "manichino_corso": dict(names=("Manichino del corso", "First Aid Dummy", "Manichinu di lu corsu"), parts=LONG, sound="wool", hard=0.4, shape=[0.6, 0, 1, 16, 4.8, 15]),
     # the two associations before their doors, the room of the young (phase 29 [AR-42, AR-46]): tools/gen_sedi.py
     "cavalletto_alba": dict(names=("Volantino di Alba e Stivali", "Alba e Stivali Leaflet Board", "Vulantinu di Alba e Stivali"), parts=TALL, sound="wood", hard=0.6, soft=True),
     "cavalletto_zampa": dict(names=("Volantino di Zampa Leggera", "Zampa Leggera Leaflet Board", "Vulantinu di Zampa Leggera"), parts=TALL, sound="wood", hard=0.6, soft=True),

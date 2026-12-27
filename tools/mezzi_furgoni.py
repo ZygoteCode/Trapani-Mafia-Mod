@@ -460,3 +460,52 @@ def furgone_cinofili(colour, k):
         return amber if 48 < j < 55 else shade(grey, 0.9) if j in (24, 25) else shade(grey, 1.03)
     return _cassonato(30141, grey, lambda hand, z, y: amber if 14.2 < y < 17.0 else ink if 13.4 < y < 14.2 else None, lambda a, y: amber if 14.4 < y < 15.8 else None, flank, load, leaf,
                       dict(shirt="#3A4656", mate=dict(skin="#C89B74", hair="#2A211B", shirt="#3A4656")), floor=(84, 88, 92))
+
+
+def camper_prevenzione(colour, k):
+    """The van that goes round to talk (phase 30 [DD-28]): the colour of the sea at eleven in the morning, a sun half out of the water, the words of the campaign, which are invented, and a hundred small lights, one of them out. Within, a
+    bench, a table that folds, a lamp, a crate of oranges."""
+    sea, deep, sun, cream, night = hexc("#2FA79B"), hexc("#1F7F7C"), hexc("#F4B93E"), hexc("#FBF4E2"), hexc("#1E4A52")
+    z0, z1, y0, y1, w = CASSONE
+
+    def flank(hand, z, y):
+        if lettera("UN NO STASERA", z, y, 11.0 - caratteri.larga("UN NO STASERA") / 3, 38.6, hand, 1.5):
+            return cream
+        if lettera("CENTO SERE IN PIU'", z, y, 11.0 - caratteri.larga("CENTO SERE IN PIU'") / 3, 31.4, hand, 1.5):
+            return sun
+        if 19.4 < y < 23.4 and z0 + 2.5 < z < z1 - 9.5:  # a hundred evenings, in two rows; the one that is not lit is tonight
+            n, row = int((z - z0 - 2.5) / 1.33), 0 if y > 21.4 else 1
+            if ((z - z0 - 2.5) % 1.33 - 0.66) ** 2 + ((y - 19.4) % 2.0 - 1.0) ** 2 < 0.30:
+                return shade(night, 1.0) if row == 0 and n == 7 else sun
+        wave = 13.2 + 0.9 * math.sin(z * 0.42) + 0.5 * math.sin(z * 0.17 + 1.2)
+        if y < wave - 1.6:
+            return shade(cream, 0.96)
+        if y < wave:
+            return shade(deep, 1.0)
+        if (z - 39.5) ** 2 + (y - wave) ** 2 < 46 and y > wave:
+            return shade(sun, 1.05)
+        return shade(sea, 0.86) if (z - z0) % 14.3 < 0.4 else shade(sea, 0.8) if y > y1 - 1.6 or y < y0 + 0.8 else shade(sea, 1.06 - 0.006 * (y1 - y))
+
+    def load(m, van):
+        wood, cloth, fruit = m.region(14, 40, lambda i, j: shade((196, 156, 104), 0.86 if i % 5 == 0 else 1.0)), m.where.setdefault("cuscino", m.swatch((226, 122, 74))), m.where.setdefault("arancia", m.swatch((236, 142, 44)))
+        sbarra(m, "body", "panca", (-10.4, 15.0, 0), (-10.4, 15.0, 38), 9.0, 1.6, wood), sbarra(m, "body", "panca", (-10.4, 16.4, 0.6), (-10.4, 16.4, 37.4), 8.0, 1.4, cloth)
+        for z in (2, 36):
+            sbarra(m, "body", "panca", (-10.4, 11.8, z - 0.8), (-10.4, 11.8, z + 0.8), 7.0, 5.0, wood)
+        sbarra(m, "body", "tavolo", (8.6, 20.0, 6), (8.6, 20.0, 30), 11.0, 1.4, wood), asta(m, "body", "tavolo", [(8.6, 9.6, 18), (8.6, 19.4, 18)], 0.9, m.where.setdefault("ferro", m.swatch((150, 156, 162))), 6)
+        sbarra(m, "body", "opuscoli", (7.0, 21.2, 10), (7.0, 21.2, 15), 3.6, 1.2, m.where.setdefault("carta", m.swatch((250, 246, 232)))), sbarra(m, "body", "opuscoli", (10.8, 21.4, 12), (10.8, 21.4, 17), 3.6, 1.6, m.where.setdefault("carta_b", m.swatch((120, 196, 186))))
+        sbarra(m, "body", "cassetta", (8.8, 12.0, 36), (8.8, 12.0, 44), 10.0, 5.0, wood)
+        for a in range(3):
+            for b in range(3):
+                sbarra(m, "body", "arance", (5.8 + 3.0 * a, 15.2, 37.0 + 2.6 * b), (5.8 + 3.0 * a, 15.2, 39.2 + 2.6 * b), 2.4, 2.2, fruit)
+        asta(m, "body", "lampada", [(-2, y1 - 1.2, 20), (-2, 33.4, 20)], 0.24, m.where.setdefault("filo", m.swatch((60, 60, 64))), 4), sbarra(m, "body", "lampada", (-2, 32.4, 18.4), (-2, 32.4, 21.6), 3.4, 2.0, m.where.setdefault("luce", m.swatch((255, 232, 168))))
+
+    def leaf(i, j):
+        if i in (0, 29) or j in (0, 64):
+            return shade(sea, 0.7)
+        if i in (24, 25) or 23 < i < 28 and 38 < j < 42:
+            return (112, 116, 120)
+        if (i - 13) ** 2 + (j - 22) ** 2 < 58:
+            return sun
+        return cream if j > 54 else deep if j > 51 else shade(sea, 1.03)
+    return _cassonato(30281, sea, lambda hand, z, y: cream if y < 13.0 else deep if y < 14.6 else None, lambda a, y: sun if 14.4 < y < 15.8 else None, flank, load, leaf,
+                      dict(shirt="#E27A4A", mate=dict(skin="#C89B74", hair="#5A3320", shirt="#2F6F78")), floor=(170, 140, 100))

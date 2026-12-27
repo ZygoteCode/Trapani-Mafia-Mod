@@ -26,11 +26,15 @@ final class PaginaMalore {
 
 	/** A friend is not well: four things, and none of them is for a doctor. */
 	static Pagina amico() {
+		return amico(Corso.MAI);
+	}
+
+	static Pagina amico(Corso c) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("amico.titolo")).disegno(marciapiede(true)).testo(t("amico.testo"));
 		for (int k = 0; k < 4; k++) {
 			w.testo(Component.literal((k + 1) + ". ").append(t("amico.passo." + k)));
 		}
-		return w.riga().buono(t("amico.verita")).piccolo(t("amico.nota")).pagina("aiuto/amico");
+		return w.riga().buono(t("amico.verita")).piccolo(t("amico.nota")).riga().testo(Component.translatable(SeraCorso.T + (c.fatto() ? "app.fatto" : c.sere() > 0 ? "app.meta" : "app.mai"))).pagina("aiuto/amico");
 	}
 
 	/** In the morning. {@code answer} -1 nothing yet, 1 yes, 0 not now. */

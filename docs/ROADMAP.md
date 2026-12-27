@@ -878,7 +878,15 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (27 dicembre 2026, v0.11.0: `Amico`, `Storia`, `PaginaAmico`) La storia di un amico in dieci scene, per il livello «Racconto»: 59.049 strade, tutte arrivano alla stessa tavola [DD-21, DD-25, DD-35].
 
 **Prevenzione e ruoli** [DD-27-33]
-⏳ Incontri nelle scuole [DD-27]. Il camper della prevenzione [DD-28]. La campagna su manifesti, Tele Drepano e radio [DD-29]. La Giornata contro la droga [DD-30]. L'operatore di strada [DD-31]. Il ruolo di operatore del SerD [DD-32]. Il soccorritore del 118 e il corso di primo soccorso [DD-33].
+✅ (27 dicembre 2026, v0.11.0: `Prevenzione`, `Laboratorio`, `TreNo`, `PrevenzioneTest`) Tre mattine l'anno nel cortile di una scuola, a turno: una classe, una lavagna, tre modi di dire di no; un adulto può dare una mano con le battute [DD-27].
+
+✅ (27 dicembre 2026, v0.11.0: `Camper`, `Ruota`, `Campagna`, `events/TeleDrepano.SPOT`, `vehicles/Radio.MESSAGGI`) Il camper color mare in tre punti di Trapani e il sabato in quattro comuni, con la ruota delle domande [DD-28]. La campagna, tutta inventata: quattro manifesti alle fermate, uno per periodo dell'anno, Tele Drepano, Radio Tramontana, la Gazzetta [DD-29]. Il sabato più vicino al 26 giugno in piazza, con la banda e un messaggio [DD-30].
+
+✅ (27 dicembre 2026, v0.11.0: `Uscita`, `Passo`) «Passo Accanto»: il venerdì in via Torrearsa e il sabato sul lungomare, quattro persone a sera, una borsa, nessuna paga [DD-31].
+
+✅ (27 dicembre 2026, v0.11.0: `Colloqui`, `TurnoServizio`, `sanita/Carriere.Altrove`) Tre gradi di lavoro al servizio per le dipendenze: quattro ore, da due a quattro persone, si decidono solo il tempo e che cosa viene dopo [DD-32].
+
+✅ (27 dicembre 2026, v0.11.0: `Corso`, `SeraCorso`, `sanita/Malori.sa`) Il corso del martedì in due sere: chi l'ha fatto riconosce prima i segni e, quando chiama il 118, lo si raggiunge prima. Le chiamate del 118 per malori da sostanze c'erano dalla fase 27 [DD-33].
 
 **La città e lo Stato** [DD-34-42]
 ⏳ Cittadini con una storia di dipendenza, senza stigma sui quartieri [DD-34]. Stigma e compassione nei dialoghi [DD-35]. Lutti con rispetto [DD-36]. Notizie e radio [DD-37]. La parrocchia come ponte [DD-38]. Le organizzazioni: nessuna missione con le sostanze [DD-41]. I minori tenuti lontani [DD-42].

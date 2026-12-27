@@ -16,6 +16,8 @@ public final class Malori {
 	}
 
 	public static final List<Dimesso> DIMESSI = new CopyOnWriteArrayList<>();
+	/** Whether somebody has learnt what one does meanwhile (phase 30 [DD-33]): their call is a clear one, and help comes sooner. */
+	public static volatile java.util.function.Predicate<ServerPlayer> sa = p -> false;
 
 	private Malori() {
 	}
@@ -57,6 +59,17 @@ public final class Malori {
 	public static boolean chiama(ServerPlayer p) {
 		String what = condizione(p);
 		return !what.isEmpty() && SaluteServer.qui(p) && Soccorsi.chiama(p, p.getUUID(), what, false) != null;
+	}
+
+	/** Somebody of the town is unwell in the street, there, now (phase 30 [DD-31]): a player may call for them; if nobody does, somebody else will. @return whether it has begun */
+	public static boolean perStrada(net.minecraft.server.level.ServerLevel city, String id, it.trapanimafia.residents.model.Resident who, int[] at) {
+		return Emergenze.apre(city, id, "sostanze", MALORE, who, at, true);
+	}
+
+	/** How it is with somebody who is unwell in the street: 0 it is over, 1 nobody has called yet, 2 an ambulance is on its way, 3 the same, and it is that player who has called. */
+	public static int perStrada(java.util.UUID who, java.util.UUID player) {
+		Emergenze.Scena s = Emergenze.di(who);
+		return s == null ? 0 : !s.chiamato ? 1 : player.equals(s.aiuto) ? 3 : 2;
 	}
 
 	/** The entrance of the hospital of the town, for whoever comes to see somebody: x, z. */

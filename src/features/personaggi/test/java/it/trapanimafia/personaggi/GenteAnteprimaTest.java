@@ -291,7 +291,7 @@ class GenteAnteprimaTest {
 			int from = Integer.parseInt(v[3]), to = Integer.parseInt(v[4]), many = Integer.parseInt(v[5]);
 			Activity doing = Activity.valueOf(v[6]);
 			List<Resident> near = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= from && r.identity().age() <= to)
-					.sorted(java.util.Comparator.comparingLong(r -> Math.floorMod(r.id().getLeastSignificantBits() ^ (long) gx, 1_000_003L))).limit(many).toList();
+					.sorted(java.util.Comparator.comparingLong(r -> it.trapanimafia.world.gen.CityHash.mix(r.id().getLeastSignificantBits() ^ Math.round(gx * 2) * 0x9E3779B97F4A7C15L ^ Math.round(gz * 2) * 0x51ED27L))).limit(many).toList();
 			for (int n = 0; n < near.size(); n++) {
 				Resident r = near.get(n);
 				Resident.Identity who = r.identity();

@@ -2459,6 +2459,20 @@ def stacco_nero_lungo():
 
 
 @sound("ombre")
+def ruota_domande():
+    """A wooden wheel with a leather tongue: it clicks fast, then slower, then one time more than one thought."""
+    long = 2.9
+    t = time(long)
+    x, o, step, k = np.zeros(len(t)), 0.04, 0.052, 0
+    while o < long - 0.12:
+        g = t - o
+        on = g >= 0
+        x += np.where(on, np.exp(-np.clip(g, 0, 1) / 0.009) * np.sin(2 * np.pi * (1180 + 90 * (k % 3)) * g) + 0.5 * np.exp(-np.clip(g, 0, 1) / 0.03) * np.sin(2 * np.pi * 310 * g), 0) * (0.55 + 0.25 * (k % 2))
+        o, step, k = o + step, step * 1.115, k + 1
+    return x + band(noise(len(t), 30281), 200, 900) * np.clip(1 - t / 2.4, 0, 1) * 0.05
+
+
+@sound("ombre")
 def telefono_a_terra():
     """It shakes on the tiles, twice, and stops."""
     return room(tremito(1.7, 30120, ((0.02, 0.55), (0.85, 1.4))), 0.4, 0.2, 30121)[:int(RATE * 2.0)]

@@ -14,6 +14,8 @@ public final class OmbreSuoni {
 	/** What it sounds like meanwhile, one after the other as in {@link Catalogo.Famiglia}, and then the fall. */
 	public static SoundEvent CALMA, SVEGLIA, VISIONE, CROLLO;
 	static SoundEvent LINEA, VOCE;
+	/** The wheel of the van: it clicks, slower and slower. */
+	static SoundEvent RUOTA;
 
 	private OmbreSuoni() {
 	}
@@ -28,6 +30,7 @@ public final class OmbreSuoni {
 		CROLLO = TrapaniSounds.register("velo_crollo");
 		LINEA = TrapaniSounds.register("linea_squilla");
 		VOCE = TrapaniSounds.register("linea_voce");
+		RUOTA = TrapaniSounds.register("ruota_domande");
 	}
 
 	/** For one player only. */

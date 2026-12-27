@@ -95,7 +95,10 @@ final class OpzioniStrada implements DialogueOptions.Provider {
 					return r("occupate");
 				}
 				bravo(p, r, day);
-				p.sendSystemMessage(Component.translatable(K + "arriva", sent.mezzo.da().nome(), sent.mezzo.minuti()).withStyle(net.minecraft.ChatFormatting.AQUA));
+				p.sendSystemMessage(Component.translatable(K + "arriva", sent.mezzo.da().nome(), Malori.sa.test(p) ? Math.max(2, sent.mezzo.minuti() * 7 / 10) : sent.mezzo.minuti()).withStyle(net.minecraft.ChatFormatting.AQUA));
+				if (Malori.sa.test(p)) {
+					p.sendSystemMessage(Component.translatable(K + "chiara").withStyle(net.minecraft.ChatFormatting.GREEN));
+				}
 				return r("chiamato." + one);
 			}
 			case "acqua" -> {
@@ -142,7 +145,7 @@ final class OpzioniStrada implements DialogueOptions.Provider {
 		String who = p.getUUID() + "/" + r.id();
 		if (BUONO.getOrDefault(who, Long.MIN_VALUE) != day) {
 			BUONO.put(who, day);
-			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 1));
+			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, Malori.sa.test(p) ? 2 : 1));
 		}
 	}
 }

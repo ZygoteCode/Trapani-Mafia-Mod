@@ -270,6 +270,13 @@ final class Soccorso {
 
 	// ------------------------------------------------------------------ the road to who waits
 
+	/** Whoever has called has said where, and what they see, and has not hung up: a third of the wait is spared (phase 30 [DD-33]). */
+	void chiara() {
+		if (fase == Fase.ATTESA) {
+			da -= mezzo.secondi() * 20L * 3 / 10;
+		}
+	}
+
 	private void attesa(ServerLevel city, long now) {
 		if (now - da < mezzo.secondi() * 20L || !ricerca.isDone()) {
 			return;

@@ -27,7 +27,8 @@ final class Aiuto {
 					case "adesso" -> bad ? PaginaMalore.adesso(Malore.chiamato(p) || Malori.stato(p) > 1) : PaginaAiuto.indice(school, false, Taccuino.procedimento(p));
 					case "numeri" -> PaginaAiuto.numeri(Elenco.numeri(), school);
 					case "dove" -> PaginaAiuto.dove(Serd.sedi(), Serd.orari());
-					case "amico" -> PaginaMalore.amico();
+					case "amico" -> PaginaMalore.amico(Taccuino.corso(p));
+					case "giro" -> PaginaPrevenzione.inGiro(Ombre.giorno(p), school);
 					case "come" -> school ? PaginaAiuto.indice(true, bad) : come(p);
 					case "percorso" -> school ? PaginaAiuto.indice(true, bad) : PaginaPercorso.stato(Taccuino.programma(p), Taccuino.gruppo(p), null, Ombre.giorno(p));
 					default -> PaginaAiuto.indice(school, bad, Taccuino.procedimento(p));
@@ -38,7 +39,8 @@ final class Aiuto {
 			public void tasto(ServerPlayer p, String about, String action) {
 				switch (action) {
 					case "indietro" -> Pagine.apri(p, "aiuto:");
-					case "adesso", "numeri", "dove", "amico", "come", "percorso" -> Pagine.apri(p, "aiuto:" + action);
+					case "adesso", "numeri", "dove", "amico", "come", "percorso", "giro" -> Pagine.apri(p, "aiuto:" + action);
+					case "giro/camper", "giro/corso", "giro/passo" -> giro(p, action.substring(5));
 					case "118" -> Malore.chiama118(p);
 					case "casa" -> Malore.chiamaCasa(p);
 					case "linea" -> chiama(p);
@@ -56,6 +58,22 @@ final class Aiuto {
 				}
 			}
 		});
+	}
+
+	/** Towards the van, the course, whoever goes round in the evening: where they will be next. */
+	private static void giro(ServerPlayer p, String what) {
+		long day = Ombre.giorno(p);
+		switch (what) {
+			case "camper" -> {
+				Prevenzione.Sosta s = Prevenzione.camper(Prevenzione.prossimo(day));
+				Pagine.portami(p, Component.translatable(s.nome()), (int) s.x(), (int) s.z());
+			}
+			case "corso" -> Pagine.portami(p, Component.translatable(PaginaPrevenzione.T + "giro.corso"), Serd.sedi().getFirst().x(), Serd.sedi().getFirst().z());
+			default -> {
+				Prevenzione.Giro g = Prevenzione.giro(Prevenzione.quando(day, d -> Prevenzione.giro(d) != null));
+				Pagine.portami(p, Component.translatable(g.nome()), g.via()[0], g.via()[1]);
+			}
+		}
 	}
 
 	/** The line of the game, straight from here. */

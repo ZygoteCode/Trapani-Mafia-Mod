@@ -30,6 +30,13 @@
 - **Un amico ti chiede cinquanta euro**. È l'inizio di una storia lunga un mese e mezzo: una panchina, una porta, una domenica con le arance. Qualunque cosa tu dica finisce a tavola. Cambia dove ti fanno sedere.
 - **Chi sta accanto** ha il suo pomeriggio, il mercoledì, e quattro righe da mettere sul frigorifero.
 - **Se si ricade**, i giorni tornano a zero. La strada fatta no.
+- **Un camper color mare** gira per Trapani e per la provincia: opuscoli, arance e una ruota di legno piena di domande. Nessuno tiene il punteggio.
+- **Tre modi per dire di no**: tre mattine l'anno, nel cortile di una scuola, i ragazzi fanno le scenette e a te chiedono la battuta. Secca, spiritosa o sincera: funzionano tutte.
+- **Manifesti nuovi alle fermate**, due parole tra un programma e l'altro su Tele Drepano, una tra due dischi su Radio Tramontana. *Un no stasera, cento sere in più.*
+- **Il sabato di giugno in piazza**, con la banda. Alle otto qualcuno legge un messaggio, poi si balla.
+- **Passo Accanto**: il venerdì e il sabato sera, due pettorine gialle e una borsa. Vai con loro, e ascolta che cosa manca a chi incontri. Si torna a casa con un'arancina.
+- **Un lavoro nuovo in sanità**: l'accoglienza al servizio per le dipendenze. Una poltrona, quattro ore, e la cosa più difficile da dividere è il tempo.
+- **Il corso del martedì sera**: due sere, un manichino senza faccia, quattro cose da ricordare. Da allora, quando chiami il 118, arrivano prima.
 - **L'app «Aiuto»** con la pagina «Come stai»: poche righe semplici, nessun giudizio, e i giorni puliti che si accendono uno alla volta.
 - **Si esce sempre**: con il tempo da soli, in metà tempo con una mano. Chi ricade perde il conto dei giorni, non la strada fatta.
 
