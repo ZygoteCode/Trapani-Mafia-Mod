@@ -911,7 +911,11 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `SimulatoreTest`, `preview_equilibrio.py`) Simulatore di equilibrio: diecimila vite, nessuna strada con un sì è mai la migliore, chi chiede aiuto sta sempre meglio [DD-46]. Il controllo dei contenuti sul modulo: nomi veri, gergo, gesti, e i nomi inventati solo nel secondo file [DD-47].
 
-⏳ L'app «Tempo» per l'uso del telefono [DD-43]. L'azzardo solo come storia e cura [DD-44]. Alcol e fumo legale (solo se il proprietario lo vuole) [DD-45].
+✅ (27 dicembre 2026, v0.11.0: `Sguardo`, `Tempo`, `PaginaTempo`, `client/Contatore`, `TempoTest`) L'app «Tempo»: quanto si guarda il telefono, i sette giorni, che cosa resta dell'attenzione; una parola dopo tre ore di svago, in tasca dopo cinque, torna prima a piedi [DD-43].
+
+✅ (27 dicembre 2026, v0.11.0: `Fortuna`, `Venti`, `PaginaFortuna`) L'azzardo, solo come storia e come cura: sei scene che cominciano con venti euro e finiscono con due caffè contati al centesimo; nella mod non c'è niente su cui scommettere, e un test lo controlla ovunque [DD-44].
+
+⏸ Alcol e fumo legale: fuori, perché la scelta è del proprietario (domanda 4 dello studio) [DD-45].
 
 ## Fase 31 — La notte di San Silvestro ⏳ (richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
 

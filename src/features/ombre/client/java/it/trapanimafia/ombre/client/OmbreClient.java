@@ -30,6 +30,8 @@ public final class OmbreClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(OmbreFeature.CANE), dog);
 		EntityRendererProvider<MezzoFermoEntity> van = MezzoFermoRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(OmbreFeature.MEZZO), van);
+		Contatore.register();
+		PhoneApps.register(new PaginaApp("tempo", Component.translatable("trapani_mafia.phone.app.tempo"), 0xFF5A62C8, "T", 28, null, 0));
 		PhoneApps.register(new PaginaApp("aiuto", Component.translatable("trapani_mafia.phone.app.aiuto"), 0xFF3F7F86, "?", 27, null, 0));
 		ClientPlayNetworking.registerGlobalReceiver(Quanto.TYPE, (p, context) -> {
 			if (!context.client().hasSingleplayerServer()) {

@@ -175,6 +175,14 @@ Dal livello «Racconto» in su, e mai in modalità scuola per quello che riguard
 
 **Le organizzazioni**: nessun incarico, nessun grado, nessuna reputazione che c'entri con le sostanze. `CittaTest` legge i sorgenti e i testi di tutta la mod.
 
+## Senza sostanza [DD-43, DD-44]
+
+**Il telefono** (`Sguardo`, `Tempo`). L'app «Tempo» c'è a ogni livello. Lo schermo conta da solo quanto lo si guarda, app per app, e lo dice al server ogni cinque secondi: niente altro, a nessun altro. Mappa, messaggi, portafoglio sono attrezzi e non stancano; Tele Drepano, notizie, gruppi, giornate e case da comprare sì. Dopo tre ore di gioco senza una pausa (due minuti e mezzo) una riga; dopo cinque ti bruciano gli occhi e il telefono torna in tasca. L'attenzione torna in quattro ore da fermi, in una e mezza a piedi. Si può decidere di metterlo via per un'ora.
+
+**Venti euro** (`Fortuna`, `Venti`). Qualcuno che conosci, di una certa età, «sta per vincere». Trenta scontrini, una saracinesca con una luce che cambia colore, la porta del viale (il servizio segue anche questo), quattro fogli su un tavolo e uno senza nome: allo sportello antiusura. Alla fine due caffè, contati al centesimo. Si può coprire, restare, dire la cosa sbagliata: va avanti lo stesso. **Nessuna macchina è mai disegnata, nessuna vincita è mai detta, nella mod non c'è niente su cui puntare**: `TempoTest` lo controlla in tutti i testi.
+
+**Alcol e fumo** restano fuori: è una scelta del proprietario [DD-45].
+
 ## Chi c'è passato, in città [DD-34]
 
 Diciotto adulti su mille, un numero del gioco e non di una statistica. Dipende solo da chi sono: non dal quartiere, dal mestiere, dai soldi (`PercorsoTest` li conta in dieci censimenti). Quasi due terzi ne sono fuori. Nessuno lo dice al posto loro.
@@ -279,6 +287,8 @@ Una scala con le cassette della posta, una panchina davanti alle isole, una stan
 | la poltrona | `Colloqui` (regole), `TurnoServizio`, `sanita/Mestiere`, `sanita/Carriere.Altrove` |
 | il corso | `Corso` (regole), `SeraCorso`, `sanita/Malori.sa` |
 | la città | `Parola`, `Dicerie`, `Confidenze`, `Perdita`, `Silenzio`, `Notizie`, `Merce`, `Ponte`, `Ragazzo`, `Ragazzi`, `PaginaCitta` |
+| il telefono | `Sguardo` (regole), `Tempo`, `PaginaTempo`, `client/Contatore` |
+| i venti euro | `Fortuna` (regole), `Venti`, `PaginaFortuna` |
 | quello che si trova | `Ritrovati`, `Tasca`, `tools/gen_ombre.py` |
 | l'app | `Aiuto`, `PaginaAiuto`; quello che si tiene di ognuno: `Taccuino` |
 | lo schermo | `client/Velo`, `client/Cinema`, `Ripresa`, `Riprese`, `ombre/modulo/riprese.json` |

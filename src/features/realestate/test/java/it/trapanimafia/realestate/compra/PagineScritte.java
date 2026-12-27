@@ -23,7 +23,7 @@ public final class PagineScritte {
 		IT.put("item.minecraft.sugar", "Zucchero");
 		IT.put("item.minecraft.honey_bottle", "Bottiglia di miele");
 		IT.put("item.minecraft.egg", "Uovo");
-		for (String feature : List.of("realestate", "arredi", "world", "core", "residents", "phone", "events", "usi", "civic", "provincia", "vehicles", "personaggi", "food", "economy", "factions", "justice", "missions", "viaggi", "sanita", "forze", "armi", "ombre")) {
+		for (String feature : tutte()) {
 			Path file = radice().resolve("src/features/" + feature + "/main/lang/it_it.json");
 			if (Files.exists(file)) {
 				try {
@@ -36,6 +36,15 @@ public final class PagineScritte {
 	}
 
 	private PagineScritte() {
+	}
+
+	/** Every part of the mod that has texts. */
+	private static List<String> tutte() {
+		try (var all = Files.list(radice().resolve("src/features"))) {
+			return all.map(f -> f.getFileName().toString()).sorted().toList();
+		} catch (IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
 	}
 
 	static Path radice() {

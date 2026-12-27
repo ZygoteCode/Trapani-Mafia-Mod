@@ -31,6 +31,11 @@ public final class PhoneScreen extends Screen {
 	/** Whether the app took the click and is being dragged. */
 	private boolean held;
 
+	/** Which app the telephone shows, nothing for its first screen; null when it is in one's pocket (phase 30 [DD-43]). */
+	public static String mostra(Screen s) {
+		return s instanceof PhoneScreen phone ? phone.current == null ? "" : phone.current.id() : null;
+	}
+
 	public PhoneScreen() {
 		super(Component.translatable("trapani_mafia.phone.title"));
 	}

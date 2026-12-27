@@ -70,6 +70,8 @@ public final class OmbreFeature implements ModInitializer {
 		Ponte.register();
 		Ragazzi.register();
 		Merce.register();
+		Tempo.register();
+		Venti.register();
 		Banchina.register();
 		Traffico.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -94,6 +96,7 @@ public final class OmbreFeature implements ModInitializer {
 					Maestrale.tick(p, level);
 					Storia.gente(level, p);
 					Passo.tick(p, level);
+					Venti.gente(level, p);
 					if (five) {
 						Domani.tick(p);
 						Casa.tick(p);
@@ -104,6 +107,8 @@ public final class OmbreFeature implements ModInitializer {
 						Confidenze.tick(p, Ombre.giorno(p), Taccuino.ora(p));
 						Ponte.tick(p, Ombre.giorno(p), Taccuino.ora(p));
 						Ragazzi.tick(p, Ombre.giorno(p), Taccuino.ora(p));
+						Tempo.tick(p, Ombre.giorno(p));
+						Venti.tick(p);
 					}
 				}
 				Ritrovati.tick(level);
@@ -148,6 +153,8 @@ public final class OmbreFeature implements ModInitializer {
 			Dicerie.clear();
 			Confidenze.clear();
 			Silenzio.clear();
+			Tempo.clear();
+			Venti.clear();
 		});
 		comandi();
 	}

@@ -40,6 +40,8 @@
 - **Qualcuno, se si fida, ti dice come sta davvero.** E se va male puoi rispondere «ci andiamo insieme».
 - **Una mattina davanti a una chiesa**, molto di rado. Nessuno spiega. C'è un quaderno.
 - **Una madre preoccupata per un telefono nuovo.** Si può ascoltare, si può chiamare chi sa farlo, si può dire «non sono cose mie». Si ferma lo stesso, ma non per merito tuo.
+- **L'app «Tempo»** ti dice quanto guardi il telefono. Dopo tre ore di svago qualcuno te lo fa notare; dopo cinque torna in tasca quasi per conto suo.
+- **«Hai venti euro? Domani te ne ridò quaranta.»** Una storia in sei scene, con trenta scontrini e una saracinesca. Nella mod non si scommette su niente.
 - **La Gazzetta e Radio Tramontana** ne parlano, e accanto a ogni notizia c'è una riga utile.
 - **Il corso del martedì sera**: due sere, un manichino senza faccia, quattro cose da ricordare. Da allora, quando chiami il 118, arrivano prima.
 - **L'app «Aiuto»** con la pagina «Come stai»: poche righe semplici, nessun giudizio, e i giorni puliti che si accendono uno alla volta.

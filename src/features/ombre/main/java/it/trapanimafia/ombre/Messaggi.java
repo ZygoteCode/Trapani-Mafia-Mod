@@ -47,7 +47,31 @@ public final class Messaggi {
 		}
 	}
 
+	/** The screen says it: which app of the telephone it has been showing, nothing for the first screen, and for how many ticks (phase 30 [DD-43]). */
+	public record Guarda(String app, int ticks) implements CustomPacketPayload {
+		public static final Type<Guarda> TYPE = new Type<>(TrapaniIds.id("ombre_guarda"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Guarda> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(32), Guarda::app, ByteBufCodecs.VAR_INT, Guarda::ticks, Guarda::new);
+
+		@Override
+		public Type<Guarda> type() {
+			return TYPE;
+		}
+	}
+
+	/** The telephone goes back into the pocket. */
+	public record Posa() implements CustomPacketPayload {
+		public static final Type<Posa> TYPE = new Type<>(TrapaniIds.id("ombre_posa"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Posa> CODEC = StreamCodec.unit(new Posa());
+
+		@Override
+		public Type<Posa> type() {
+			return TYPE;
+		}
+	}
+
 	static void register() {
+		PayloadTypeRegistry.serverboundPlay().register(Guarda.TYPE, Guarda.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(Posa.TYPE, Posa.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Quanto.TYPE, Quanto.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ComeStai.TYPE, ComeStai.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Gira.TYPE, Gira.CODEC);
