@@ -284,3 +284,21 @@ L'elicottero della Forestale (`VoloForestale`, `DallAlto`, sezione `elicottero` 
 - **Chi ci va** trova la cosa, legge che cos'è e lo dice al 1515, dal foglio o dal telefono. Dopo un po' arrivano in due, a piedi, la guardano, scrivono e la tolgono. Una segnalazione in più sul conto, un po' di stima, niente soldi.
 - **Chi gioca**, se ha l'arma fuori dalla custodia in una riserva o in un giorno chiuso, si vede benissimo anche lui: parte la pattuglia di `Vigilanza`. Dall'alto non si leggono le licenze.
 - La rete è vuota, sempre. Nessun animale ci finisce dentro.
+
+## La Sala dei ragazzi [AR-46]
+
+Una storia di riscatto in otto passi (`Riscatto` puro, `Elio` sul server, `PaginaRiscatto`), una per chi gioca. Comincia due giorni dopo aver preso la tessera della sezione, con un messaggio. Il ragazzo è un residente vero del censimento, fra i diciannove e i ventitré anni, con il suo nome.
+
+1. **Al cancello**: guarda dentro e non entra. Tre risposte; quelle sbagliate non chiudono niente, si può ripensarci.
+2. **Le regole a voce**: tre domande sue, sulle regole di sicurezza che la sezione insegna. Poi tre giorni di corso.
+3. **Quelli fuori**: il fratello e un amico, dodici e tredici anni. Sotto i diciotto alla sezione non entra nessuno. Ci vuole un altro posto, con archi di legno.
+4. **Il modulo**: allo sportello del Comune, un nome per il progetto. L'impiegata timbra solo quello giusto.
+5. **Lo sgombero**: il Comune assegna un locale confiscato (`CivicFeature.liberi`, `affida`): prima quelli che nessuno ha chiesto, poi uno preso tempo fa. Dopo due giorni si apre, ma dentro c'è la roba di quello di prima, e si porta fuori a mano.
+6. **Il primo pomeriggio**: tre frecce davanti a tutti.
+7. **La sera**: davanti alla porta, dopo le sette. Gli hanno proposto «una cosa facile». Qualunque cosa si dica, lui non ci va; la risposta giusta è raccontarlo a chi deve saperlo. Se non c'è nessuno, ci pensa da solo.
+8. **La coppa**: dopo tre giorni il primo torneo. Va a chi ha raccolto più frecce, mai a chi ha più punti. Resta nella sala, e il giorno dopo ne parla la Gazzetta.
+
+- **La sala** (`Sala`, `Trade.RAGAZZI`, uso `laboratorio_arco` dei beni confiscati): bersagli di paglia, una linea gialla, la rastrelliera degli archi, le regole al muro, i tavoli per i compiti. Aperta dal lunedì al venerdì, 15:48–18:48. Ci vanno i ragazzi del quartiere fra i dieci e i diciassette anni e due volontari, come negli altri beni restituiti. Dove sono i bersagli si legge dal piano delle stanze.
+- **L'arco** (`Arco`, `ArcoItem`, `Freccia`): un giocattolo. Si prende dalla rastrelliera e fuori dalla sala sparisce. Si tiene premuto e si lascia; la freccia cala un poco, quindi si mira sopra il centro. Dietro la linea, e mai con qualcuno davanti. Sulla paglia si attacca, sull'intonaco no. Non fa male a nessuno.
+- Nessun denaro. Alla fine un po' di stima, di più se la sera si sono trovate le parole giuste.
+- L'idea viene dai percorsi di sostegno per i ragazzi che vogliono allontanarsi da un ambiente difficile: la legge regionale 5 giugno 2025, n. 24, e la legge 17 luglio 2026, n. 131, «Liberi di scegliere». Nel gioco nessun personaggio la cita e nessuna famiglia ha un nome.

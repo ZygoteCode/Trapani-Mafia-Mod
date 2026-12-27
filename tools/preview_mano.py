@@ -2,7 +2,9 @@
 """
 What one holds as whoever holds it sees it (phase 29): the model of an item drawn with the place and the turn it has in the right hand of the game, over a picture or over a plain ground.
 
-    python -X utf8 tools/preview_mano.py out.png models/item/<name>.json [context=firstperson_righthand] [su=picture.png] [size=1280x720] [scale=2]
+    python -X utf8 tools/preview_mano.py out.png models/item/<name>.json [context=firstperson_righthand] [su=picture.png] [size=1280x720] [scale=2] [posa=arco]
+
+posa=arco turns it as the game turns the hand of who draws a bow (FirstPersonHandsAndItemsRenderer, BOW).
 
 A model that has only a parent and its own displays (as those of who takes aim) is read with what it takes from it. The hand of the game has its own eye, seventy degrees from top to bottom, whatever the view does.
 """
@@ -77,7 +79,7 @@ def texels(model):
                     yield corners, c, side
 
 
-def draw(im, model, context):
+def draw(im, model, context, pose=None):
     d = model.get("display", {}).get(context, {})
     rx, ry, rz = d.get("rotation", (0, 0, 0))
     tx, ty, tz = d.get("translation", (0, 0, 0))
@@ -89,7 +91,12 @@ def draw(im, model, context):
         pts = []
         for x, y, z in corners:
             p = turn(((x / 16 - 0.5) * sx, (y / 16 - 0.5) * sy, (z / 16 - 0.5) * sz), rx, ry, rz)
-            pts.append((p[0] + tx / 16 + hand[0], p[1] + ty / 16 + hand[1], p[2] + tz / 16 + hand[2]))
+            p = (p[0] + tx / 16, p[1] + ty / 16, p[2] + tz / 16)
+            if pose == "arco":
+                p = turn(p, 0, -45, 0)
+                p = turn((p[0], p[1], p[2] * 1.2 + 0.04), -13.935, 35.3, -9.785)
+                p = (p[0] - 0.2785682, p[1] + 0.18344387, p[2] + 0.15731531)
+            pts.append((p[0] + hand[0], p[1] + hand[1], p[2] + hand[2]))
         if any(p[2] > -0.05 for p in pts):
             continue
         a, b, q = pts[0], pts[1], pts[3]
@@ -124,7 +131,7 @@ def main():
             t = y / (h * k)
             pen.line((0, y, w * k, y), fill=tuple(round(a + (b - a) * t * 1.7) for a, b in zip((150, 188, 224), (214, 226, 232))) if t < 0.56 else tuple(round(a + (b - a) * (t - 0.56) * 2) for a, b in zip((150, 154, 104), (112, 118, 74))))
     for name in names:
-        draw(im, read(name if os.path.exists(name) else found("models", "item/" + name)), options.get("context", "firstperson_righthand"))
+        draw(im, read(name if os.path.exists(name) else found("models", "item/" + name)), options.get("context", "firstperson_righthand"), options.get("posa"))
     im.resize((w, h), Image.LANCZOS).save(out)
     print(out)
 

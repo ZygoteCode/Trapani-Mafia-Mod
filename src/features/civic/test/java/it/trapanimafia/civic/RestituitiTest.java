@@ -28,7 +28,7 @@ class RestituitiTest {
 	private static CityRepository.Loaded city;
 	/** What each use cannot do without. */
 	private static final Map<Trade, List<String>> NEEDS = Map.of(Trade.DOPOSCUOLA, List.of("tavolo_bianco", "banco_scuola", "lavagna_scuola"), Trade.BIBLIOTECA, List.of("libreria_castagno"), Trade.GIOVANI, List.of("divano_verde", "televisore", "tavolo_bianco"),
-			Trade.ANZIANI, List.of("tavolo_carte"), Trade.COOPERATIVA, List.of("scaffale_alimentari", "cassa_bar"), Trade.ANTIRACKET, List.of("manifesto_comitato"));
+			Trade.ANZIANI, List.of("tavolo_carte"), Trade.COOPERATIVA, List.of("scaffale_alimentari", "cassa_bar"), Trade.ANTIRACKET, List.of("manifesto_comitato"), Trade.RAGAZZI, List.of("bersaglio_paglia", "linea_gialla", "rastrelliera_archi", "regole_arco", "tavolo_bianco"));
 
 	@BeforeAll
 	static void load() throws Exception {
@@ -58,7 +58,7 @@ class RestituitiTest {
 	void thePeopleOfTheNeighbourhoodComeInTheirHours() {
 		var census = it.trapanimafia.residents.gen.CensusGenerator.generate(city.data(), it.trapanimafia.residents.sim.PlaceBook.get(), 42L, 2000);
 		int n = 0;
-		for (String use : List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto")) {
+		for (String use : List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto", "laboratorio_arco")) {
 			assertNotNull(CasaComune.trade(use), use + " has no rooms of its own");
 			int staff = 0, guests = 0;
 			for (ConfiscationPlanner.Pick pick : picks()) {

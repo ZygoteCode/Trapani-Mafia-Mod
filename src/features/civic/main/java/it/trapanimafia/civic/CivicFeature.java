@@ -157,13 +157,74 @@ public final class CivicFeature implements ModInitializer {
 	/** The use written on the plaque. */
 	static final Map<String, String> PLAQUE_USE = Map.of("doposcuola", "Doposcuola", "biblioteca", "Biblioteca", "centro_giovanile",
 			"Centro giovanile", "antiracket", "Sportello antiracket", "cooperativa", "Cooperativa sociale", "centro_anziani", "Centro anziani", "presidio", "Presidio della Polizia Municipale",
-			"palestra", "Palestra popolare", "campetto", "Scuola calcio popolare");
+			"palestra", "Palestra popolare", "campetto", "Scuola calcio popolare", "laboratorio_arco", "Sala dei ragazzi");
 	/** Residents volunteering now, by confiscation id. */
 	static final Map<Integer, List<UUID>> ON_DUTY = new HashMap<>();
 
 	/** Whether some property given back to the town is open with one of these uses. */
 	public static boolean opened(net.minecraft.server.MinecraftServer server, java.util.Collection<String> uses) {
 		return data(server).confiscations().stream().anyMatch(c -> c.assigned() && uses.contains(c.use()));
+	}
+
+	/** The ground floors the town could give away now, by their doors (phase 29 [AR-46]): first those nobody has asked for, the nearest to a point before the others, then some the State had taken long ago. */
+	public static List<int[]> liberi(MinecraftServer server, int x, int z, int many, long day) {
+		CityRepository.Loaded city = CityRepository.get();
+		List<int[]> out = new java.util.ArrayList<>();
+		if (city == null) {
+			return out;
+		}
+		CivicData d = data(server);
+		d.confiscations().stream().filter(c -> aspetta(c, day)).sorted(java.util.Comparator.comparingDouble(c -> Math.hypot(c.x() - x, c.z() - z))).forEach(c -> out.add(new int[] {c.x(), c.z()}));
+		java.util.Set<String> taken = new java.util.HashSet<>(d.takenKeys());
+		for (int[] step : new int[][] {{0, 0}, {420, 0}, {-420, 0}, {0, 420}, {0, -420}, {840, 0}, {840, -420}, {1_260, -200}}) {
+			ConfiscationPlanner.Pick pick = ConfiscationPlanner.pick(city.data(), city.index(), x + step[0], z + step[1], taken);
+			for (int k = 0; k < 6 && pick != null && out.size() < many; k++) {
+				taken.add(pick.key());
+				out.add(new int[] {pick.doorX(), pick.doorZ()});
+				pick = ConfiscationPlanner.pick(city.data(), city.index(), x + step[0], z + step[1], taken);
+			}
+		}
+		return out;
+	}
+
+	private static boolean aspetta(CivicData.Confiscation c, long day) {
+		CivicData.Phase phase = CivicData.Phase.of(c, day);
+		return (phase == CivicData.Phase.CONFISCATED || phase == CivicData.Phase.ABANDONED) && c.proposals().isEmpty() && !c.decided();
+	}
+
+	/**
+	 * The town gives one of them to an association that has come with its own project. The works begin tomorrow, the day after it opens. Whoever comes second finds the first one's.
+	 *
+	 * @return it, or null where that door is nobody's to give
+	 */
+	public static CivicData.Confiscation affida(MinecraftServer server, int doorX, int doorZ, String use, String association, long day) {
+		CivicData.Confiscation mine = bene(server, use);
+		CityRepository.Loaded city = CityRepository.get();
+		if (mine != null || city == null) {
+			return mine;
+		}
+		CivicData d = data(server);
+		CivicData.Confiscation it = d.confiscations().stream().filter(c -> c.x() == doorX && c.z() == doorZ && aspetta(c, day)).findFirst().orElse(null);
+		if (it == null) {
+			java.util.Set<String> taken = new java.util.HashSet<>(d.takenKeys());
+			ConfiscationPlanner.Pick pick = ConfiscationPlanner.pick(city.data(), city.index(), doorX, doorZ, taken);
+			while (pick != null && (pick.doorX() != doorX || pick.doorZ() != doorZ) && taken.size() < d.takenKeys().size() + 4) {
+				taken.add(pick.key());
+				pick = ConfiscationPlanner.pick(city.data(), city.index(), doorX, doorZ, taken);
+			}
+			if (pick == null) {
+				return null;
+			}
+			it = new CivicData.Confiscation(d.nextId(), pick.key(), pick.doorX(), pick.doorZ(), pick.label(), use, association, "", day - 9, false, false, -1);
+		}
+		CivicData.Confiscation given = it.affidato(use, association, day);
+		save(server, d.with(given));
+		return given;
+	}
+
+	/** The property with that use, or null. */
+	public static CivicData.Confiscation bene(net.minecraft.server.MinecraftServer server, String use) {
+		return data(server).confiscations().stream().filter(c -> c.use().equals(use) && c.decided()).findFirst().orElse(null);
 	}
 
 	/** The uses of a confiscated property that are a service for the young. */

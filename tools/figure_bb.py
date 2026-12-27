@@ -97,7 +97,7 @@ def item(name):
         for feature in os.listdir(os.path.join(ROOT, "src", "features")):
             for side in ("main", "client"):
                 assets = os.path.join(ROOT, "src", "features", feature, side, "resources", "assets", "trapani_mafia")
-                path = os.path.join(assets, "items", name + ".json")
+                path = os.path.join(assets, "items", name.rstrip("!") + ".json")
                 if os.path.exists(path):
                     found = assets, path
         if not found:
@@ -107,6 +107,12 @@ def item(name):
         # an item with an icon in the inventory and a model in the hand: the hand is the fallback of the select
         if model.get("type") == "minecraft:select":
             model = model.get("fallback") or model["cases"][0]["model"]
+        # one that changes while it is used (a bow): "name!" is the one of who is using it
+        while model.get("type") in ("minecraft:condition", "minecraft:range_dispatch"):
+            if model["type"] == "minecraft:condition":
+                model = model["on_true" if name.endswith("!") else "on_false"]
+            else:
+                model = model["entries"][-1]["model"]
         elements, pictures, display = [], {}, {}
         for part in model.get("models", [model]):
             where = os.path.join(found[0], "models", *part["model"].split(":")[1].split("/")) + ".json"

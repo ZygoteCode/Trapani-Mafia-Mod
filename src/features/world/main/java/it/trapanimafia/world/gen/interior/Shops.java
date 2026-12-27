@@ -95,6 +95,74 @@ final class Shops {
 		return out;
 	}
 
+	/**
+	 * Where one shoots with an arrow that ends in a rubber cup (phase 29 [AR-46]): straw targets side by side with their back to a wall, a yellow line on the floor as far from them as the room allows, and nothing in between. Behind the line
+	 * whoever waits for their turn; beside it who teaches.
+	 */
+	private void lanes(int most) {
+		int[] best = null;
+		double worth = 0;
+		for (int d = 0; d < 4; d++) {
+			for (int i : f.s.cells) {
+				for (int n = most; n > 0; n--) {
+					int far = FAR + 1;
+					for (int k = 0; k < n && far >= NEAR; k++) {
+						int at = i + k * p.step[d + 1 & 3], go = 0;
+						while (f.fits("bersaglio_paglia", at, d, true) && go <= FAR && f.free(at + (go + 1) * p.step[d])) {
+							go++;
+						}
+						far = Math.min(far, go);
+					}
+					double w = n * 3 + far * 2 + Math.min(8, f.away(i)) * 0.4;
+					if (far >= NEAR && (best == null || w > worth)) {
+						worth = w;
+						best = new int[] {i, d, n, far};
+					}
+				}
+			}
+		}
+		if (best == null) {
+			return;
+		}
+		int d = best[1], line = Math.min(best[3] - 1, FAR);
+		for (int k = 0; k < best[2]; k++) {
+			int at = best[0] + k * p.step[d + 1 & 3];
+			if (f.put("bersaglio_paglia", at, d, true) == null) {
+				continue;
+			}
+			for (int go = 1; go <= line; go++) {
+				f.hold(at + go * p.step[d]);
+			}
+			f.drop("linea_gialla", at + line * p.step[d], d);
+			customer(at + (line + 1) * p.step[d], d + 2 & 3, false);
+			if (f.free(at + (line + 1) * p.step[d])) {
+				f.hold(at + (line + 1) * p.step[d]); // where whoever shoots stands
+			}
+		}
+		for (int side : new int[] {best[0] - p.step[d + 1 & 3], best[0] + best[2] * p.step[d + 1 & 3]}) { // nobody sits beside the straw
+			for (int go = 0; go < Math.min(4, line); go++) {
+				if (f.free(side + go * p.step[d])) {
+					f.hold(side + go * p.step[d]);
+				}
+			}
+		}
+		for (int go : new int[] {line - 1, line, line + 1, line - 2, line + 2}) { // who teaches, beside the line on one side or on the other
+			for (int side : new int[] {best[0] - p.step[d + 1 & 3], best[0] + best[2] * p.step[d + 1 & 3]}) {
+				int at = side + go * p.step[d];
+				if (in.posts.isEmpty() && f.clear(at)) {
+					f.hold(at);
+					post(at, side < best[0] == p.step[d + 1 & 3] > 0 ? d + 1 & 3 : d + 3 & 3);
+				}
+			}
+		}
+		if (in.posts.isEmpty() && f.clear(best[0] + (line + 2) * p.step[d])) {
+			post(best[0] + (line + 2) * p.step[d], d + 2 & 3);
+		}
+	}
+
+	/** How near and how far the line is from the targets, in columns. */
+	private static final int NEAR = 4, FAR = 7;
+
 	/** In a little shop the counter stands against the wall, and whoever sells before it. */
 	private Piece[] atWall(String[] front) {
 		int[] run = f.run(1, Math.min(3, front.length));
@@ -480,6 +548,18 @@ final class Shops {
 				f.hang("bacheca", 2, (i, d) -> 2);
 				alone("distributore_acqua", 1);
 				picture();
+			}
+			case RAGAZZI -> {
+				// the longest way across the room is for the arrows; on the rest of it one does one's homework, on the sofa of who was there before
+				lanes(size >= 46 ? 3 : 2);
+				f.place("rastrelliera_archi", true, (i, d) -> 1 + f.corner(i, d));
+				f.board("regole_arco");
+				group("tavolo_bianco", "sedia_moderna", Math.clamp(size / 26, 1, 3));
+				sit(f.place("divano_verde", true, (i, d) -> 1 + f.corner(i, d)));
+				walls("libreria_bianco", 1);
+				f.hang("bacheca", 2, (i, d) -> 2);
+				alone("distributore_acqua", 1);
+				plant();
 			}
 			case ANZIANI -> {
 				club();

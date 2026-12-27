@@ -50,6 +50,10 @@ public final class ArmiFeature implements ModInitializer {
 			EntityType.Builder.<SelvaticoEntity>of(SelvaticoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.5f, 0.45f).clientTrackingRange(10).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("selvatico"))));
 	public static final EntityType<CaneEntity> CANE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("cane_caccia"),
 			EntityType.Builder.<CaneEntity>of(CaneEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.6f, 0.95f).clientTrackingRange(10).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cane_caccia"))));
+	/** The toy bow of the room of the young and its arrow, that ends in a rubber cup [AR-46]. */
+	public static final Item ARCO_LABORATORIO = TrapaniItems.register("arco_laboratorio", ArcoItem::new, new Item.Properties().stacksTo(1)), FRECCIA_VENTOSA = TrapaniItems.register("freccia_ventosa", Item::new, new Item.Properties().stacksTo(16));
+	public static final EntityType<Freccia> FRECCIA = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("freccia_ventosa"),
+			EntityType.Builder.<Freccia>of(Freccia::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.2f, 0.2f).clientTrackingRange(4).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("freccia_ventosa"))));
 	public static final Item CARTA = TrapaniItems.register("carta_armi", CartaItem::new, new Item.Properties().stacksTo(1));
 
 	private static Item arma(String id) {
@@ -73,6 +77,8 @@ public final class ArmiFeature implements ModInitializer {
 	public void onInitialize() {
 		TrapaniItems.nascondi(CARTA); // it has a name on it, or it is nothing
 		TrapaniItems.nascondi(PIATTELLO_COSA);
+		TrapaniItems.nascondi(ARCO_LABORATORIO); // they are taken from the rack, and stay in the room
+		TrapaniItems.nascondi(FRECCIA_VENTOSA);
 		Vestiti.register();
 		ArmiSuoni.register();
 		Messaggi.register();
@@ -102,6 +108,8 @@ public final class ArmiFeature implements ModInitializer {
 		Frodo.register();
 		Indagini.register();
 		DallAlto.register();
+		Sala.register();
+		Elio.register();
 		Ricordi.register();
 		it.trapanimafia.forze.Protezioni.sospese = Ricordi::chiuso; // no paint and no throws on the days one remembers
 		Capodanno.register();
@@ -145,6 +153,8 @@ public final class ArmiFeature implements ModInitializer {
 			Perquisizione.clear();
 			Indagini.clear();
 			DallAlto.clear();
+			Sala.clear();
+			Elio.clear();
 			Paura.clear();
 			Piattelli.clear();
 			Garzone.clear();
@@ -197,6 +207,7 @@ public final class ArmiFeature implements ModInitializer {
 			Armerie.tick(city, day, hour);
 			Giurata.tick(city, day, hour);
 			Sedi.tick(city, day, hour);
+			Elio.gente(city, day, hour);
 			for (ServerPlayer p : city.players()) {
 				Accertamenti.tick(city, p, day, hour);
 				if (now % 100 == 13) {
@@ -214,6 +225,7 @@ public final class ArmiFeature implements ModInitializer {
 					Perquisizione.tick(p, day, hour);
 					Revoca.tick(p, day, hour);
 					Capodanno.tick(p, day, hour);
+					Elio.tick(p, day, hour);
 					if (hour >= 8 && hour < 12 && AVVISATI.getOrDefault(p.getUUID(), -1L) != day) {
 						AVVISATI.put(p.getUUID(), day);
 						Armerie.avvisa(p, day);

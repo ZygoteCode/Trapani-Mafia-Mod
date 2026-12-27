@@ -16,8 +16,8 @@ public enum Trade {
 	CLUB, NEWSROOM, ANTIRACKET,
 	/** The gunsmith's (phase 29 [AR-12]): shut cabinets, a register, and never a weapon in the window. */
 	ARMERIA,
-	/** What becomes of the properties confiscated from the organisations ({@link it.trapanimafia.world.live.Restituiti}): help with the homework, a library, a place for the young, one for the old, a cooperative. */
-	DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA;
+	/** What becomes of the properties confiscated from the organisations ({@link it.trapanimafia.world.live.Restituiti}): help with the homework, a library, a place for the young, one for the old, a cooperative; a workshop with straw targets and wooden bows (phase 29 [AR-46]). */
+	DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA, RAGAZZI;
 
 	/** The trade of a kind of place, or null for what is no shop and no office. */
 	public static Trade of(PoiKind kind) {
@@ -87,7 +87,7 @@ public enum Trade {
 			case RESTAURANT, FISH, MEAT, CLUB -> "tendina";
 			case TOBACCO, FURNITURE, VARIOUS -> "ceramiche";
 			case BARBER, COUNTERS, OFFICE, CLINIC, LAUNDRY, GYM, NEWSROOM, ANTIRACKET, ARMERIA -> "tende";
-			case POLICE, CASERMA, OSPEDALE, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA -> null;
+			case POLICE, CASERMA, OSPEDALE, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA, RAGAZZI -> null;
 		};
 	}
 

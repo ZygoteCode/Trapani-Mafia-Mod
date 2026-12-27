@@ -29,6 +29,8 @@ public final class ArmiClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ArmiFeature.SELVATICO), wild);
 		EntityRendererProvider<SelvaticoEntity> dog = context -> new SelvaticoRenderer(context); // one of its own: the registry does not take the same twice
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ArmiFeature.CANE), dog);
+		EntityRendererProvider<it.trapanimafia.armi.Freccia> arrow = FrecciaRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ArmiFeature.FRECCIA), arrow);
 		PhoneApps.register(new PaginaApp("documenti", Component.translatable("trapani_mafia.phone.app.documenti"), 0xFF7A6A3E, "Doc", 26, null, 0));
 		PhoneApps.register(new PaginaApp("caccia", Component.translatable("trapani_mafia.phone.app.caccia"), 0xFF5E7F4A, "Cac", 27, null, 0));
 		ClientPlayNetworking.registerGlobalReceiver(Interruttori.TYPE, (p, context) -> {

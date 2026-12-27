@@ -75,6 +75,25 @@ public final class ArmiGente {
 						alba ? Gesto.MANO_A_CARCIOFO : town || zampa ? null : at[0] % 2 == 0 ? Gesto.BRACCIA_CONSERTE : null, alba ? 55 : 26, alba ? 72 : 60, false));
 			}
 		}
+		if (what.startsWith("sala/")) { // the room of the young, "sala/x/z" by the column of its door: who teaches, those behind the lines, those at the tables
+			String[] w = what.split("/");
+			var city = it.trapanimafia.world.CityRepository.get();
+			var plan = it.trapanimafia.world.live.Restituiti.plan(city.data(), city.index(), it.trapanimafia.world.live.Restituiti.of(city.data(), city.index(), Integer.parseInt(w[1]), Integer.parseInt(w[2]), it.trapanimafia.world.gen.interior.Trade.RAGAZZI));
+			Sala.Stanza s = Sala.legge(plan);
+			System.out.println("corsie " + s.corsie() + "\nposti " + s.gente() + "\nroba " + Sala.posti(s));
+			s.gente().posts().forEach(p -> out.add(new Uno(p.x() + 0.5, p.y(), p.z() + 0.5, p.yaw(), null, null, null, null, Gesto.INDICA, 40, 60, false)));
+			int k = 0;
+			for (var p : s.gente().guests()) {
+				if (k++ > 8) {
+					break;
+				}
+				Uno one = new Uno(p.x() + 0.5, p.y() + (p.seat() ? 0.2 : 0), p.z() + 0.5, p.yaw(), null, null, null, null, p.seat() ? null : k % 2 == 0 ? Gesto.BRACCIA_CONSERTE : null, k == 1 ? 19 : 10, k == 1 ? 23 : 16, false);
+				out.add(one);
+				if (p.seat()) {
+					SEDUTI.add(one);
+				}
+			}
+		}
 		if (what.startsWith("verdura/")) { // who waves at the helicopter, "verdura/x/z/yaw"
 			String[] w = what.split("/");
 			int x = Integer.parseInt(w[1]), z = Integer.parseInt(w[2]);

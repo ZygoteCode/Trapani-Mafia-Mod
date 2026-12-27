@@ -2126,6 +2126,26 @@ def timbro_ufficio():
 
 
 @sound("armi")
+def corda_arco():
+    """The string of a toy bow let go (phase 29 [AR-46]): one low note that shakes and dies, the wood behind it, a breath of air."""
+    t = time(0.42)
+    pitch = 142 + 26 * np.exp(-t / 0.03)
+    note = np.sin(2 * np.pi * np.cumsum(pitch) / RATE) * np.exp(-t / 0.075) + 0.42 * np.sin(4 * np.pi * np.cumsum(pitch) / RATE) * np.exp(-t / 0.04)
+    air = band(noise(len(t), 2941), 700, 3600) * np.exp(-((t - 0.06) / 0.045) ** 2) * 0.34
+    return note * np.clip(t / 0.002, 0, 1) + click(t, 0.003, 420, 0.016, 2942, 0.5) + air
+
+
+@sound("armi")
+def ventosa_paglia():
+    """A rubber cup that sticks: a hollow little kiss, and the rustle of the straw under it."""
+    t = time(0.36)
+    k = np.clip(t - 0.012, 0, None)
+    pop = np.sin(2 * np.pi * (240 * k + 520 * 0.02 * (1 - np.exp(-k / 0.02)))) * np.exp(-k / 0.032) * (t >= 0.012)
+    straw = band(noise(len(t), 2943), 1800, 6400) * (np.exp(-((t - 0.03) / 0.018) ** 2) * 0.5 + np.exp(-((t - 0.11) / 0.05) ** 2) * 0.16)
+    return pop + straw + band(noise(len(t), 2944), 150, 600) * np.exp(-t / 0.02) * 0.5
+
+
+@sound("armi")
 def foglio_esame():
     """A sheet of paper laid on a desk and smoothed with a hand."""
     t = time(0.9)

@@ -28,6 +28,7 @@ La mod racconta le organizzazioni criminali solo come satira immaginaria; questa
 | centro anziani | ogni giorno 9-12 e 16-19:10 | dai 65 anni, fino a 10 |
 | sportello antiracket | lun-ven 9-13 e 16-19 | chi ha bisogno, 2 |
 | cooperativa | lun-sab 8:30-13 e 16-19:30 | chi compra, 3 |
+| Sala dei ragazzi, archi di legno e compiti (solo dalla storia di [ARMI.md](ARMI.md), mai da un bando) | lun-ven 15:48-18:48 | 10-17 anni, fino a 8 |
 
 Admin e autotest: `/trapani confisca` sequestra e assegna subito un immobile vicino al giocatore; `/trapani confisca fasi` lo sequestra e lo fa passare per tutte le fasi, un giorno di gioco ciascuna.
 

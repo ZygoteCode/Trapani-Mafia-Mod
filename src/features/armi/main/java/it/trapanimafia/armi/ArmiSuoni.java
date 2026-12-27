@@ -17,6 +17,8 @@ public final class ArmiSuoni {
 	static SoundEvent ANNUSA, ANSIMA, FISCHIO, VERSA, CORNO_INIZIO, CORNO_FINE, CORNO_FERMA;
 	/** A box in the stubble that says what a quail says. */
 	static SoundEvent RICHIAMO;
+	/** In the room of the young: the string of a toy bow, a rubber cup on straw. */
+	static SoundEvent CORDA, VENTOSA;
 	static final java.util.Map<String, SoundEvent> VERSI = new java.util.HashMap<>();
 	static SoundEvent SICURA, VUOTO, APRE, CHIUDE, INFILA, VIA, DENTRO, BOSSOLO, SCATTI;
 
@@ -37,6 +39,8 @@ public final class ArmiSuoni {
 		BOSSOLO = TrapaniSounds.register("bossolo_cade");
 		SCATTI = TrapaniSounds.register("custodia_scatti");
 		TIMBRO = TrapaniSounds.register("timbro_ufficio");
+		CORDA = TrapaniSounds.register("corda_arco");
+		VENTOSA = TrapaniSounds.register("ventosa_paglia");
 		FOGLIO = TrapaniSounds.register("foglio_esame");
 		TONO = TrapaniSounds.register("tono_visita");
 		MACCHINA = TrapaniSounds.register("macchina_piattelli");

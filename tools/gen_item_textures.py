@@ -1434,6 +1434,39 @@ def simulacro_addestramento():
     return s
 
 
+def arco_laboratorio():
+    """The toy bow of the workshop of the young (phase 29 [AR-46]): the bent limb with its red ends and the blue grip, the string, an arrow with a rubber cup laid across it."""
+    s = Sprite(2949)
+    wood, light, deep, blue, cream, red, yellow, white = (185, 138, 82), (222, 178, 118), (134, 94, 52), (63, 120, 184), (239, 230, 208), (210, 64, 47), (240, 185, 58), (244, 241, 230)
+    limb = [(4, 1), (6, 1), (8, 2), (10, 3), (12, 5), (13, 7), (14, 9), (14, 11)]
+    for k, (x, y) in enumerate(limb):
+        c = red if k in (0, 7) else blue if k in (3, 4) else wood
+        for a, b, d in ((0, 0, c), (1, 0, c), (0, 1, deep if c == wood else c), (1, 1, deep if c == wood else c)):
+            s.px(x + a, y + b, light if c == wood and (a, b) == (1, 0) else cream if c == blue and (a + b) % 2 else d)
+    for k in range(10):
+        s.px(4 + k, 2 + k, white)
+    for k in range(9):  # the arrow, from the bottom left to the top right
+        s.px(3 + k, 12 - k, wood if k % 4 else light)
+    for x, y, c in ((2, 13, red), (1, 14, red), (2, 11, yellow), (3, 11, yellow), (4, 13, yellow), (4, 12, red), (12, 3, red), (12, 2, red), (13, 3, red), (13, 2, red), (14, 2, red), (13, 1, red)):
+        s.px(x, y, c)
+    s.outline((62, 44, 28))
+    return s
+
+
+def freccia_ventosa():
+    """Its arrow by itself: three feathers, the shaft, the red rubber cup."""
+    s = Sprite(2952)
+    wood, light, red, dark, yellow = (185, 138, 82), (222, 178, 118), (210, 64, 47), (150, 38, 28), (240, 185, 58)
+    for k in range(9):
+        s.px(3 + k, 12 - k, wood if k % 3 else light)
+    for x, y, c in ((2, 13, red), (3, 10, yellow), (4, 10, yellow), (3, 11, yellow), (5, 9, yellow), (5, 12, red), (5, 11, red), (4, 12, red), (6, 10, red)):
+        s.px(x, y, c)
+    for x, y, c in ((11, 3, red), (12, 4, red), (12, 3, red), (12, 2, red), (13, 3, red), (13, 5, dark), (10, 2, dark), (13, 4, red), (11, 2, red), (13, 2, red), (14, 4, dark), (11, 1, dark), (14, 3, red), (12, 1, red)):
+        s.px(x, y, c)
+    s.outline((62, 44, 28))
+    return s
+
+
 def nastro_zefira():
     """The ribbon of a sailor's cap with the name of the ship (phase 28 [FA-39]): blue, gold where one reads, its two ends hanging."""
     s = Sprite(2817)
@@ -1865,7 +1898,7 @@ ITEMS = {
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "marcatore_addestramento": marcatore_addestramento, "simulacro_addestramento": simulacro_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
-    "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara, "coniglio_incartato": lambda: incartato("coniglio", 2952), "penna_incartata": lambda: incartato("penna", 2953), "cinghiale_incartato": lambda: incartato("cinghiale", 2954), "fagotto_senza_nome": lambda: incartato("", 2955, True), "coniglio_agrodolce": coniglio_agrodolce, "tordi_umido": tordi_umido, "busiate_cinghiale": busiate_cinghiale, "fischietto_cane": fischietto_corno, "termos_caffe": termos, "richiamo_vietato": richiamo_vietato,
+    "armi": {"arco_laboratorio": arco_laboratorio, "freccia_ventosa": freccia_ventosa, "fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara, "coniglio_incartato": lambda: incartato("coniglio", 2952), "penna_incartata": lambda: incartato("penna", 2953), "cinghiale_incartato": lambda: incartato("cinghiale", 2954), "fagotto_senza_nome": lambda: incartato("", 2955, True), "coniglio_agrodolce": coniglio_agrodolce, "tordi_umido": tordi_umido, "busiate_cinghiale": busiate_cinghiale, "fischietto_cane": fischietto_corno, "termos_caffe": termos, "richiamo_vietato": richiamo_vietato,
              "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),
              "carta_porto_caccia": lambda: libretto(2910, (64, 104, 62)), "carta_porto_sportivo": lambda: libretto(2911, (52, 78, 122)), "carta_abilitazione": lambda: attestato(2912, (78, 122, 62)), "carta_maneggio": lambda: attestato(2913, (62, 108, 148)),
              "carta_certificato_medico": lambda: foglio_timbrato(2914, (62, 120, 170)), "carta_nulla_osta": lambda: foglio_timbrato(2917, (176, 52, 44), (52, 78, 122)), "carta_trasporto": lambda: foglio_timbrato(2918, (176, 52, 44), (226, 150, 170)),

@@ -96,6 +96,11 @@ public record CivicData(List<CivicData.Confiscation> confiscations, int nextId) 
 				Codec.LONG.optionalFieldOf("restart_day", Long.MIN_VALUE).forGetter(Confiscation::restartDay)
 		).apply(i, Confiscation::new));
 
+		/** Given to who has come with a project of their own: decided, and the works begin tomorrow (phase 29 [AR-46]). */
+		public Confiscation affidato(String use, String association, long day) {
+			return new Confiscation(id, key, x, z, label, use, association, faction, seizedDay, assigned, plaque, sign, proposals, proposers, true, day + 1);
+		}
+
 		public Confiscation assignedNow() {
 			return new Confiscation(id, key, x, z, label, use, association, faction, seizedDay, true, plaque, sign, proposals, proposers, decided, restartDay);
 		}
