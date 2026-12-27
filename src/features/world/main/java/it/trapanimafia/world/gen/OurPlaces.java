@@ -29,6 +29,8 @@ public final class OurPlaces {
 	}
 
 	private static final String CLUB = "Circolo dei Pensionati";
+	/** The associations of phase 29 [AR-42]: invented, as everything here. */
+	public static final String CACCIATORI = "Alba e Stivali", NATURA = "Zampa Leggera";
 	/** Near what they look for a house: the old town, the Giudecca, Via Fardella, the new quarters, Casa Santa, Paceco, Erice. */
 	private static final List<Wish> WISHES = List.of(
 			new Wish(Trade.NEWSROOM, "Gazzetta della Falce", -150, 50),
@@ -47,12 +49,19 @@ public final class OurPlaces {
 			// the counter of the Chamber of Commerce (phase 25 [IT-54]), in Corso Italia as the real one; which door is ours; last, as above
 			new Wish(Trade.OFFICE, "Camera di Commercio", 60, 292),
 			// the gunsmith's of the game (phase 29 [AR-12]), in the new town; last, as above
-			new Wish(Trade.ARMERIA, "Armeria Quattro Canneti", 1240, -230));
+			new Wish(Trade.ARMERIA, "Armeria Quattro Canneti", 1240, -230),
+			// the two associations of who hunts and of who counts (phase 29 [AR-42]): the one in the new town, the other in the old; last, as above
+			new Wish(Trade.OFFICE, CACCIATORI, 1640, -330), new Wish(Trade.OFFICE, NATURA, -520, 60));
 	/** Those of the other towns: a square of the province has the ones whose point is in it. */
 	private static final List<Wish> PROVINCIA = List.of(new Wish(Trade.ARMERIA, "Armeria del Ginepro", -7400, 24420), new Wish(Trade.ARMERIA, "Armeria Mandorlaia", 39560, 5430));
 	private static final int FAR = 120;
 
-	/** @param senza the list without the gunsmiths, for where the module of weapons is off */
+	/** Whether a place is there only with the module of weapons: the gunsmiths, the two associations. */
+	private static boolean delModulo(Place p) {
+		return p.trade == Trade.ARMERIA || p.name.equals(CACCIATORI) || p.name.equals(NATURA);
+	}
+
+	/** @param senza the list without those of the module of weapons, for where it is off */
 	private record Known(List<Place> list, List<Place> senza, Map<Long, Place> byLot) {
 	}
 
@@ -78,7 +87,7 @@ public final class OurPlaces {
 				by.put(key(p.building, p.lot), p);
 			}
 		}
-		return new Known(List.copyOf(list), list.stream().filter(p -> p.trade != Trade.ARMERIA).toList(), by);
+		return new Known(List.copyOf(list), list.stream().filter(p -> !delModulo(p)).toList(), by);
 	}
 
 	private static long key(int building, int lot) {
@@ -92,7 +101,7 @@ public final class OurPlaces {
 	/** The one on the ground floor of a lot, or null. */
 	public static Place at(CityData data, CityIndex index, int building, int lot) {
 		Place p = known(data, index).byLot.get(key(building, lot));
-		return p != null && p.trade == Trade.ARMERIA && !it.trapanimafia.core.TrapaniConfig.armi() ? null : p;
+		return p != null && delModulo(p) && !it.trapanimafia.core.TrapaniConfig.armi() ? null : p;
 	}
 
 	/** Those of the towns, by their name and near what they are looked for, without reading the map: for who asks the way. */

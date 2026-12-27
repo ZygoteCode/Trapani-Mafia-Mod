@@ -172,6 +172,10 @@ final class Caccia {
 	}
 
 	private static void tasto(ServerPlayer p, String action) {
+		if (action.equals("associazioni") && Parte.CACCIA.acceso()) {
+			Sedi.daTelefono(p);
+			return;
+		}
 		long day = Carte.giorno(p);
 		if (action.startsWith("vai/")) {
 			Pagine.apri(p, "caccia:" + action.substring(4));

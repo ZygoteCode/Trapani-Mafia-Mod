@@ -67,6 +67,24 @@ public final class ArmiGente {
 			out.add(new Uno(a[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(a[0], a[1]), a[1] + 0.5, way * 90f - 180f + 30, Abito.GUARDIA_GIURATA, Accessorio.BERRETTO_GUARDIA, null, null, Gesto.MANI_DIETRO, 30, 55, false));
 			out.add(new Uno(b[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(b[0], b[1]), b[1] + 0.5, way * 90f, c.abito(), c.testa(), c.mano(), null, c.gesto(), c.da(), c.a(), false));
 		}
+		if (what.equals("tavolo")) { // the two associations before the town hall
+			for (Tavolo.Posto p : Tavolo.gente()) {
+				int[] at = Tavolo.punto(p.u(), p.v());
+				boolean town = p.parte().equals("comune"), alba = p.parte().equals("alba"), zampa = p.parte().equals("zampa");
+				out.add(new Uno(at[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(at[0], at[1]), at[1] + 0.5, (Tavolo.soglia()[2] + p.turno() & 3) * 90f - 180f, town ? Abito.ABITO_SCURO : null, alba ? Accessorio.COPPOLA : null, town ? Accessorio.FASCICOLO : zampa ? Accessorio.TACCUINO : null, null,
+						alba ? Gesto.MANO_A_CARCIOFO : town || zampa ? null : at[0] % 2 == 0 ? Gesto.BRACCIA_CONSERTE : null, alba ? 55 : 26, alba ? 72 : 60, false));
+			}
+		}
+		if (what.startsWith("rilascio/")) { // "rilascio/<day>": the members, and who opens a crate
+			long on = Long.parseLong(what.substring(9));
+			Uscite.Meta m = Associazioni.dove(on);
+			for (int k = 0; k < 3; k++) {
+				int x = m.postaX() - 3 + 4 * k, z = m.postaZ() - 4 - k % 2;
+				out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, 0, Abito.CACCIATORE, Accessorio.COPPOLA, k == 1 ? Accessorio.TACCUINO : null, null, k == 0 ? Gesto.BRACCIA_CONSERTE : null, 40, 70, false));
+			}
+			int[] c = Rilascio.cassa(on, 1);
+			out.add(new Uno(c[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(c[0], c[1] - 1), c[1] - 0.6, 0, null, Accessorio.CAPPELLO_PAGLIA, null, null, Gesto.PORGE, 24, 40, false));
+		}
 		if (what.startsWith("battuta/")) { // "battuta/salemi"
 			Uscite.Terreno t = Uscite.terreni().stream().filter(x -> x.id().equals(what.substring(8))).findFirst().orElseThrow();
 			for (Squadra.Posto p : Squadra.schiera(t, Battuta.fase(hour), hour)) {

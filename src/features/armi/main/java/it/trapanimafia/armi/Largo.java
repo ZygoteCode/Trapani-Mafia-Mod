@@ -73,6 +73,25 @@ final class Largo {
 		return out;
 	}
 
+	/** Before the door of a place of the map, in the open: {x, z, the quarter it looks to}. A palace says where its gate is, and one goes some steps out; the others have a leaf in a wall. */
+	static int[] soglia(CityRepository.Loaded l, it.trapanimafia.world.city.CityFeatures.Poi p) {
+		for (it.trapanimafia.world.gen.monument.Monument m : it.trapanimafia.world.gen.monument.Monument.all(l.data())) {
+			if (p.building() < 0 && m.covers(p.blockX(), p.blockZ())) {
+				int[] gate = m.entrance();
+				double dx = gate[0] - p.blockX(), dz = gate[1] - p.blockZ(), n = Math.max(1, Math.hypot(dx, dz));
+				return new int[] {gate[0] + (int) Math.round(dx / n * 4), gate[1] + (int) Math.round(dz / n * 4), verso(dx, dz)};
+			}
+		}
+		int[] out = it.trapanimafia.world.guide.Guida.door(l, p);
+		if (p.building() >= 0) {
+			var lot = it.trapanimafia.world.gen.Houses.nearestDoor(l.data().buildings().get(p.building()), p.blockX(), p.blockZ());
+			if (lot != null) {
+				return new int[] {out[0], out[1], verso(out[0] - lot.doorX(), out[1] - lot.doorZ())};
+			}
+		}
+		return new int[] {out[0], out[1], 2};
+	}
+
 	/** The quarter of the wind of a way: 0 north, 1 east, 2 south, 3 west. */
 	static int verso(double dx, double dz) {
 		return Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0;

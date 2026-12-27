@@ -602,6 +602,16 @@ PIECES = {
     "bandierina_lancio": dict(names=("Bandierina del lancio", "Throw Marker", "Bannaredda dû lanciu"), sound="wool", hard=0, soft=True),
     "paletto_buca": dict(names=("Paletto della buca", "Pit Post", "Palettu dû fossu"), sound="wood", hard=0.4, soft=True),
     "rastrelliera_elmetti": dict(names=("Rastrelliera degli elmetti", "Helmet and Vest Rack", "Rastiddera di l'elmetti"), parts=BIG, sound="wood", hard=1),
+    # the two associations before their doors, the room of the young (phase 29 [AR-42, AR-46]): tools/gen_sedi.py
+    "cavalletto_alba": dict(names=("Volantino di Alba e Stivali", "Alba e Stivali Leaflet Board", "Vulantinu di Alba e Stivali"), parts=TALL, sound="wood", hard=0.6, soft=True),
+    "cavalletto_zampa": dict(names=("Volantino di Zampa Leggera", "Zampa Leggera Leaflet Board", "Vulantinu di Zampa Leggera"), parts=TALL, sound="wood", hard=0.6, soft=True),
+    "cassa_lancio": dict(names=("Cassa per il rilascio", "Release Crate", "Cascia pû rilasciu"), sound="wood", hard=0.6, shape=[0, 0, 3, 16, 12, 14]),
+    "cassa_lancio_aperta": dict(names=("Cassa aperta", "Open Release Crate", "Cascia graputa"), sound="wood", hard=0.6, shape=[0, 0, 3, 16, 12, 14]),
+    "bersaglio_paglia": dict(names=("Bersaglio di paglia", "Straw Target", "Birsagghiu di pagghia"), parts=TALL, sound="wool", hard=0.6),
+    "rastrelliera_archi": dict(form="f", names=("Archi da laboratorio", "Workshop Bows", "Archi di labburatoriu"), parts=BIG, sound="wood", hard=0.8, soft=True),
+    "regole_arco": dict(form="f", names=("Regole dell'arco", "Archery Rules", "Règuli di l'arcu"), parts=BIG, sound="wood", hard=0.6, soft=True),
+    "coppa_ragazzi": dict(names=("Coppa della Sala dei ragazzi", "Youth Room Cup", "Coppa dâ Sala dî picciotti"), parts=TALL, sound="metal", hard=0.8),
+    "cartello_sala": dict(names=("Cartello della Sala dei ragazzi", "Youth Room Board", "Cartellu dâ Sala dî picciotti"), parts=BIG, sound="metal", hard=0.8, soft=True),
     # the section where one shoots at paper, the offices of the licences (phase 29 [AR-8…AR-16]): tools/gen_tiro.py
     "tabellone_sagome": dict(form="f", names=("Tabellone degli animali", "Wildlife Board", "Tabbilluni di l'armali"), parts=[(x, y, 0) for y in (0, 1) for x in range(3)], sound="wood", hard=0.8, soft=True),
     "cartello_sezione": dict(names=("Cartello della sezione di tiro", "Shooting Section Sign", "Cartellu dâ sizzioni di tiru"), parts=BIG, sound="metal", hard=1, soft=True),

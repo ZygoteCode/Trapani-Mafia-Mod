@@ -264,3 +264,13 @@ Nei giorni di memoria (`Ricordi`) non c'è né l'una né l'altra.
 - La paga cresce con i turni; se è andata bene c'è un premio, se è andata male c'è una lettera di reclamo e la paga resta quella.
 - **La fondina** è un pezzo della divisa, chiusa e vuota. Nessuna risposta ne parla, e una prova lo controlla in tre lingue.
 - Quando non sei tu, alla porta c'è una guardia dell'istituto. Si può salutare.
+
+## Chi caccia e chi conta [AR-42]
+
+Due associazioni inventate (`Associazioni`, `Sedi`, `armi/associazioni.json`): **Alba e Stivali**, che va a caccia con le regole in tasca, e **Zampa Leggera**, che sta ferma e guarda. Due uffici veri in due strade di Trapani, un cavalletto fuori dalla porta, un pieghevole ciascuna. Si può essere dell'una, dell'altra o di nessuna; la tessera costa lo stesso, dura un ciclo, e si esce quando si vuole. Dall'app Caccia si leggono tutte e due.
+
+- **Il rilascio** (`Rilascio`): due mattine a fine inverno, quando nessuno caccia, ogni anno in un posto diverso. Quattro casse nell'erba, tre soci col gilet arancione. Si aprono piano, una alla volta, e i conigli vanno via dalla parte opposta.
+- **La serata delle domande**: cinque, quelle dell'esame; con quattro giuste è superata, e si impara lo stesso.
+- **Il censimento** (`Censimento`): tre soste in aperta campagna, a sessanta blocchi l'una dall'altra, fermi diciotto secondi. Quello che si vede da lì finisce sul foglio, preda o no. Anche una sosta senza nessuno è un dato.
+- **Il tavolo** (`Tavolo`): il sabato non festivo, 17–19, davanti al municipio di Trapani. In mezzo l'assessore, di qua uno, di là l'altra. Sette argomenti: l'apertura della stagione, i bossoli per terra, i cartelli, i sentieri, quanti conigli ci sono, i cani sciolti, e il calendario fermato dal tribunale, che si discute solo la settimana in cui succede. Chi passa può proporre una cosa sola per sabato. Delle tre, una non la firma l'uno, una non la firma l'altra, la terza la firmano tutti e due, e nessuno è contento del tutto.
+- Il parere dell'ISPRA, che è un ente vero, sta «nel fascicolo»: qui nessuno ne inventa le parole. La domenica la Gazzetta mette le due voci una accanto all'altra.

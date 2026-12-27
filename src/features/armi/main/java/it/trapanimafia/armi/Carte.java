@@ -20,6 +20,7 @@ final class Carte {
 	private static AttachmentType<Vigilato> vigilato;
 	private static AttachmentType<Vigile> vigile;
 	private static AttachmentType<Giurato> giurato;
+	private static AttachmentType<Socio> socio;
 
 	private Carte() {
 	}
@@ -35,6 +36,7 @@ final class Carte {
 		vigilato = AttachmentRegistry.create(TrapaniIds.id("armi_vigilato"), b -> b.persistent(Vigilato.CODEC).copyOnDeath());
 		vigile = AttachmentRegistry.create(TrapaniIds.id("armi_vigile"), b -> b.persistent(Vigile.CODEC).copyOnDeath());
 		giurato = AttachmentRegistry.create(TrapaniIds.id("armi_giurato"), b -> b.persistent(Giurato.CODEC).copyOnDeath());
+		socio = AttachmentRegistry.create(TrapaniIds.id("armi_socio"), b -> b.persistent(Socio.CODEC).copyOnDeath());
 		offerta = AttachmentRegistry.create(TrapaniIds.id("armi_prestito"), b -> b.persistent(Prestito.Offerta.CODEC).copyOnDeath());
 	}
 
@@ -86,6 +88,14 @@ final class Carte {
 	static void salva(ServerPlayer p, Vigile v) {
 		p.setAttached(vigile, v);
 		Pagine.rinfresca(p, "caccia");
+	}
+
+	static Socio socio(ServerPlayer p) {
+		return socio == null ? Socio.NESSUNO : p.getAttachedOrElse(socio, Socio.NESSUNO);
+	}
+
+	static void salva(ServerPlayer p, Socio s) {
+		p.setAttached(socio, s);
 	}
 
 	static Giurato giurato(ServerPlayer p) {

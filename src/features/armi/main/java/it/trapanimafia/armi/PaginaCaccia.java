@@ -46,7 +46,7 @@ final class PaginaCaccia {
 	}
 
 	private static Pagina.Penna tasti(Pagina.Penna w) {
-		return w.riga().tasto(t("tasto.uscite"), "caccia:vai/mattina").tasto(t("tasto.calendario"), "caccia:vai/calendario").tasto(t("tasto.mappa"), "caccia:vai/mappa").tasto(t("tasto.tesserino"), "caccia:vai/tesserino").tasto(t("tasto.vigilanza"), "caccia:vai/vigilanza").tasto(t("tasto.manuale"), "caccia:manuale");
+		return w.riga().tasto(t("tasto.uscite"), "caccia:vai/mattina").tasto(t("tasto.associazioni"), "caccia:associazioni").tasto(t("tasto.calendario"), "caccia:vai/calendario").tasto(t("tasto.mappa"), "caccia:vai/mappa").tasto(t("tasto.tesserino"), "caccia:vai/tesserino").tasto(t("tasto.vigilanza"), "caccia:vai/vigilanza").tasto(t("tasto.manuale"), "caccia:manuale");
 	}
 
 	/** Today and here. {@code missing} is the end of the key of what is in the way, or nothing. */

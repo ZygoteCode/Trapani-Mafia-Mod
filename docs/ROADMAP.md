@@ -828,7 +828,8 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 **Società e mestieri**
 ✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md)) L'armiere e la guardia giurata come mestieri [AR-40, AR-41]. Scelte: dietro il bancone dell'armeria non c'è una professione del censimento, quindi il catalogo dei mestieri accetta anche un luogo al posto del mastro (`Maestri`); l'istituto di vigilanza si chiama Occhio di Triglia ed è inventato; tempi e durata del decreto sono del gioco (`verificato: false`), perché la durata vera non l'abbiamo trovata in una fonte; la fondina di chi gioca è disegnata sulla giacca, chiusa e vuota.
-⏳ Le associazioni dei cacciatori e quelle ambientaliste, l'elicottero della Forestale, la storia del tiro a segno nel bene confiscato [AR-42, AR-44, AR-46].
+✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md)) Le due associazioni, chi caccia e chi conta [AR-42]. Scelte: Alba e Stivali e Zampa Leggera sono inventate, e i nomi sono stati cercati prima di usarli; ci si iscrive a una, all'altra o a nessuna, e si esce quando si vuole; il tavolo in Comune è ogni sabato non festivo, perché nel calendario del gioco una settimana è una stagione e «il primo sabato del mese» non esisterebbe; delle tre proposte solo quella di mezzo la firmano tutti e due; il parere dell'ISPRA sta «nel fascicolo» e nessuno ne inventa le parole.
+⏳ L'elicottero della Forestale, la storia del tiro a segno nel bene confiscato [AR-44, AR-46].
 
 ## Fase 30 — Droghe e dipendenze ⏳ (richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
 

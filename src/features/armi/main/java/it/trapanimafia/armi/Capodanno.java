@@ -20,7 +20,6 @@ import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
-import it.trapanimafia.world.guide.Guida;
 import it.trapanimafia.world.live.SetUps;
 import it.trapanimafia.world.live.SetUps.SetUp;
 import net.minecraft.ChatFormatting;
@@ -136,7 +135,7 @@ final class Capodanno {
 			return null;
 		}
 		return it.trapanimafia.world.guide.Luoghi.vicini(l, middle[0], middle[1], MUNICIPIO, k -> k == PoiKind.TOWNHALL).stream().findFirst().map(p -> {
-			int[] door = Guida.door(l, p);
+			int[] door = Largo.soglia(l, p);
 			return new int[] {door[0] + 3, door[1] + 1};
 		}).orElse(middle);
 	}
