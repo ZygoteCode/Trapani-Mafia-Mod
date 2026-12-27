@@ -230,10 +230,11 @@ class OmbreBaseTest {
 
 	/** The words of the module, and where the invented names may live (phase 30 [DD-47]). In small letters; whole words. */
 	private static final List<String> VERI = List.of("cocaina", "eroina", "hashish", "marijuana", "cannabis", "spinell\\w*", "crack", "ketamina", "ecstasy", "mdma", "lsd", "\\w*anfetamin\\w*", "fentanyl", "fentanil", "oppio", "oppiace\\w*", "oppioid\\w*", "morfina", "metadone", "naloxon\\w*",
-			"popper", "ganja", "erba", "fumo", "neve", "bamba", "trip", "pusher", "spacciator\\w*", "piazza di spaccio", "roba", "heroin", "cocaine", "weed", "dealer");
+			"popper", "ganja", "pusher", "heroin", "cocaine");
+	private static final List<String> ITALIANI = List.of("erba", "fumo", "neve", "bamba", "spacciator\\w*", "piazza di spaccio", "roba"), INGLESI = List.of("weed", "dealer", "trip", "dope", "stoned", "high");
 	/** What one does with them, and with what: nobody says it here. */
 	private static final List<String> GESTI = List.of("iniett\\w*", "sniff\\w*", "inal\\w*", "fumar\\w*", "fuma", "ingoi\\w*", "ingerir\\w*", "sciogli\\w*", "scald\\w*", "dosa\\w*", "dose", "dosi", "taglia\\w*", "pesa\\w*", "mescol\\w*", "polver\\w*", "pasticc\\w*", "pastigli\\w*", "pillol\\w*", "sirin\\w*", "ago",
-			"laccio", "stagnol\\w*", "cucchiain\\w*", "cartin\\w*", "filtrin\\w*", "gramm\\w*", "inject\\w*", "snort\\w*", "smok\\w*", "swallow\\w*", "needle", "powder", "pill", "pills", "milligram\\w*");
+			"laccio", "stagnol\\w*", "cucchiain\\w*", "cartin\\w*", "filtrin\\w*", "gramm\\w*"), GESTURES = List.of("inject\\w*", "snort\\w*", "smok\\w*", "swallow\\w*", "needle", "powder", "pill", "pills", "milligram\\w*");
 
 	@Test
 	void nothingOneCouldLearnFrom() throws Exception {
@@ -247,7 +248,8 @@ class OmbreBaseTest {
 			for (String w : List.of("droga", "droghe", "drug", "drugs", "drogh\\w*")) {
 				assertFalse(java.util.regex.Pattern.compile("(?<![\\w'])" + w + "(?!\\w)", java.util.regex.Pattern.UNICODE_CHARACTER_CLASS).matcher(text).find(), p.getFileName() + ": " + w);
 			}
-			for (List<String> list : List.of(VERI, GESTI)) {
+			boolean english = p.endsWith("en_us.json"); // «a minute ago» is no needle
+			for (List<String> list : english ? List.of(VERI, INGLESI, GESTURES) : List.of(VERI, ITALIANI, GESTI)) {
 				for (String w : list) {
 					var m = java.util.regex.Pattern.compile("(?<![\\w'])" + w + "(?!\\w)", java.util.regex.Pattern.UNICODE_CHARACTER_CLASS).matcher(text);
 					assertFalse(m.find(), () -> p.getFileName() + ": " + m.group());

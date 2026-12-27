@@ -35,7 +35,7 @@ import java.util.UUID;
  * somebody says something; by a bar the player may stand a round of granite; at half past eleven, or when the player says goodnight, they go home, a bit
  * more friends than before.
  */
-final class Comitiva implements DialogueOptions.Provider {
+public final class Comitiva implements DialogueOptions.Provider {
 	/** From when to when one goes out; how much a friend must like the player; the ages of who goes out. */
 	static final double FROM = 18.5, LAST_ASK = 22.5, HOME = 23.5;
 	static final int AFFINITY = 30, YOUNGEST = 16, OLDEST = 50, FRIENDS = 2, LINES = 8;
@@ -68,6 +68,12 @@ final class Comitiva implements DialogueOptions.Provider {
 	private static final Map<UUID, Long> ASKED = new HashMap<>();
 
 	private Comitiva() {
+	}
+
+	/** Who is walking with a player now, when they are out together; nobody otherwise (phase 30 [DD-7]). */
+	public static List<UUID> con(ServerPlayer p) {
+		Uscita u = OUT.get(p.getUUID());
+		return u == null || u.walking < 0 ? List.of() : List.copyOf(u.members);
 	}
 
 	static void register() {

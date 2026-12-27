@@ -41,6 +41,18 @@ public final class Maestri {
 		return null;
 	}
 
+	/** The trade somebody teaches at this hour, or null. */
+	public static String insegna(Resident r, long clock) {
+		Mestieri.Mestiere m = Mestieri.di(r, clock);
+		return m == null ? null : m.id();
+	}
+
+	/** The trade somebody learns, as it is written in their profile, or null. */
+	public static String impara(it.trapanimafia.factions.Profile p) {
+		String[] l = Mestieri.learning(p);
+		return l == null ? null : l[2];
+	}
+
 	/** The trade somebody is at work in now, or null. */
 	public static String inTurno(ServerPlayer p) {
 		return Mestieri.inTurno(p);

@@ -187,6 +187,9 @@ public final class MestiereCorriere implements DialogueOptions.Provider {
 		if (!id.equals("giro_corriere") || !r.id().equals(clerk()) || !(p.level() instanceof ServerLevel city)) {
 			return null;
 		}
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return null;
+		}
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		if (!GiroCorrieri.working(CityCalendar.weekday(day), CityCalendar.holiday(day), hour + 1.5)) {

@@ -3,6 +3,7 @@ package it.trapanimafia.ombre;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -25,23 +26,52 @@ public final class OmbreFeature implements ModInitializer {
 	public void onInitialize() {
 		Messaggi.register();
 		Ombre.register();
+		Taccuino.register();
+		Compagnia.register();
+		Domani.register();
+		Mastro.register();
+		Casa.register();
+		Ritrovati.register();
+		Aiuto.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			Ombre.livello(handler.player);
 			Ombre.avvisa(handler.player);
 		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 7) {
+				boolean five = level.getGameTime() % 100 == 7;
 				for (ServerPlayer p : level.players()) {
 					Ombre.tick(p, false);
+					if (ResidentsFeature.census() == null) {
+						continue;
+					}
+					Compagnia.tick(p, level);
+					Casa.gente(level, p);
+					if (five) {
+						Domani.tick(p);
+						Casa.tick(p);
+					}
 				}
+				Ritrovati.tick(level);
 			}
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Ombre.clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			Ombre.clear();
+			Compagnia.clear();
+			Casa.clear();
+			Ritrovati.clear();
+		});
 		comandi();
 	}
 
 	private static void comandi() {
-		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("ombre").requires(TrapaniCommands.ADMIN).executes(c -> dice(c.getSource())).then(Commands.literal("livello")
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("ombre").requires(TrapaniCommands.ADMIN).executes(c -> dice(c.getSource())).then(Commands.literal("prova").then(Commands.literal("serata").executes(c -> {
+			boolean any = Compagnia.prova(c.getSource().getPlayerOrException());
+			if (!any) {
+				c.getSource().sendFailure(Component.translatable(T + "prova.nessuno"));
+			}
+			return any ? 1 : 0;
+		}))).then(Commands.literal("livello")
 				.then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
 					for (Livello l : Livello.values()) {
 						b.suggest(l.id());

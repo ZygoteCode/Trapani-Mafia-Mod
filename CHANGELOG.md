@@ -8,6 +8,13 @@
 - **Sostanze che non esistono**, con nomi inventati. Non si comprano, non si vendono, e il gioco non spiega niente.
 - **Quello che ti danno se lo riprendono**: lo schermo sbiadisce, o si stringe, o mescola i colori. Poi si cade, per più del doppio del tempo.
 - **Un'inquadratura e nero**: una scala, una panchina davanti alle isole, una stanza. In terra, un telefono che si illumina. Qualcuno sta chiamando.
+- **«Vieni un attimo. Senti.»**: una sera in centro qualcuno abbassa la voce e ti offre qualcosa. Puoi dire di no in tre modi: secco, con una battuta, o dicendo che ti fa paura. Nessuno dei tre ti fa perdere un amico, e a volte il giorno dopo arriva un messaggio che non ti aspettavi.
+- **Chi ti ha visto dire di sì ti cerca ancora**. Ogni no lo fa tornare la metà delle volte.
+- **La mattina dopo mancano dei soldi**, e non ricordi dove sono finiti. Il mastro vede che faccia hai. La mamma scrive, poi chiama ogni sera, poi è sotto casa con una teglia di pasta al forno.
+- **Una cena con tutti intorno al tavolo**. Si può restare o alzarsi: la sedia non la sposta nessuno.
+- **Una scatola di latta per terra**, la domenica mattina. Chiami il 112 e resti lì, o la porti a una pattuglia. Altro non puoi farne.
+- **Non si comincia il turno se non sei in te**: ambulanza, autobotte, autobus, reparto. Si torna a casa, si riprova domani.
+- **L'app «Aiuto»** con la pagina «Come stai»: poche righe semplici, nessun giudizio, e i giorni puliti che si accendono uno alla volta.
 - **Si esce sempre**: con il tempo da soli, in metà tempo con una mano. Chi ricade perde il conto dei giorni, non la strada fatta.
 
 ### Armi civili, licenze e caccia regolata (fase 29)

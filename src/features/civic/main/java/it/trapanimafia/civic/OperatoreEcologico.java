@@ -122,6 +122,9 @@ final class OperatoreEcologico {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.operatore.gia_fatto").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.SUCCESS;
 		}
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return InteractionResult.SUCCESS;
+		}
 		Profile profile = FactionsFeature.profile(p);
 		int done = shifts(profile);
 		if (done < 0) {

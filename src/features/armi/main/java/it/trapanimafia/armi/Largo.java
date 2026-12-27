@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Room for some people to stand near a point (phase 29 [AR-25, AR-27]): in the open, off the road, all on one level, a step from each other. */
-final class Largo {
+public final class Largo {
 	/** Whether somebody could stand on a column as the world is now. */
-	interface Libera {
+	public interface Libera {
 		boolean di(int x, int y, int z);
 	}
 
@@ -19,7 +19,7 @@ final class Largo {
 	}
 
 	/** The world as it is: nothing in the way of the feet nor of the head. False where it has not been read yet. */
-	static Libera mondo(ServerLevel city) {
+	public static Libera mondo(ServerLevel city) {
 		return (x, y, z) -> {
 			if (city.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
 				return false;
@@ -34,7 +34,7 @@ final class Largo {
 	 *
 	 * @param reach how far from the point one looks for the first of them
 	 */
-	static List<int[]> di(int px, int pz, int many, int reach, Libera world) {
+	public static List<int[]> di(int px, int pz, int many, int reach, Libera world) {
 		CityRepository.Loaded l = CityRepository.at(px, pz);
 		List<int[]> out = new ArrayList<>();
 		if (l == null) {
@@ -93,7 +93,7 @@ final class Largo {
 	}
 
 	/** The quarter of the wind of a way: 0 north, 1 east, 2 south, 3 west. */
-	static int verso(double dx, double dz) {
+	public static int verso(double dx, double dz) {
 		return Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0;
 	}
 

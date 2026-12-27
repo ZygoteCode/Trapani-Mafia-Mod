@@ -31,9 +31,12 @@ import java.util.UUID;
  * The mother's call (phase 16 [NC-63]): the mother of the family every player has in town since the choice of the role (FactionsFeature). On Sunday mornings she calls: lunch at two, at her place. A bar counts down the time; who comes in time eats the busiate with the pesto and goes
  * away with the cannoli, who comes late eats it cold, who does not come hears about it.
  */
-final class Mamma {
+public final class Mamma {
 	static final double CALL = 10.5, LUNCH = 14, GIVE_UP = 15.5;
 	static final int REACH = 700, DOOR = 6;
+
+	/** Whether she is worried for somebody: then she asks for lunch in another voice (phase 30 [DD-10]). */
+	public static volatile java.util.function.Predicate<ServerPlayer> inPena = p -> false;
 
 	private static final Map<UUID, ServerBossEvent> BARS = new HashMap<>();
 	private static final Map<UUID, Long> CALLED = new HashMap<>();
@@ -51,7 +54,7 @@ final class Mamma {
 	}
 
 	/** The mother of a player: the one of the family given at the choice of the role (FactionsFeature), alive. Null before the choice. */
-	static Resident mother(ServerPlayer p) {
+	public static Resident mother(ServerPlayer p) {
 		var family = FactionsFeature.profile(p).family();
 		// a collaborator's family that followed into the protected place is not in Trapani for Sunday lunch (phase 13)
 		if (family.isEmpty() || FactionsFeature.profile(p).has(it.trapanimafia.justice.Programma.FOLLOWS)) {
@@ -89,7 +92,7 @@ final class Mamma {
 				}
 				CityRepository.Loaded data = CityRepository.get();
 				CityLocator.StreetHit street = data == null ? null : CityLocator.nearestStreet(data, m.home().doorX() + 0.5, m.home().doorZ() + 0.5, 40);
-				PhoneService.notify(p, Component.translatable("trapani_mafia.family.mother", m.identity().firstName()), "mamma", Component.translatable("trapani_mafia.mamma.chiamata", street == null ? "" : street.name()));
+				PhoneService.notify(p, Component.translatable("trapani_mafia.family.mother", m.identity().firstName()), "mamma", Component.translatable(inPena.test(p) ? "trapani_mafia.mamma.chiamata_pena" : "trapani_mafia.mamma.chiamata", street == null ? "" : street.name()));
 				bar = new ServerBossEvent(UUID.randomUUID(), Component.translatable("trapani_mafia.mamma.barra"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
 				bar.addPlayer(p);
 				BARS.put(id, bar);

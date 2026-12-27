@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Lucidita;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -195,6 +196,9 @@ final class Mestieri implements DialogueOptions.Provider {
 			return;
 		}
 		String[] l = learning(FactionsFeature.profile(p));
+		if (l == null && !Lucidita.chi.prende(p)) {
+			return; // somebody has had to let them go: first one goes and talks to him
+		}
 		if (l == null) {
 			out.add(new DialogueOptions.Option("mestiere_impara", Component.translatable("trapani_mafia.mestieri.impara", Component.translatable("trapani_mafia.mestieri." + m.id())), 40));
 		} else if (l[0].equals(m.id()) && !SHIFTS.containsKey(p.getUUID())
@@ -218,6 +222,10 @@ final class Mestieri implements DialogueOptions.Provider {
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "mestiere_si", null).orElse(null));
 			}
 			case "mestiere_turno" -> {
+				Lucidita.Esito seen = Lucidita.chi.comincia(p, m.id());
+				if (seen == Lucidita.Esito.SOSPESO || seen == Lucidita.Esito.VIA) {
+					return new DialogueOptions.Reply(it.trapanimafia.dialogue.Spoken.key("trapani_mafia.mestieri.dice." + seen.name().toLowerCase(java.util.Locale.ROOT)), true);
+				}
 				boolean quay = m.id().equals("mastro_dascia") || m.id().equals("retaio"); // where he works is where he is
 				Maestri.Bottega other = Maestri.di(r);
 				Turno shift = new Turno(m.id(), other != null ? other.x() : quay ? npc.blockPosition().getX() : r.work().x(), other != null ? other.z() : quay ? npc.blockPosition().getZ() : r.work().z(), CityCalendar.day(p.level().getOverworldClockTime()));
@@ -225,7 +233,7 @@ final class Mestieri implements DialogueOptions.Provider {
 				shift.from = CityCalendar.hour(p.level().getOverworldClockTime());
 				SHIFTS.put(p.getUUID(), shift);
 				p.sendSystemMessage(Component.translatable("trapani_mafia.mestieri.inizio", (int) SHIFT_HOURS).withStyle(ChatFormatting.AQUA));
-				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "mestiere_turno", null).orElse(null));
+				return seen == Lucidita.Esito.RICHIAMO ? DialogueOptions.Reply.of(it.trapanimafia.dialogue.Spoken.key("trapani_mafia.mestieri.dice.richiamo")) : DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "mestiere_turno", null).orElse(null));
 			}
 			default -> {
 				return null;
@@ -294,6 +302,7 @@ final class Mestieri implements DialogueOptions.Provider {
 			pay = Math.round(pay * NIGHT_PAY);
 			bake(p, t);
 		}
+		pay = Math.round(pay * Lucidita.chi.paga(p));
 		EconomyService.earn(p, pay, false, "trapani_mafia.ledger.turno", "trapani_mafia.mestieri." + trade);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.mestieri.pagato", Money.format(pay), done).withStyle(ChatFormatting.GREEN));
 		if (next > grade) {

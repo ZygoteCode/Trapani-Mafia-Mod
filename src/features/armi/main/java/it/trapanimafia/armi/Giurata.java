@@ -244,6 +244,9 @@ final class Giurata implements DialogueOptions.Provider {
 	}
 
 	private static void comincia(ServerPlayer p, Giurato g, long day) {
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return;
+		}
 		Uscio u = vicina(p, POSTO);
 		if (u == null || g.ultimo() == day || !Porta.aperta(day, Carte.ora(p)) || !Carte.ha(p, Documento.DECRETO_GUARDIA) || TURNI.values().stream().anyMatch(o -> o.uscio.ref == u.ref)) {
 			p.sendOverlayMessage(t("occupato").copy().withStyle(ChatFormatting.GRAY));

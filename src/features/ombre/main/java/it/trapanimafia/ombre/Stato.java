@@ -86,7 +86,7 @@ record Stato(Map<Famiglia, Integer> abitudine, double bisogno, int forze, int vo
 		habit.merge(s.famiglia(), (int) Math.round(s.bisogno() * CRESCE * Math.max(0.4, 1 - volonta / 100.0)), (a, b) -> Math.min(100, a + b));
 		List<Long> days = new ArrayList<>(quando.stream().filter(d -> d > day - RICORDA).toList());
 		days.add(day);
-		return new Stato(Map.copyOf(habit), 0, Math.max(0, forze - 9), volonta, recupero * 9 / 10, List.copyOf(days), s.id(), now, day, now, day + 1, volte + 1);
+		return new Stato(Map.copyOf(habit), 0, Math.max(0, forze - 14), volonta, recupero * 9 / 10, List.copyOf(days), s.id(), now, day, now, day + 1, volte + 1);
 	}
 
 	/** One has said no. */
@@ -127,7 +127,8 @@ record Stato(Map<Famiglia, Integer> abitudine, double bisogno, int forze, int vo
 				habit.put(k, v - less);
 			}
 		});
+		int clean = (int) Math.clamp(day - Math.max(giorno, pulito), 0L, days);
 		int left = habit.values().stream().mapToInt(v -> v).max().orElse(0);
-		return new Stato(Map.copyOf(habit), Math.clamp(need, 0, left), Math.min(100, forze + (int) days * 12), volonta, mai() ? 0 : (int) Math.min(100, recupero + Math.clamp(day - Math.max(giorno, pulito), 0L, days)), quando.stream().filter(d -> d > day - RICORDA).toList(), f == Fase.NIENTE || f == Fase.ASTINENZA ? "" : cosa, da, day, now, pulito, volte);
+		return new Stato(Map.copyOf(habit), Math.clamp(need, 0, left), Math.min(100, forze + (int) days * 3 + clean * 10), volonta, mai() ? 0 : Math.min(100, recupero + clean), quando.stream().filter(d -> d > day - RICORDA).toList(), f == Fase.NIENTE || f == Fase.ASTINENZA ? "" : cosa, da, day, now, pulito, volte);
 	}
 }

@@ -190,6 +190,9 @@ public final class Carriere {
 	}
 
 	static void inizia(ServerPlayer p) {
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return;
+		}
 		String why = perche(p);
 		if (why != null || !(p.level() instanceof ServerLevel city)) {
 			dice(p, ChatFormatting.GRAY, "no." + why, Math.max(1, Math.round(di(p).riposo() - SaluteServer.ora(p))));

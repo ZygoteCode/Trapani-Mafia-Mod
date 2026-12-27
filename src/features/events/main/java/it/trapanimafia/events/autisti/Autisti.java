@@ -187,6 +187,9 @@ public final class Autisti implements DialogueOptions.Provider {
 		if (!Autoscuola.licensed(p, VehicleType.UTILITARIA)) {
 			return DialogueOptions.Reply.of(say("trapani_mafia.autisti.dice.patente"));
 		}
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return null;
+		}
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		int now = (int) (CityCalendar.hour(clock) * 60);
 		if (id.equals("autista_taxi")) {

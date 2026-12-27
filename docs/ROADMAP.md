@@ -845,7 +845,13 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `Ripresa`, `Cinema`) Tre inquadrature disegnate, due o quattro secondi, sei pose ammesse e nessuna con qualcosa in mano [DD-6].
 
-⏳ Nessun mercato: le sostanze si incontrano (offerte, ritrovate, sequestrate), mai comprate né vendute [DD-5]. L'offerta tra pari con la possibilità di dire di no, che dà fiducia [DD-7]. Il costo in denaro e debiti, mai un profitto [DD-8]. Il lavoro perso con tre avvisi [DD-9]. La famiglia e gli amici che reagiscono, fino alla scena di intervento [DD-10]. Voci del quartiere con la loro credibilità [DD-11]. Overdose, 118 e fiala di soccorso generica, in appoggio alla fase 27 [DD-12].
+✅ (27 dicembre 2026, v0.11.0: `Serata`, `Compagnia`, `SerataTest`) L'offerta tra pari, otto volte su cento il venerdì e il sabato dopo le dieci, mai vicino a chiese, scuole, giochi, malati; tre modi di dire no, che danno fiducia; chi dice sì viene cercato, ogni no dimezza le visite [DD-7].
+
+✅ (27 dicembre 2026, v0.11.0: `Ritrovati`, `Tasca`, `Conti`, `Domani`) Nessun mercato: quello che si trova per terra non è un oggetto del gioco, si consegna e basta [DD-5]. Il costo è quello che manca la mattina dopo, e un conoscente da ripagare, con il Fondo antiusura che arriva prima [DD-8].
+
+✅ (27 dicembre 2026, v0.11.0: `Richiami`, `Mastro`, `core/Lucidita`, `Pensieri`, `Casa`) Il lavoro perso con tre richiami, e ripreso dopo quattordici giorni puliti; i mestieri da cui dipende la vita di altri non cominciano nemmeno [DD-9]. La famiglia: il messaggio, le chiamate, la mamma sotto casa, la cena con tutti [DD-10]. Le voci del quartiere [DD-11].
+
+⏳ Overdose, 118 e fiala di soccorso generica, in appoggio alla fase 27 [DD-12].
 
 **Dopo l'uso: pronto soccorso, polizia, Prefettura** [DD-13-20]
 ⏳ Notte in osservazione e dimissione con l'indirizzo del SerD [DD-13]. Controlli con unità cinofila a posti di blocco, porto e Birgi [DD-14]. Procedimento amministrativo della Prefettura con colloquio e programma [DD-15]. Guida sotto effetto con verbale e sequestro del mezzo [DD-16]. Detenzione e cessione come reati che non convengono mai [DD-17]. Il percorso al SerD nelle cinque sedi dell'ASP [DD-18]. L'app «Aiuto» con servizi verificati [DD-19]. La telefonata di ascolto [DD-20].
@@ -863,7 +869,9 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `ombreJar`, `controllaJar`) Secondo file separato, «Trapani Mafia — Ombre», con il catalogo e le inquadrature; un controllo a ogni compilazione che i due file non si mescolino. Il parere alle piattaforme lo chiede il proprietario [DD-48].
 
-⏳ L'app «Tempo» per l'uso del telefono [DD-43]. L'azzardo solo come storia e cura [DD-44]. Alcol e fumo legale (solo se il proprietario lo vuole) [DD-45]. Simulatore di equilibrio: nessuna strategia con uso è mai la migliore [DD-46]. `ContenutiTest` ampliato per il nuovo catalogo [DD-47].
+✅ (27 dicembre 2026, v0.11.0: `SimulatoreTest`, `preview_equilibrio.py`) Simulatore di equilibrio: diecimila vite, nessuna strada con un sì è mai la migliore, chi chiede aiuto sta sempre meglio [DD-46]. Il controllo dei contenuti sul modulo: nomi veri, gergo, gesti, e i nomi inventati solo nel secondo file [DD-47].
+
+⏳ L'app «Tempo» per l'uso del telefono [DD-43]. L'azzardo solo come storia e cura [DD-44]. Alcol e fumo legale (solo se il proprietario lo vuole) [DD-45].
 
 ## Fase 31 — La notte di San Silvestro ⏳ (richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
 

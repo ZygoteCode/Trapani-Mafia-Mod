@@ -602,6 +602,10 @@ PIECES = {
     "bandierina_lancio": dict(names=("Bandierina del lancio", "Throw Marker", "Bannaredda dû lanciu"), sound="wool", hard=0, soft=True),
     "paletto_buca": dict(names=("Paletto della buca", "Pit Post", "Palettu dû fossu"), sound="wood", hard=0.4, soft=True),
     "rastrelliera_elmetti": dict(names=("Rastrelliera degli elmetti", "Helmet and Vest Rack", "Rastiddera di l'elmetti"), parts=BIG, sound="wood", hard=1),
+    # what is forgotten by a bench (phase 30 [DD-5]): tools/gen_ombre.py
+    "involucro_latta": dict(names=("Scatola di latta", "Tin Box", "Scàtula di latta"), sound="metal", hard=0.2, soft=True, shape=[4.8, 0, 5.4, 11.2, 2.7, 10.6]),
+    "involucro_busta": dict(names=("Busta di carta", "Paper Bag", "Busta di carta"), sound="wool", hard=0.2, soft=True, shape=[5, 0, 5.8, 11, 6, 10.2]),
+    "involucro_fazzoletto": dict(names=("Fazzoletto annodato", "Knotted Handkerchief", "Muccaturi attaccatu"), sound="wool", hard=0.2, soft=True, shape=[4.6, 0, 4.8, 11.4, 4.8, 11.2]),
     # the two associations before their doors, the room of the young (phase 29 [AR-42, AR-46]): tools/gen_sedi.py
     "cavalletto_alba": dict(names=("Volantino di Alba e Stivali", "Alba e Stivali Leaflet Board", "Vulantinu di Alba e Stivali"), parts=TALL, sound="wood", hard=0.6, soft=True),
     "cavalletto_zampa": dict(names=("Volantino di Zampa Leggera", "Zampa Leggera Leaflet Board", "Vulantinu di Zampa Leggera"), parts=TALL, sound="wood", hard=0.6, soft=True),

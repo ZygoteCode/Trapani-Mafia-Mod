@@ -45,6 +45,9 @@ final class InCorso {
 
 	static void comincia(ServerPlayer p, Lavoro what, Fine end) {
 		basta(p, false);
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return;
+		}
 		TUTTI.put(p.getUUID(), new Uno(what, end));
 	}
 

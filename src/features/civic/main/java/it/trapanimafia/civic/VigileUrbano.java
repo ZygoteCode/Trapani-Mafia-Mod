@@ -184,6 +184,9 @@ final class VigileUrbano implements DialogueOptions.Provider {
 		if (!crossing && !funeral && !id.equals("vigile_processione") || r.profession() != Profession.VIGILE || SHIFTS.containsKey(p.getUUID())) {
 			return null;
 		}
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return null;
+		}
 		Profile profile = FactionsFeature.profile(p);
 		if (!TurnoVigile.admitted(profile.faction(), profile.heat())) {
 			return DialogueOptions.Reply.of(say("trapani_mafia.vigile.dice.no"));

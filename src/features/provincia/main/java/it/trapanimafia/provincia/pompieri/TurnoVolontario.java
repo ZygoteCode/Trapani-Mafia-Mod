@@ -162,6 +162,9 @@ final class TurnoVolontario {
 	}
 
 	private static void inizia(ServerPlayer p, ServerLevel city, Sedi.Sede s, boolean trade) {
+		if (it.trapanimafia.core.Lucidita.ferma(p)) {
+			return;
+		}
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		String why = inTurno(p) ? "in_corso" : !trade ? perche(p, s, day, hour) : !s.territorio() ? "sede" : percheCarriera(p, day, hour);
