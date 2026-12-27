@@ -17,6 +17,12 @@ final class Taccuino {
 	private static AttachmentType<Pensieri> pensieri;
 	private static AttachmentType<Tasca> tasca;
 	private static AttachmentType<Procedimento> procedimento;
+	private static AttachmentType<Programma> programma;
+	private static AttachmentType<Gruppo> gruppo;
+	private static AttachmentType<Comunita> comunita;
+	private static AttachmentType<Borsa> borsa;
+	private static AttachmentType<Vicino> vicino;
+	private static AttachmentType<Amico> amico;
 
 	private Taccuino() {
 	}
@@ -32,6 +38,12 @@ final class Taccuino {
 		pensieri = di("pensieri", Pensieri.CODEC);
 		tasca = di("tasca", Tasca.CODEC);
 		procedimento = di("procedimento", Procedimento.CODEC);
+		programma = di("programma", Programma.CODEC);
+		gruppo = di("gruppo", Gruppo.CODEC);
+		comunita = di("comunita", Comunita.CODEC);
+		borsa = di("borsa", Borsa.CODEC);
+		vicino = di("vicino", Vicino.CODEC);
+		amico = di("amico", Amico.CODEC);
 	}
 
 	static double ora(ServerPlayer p) {
@@ -80,6 +92,57 @@ final class Taccuino {
 	static void salva(ServerPlayer p, Procedimento q) {
 		p.setAttached(procedimento, q);
 		Pagine.rinfresca(p, "aiuto");
+	}
+
+	static Programma programma(ServerPlayer p) {
+		return p.getAttachedOrElse(programma, Programma.NESSUNO);
+	}
+
+	static void salva(ServerPlayer p, Programma q) {
+		p.setAttached(programma, q);
+		Pagine.rinfresca(p, "aiuto");
+	}
+
+	static Gruppo gruppo(ServerPlayer p) {
+		return p.getAttachedOrElse(gruppo, Gruppo.MAI);
+	}
+
+	static void salva(ServerPlayer p, Gruppo g) {
+		p.setAttached(gruppo, g);
+		Pagine.rinfresca(p, "aiuto");
+	}
+
+	static Comunita comunita(ServerPlayer p) {
+		return p.getAttachedOrElse(comunita, Comunita.FUORI);
+	}
+
+	static void salva(ServerPlayer p, Comunita c) {
+		p.setAttached(comunita, c);
+		Pagine.rinfresca(p, "aiuto");
+	}
+
+	static Borsa borsa(ServerPlayer p) {
+		return p.getAttachedOrElse(borsa, Borsa.NESSUNA);
+	}
+
+	static void salva(ServerPlayer p, Borsa b) {
+		p.setAttached(borsa, b);
+	}
+
+	static Vicino vicino(ServerPlayer p) {
+		return p.getAttachedOrElse(vicino, Vicino.MAI);
+	}
+
+	static void salva(ServerPlayer p, Vicino v) {
+		p.setAttached(vicino, v);
+	}
+
+	static Amico amico(ServerPlayer p) {
+		return p.getAttachedOrElse(amico, Amico.NIENTE);
+	}
+
+	static void salva(ServerPlayer p, Amico a) {
+		p.setAttached(amico, a);
 	}
 
 	static Tasca tasca(ServerPlayer p) {

@@ -54,7 +54,12 @@ abstract class LuogoNostro extends Monument {
 
 	@Override
 	public boolean covers(int x, int z) {
-		return (terreno.dentro(x, z) || terreno.viale(x, z)) && TrapaniConfig.armi();
+		return (terreno.dentro(x, z) || terreno.viale(x, z)) && acceso();
+	}
+
+	/** Whether it is there at all: the places where one shoots are not, where the module of weapons is off. */
+	protected boolean acceso() {
+		return TrapaniConfig.armi();
 	}
 
 	@Override
@@ -64,11 +69,17 @@ abstract class LuogoNostro extends Monument {
 		}
 		int u = t.u(x, z), v = t.v(x, z);
 		if (v < 0) { // the lane to the road
-			c.own().set(0, Math.abs(u) < TerreniNostri.MEZZO_VIALE ? ASFALTO : PASSO).clear(1, 6);
+			c.own().set(0, viale(Math.abs(u))).clear(1, 6);
+			cose.column(x, z, c); // the sign over a door, two pots beside it
 			return;
 		}
 		pianta(u, v, x, z, c);
 		cose.column(x, z, c);
+	}
+
+	/** What the lane is made of, so many blocks from its middle. */
+	protected String viale(int side) {
+		return side < TerreniNostri.MEZZO_VIALE ? ASFALTO : PASSO;
 	}
 
 	/** What there is in a column, beyond the gate. */

@@ -59,9 +59,10 @@ public final class Malori {
 		return !what.isEmpty() && SaluteServer.qui(p) && Soccorsi.chiama(p, p.getUUID(), what, false) != null;
 	}
 
-	/** When the public service for the addictions is open. */
-	public static String orariServizio() {
-		return Serd.orari();
+	/** The entrance of the hospital of the town, for whoever comes to see somebody: x, z. */
+	public static int[] ingresso() {
+		int[] door = Presidio.di("sant_antonio_abate").ingresso();
+		return new int[] {door[0], door[1]};
 	}
 
 	/** The letter one has been given on leaving, in one's hand. */

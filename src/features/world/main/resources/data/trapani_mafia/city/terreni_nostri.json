@@ -1,7 +1,9 @@
 {
- "_": "Terreni inventati dal gioco fuori dai centri abitati (fase 29 [AR-13, AR-15]): dove sulla mappa vera ci sono solo campi, senza case vicine. 'varco' e' la colonna del cancello, 'verso' la direzione di chi entra (0 nord, 1 est, 2 sud, 3 ovest), 'sinistra', 'destra' e 'fondo' quanti blocchi prende, 'viale' quanti ce ne sono fino alla strada.",
+ "_": "Terreni inventati dal gioco fuori dai centri abitati (fase 29 [AR-13, AR-15]; fase 30 [DD-21]): dove sulla mappa vera ci sono solo campi, senza case vicine. 'varco' e' la colonna del cancello, 'verso' la direzione di chi entra (0 nord, 1 est, 2 sud, 3 ovest), 'sinistra', 'destra' e 'fondo' quanti blocchi prende, 'viale' quanti ce ne sono fino alla strada.",
  "terreni": [
   {"id": "sezione_tiro", "nome": "Sezione di tiro Passo Ginestra", "uso": "tiro", "comune": "paceco", "varco": [5933, 4362], "verso": 0, "sinistra": 24, "destra": 24, "fondo": 92, "viale": 21},
-  {"id": "ventobasso", "nome": "Circolo del piattello Ventobasso", "uso": "piattelli", "comune": "trapani", "varco": [8971, 4513], "verso": 3, "sinistra": 56, "destra": 56, "fondo": 128, "viale": 8}
+  {"id": "ventobasso", "nome": "Circolo del piattello Ventobasso", "uso": "piattelli", "comune": "trapani", "varco": [8971, 4513], "verso": 3, "sinistra": 56, "destra": 56, "fondo": 128, "viale": 8},
+  {"id": "casa_maestrale", "nome": "Casa Maestrale", "uso": "comunita", "comune": "trapani", "varco": [2884, 3050], "verso": 1, "sinistra": 26, "destra": 26, "fondo": 64, "viale": 7},
+  {"id": "servizio_dipendenze", "nome": "Servizio per le dipendenze", "uso": "servizio", "comune": "erice", "varco": [2949, -1478], "verso": 1, "sinistra": 6, "destra": 6, "fondo": 12, "viale": 3}
  ]
 }

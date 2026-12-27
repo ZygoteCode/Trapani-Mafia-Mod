@@ -167,7 +167,7 @@ final class Terre implements DialogueOptions.Provider {
 		}
 		for (ServerPlayer p : level.players()) {
 			Profile profile = FactionsFeature.profile(p);
-			if (!profile.has(FLAG) || Math.hypot(p.getX() - m[0], p.getZ() - m[1]) >= ON_LAND) {
+			if (!profile.has(FLAG) && it.trapanimafia.core.TerraRitrovata.quota.applyAsInt(p) == 0 || Math.hypot(p.getX() - m[0], p.getZ() - m[1]) >= ON_LAND) {
 				continue;
 			}
 			Turno t = SHIFTS.get(p.getUUID());
@@ -194,7 +194,9 @@ final class Terre implements DialogueOptions.Provider {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.terre.no").withStyle(ChatFormatting.RED));
 			return;
 		}
-		EconomyService.earn(p, WAGE, true, "trapani_mafia.ledger.turno_terre", "trapani_mafia.controparte.cooperativa");
+		int share = it.trapanimafia.core.TerraRitrovata.quota.applyAsInt(p);
+		long wage = share > 0 ? WAGE * share / 100 : WAGE; // whoever is learning again how one gets up in the morning (phase 30 [DD-24])
+		EconomyService.earn(p, wage, true, "trapani_mafia.ledger.turno_terre", "trapani_mafia.controparte.cooperativa");
 		long day = CityCalendar.day(level.getOverworldClockTime());
 		it.trapanimafia.core.TerraRitrovata.turno.accept(p, day);
 		if (ResidentsFeature.director() != null) {
@@ -207,7 +209,7 @@ final class Terre implements DialogueOptions.Provider {
 			ResidentsFeature.markDirty();
 		}
 		FactionsFeature.setProfile(p, profile.withReputation(Profile.CITY, 1));
-		p.sendSystemMessage(Component.translatable("trapani_mafia.terre.fine", Money.format(WAGE)).withStyle(ChatFormatting.GREEN));
+		p.sendSystemMessage(Component.translatable("trapani_mafia.terre.fine", Money.format(wage)).withStyle(ChatFormatting.GREEN));
 		PhoneService.notify(p, Component.literal(Campo.COOPERATIVE), "terre", Component.translatable("trapani_mafia.terre.grazie." + season(day)));
 	}
 }

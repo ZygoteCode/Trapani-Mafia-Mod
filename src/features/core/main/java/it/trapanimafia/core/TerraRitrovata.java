@@ -15,6 +15,9 @@ public final class TerraRitrovata {
 	/** Whether the land has been hurt and is being planted again. */
 	public static volatile java.util.function.BooleanSupplier ripianta = () -> false;
 
+	/** What part of the wage, out of a hundred, somebody has who is there on trial (phase 30 [DD-24]); 0 for whoever is not. */
+	public static volatile java.util.function.ToIntFunction<ServerPlayer> quota = p -> 0;
+
 	private TerraRitrovata() {
 	}
 }

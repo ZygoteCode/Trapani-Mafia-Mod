@@ -5,6 +5,7 @@ import it.trapanimafia.ombre.Stato.Fase;
 import it.trapanimafia.phone.Agenda;
 import it.trapanimafia.realestate.compra.Disegno;
 import it.trapanimafia.realestate.compra.Pagina;
+import it.trapanimafia.sanita.Serd;
 import net.minecraft.network.chat.Component;
 
 /** The app «Aiuto» (phase 30 [DD-3, DD-19]): how one is, in four plain lines; what is owed to somebody. It never judges and there is nothing in it one can win. Pure. */
@@ -30,7 +31,7 @@ final class PaginaAiuto {
 		}
 		w.tasto(t("parte.numeri"), "aiuto:numeri").tasto(t("parte.dove"), "aiuto:dove").tasto(t("parte.amico"), "aiuto:amico");
 		if (!school) {
-			w.tasto(t("parte.come"), "aiuto:come");
+			w.tasto(t("parte.come"), "aiuto:come").tasto(t("parte.percorso"), "aiuto:percorso");
 			if (q.fase() == Procedimento.Fase.CONVOCATO || q.fase() == Procedimento.Fase.SCELTA) {
 				w.tasto(t("parte.lettera"), "aiuto:lettera");
 			}
@@ -54,10 +55,10 @@ final class PaginaAiuto {
 	}
 
 	/** Where the public service is, town by town. */
-	static Pagina dove(java.util.List<Elenco.Sede> all, String hours) {
+	static Pagina dove(java.util.List<Serd.Sede> all, String hours) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.dove")).testo(t("dove.testo")).dato(t("dove.ore"), Component.literal(hours));
-		for (Elenco.Sede s : all) {
-			w.tasto(t("dove.portami", s.nome()), "aiuto:va/" + s.comune());
+		for (Serd.Sede s : all) {
+			w.tasto(t("dove.portami", s.nome()), "aiuto:va/" + s.id());
 		}
 		return w.riga().piccolo(t("dove.nota")).pagina("aiuto/dove");
 	}

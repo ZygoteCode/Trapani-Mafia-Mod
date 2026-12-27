@@ -482,6 +482,8 @@ public abstract class Monument {
 		CampoManovra.add(data, list);
 		SezioneTiro.add(data, list);
 		CampoPiattelli.add(data, list);
+		CasaMaestrale.add(data, list);
+		ServizioDipendenze.add(data, list);
 		if (data.city()) {
 			Porto.add(data, list);
 			list.add(new PiazzaleAbate()); // the forecourt of the hospital of Casa Santa

@@ -89,6 +89,14 @@ record Stato(Map<Famiglia, Integer> abitudine, double bisogno, int forze, int vo
 		return new Stato(Map.copyOf(habit), 0, Math.max(0, forze - 14), volonta, recupero * 9 / 10, List.copyOf(days), s.id(), now, day, now, day + 1, volte + 1);
 	}
 
+	/** Whether one has fallen again yesterday, after some days of being well and having learnt something: the morning after there is a page about it. */
+	boolean ricaduto(long day) {
+		if (volte < 2 || recupero < 3 || quando.isEmpty() || quando.getLast() != day - 1) {
+			return false;
+		}
+		return quando.stream().filter(d -> d < day - 1).max(Long::compare).map(d -> day - 1 - d > 3).orElse(true);
+	}
+
 	/** One has said no. */
 	Stato rifiuta() {
 		return new Stato(abitudine, bisogno, forze, Math.min(100, volonta + NO), recupero, quando, cosa, da, giorno, ora, pulito, volte);

@@ -23,14 +23,18 @@ import java.util.Locale;
 
 /**
  * The places of ours in the country that are on no map (phase 29 [AR-13, AR-15]): a piece of open ground beside a public road, with no house near it, where the game puts up something of its own. As the data are read the ground is cleared of
- * its trees; what stands there, with the lane from the road to the gate, is a plan of ours ({@code gen/monument}), and only where the module of weapons is on ({@link TrapaniConfig#armi}). Pure.
+ * its trees; what stands there, with the lane from the road to the gate, is a plan of ours ({@code gen/monument}); those where one shoots only where the module of weapons is on ({@link TrapaniConfig#armi}). Pure.
  */
 public final class TerreniNostri {
 	public enum Uso {
 		/** The section where one shoots at paper. */
 		TIRO,
 		/** The field where one shoots at clays. */
-		PIATTELLI
+		PIATTELLI,
+		/** The house in the country where one stays for some time, to get well (phase 30 [DD-21]). */
+		COMUNITA,
+		/** The public service for the addictions, on a plot of the avenue that the map leaves empty (phase 30 [DD-18]). */
+		SERVIZIO
 	}
 
 	/** The reference of what is added to the map: the ground. */

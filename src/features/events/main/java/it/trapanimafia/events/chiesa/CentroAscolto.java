@@ -23,6 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 
 /**
  * The listening centre (phase 23 [CC-14]): two chairs and a door that shuts. Who is in difficulty chooses with somebody what would help: the parcels for some time, a bill paid, where they look for
@@ -33,6 +35,12 @@ public final class CentroAscolto {
 	/** What has been paid for the bills of each in a year: "player/year" and the cents. */
 	private static final DelMondo<Map<String, Long>> AIUTI = new DelMondo<>("aiuti_bollette", Codec.unboundedMap(Codec.STRING, Codec.LONG), Map.of());
 
+	/** Something else one can come for (phase 30 [DD-26]): what one says, and what happens then. */
+	public record Anche(Component voce, Consumer<ServerPlayer> poi) {
+	}
+
+	public static final List<Anche> ANCHE = new CopyOnWriteArrayList<>();
+
 	private CentroAscolto() {
 	}
 
@@ -42,7 +50,7 @@ public final class CentroAscolto {
 			public Pagina pagina(ServerPlayer p, String about) {
 				Chiesa c = Caritas.chiesa(p, about);
 				long day = giorno(p.level().getServer());
-				return c == null ? null : PaginaAscolto.di(di(p), Caritas.difficolta(p, day), !Abitare.daPagare(p).isEmpty(), day);
+				return c == null ? null : PaginaAscolto.di(di(p), Caritas.difficolta(p, day), !Abitare.daPagare(p).isEmpty(), day, ANCHE.stream().map(Anche::voce).toList());
 			}
 
 			@Override
@@ -82,6 +90,13 @@ public final class CentroAscolto {
 		}
 		MinecraftServer server = p.level().getServer();
 		long day = giorno(server);
+		if (action.startsWith("anche/") && action.length() == 7) {
+			int k = action.charAt(6) - '0';
+			if (k >= 0 && k < ANCHE.size()) {
+				ANCHE.get(k).poi().accept(p);
+			}
+			return;
+		}
 		String[] w = action.split(":");
 		Ascolto now = di(p);
 		switch (w[0]) {

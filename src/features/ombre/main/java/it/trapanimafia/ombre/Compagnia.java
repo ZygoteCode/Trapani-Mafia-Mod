@@ -130,7 +130,7 @@ final class Compagnia {
 			}
 			return;
 		}
-		if (!Regole.permesso(Cosa.INCONTRI) || p.isCreative() || p.isSpectator()) {
+		if (!Regole.permesso(Cosa.INCONTRI) || p.isCreative() || p.isSpectator() || Taccuino.comunita(p).dentro()) { // out there nobody comes looking for one
 			return;
 		}
 		long day = Ombre.giorno(p);
@@ -138,7 +138,7 @@ final class Compagnia {
 		Offerte o = Taccuino.offerte(p);
 		Stato s = Ombre.di(p);
 		boolean wanted = Regole.permesso(Cosa.USO) && Serata.cercato(o, s, day);
-		if (o.ultima() == day || !Serata.ora(day, hour, wanted) || !Serata.tocca(p.getUUID(), day, Serata.quanto(o, s, day)) || hour < Serata.quando(p.getUUID(), day, wanted) || s.fase(Ombre.ora(p)).storto() || !fuori(p, city)) {
+		if (o.ultima() == day || !Serata.ora(day, hour, wanted) || !Serata.tocca(p.getUUID(), day, Serata.quanto(o, s, day) >> (Taccuino.programma(p).patto() == Programma.STRADA ? 1 : 0)) || hour < Serata.quando(p.getUUID(), day, wanted) || s.fase(Ombre.ora(p)).storto() || !fuori(p, city)) {
 			return;
 		}
 		if (Serata.vietato(CityRepository.ready(p.getBlockX(), p.getBlockZ()), p.getX(), p.getZ()) || !vicini(p, city, BIMBI).stream().allMatch(c -> c.resident().identity().age() >= 18)) {

@@ -171,7 +171,7 @@ class MaloreTest {
 		all.put("indice", PaginaAiuto.indice(false, false));
 		all.put("indice_male", PaginaAiuto.indice(false, true));
 		all.put("numeri", PaginaAiuto.numeri(Elenco.numeri(), false));
-		all.put("dove", PaginaAiuto.dove(Elenco.sedi(), "8:30-13:00, 15:00-17:30"));
+		all.put("dove", PaginaAiuto.dove(it.trapanimafia.sanita.Serd.sedi(), "8:30-13:00, 15:00-17:30"));
 		all.put("linea_chiusa", PaginaLinea.chiusa());
 		for (int a = 0; a < 3; a++) {
 			Linea l = Linea.PRONTO;

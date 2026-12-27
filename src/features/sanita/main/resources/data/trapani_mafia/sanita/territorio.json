@@ -42,6 +42,15 @@
 		]
 	},
 	"terapie": {"dialisi_ogni": 130, "cure_ogni": 150, "dalle": 7.5, "alle": 11.5, "attorno": 6000},
-	"serd": {"x": 2890, "z": -1492, "way": 3, "ore": [[8.5, 13], [15, 17.5]], "gruppo": 3, "gruppo_ore": [18, 20]},
+	"serd": {
+		"_": "La sede di Trapani e' in city/terreni_nostri.json. I cinque comuni sono quelli in cui l'ASP ha un servizio; vie e orari sono un'ipotesi del gioco (fase 30 [DD-18]).",
+		"ore": [[8.5, 13], [15, 17.5]], "gruppo": [0, 3], "gruppo_ore": [19, 20.25], "familiari": 2,
+		"sedi": [
+			{"id": "alcamo", "nome": "Alcamo", "x": 39063, "z": 4518, "way": 2, "verificato": false},
+			{"id": "marsala", "nome": "Marsala", "x": -1902, "z": 24540, "way": 2, "verificato": false},
+			{"id": "mazara_del_vallo", "nome": "Mazara del Vallo", "x": 6499, "z": 40303, "way": 1, "verificato": false},
+			{"id": "castelvetrano", "nome": "Castelvetrano", "x": 24073, "z": 38893, "way": 3, "verificato": false}
+		]
+	},
 	"vento": {"nome": "Vento Amico", "x": 3084, "z": -1090, "way": 1, "sosta": [3089.38, -1089.76, -7.8], "ore": [8, 18.5], "lezioni": 3, "dalle": 7, "fino": 17, "viaggi": 3, "attorno": 2600, "meta": 180000, "turni_grazie": [1, 5, 15]}
 }

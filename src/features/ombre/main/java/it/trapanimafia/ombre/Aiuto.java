@@ -7,6 +7,7 @@ import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.sanita.Malori;
+import it.trapanimafia.sanita.Serd;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -25,9 +26,10 @@ final class Aiuto {
 				return switch (about) {
 					case "adesso" -> bad ? PaginaMalore.adesso(Malore.chiamato(p) || Malori.stato(p) > 1) : PaginaAiuto.indice(school, false, Taccuino.procedimento(p));
 					case "numeri" -> PaginaAiuto.numeri(Elenco.numeri(), school);
-					case "dove" -> PaginaAiuto.dove(Elenco.sedi(), Malori.orariServizio());
+					case "dove" -> PaginaAiuto.dove(Serd.sedi(), Serd.orari());
 					case "amico" -> PaginaMalore.amico();
 					case "come" -> school ? PaginaAiuto.indice(true, bad) : come(p);
+					case "percorso" -> school ? PaginaAiuto.indice(true, bad) : PaginaPercorso.stato(Taccuino.programma(p), Taccuino.gruppo(p), null, Ombre.giorno(p));
 					default -> PaginaAiuto.indice(school, bad, Taccuino.procedimento(p));
 				};
 			}
@@ -36,7 +38,7 @@ final class Aiuto {
 			public void tasto(ServerPlayer p, String about, String action) {
 				switch (action) {
 					case "indietro" -> Pagine.apri(p, "aiuto:");
-					case "adesso", "numeri", "dove", "amico", "come" -> Pagine.apri(p, "aiuto:" + action);
+					case "adesso", "numeri", "dove", "amico", "come", "percorso" -> Pagine.apri(p, "aiuto:" + action);
 					case "118" -> Malore.chiama118(p);
 					case "casa" -> Malore.chiamaCasa(p);
 					case "linea" -> chiama(p);
@@ -48,7 +50,7 @@ final class Aiuto {
 					}
 					default -> {
 						if (action.startsWith("va/")) {
-							Elenco.sedi().stream().filter(s -> action.endsWith("/" + s.comune())).findFirst().ifPresent(s -> Pagine.portami(p, Component.translatable(PaginaAiuto.T + "dove.nome", s.nome()), s.x(), s.z()));
+							Serd.sedi().stream().filter(s -> action.endsWith("/" + s.id())).findFirst().ifPresent(s -> Pagine.portami(p, Component.translatable(PaginaAiuto.T + "dove.nome", s.nome()), s.x(), s.z()));
 						}
 					}
 				}
@@ -57,7 +59,7 @@ final class Aiuto {
 	}
 
 	/** The line of the game, straight from here. */
-	private static void chiama(ServerPlayer p) {
+	static void chiama(ServerPlayer p) {
 		var line = Numeri.CALLS.get(Centralino.NUMERO);
 		if (line != null) {
 			OmbreSuoni.suona(p, OmbreSuoni.LINEA, 0.7f);

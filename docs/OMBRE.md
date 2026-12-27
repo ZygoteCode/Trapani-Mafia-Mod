@@ -109,12 +109,63 @@ Quando non si è in sé il volante va un po' per conto suo e il freno arriva tar
 
 Un caso in più per chi indaga: un container più corto dentro che fuori. Si seguono le bolle, i soldi, una telefonata sul pesce in un giorno di mare grosso. In fondo c'è sempre una delle organizzazioni inventate. È un lavoro della polizia e del giornale: nessuna missione fa portare niente a nessuno.
 
+## Il servizio per le dipendenze [DD-18, DD-26]
+
+Esiste davvero, in cinque città della provincia. **Dove sta nel gioco è un'ipotesi**: a Trapani una casa bassa sul viale, con sala d'attesa, bancone senza vetro, una stanza con due poltrone e una con otto sedie; ad Alcamo, Marsala, Mazara e Castelvetrano una porta piccola. Lunedì-venerdì, 8:30-13 e 15-17:30.
+
+- **Otto incontri**, a tre giorni l'uno dall'altro: accoglienza, due per conoscersi, il patto, quattro per dire come va. Tre risposte ogni volta, nessuna sbagliata.
+- **Il patto** ha tre righe. Due le scrivono loro. La terza la scegli tu, e conta: una sera a settimana al gruppo, dirlo a casa, non passare più da certe strade.
+- **Tre assenze di fila** e la cartella si chiude. Si riprende sempre da dove si era, mai dall'inizio.
+- **Non si parla mai di terapie**: non è un argomento da gioco.
+- Chi non ha mai preso niente trova lo stesso qualcuno che ascolta, e l'invito a spostare le sedie il lunedì.
+- **La Caritas** fa da ponte: al centro di ascolto si può dire «Non è una bolletta», e la volontaria sa dove mandarti.
+
+## Le sedie in cerchio [DD-23]
+
+Lunedì e giovedì, 19-20:15, nella sede di Trapani. Sei persone della città che ci sono passate, due sedie vuote, i biscotti. Ogni sera una storia diversa (otto in un anno di gioco). Si dice una frase o si sta zitti: vale uguale. Non c'è niente da completare.
+
+## Casa Maestrale [DD-21]
+
+Inventata, in un campo vero a sud della città dove la mappa non ha case (`city/terreni_nostri.json`): un cancello senza cancello, la cucina più grande delle altre stanze, la tavola sotto la pergola, l'orto, la tettoia dove si rifà il fondo alle sedie, un carrubo con otto sedie sotto.
+
+- Ci si va quando al servizio ti conoscono un po' (tre incontri). Si sceglie: 21, 42 o 90 **giorni di casa**.
+- **Un giorno vissuto fino in fondo ne vale quattro**: la mattina orto, cucina o sedie; alle 15 il cerchio; alle 19:30 la campana e la tavola. Con due cose su tre ne vale tre, con una due. Sono 6, 11 o 23 giorni della città.
+- Le persone della casa stanno dove l'ora le vuole, dalle sette alle undici di sera.
+- **Si va via quando si vuole.** Si perde il conto, non quello che si è imparato. Dopo due giorni senza vederti il letto va a un altro, la sedia no.
+- L'ultima sera, sul nono gancio della mensola, c'è una tazza con il tuo nome.
+- Mentre stai lì nessuno viene a offrirti niente.
+
+## Lavorare di nuovo [DD-24]
+
+Chi arriva in fondo agli otto incontri o a Casa Maestrale riceve un messaggio da «Terra Ritrovata»: trenta giorni tra gli ulivi, la mattina, a mezza paga. Con dodici turni pieni ti tengono otto volte su dieci: socio a paga intera, e due righe al vecchio mastro che riapre la porta. Se non va, si può sempre chiedere di entrare tra i soci.
+
+## Chi sta accanto [DD-25]
+
+Il mercoledì, 15-17, a Trapani: quattro scene piccole (i soldi, la telefonata del capo, la mezzanotte, «smetto da lunedì»). Si può coprire, restare o perdere la pazienza. «Nessuna era sbagliata: era stanchezza.» Si esce con quattro righe per il frigorifero.
+
+## La storia di un amico [DD-21, DD-25, DD-35]
+
+Per chi gioca al livello «Racconto», dove ci sono solo storie. Dopo otto giorni in città, la persona con cui vai più d'accordo ti chiede cinquanta euro. Poi dieci scene in un mese e mezzo: sua madre che scrive, una panchina di notte, l'ospedale, una domanda, una porta sul viale, Casa Maestrale, una domenica con le arance, un inciampo dopo quarantuno giorni, una tavola.
+
+- Si può coprire, restare o dire la cosa sbagliata. **Finisce sempre a quella tavola**: `RitornoTest` percorre tutte le 59.049 strade, più quella di chi non c'è mai. Cambia solo dove ti fanno sedere.
+- Non si vede e non si nomina mai niente.
+- Alla fine ti porti a casa una sedia storta.
+
+## Chi ricade [DD-22]
+
+La mattina dopo una ricaduta si apre una pagina: i giorni tornano a zero, la strada fatta no (se ne perde un decimo). Sotto, tre passi piccoli: una telefonata, un appuntamento, una sedia.
+
+## Chi c'è passato, in città [DD-34]
+
+Diciotto adulti su mille, un numero del gioco e non di una statistica. Dipende solo da chi sono: non dal quartiere, dal mestiere, dai soldi (`PercorsoTest` li conta in dieci censimenti). Quasi due terzi ne sono fuori. Nessuno lo dice al posto loro.
+
 ## L'app «Aiuto» e la Linea Ascolto [DD-3, DD-19, DD-20]
 
 Sul telefono, a ogni livello, anche a scuola (dove non c'è «Come stai»). Chi la apre quando non sta bene trova prima una cosa sola da fare.
 
 - **Parlare con qualcuno**: i numeri **veri**, da `ombre/servizi.json`. Uno compare solo con `verificato: true` e il giorno del controllo, e la pagina scrive quel giorno. Il 27 dicembre 2026: 112, numero verde nazionale per le dipendenze 800 940 789, Telefono Verde Droga 800 186 070. Il Telefono Verde Alcol sta nel file ma non si vede, perché nessuno l'ha ancora ricontrollato. **Vanno riguardati a ogni rilascio.**
-- **Dove sono i servizi**: il SerD, con «Portami». Il comune è vero, la via e gli orari sono un'ipotesi del gioco, ed è scritto.
+- **Dove sono i servizi**: le cinque sedi, con «Portami». I comuni sono veri, le vie e gli orari sono un'ipotesi del gioco, ed è scritto.
+- **Il mio percorso**: a che punto sei, il prossimo incontro, le sere in cerchio, un appuntamento in un minuto.
 - **Un amico sta male**: chiama, resta con lui, parlagli, fai venire chi arriva. A chi soccorre si dice la verità.
 - **Linea Ascolto Drepano**: inventata, tra i contatti, dalle 17 a mezzanotte. Una voce calma, tre domande, tre risposte ciascuna e nessuna sbagliata: ventisette strade, tutte finiscono con una mano tesa e con i numeri veri.
 
@@ -152,6 +203,12 @@ Una scala con le cassette della posta, una panchina davanti alle isole, una stan
 | la lettera, il colloquio | `Procedimento` (regole), `Prefettura`, `Percorsi` |
 | alla guida | `client/Mani`, `vehicles/Guida.mano`, `vehicles/Autoscuola.SOSPESA` |
 | l'inchiesta | `Traffico` |
+| il servizio | `Programma` (regole), `Percorsi`, `PaginaPercorso`, `sanita/Serd`, `world/gen/monument/ServizioDipendenze` |
+| le sedie in cerchio | `Gruppo` (regole), `Cerchio`; chi c'è passato: `Cammino` |
+| Casa Maestrale | `Comunita` (regole), `Maestrale`, `PaginaMaestrale`, `world/gen/monument/CasaMaestrale` |
+| lavorare di nuovo | `Borsa` (regole), `Reinserimento`, `core/TerraRitrovata.quota` |
+| chi sta accanto | `Vicino` (regole), `Familiari` |
+| l'amico | `Amico` (regole), `Storia`, `PaginaAmico` |
 | quello che si trova | `Ritrovati`, `Tasca`, `tools/gen_ombre.py` |
 | l'app | `Aiuto`, `PaginaAiuto`; quello che si tiene di ognuno: `Taccuino` |
 | lo schermo | `client/Velo`, `client/Cinema`, `Ripresa`, `Riprese`, `ombre/modulo/riprese.json` |

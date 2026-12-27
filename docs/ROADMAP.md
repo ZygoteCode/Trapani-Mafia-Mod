@@ -865,10 +865,17 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `client/Mani`, `ManiTest`) Alla guida quando non si è in sé: il volante va per conto suo, il freno arriva tardi, il posto di blocco con la penna, denuncia, patente e depositeria [DD-16].
 
-⏳ Il percorso al SerD nelle cinque sedi dell'ASP [DD-18].
+✅ (27 dicembre 2026, v0.11.0: `Programma`, `Percorsi`, `sanita/Serd`, `ServizioDipendenze`, `PercorsoTest`) Il percorso al servizio per le dipendenze in cinque città, con una sede vera e propria a Trapani: otto incontri, un patto con una riga tua, tre assenze chiudono la cartella e mai la porta [DD-18].
 
 **Recupero: comunità, gruppi, lavoro** [DD-21-26]
-⏳ La comunità terapeutica inventata [DD-21]. La ricaduta con il progresso che resta [DD-22]. Il gruppo di mutuo aiuto [DD-23]. Il reinserimento al lavoro con la borsa lavoro [DD-24]. Lo sportello per i familiari [DD-25]. Il centro di ascolto della Caritas [DD-26].
+
+✅ (27 dicembre 2026, v0.11.0: `Comunita`, `Maestrale`, `CasaMaestrale`, `RitornoTest`) Casa Maestrale, inventata, costruita in un campo vero: 21, 42 o 90 giorni di casa, la mattina di lavoro, il cerchio sotto il carrubo, la tavola, la tazza con il nome; si va via quando si vuole [DD-21].
+
+✅ (27 dicembre 2026, v0.11.0: `Stato.ricaduto`, `Gruppo`, `Cerchio`) La ricaduta: i giorni a zero, nove decimi della strada restano, tre passi piccoli la mattina dopo [DD-22]. Le sedie in cerchio, due sere a settimana, otto storie [DD-23].
+
+✅ (27 dicembre 2026, v0.11.0: `Borsa`, `Reinserimento`, `Vicino`, `Familiari`, `CentroAscolto.ANCHE`) La borsa lavoro tra gli ulivi di «Terra Ritrovata» [DD-24]. Lo sportello per chi sta accanto, il mercoledì [DD-25]. Il centro di ascolto della Caritas che sa dove mandare [DD-26].
+
+✅ (27 dicembre 2026, v0.11.0: `Amico`, `Storia`, `PaginaAmico`) La storia di un amico in dieci scene, per il livello «Racconto»: 59.049 strade, tutte arrivano alla stessa tavola [DD-21, DD-25, DD-35].
 
 **Prevenzione e ruoli** [DD-27-33]
 ⏳ Incontri nelle scuole [DD-27]. Il camper della prevenzione [DD-28]. La campagna su manifesti, Tele Drepano e radio [DD-29]. La Giornata contro la droga [DD-30]. L'operatore di strada [DD-31]. Il ruolo di operatore del SerD [DD-32]. Il soccorritore del 118 e il corso di primo soccorso [DD-33].

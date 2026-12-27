@@ -18,11 +18,11 @@ from gen_tiro import scritto
 from gen_vendere import lettering
 
 K, W = 8, "ombre_scritte"
-draft.SIZES.update({W: (112 * K, 64 * K)})
+draft.SIZES.update({W: (176 * K, 64 * K)})
 
 
 def words():
-    s = Sheet(112 * K, 64 * K, 30100)
+    s = Sheet(176 * K, 64 * K, 30100)
 
     def tin(d, w, h):
         """Old tin: scratched, a dent, no word on it."""
@@ -98,7 +98,106 @@ def words():
                     d.line((w * (0.07 + 0.5 * q), y - h * 0.03, w * (0.22 + 0.5 * q + 0.03 * (k % 4)), y - h * 0.035), fill="#2A3E66", width=5)
         d.ellipse((w * 0.76, h * 0.74, w * 0.90, h * 0.94), outline="#A83A34", width=6)
     lettering(s, 38 * K, 12 * K, 12 * K, 8 * K, register)
+    helpers(s)
     s.save(W)
+
+
+def helpers(s):
+    """What is written where somebody lends a hand [DD-18, DD-21, DD-23]: the board of the service, that of the house in the country, whose turn it is, whose mug."""
+    import math
+
+    def maestrale(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#EFE4C8")
+        for k in range(5):
+            y = h * k / 5
+            d.line((0, y, w, y), fill="#D9C9A2", width=5)
+            for j in range(3):
+                a = w * ((k * 23 + j * 41) % 100) / 100
+                d.line((a, y + h * 0.08, a + w * 0.12, y + h * 0.085), fill="#E3D5B2", width=3)
+        cx, cy, r = w * 0.15, h * 0.46, h * 0.36
+        for k in range(8):  # a rose of the winds: that from the north-west is the one of the house
+            a, long_ = math.radians(45 * k - 90), r * (1 if k % 2 == 0 else 0.72)
+            tip, l, m = (cx + long_ * math.cos(a), cy + long_ * math.sin(a)), a - math.pi / 2, r * 0.13
+            d.polygon((tip, (cx + m * math.cos(l), cy + m * math.sin(l)), (cx - m * math.cos(l), cy - m * math.sin(l))), fill="#C2542E" if k == 7 else "#2F6F78" if k % 2 == 0 else "#7FAAB0")
+        d.ellipse((cx - r * 0.12, cy - r * 0.12, cx + r * 0.12, cy + r * 0.12), fill="#F6F0DE")
+        middle(d, (w * 0.28, h * 0.12, w * 0.98, h * 0.62), "Casa Maestrale", BOLD, int(h * 0.36), "#24505A"), middle(d, (w * 0.28, h * 0.62, w * 0.98, h * 0.88), "il cancello è aperto", NARROW, int(h * 0.19), "#6A5A3A")
+        d.rectangle((0, 0, w - 1, h - 1), outline="#8A6A3E", width=9)
+    lettering(s, 64 * K, 0, 40 * K, 20 * K, maestrale)
+
+    def board(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#B98A56")
+        for k in range(420):
+            x, y = (k * 71 + 13) % 997 / 997 * w, (k * 137 + 29) % 991 / 991 * h
+            d.ellipse((x, y, x + 7, y + 5), fill="#A67844" if k % 2 else "#CBA06C")
+
+        def sheet(x0, y0, x1, y1, paper, lines, pin, size=0.2):
+            box = (w * x0, h * y0, w * x1, h * y1)
+            d.rectangle((box[0] + 7, box[1] + 7, box[2] + 7, box[3] + 7), fill="#8F6638"), d.rectangle(box, fill=paper)
+            tall = (box[3] - box[1]) / len(lines)
+            for k, (text, ink, font) in enumerate(lines):
+                middle(d, (box[0], box[1] + tall * k, box[2], box[1] + tall * (k + 1)), text, font, int(tall * 0.62), ink)
+            d.ellipse(((box[0] + box[2]) / 2 - 11, box[1] - 9, (box[0] + box[2]) / 2 + 11, box[1] + 13), fill=pin)
+        sheet(0.05, 0.07, 0.48, 0.45, "#FFF9E8", (("Sedie in cerchio", "#2F6F78", BOLD), ("lunedì e giovedì", "#3A3A3A", NARROW), ("alle 19, qui", "#3A3A3A", NARROW)), "#C2392E")
+        sheet(0.54, 0.05, 0.95, 0.34, "#E4F0E6", (("Un no stasera,", "#2E6B45", BOLD), ("cento sere in più", "#2E6B45", BOLD)), "#3A6FB4")
+        sheet(0.56, 0.42, 0.93, 0.66, "#FFF1D6", (("Familiari", "#A8541E", BOLD), ("mercoledì 15-17", "#3A3A3A", NARROW)), "#2E8B4F")
+        sheet(0.07, 0.54, 0.46, 0.76, "#F6F2FA", (("Qui il cognome", "#4A3F72", NARROW), ("non serve", "#4A3F72", BOLD)), "#F0C93A")
+        for k, c in enumerate(("#F4D35E", "#9AD0C2", "#F2A7A0")):  # small notes, and a drawing by somebody small
+            a = w * (0.10 + 0.13 * k)
+            d.rectangle((a, h * 0.83, a + w * 0.09, h * 0.94), fill=c), d.line((a + w * 0.015, h * 0.87, a + w * 0.075, h * 0.87), fill="#5A5A5A", width=4), d.line((a + w * 0.015, h * 0.90, a + w * 0.06, h * 0.90), fill="#5A5A5A", width=4)
+        d.rectangle((w * 0.58, h * 0.73, w * 0.90, h * 0.95), fill="#FFFFFF"), d.rectangle((w * 0.60, h * 0.87, w * 0.88, h * 0.93), fill="#7FB86A"), d.polygon((w * 0.66, h * 0.87, w * 0.66, h * 0.80, w * 0.72, h * 0.76, w * 0.78, h * 0.80, w * 0.78, h * 0.87), fill="#D9663F")
+        d.ellipse((w * 0.81, h * 0.75, w * 0.87, h * 0.82), fill="#F6C945")
+    lettering(s, 64 * K, 21 * K, 40 * K, 36 * K, board)
+
+    def turns(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#25362F")
+        for k in range(40):
+            x, y = (k * 71 + 13) % 97 / 97 * w, (k * 37 + 29) % 91 / 91 * h
+            d.line((x, y, x + w * 0.16, y + h * 0.01), fill="#2C4038", width=9)
+        middle(d, (0, h * 0.03, w, h * 0.17), "Turni di casa", BOLD, int(h * 0.12), "#F2EFE2")
+        x0, y0, cw, ch = w * 0.27, h * 0.29, w * 0.70 / 7, h * 0.54 / 4
+        for k, day in enumerate("LMMGVSD"):
+            middle(d, (x0 + cw * k, h * 0.19, x0 + cw * (k + 1), h * 0.28), day, BOLD, int(h * 0.08), "#E9C46A" if k == 6 else "#CFE0D6")
+        for r, what in enumerate(("Orto", "Cucina", "Sedie", "Tavola")):
+            middle(d, (w * 0.02, y0 + ch * r, x0, y0 + ch * (r + 1)), what, NARROW, int(h * 0.09), "#F2EFE2")
+            for k in range(7):
+                c = ("#E76F51", "#F4A261", "#6FB3C8", "#B8D8A0", "#D9A0C8", "#F2EFE2")[(r * 2 + k * (r + 1) + r * r) % 6]
+                cx, cy, q = x0 + cw * (k + 0.5), y0 + ch * (r + 0.5), ch * 0.30
+                d.ellipse((cx - q, cy - q, cx + q, cy + q), fill=c)
+        for k in range(8):
+            d.line((x0 + cw * k, h * 0.20, x0 + cw * k, y0 + ch * 4), fill="#5C7268", width=3)
+        for r in range(5):
+            d.line((w * 0.03, y0 + ch * r, w * 0.97, y0 + ch * r), fill="#5C7268", width=3)
+        middle(d, (0, h * 0.86, w, h * 0.97), "campana: 7 - 13 - 19 e mezza", NARROW, int(h * 0.075), "#CFE0D6")
+    lettering(s, 106 * K, 0, 40 * K, 36 * K, turns)
+
+    def names(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#E8DCC0")
+        for k, n in enumerate(("Tano", "Rita", "Saro", "Lucia", "Enzo", "Nadia", "Pino", "Mimma", "")):
+            a = w * (0.02 + 0.107 * k)
+            d.rectangle((a, h * 0.14, a + w * 0.098, h * 0.86), fill="#FFFDF4")
+            if n:
+                middle(d, (a, h * 0.14, a + w * 0.098, h * 0.86), n, NARROW, int(h * 0.6), "#3A4A5A")
+    lettering(s, 106 * K, 38 * K, 40 * K, 3 * K, names)
+
+    def seat(half):
+        def paint(d, w, h):
+            d.rectangle((0, 0, w, h), fill="#C9A565")
+            for k in range(26):  # four triangles of straw that meet in the middle
+                q = w / 2 * k / 26
+                c = ("#D9B878", "#BE9852", "#CDA968")[k % 3]
+                d.rectangle((q, q, w - q, h - q), outline=c, width=int(w / 52) + 1)
+            d.line((0, 0, w, h), fill="#A8813E", width=5), d.line((w, 0, 0, h), fill="#A8813E", width=5)
+        return paint
+    lettering(s, 148 * K, 0, 8 * K, 8 * K, seat(False))
+
+    def guitar(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#C9843E")
+        for k in range(12):
+            d.line((w * k / 12, 0, w * k / 12 + w * 0.02, h), fill="#BC7732" if k % 2 else "#D4924C", width=6)
+        d.ellipse((w * 0.30, h * 0.10, w * 0.70, h * 0.50), fill="#2A1A10", outline="#F0D9A8", width=10), d.rectangle((w * 0.24, h * 0.72, w * 0.76, h * 0.80), fill="#3A2416")
+        for k in range(6):
+            d.line((w * (0.40 + 0.04 * k), 0, w * (0.40 + 0.04 * k), h * 0.76), fill="#EFEBDD", width=2)
+    lettering(s, 158 * K, 0, 8 * K, 10 * K, guitar)
 
 
 def wrappers():
@@ -176,10 +275,113 @@ def customs():
     p.write()
 
 
+def cardine(p, x0, x1, z0, z1, seat, high=14.4):
+    """The frame of a chair of the town: two short posts and two tall ones, the four rails the straw goes round, two laths behind one's back. The seat is what is asked."""
+    wood = AT["BROWN"]
+    for n, x in (("ovest", x0), ("est", x1 - 0.9)):
+        p.box("gamba_" + n, (x, 0, z0), (x + 0.9, seat, z0 + 0.9), wood, ALL), p.box("montante_" + n, (x, 0, z1 - 0.9), (x + 0.9, high, z1), wood, ALL)
+        p.box("telaio_" + n, (x + 0.1, seat - 0.9, z0 + 0.9), (x + 0.8, seat - 0.2, z1 - 0.9), wood, ALL), p.box("traversa_" + n, (x + 0.2, seat * 0.42, z0 + 0.9), (x + 0.7, seat * 0.42 + 0.5, z1 - 0.9), wood, ALL)
+    p.box("telaio_a", (x0 + 0.9, seat - 0.9, z0 + 0.1), (x1 - 0.9, seat - 0.2, z0 + 0.8), wood, ALL), p.box("telaio_b", (x0 + 0.9, seat - 0.9, z1 - 0.8), (x1 - 0.9, seat - 0.2, z1 - 0.1), wood, ALL)
+    for k, y in enumerate((high - 1.9, high - 4.6)):
+        p.box("spalliera_%d" % k, (x0 + 0.9, y, z1 - 0.7), (x1 - 0.9, y + 1.3, z1 - 0.2), wood, ALL)
+
+
+def service():
+    """Where one is listened to [DD-18, DD-25]: a low table with a box of paper handkerchiefs, two glasses, something green; the board by the door."""
+    p = Piece("tavolino_colloquio", M, W, ao=False)
+    for k, (a, b) in enumerate((((2.2, 6.6, 3.6), (13.8, 7.4, 12.4)), ((3.6, 6.6, 2.2), (12.4, 7.4, 13.8)), ((2.8, 6.59, 2.8), (13.2, 7.39, 13.2)))):
+        slab(p, "piano_%d" % k, a, b, AT["WOOD"], ALL)
+    slab(p, "gambo", (7.2, 0.8, 7.2), (8.8, 6.6, 8.8), AT["BROWN"], ALL), slab(p, "piede", (4.6, 0, 7.0), (11.4, 0.8, 9.0), AT["BROWN"], ALL), slab(p, "piede_b", (7.0, 0, 4.6), (9.0, 0.79, 11.4), AT["BROWN"], ALL)
+    slab(p, "fazzoletti", (4.0, 7.4, 6.4), (8.0, 9.0, 9.0), AT["HOSE"], ALL), slab(p, "fazzoletti_orlo", (4.9, 9.0, 7.2), (7.1, 9.06, 8.2), AT["PAPER"], ALL)
+    p.box("fazzoletto", (5.3, 9.0, 7.4), (6.8, 10.8, 7.9), AT["WHITE"], ALL, turn=("z", 22.5, (6, 9, 7.7)))
+    for k, (x, z) in enumerate(((10.2, 4.2), (4.2, 11.0))):
+        slab(p, "bicchiere_%d" % k, (x, 7.4, z), (x + 1.5, 9.4, z + 1.5), AT["PANE"], ALL)
+    slab(p, "vasetto", (10.2, 7.4, 9.2), (12.2, 9.2, 11.2), AT["COPPER"], ALL)
+    for k, (deg, ax) in enumerate(((0, "x"), (22.5, "x"), (-22.5, "x"), (22.5, "z"), (-22.5, "z"))):
+        p.box("foglia_%d" % k, (10.9, 9.2, 9.9), (11.5, 11.6 - 0.3 * (k > 0), 10.5), AT["GREEN"], ALL, turn=(ax, deg, (11.2, 9.2, 10.2)))
+    p.write()
+    p = Piece("bacheca_serd", M, W, ao=False)
+    slab(p, "cornice", (0.4, 1.6, 14.8), (31.6, 30.4, 16), AT["BROWN"], ALL), scritto(p, "fogli", 1.4, 30.6, 2.6, 29.4, 14.6, (64, 21, 104, 57), 0.2, AT["WOOD"], W=W)
+    p.write()
+
+
+def farmhouse():
+    """Casa Maestrale [DD-21]: the board at the gate, the bell of the meals, whose mug it is, whose turn; the craft of the house, that is to give their seats back to old chairs; a guitar; the bag of whoever has just come."""
+    p = Piece("insegna_maestrale", M, W, ao=False)
+    for k, x in enumerate((1.6, 28.4)):
+        slab(p, "palo_%d" % k, (x, 0, 7.0), (x + 2.0, 30.6, 9.0), AT["BROWN"], ALL)
+    slab(p, "tavola", (3.0, 14.0, 7.4), (29.0, 27.4, 8.6), AT["WOOD"], ALL), slab(p, "tettuccio", (0.6, 29.6, 5.8), (31.4, 30.8, 10.2), AT["COPPER"], ALL)
+    scritto(p, "nome", 3.4, 28.6, 14.4, 27.0, 7.3, (64, 0, 104, 20), 0.1, AT["WOOD"], both=True, W=W)
+    p.write()
+    p = Piece("campana_casa", M, W, ao=False)
+    slab(p, "zoccolo", (4.6, 0, 8.4), (11.4, 1.6, 15.2), AT["CONCRETE"], ALL), slab(p, "palo", (6.8, 1.6, 10.6), (9.2, 31, 13.0), AT["BROWN"], ALL), slab(p, "braccio", (7.2, 28.0, 1.0), (8.8, 29.6, 10.6), AT["BROWN"], ALL)
+    p.box("saetta", (7.4, 22.4, 8.2), (8.6, 29.0, 9.4), AT["BROWN"], ALL, turn=("x", 45, (8, 25.6, 8.8)))
+    slab(p, "anello", (7.5, 26.6, 3.8), (8.5, 28.0, 4.8), AT["STEEL"], ALL), slab(p, "corona", (6.4, 25.4, 2.7), (9.6, 26.8, 5.9), AT["COPPER"], ALL), slab(p, "corpo", (5.7, 21.6, 2.0), (10.3, 25.4, 6.6), AT["COPPER"], ALL)
+    slab(p, "labbro", (5.0, 20.4, 1.3), (11.0, 21.6, 7.3), AT["COPPER"], ALL), slab(p, "battaglio", (7.4, 18.8, 3.7), (8.6, 20.6, 4.9), AT["DARK"], ALL), slab(p, "corda", (7.75, 8.4, 4.05), (8.25, 18.8, 4.55), AT["STRAW"], ALL)
+    slab(p, "nodo", (7.4, 7.0, 3.7), (8.6, 8.4, 4.9), AT["STRAW"], ALL)
+    p.write()
+    hues = ("RED", "HOSE", "YELLOW", "GREEN", "WHITE", "ORANGE", "BLUE", "CUSHION", "LEMON")
+    for full in (False, True):  # the last hook is empty until somebody has stayed as long as they had said
+        p = Piece("scaffale_tazze" + ("_pieno" if full else ""), M, W, ao=False)
+        slab(p, "dorso", (0.6, 2.6, 15.0), (31.4, 13.0, 16), AT["WOOD"], ALL), slab(p, "mensola", (0.4, 12.0, 9.6), (31.6, 13.0, 16), AT["WOOD"], ALL)
+        scritto(p, "nomi", 1.0, 31.0, 9.7, 11.9, 9.5, (106, 38, 146, 41), 0.1, AT["WOOD"], W=W)
+        for k in range(9):
+            x = 29.4 - 3.21 * k - 1.0
+            p.box("gancio_%d" % k, (x + 0.9, 8.6, 12.4), (x + 1.2, 12.0, 12.7), AT["STEEL"], ALL)
+            if k < 8 or full:
+                c = AT[hues[k]]
+                slab(p, "tazza_%d" % k, (x, 5.0, 11.4), (x + 2.1, 7.8, 13.6), c, ALL), p.box("manico_%d" % k, (x + 0.8, 7.8, 12.2), (x + 1.3, 8.8, 12.7), c, ALL)
+        slab(p, "zuccheriera", (3.0, 13.0, 11.0), (6.2, 15.8, 14.2), AT["CAN"], ALL), slab(p, "barattolo", (8.0, 13.0, 11.6), (10.6, 15.2, 14.2), AT["COPPER"], ALL), slab(p, "libro", (22.0, 13.0, 10.8), (28.0, 14.2, 14.8), AT["GREEN_D"], ALL), slab(p, "libro_b", (22.6, 14.2, 11.2), (27.6, 15.2, 14.6), AT["CUSHION"], ALL)
+        p.write()
+    p = Piece("lavagna_turni", M, W, ao=False)
+    slab(p, "cornice", (0.4, 1.6, 14.8), (31.6, 30.4, 16), AT["WOOD"], ALL), scritto(p, "turni", 1.4, 30.6, 2.8, 29.2, 14.6, (106, 0, 146, 36), 0.2, AT["DARK"], W=W), slab(p, "gessi", (3.0, 0.8, 13.6), (29.0, 1.6, 16), AT["WOOD"], ALL), slab(p, "gesso", (6.0, 1.6, 14.2), (8.6, 2.2, 14.8), AT["WHITE"], ALL)
+    p.write()
+    straw = R(W, 148 * K, 0, 156 * K, 8 * K)
+    for name, share in (("sedia_sfondata", 0), ("sedia_a_meta", 0.5)):
+        p = Piece(name, M, W, ao=False)
+        cardine(p, 4.0, 12.0, 4.0, 12.0, 7.4)
+        if share:
+            p.box("paglia", (4.4, 6.8, 4.4), (11.6, 7.6, 8.4), straw, ALL)
+            for k in range(5):  # the strands that still hang
+                p.box("filo_%d" % k, (5.0 + 1.35 * k, 3.4 + 0.7 * (k % 3), 8.3), (5.35 + 1.35 * k, 7.2, 8.65), AT["STRAW"], ALL)
+        else:
+            for k, (x, z, long_) in enumerate(((5.4, 4.4, 2.6), (11.4, 6.4, 3.4), (7.4, 11.4, 2.2))):
+                p.box("filo_%d" % k, (x, 6.8 - long_, z), (x + 0.35, 6.8, z + 0.35), AT["STRAW"], ALL)
+        p.write()
+    p = Piece("banco_impagliatore", M, W, ao=False)
+    slab(p, "piano", (0.6, 9.0, 2.6), (31.4, 10.4, 13.4), AT["WOOD"], ALL)
+    for k, (x, z) in enumerate(((1.8, 3.4), (28.2, 3.4), (1.8, 10.8), (28.2, 10.8))):
+        slab(p, "gamba_%d" % k, (x, 0, z), (x + 2, 9.0, z + 1.8), AT["BROWN"], ALL)
+    slab(p, "mensola", (2.6, 2.6, 4.0), (29.4, 3.4, 12.0), AT["WOOD"], ALL)
+    for k, (x, y, z) in enumerate(((3.4, 3.4, 4.6), (3.4, 3.4, 8.0), (3.5, 5.8, 6.2))):  # bundles of straw, tied
+        slab(p, "fascio_%d" % k, (x, y, z), (x + 13, y + 2.4, z + 3.0), AT["STRAW"], ALL), slab(p, "legaccio_%d" % k, (x + 5.8, y - 0.02, z - 0.1), (x + 6.8, y + 2.5, z + 3.1), AT["CUSHION"], ALL)
+    for k in range(3):  # a coil of twisted straw
+        slab(p, "matassa_%d" % k, (3.0 + 0.5 * k, 10.4 + 0.8 * k, 4.4 + 0.5 * k), (8.6 - 0.5 * k, 11.2 + 0.8 * k, 10.0 - 0.5 * k), AT["STRAW"], ALL)
+    slab(p, "mazzuolo", (10.4, 10.4, 6.6), (13.0, 12.4, 9.0), AT["BROWN"], ALL), slab(p, "mazzuolo_manico", (11.3, 10.9, 9.0), (12.1, 11.7, 12.6), AT["WOOD"], ALL)
+    for k, (x, z) in enumerate(((17.0, 3.8), (26.0, 3.8), (17.0, 11.4), (26.0, 11.4))):  # a chair upside down
+        slab(p, "gambasu_%d" % k, (x, 11.4, z), (x + 0.9, 18.6 if z < 8 else 18.6, z + 0.9), AT["BROWN"], ALL)
+    slab(p, "seduta", (17.0, 10.4, 3.8), (26.9, 11.4, 12.3), straw, ALL), slab(p, "traversa_a", (17.9, 14.6, 4.0), (26.0, 15.2, 4.6), AT["BROWN"], ALL), slab(p, "traversa_b", (17.9, 15.6, 11.5), (26.0, 16.2, 12.1), AT["BROWN"], ALL)
+    p.write()
+    p = Piece("chitarra_sedia", M, W, ao=False)
+    cardine(p, 3.6, 12.4, 4.6, 13.0, 7.4, 15.4), p.box("paglia", (4.0, 6.8, 5.0), (12.0, 7.6, 12.6), straw, ALL)
+    face, o = R(W, 158 * K, 0, 166 * K, 10 * K), (8, 7.6, 7.0)
+    for n, a, b in (("cassa_bassa", (4.8, 7.7, 5.4), (11.2, 12.7, 7.2)), ("vita", (5.7, 12.7, 5.4), (10.3, 14.3, 7.2)), ("cassa_alta", (5.2, 14.3, 5.4), (10.8, 18.1, 7.2))):
+        p.box(n, a, b, AT["COPPER"], ALL, {"north": face if n == "cassa_bassa" else AT["COPPER"]}, turn=("x", 22.5, o))
+    p.box("manico", (7.4, 16.6, 5.1), (8.6, 27.6, 5.9), AT["BROWN"], ALL, turn=("x", 22.5, o)), p.box("paletta", (6.9, 27.6, 5.2), (9.1, 30.6, 6.0), AT["DARK"], ALL, turn=("x", 22.5, o))
+    p.write()
+    p = Piece("borsa_ingresso", M, W, ao=False)
+    slab(p, "borsa", (1.8, 0, 5.0), (14.2, 6.2, 11.4), AT["HOSE"], ALL), slab(p, "fascia_a", (4.0, -0.0, 4.9), (5.4, 6.3, 11.5), AT["DARK"], ALL), slab(p, "fascia_b", (10.6, 0, 4.9), (12.0, 6.3, 11.5), AT["DARK"], ALL)
+    slab(p, "cerniera", (2.4, 6.2, 8.0), (13.6, 6.36, 8.5), AT["STEEL"], ALL), slab(p, "manico", (4.4, 8.4, 7.9), (11.6, 9.0, 8.6), AT["DARK"], ALL), slab(p, "manico_a", (4.4, 6.3, 7.9), (5.0, 8.4, 8.6), AT["DARK"], ALL), slab(p, "manico_b", (11.0, 6.3, 7.9), (11.6, 8.4, 8.6), AT["DARK"], ALL)
+    slab(p, "giacca", (2.6, 6.2, 9.0), (13.2, 7.8, 12.4), AT["OLIVE"], ALL), slab(p, "giacca_manica", (12.2, 2.0, 11.4), (13.8, 7.6, 12.8), AT["OLIVE"], ALL)
+    for k, x in enumerate((3.4, 6.8)):
+        slab(p, "scarpa_%d" % k, (x, 0, 1.4), (x + 2.6, 1.8, 4.6), AT["WHITE"], ALL), slab(p, "suola_%d" % k, (x - 0.1, 0, 0.6), (x + 2.7, 0.6, 4.7), AT["RED"], ALL)
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "ombre")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
     words()
-    wrappers(), customs()
+    wrappers(), customs(), service(), farmhouse()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

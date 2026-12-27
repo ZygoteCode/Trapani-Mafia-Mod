@@ -23,6 +23,13 @@
 - **Una lettera della Prefettura**: non un tribunale. Una scrivania con una pianta, tre domande, e la prima volta, se sei schietto, solo un consiglio. Poi la patente in un cassetto, o cinque firme al servizio per riaverla.
 - **Al volante quando non sei in te**: la macchina sbanda da sola e il freno arriva tardi. Al posto di blocco c'è una penna da seguire con gli occhi. A casa si torna in autobus.
 - **Un'inchiesta nuova**: un container più corto dentro che fuori, e una telefonata sul pesce in un giorno di mare grosso.
+- **Una casa sul viale**: il servizio per le dipendenze ha una sede vera, con le poltrone e la scatola di fazzoletti che nessuno nomina. Otto incontri. E altre quattro porte in provincia.
+- **Otto sedie in cerchio**, il lunedì e il giovedì sera. Ogni volta una storia. Si parla, o si sta zitti e si aiuta a impilare le sedie.
+- **Casa Maestrale**: una casa in campagna con un cancello senza cancello. Orto, cucina, sedie da rimettere in piedi, una campana. L'ultima sera, sul nono gancio, c'è una tazza.
+- **Trenta giorni tra gli ulivi**: chi ce l'ha fatta riceve un messaggio dalla cooperativa. Mezza paga, pane intero.
+- **Un amico ti chiede cinquanta euro**. È l'inizio di una storia lunga un mese e mezzo: una panchina, una porta, una domenica con le arance. Qualunque cosa tu dica finisce a tavola. Cambia dove ti fanno sedere.
+- **Chi sta accanto** ha il suo pomeriggio, il mercoledì, e quattro righe da mettere sul frigorifero.
+- **Se si ricade**, i giorni tornano a zero. La strada fatta no.
 - **L'app «Aiuto»** con la pagina «Come stai»: poche righe semplici, nessun giudizio, e i giorni puliti che si accendono uno alla volta.
 - **Si esce sempre**: con il tempo da soli, in metà tempo con una mano. Chi ricade perde il conto dei giorni, non la strada fatta.
 

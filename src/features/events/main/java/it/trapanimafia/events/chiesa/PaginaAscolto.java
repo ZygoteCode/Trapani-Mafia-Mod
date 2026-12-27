@@ -7,6 +7,8 @@ import it.trapanimafia.realestate.compra.Pagina;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import java.util.List;
+
 /** The sheet between the two chairs of the listening centre (phase 23 [CC-14]). Pure. */
 public final class PaginaAscolto {
 	static final String K = "trapani_mafia.ascolto.";
@@ -20,10 +22,18 @@ public final class PaginaAscolto {
 
 	/** @param now the way one is on, or null; {@code hard} whether they are in difficulty; {@code bills} whether they have any to pay */
 	public static Pagina di(Ascolto now, boolean hard, boolean bills, long day) {
+		return di(now, hard, bills, day, List.of());
+	}
+
+	/** @param more what else one can come for: it is there for whoever has a home and work, too */
+	static Pagina di(Ascolto now, boolean hard, boolean bills, long day, List<Component> more) {
 		Pagina.Penna p = new Pagina.Penna();
 		p.titolo(t("titolo"));
 		p.piccolo(t("luogo"));
 		p.testo(t("riservato"));
+		for (int k = 0; k < more.size(); k++) {
+			p.tasto(more.get(k), "ascolto:anche/" + k);
+		}
 		p.riga();
 		if (now == null && !hard) {
 			p.testo(t("aperto"));
