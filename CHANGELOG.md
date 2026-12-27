@@ -2,6 +2,14 @@
 
 ## 0.11.0 — in corso
 
+### Droghe e dipendenze (fase 30)
+- **Quanto vuoi vederne**: spento, racconto, film, pieno. Si sceglie quando crei il mondo. All'inizio è «racconto»: le persone, le famiglie, chi aiuta. A scuola non c'è niente.
+- **Per dire di sì serve un secondo file**, «Trapani Mafia — Ombre», e un avviso letto da chi ha diciott'anni. Con i numeri veri da chiamare, se ti riguarda davvero.
+- **Sostanze che non esistono**, con nomi inventati. Non si comprano, non si vendono, e il gioco non spiega niente.
+- **Quello che ti danno se lo riprendono**: lo schermo sbiadisce, o si stringe, o mescola i colori. Poi si cade, per più del doppio del tempo.
+- **Un'inquadratura e nero**: una scala, una panchina davanti alle isole, una stanza. In terra, un telefono che si illumina. Qualcuno sta chiamando.
+- **Si esce sempre**: con il tempo da soli, in metà tempo con una mano. Chi ricade perde il conto dei giorni, non la strada fatta.
+
 ### Armi civili, licenze e caccia regolata (fase 29)
 - **Un modulo che si accende**: nella mod pubblicata le armi civili sono spente finché non le vuoi. Si sceglie quando crei il mondo: spente, caccia e tiro, complete.
 - **Il fucile a due canne**: noce, canne brunite, un ramo d'ulivo inciso. Si apre, i colpi entrano uno alla volta, si chiude con un clac. I bossoli cadono, e si raccolgono.

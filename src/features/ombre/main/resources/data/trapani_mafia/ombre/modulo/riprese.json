@@ -1,0 +1,170 @@
+{
+ "_": "Le tre inquadrature (fase 30 [DD-6]): una figura scura che si siede in un angolo, il capo che si china, una mano davanti al viso o fuori dal quadro, poi nero. Nessun oggetto in mano, mai. Le pose ammesse sono in Ripresa.POSE.",
+ "riprese": [
+  {
+   "id": "scala",
+   "luogo": "scala",
+   "x": 96,
+   "y": 71.6,
+   "grande": 1.0,
+   "spalle": false,
+   "taglio": 0.7,
+   "pose": [
+    {
+     "t": 0,
+     "posa": "seduto",
+     "busto": 14,
+     "capo": 6,
+     "mano": [
+      17,
+      12
+     ],
+     "vicino": 1.0
+    },
+    {
+     "t": 0.3,
+     "posa": "china_il_capo",
+     "busto": 22,
+     "capo": 26,
+     "mano": [
+      16,
+      8
+     ],
+     "vicino": 1.04
+    },
+    {
+     "t": 0.55,
+     "posa": "mano_sul_viso",
+     "busto": 26,
+     "capo": 34,
+     "mano": [
+      15,
+      -6
+     ],
+     "vicino": 1.1
+    },
+    {
+     "t": 0.7,
+     "posa": "mano_sul_viso",
+     "busto": 29,
+     "capo": 42,
+     "mano": [
+      15,
+      -4
+     ],
+     "vicino": 1.14
+    }
+   ]
+  },
+  {
+   "id": "panchina",
+   "luogo": "panchina",
+   "x": 100,
+   "y": 72,
+   "grande": 1.2,
+   "spalle": true,
+   "taglio": 0.68,
+   "pose": [
+    {
+     "t": 0,
+     "posa": "seduto",
+     "busto": 0,
+     "capo": 2,
+     "mano": [
+      0,
+      22
+     ],
+     "vicino": 1.0
+    },
+    {
+     "t": 0.3,
+     "posa": "si_volta",
+     "busto": 4,
+     "capo": 14,
+     "mano": [
+      10,
+      18
+     ],
+     "vicino": 1.04
+    },
+    {
+     "t": 0.5,
+     "posa": "fuori_campo",
+     "busto": 7,
+     "capo": 34,
+     "mano": [
+      3,
+      21
+     ],
+     "vicino": 1.08
+    },
+    {
+     "t": 0.68,
+     "posa": "si_stringe",
+     "busto": 7,
+     "capo": 50,
+     "mano": [
+      0,
+      18
+     ],
+     "vicino": 1.12
+    }
+   ]
+  },
+  {
+   "id": "stanza",
+   "luogo": "stanza",
+   "x": 78,
+   "y": 78.6,
+   "grande": 1.1,
+   "spalle": false,
+   "taglio": 0.72,
+   "pose": [
+    {
+     "t": 0,
+     "posa": "seduto",
+     "busto": 6,
+     "capo": 0,
+     "mano": [
+      17,
+      12
+     ],
+     "vicino": 1.0
+    },
+    {
+     "t": 0.28,
+     "posa": "china_il_capo",
+     "busto": 20,
+     "capo": 30,
+     "mano": [
+      19,
+      12
+     ],
+     "vicino": 1.03
+    },
+    {
+     "t": 0.5,
+     "posa": "si_stringe",
+     "busto": 32,
+     "capo": 44,
+     "mano": [
+      20,
+      14
+     ],
+     "vicino": 1.08
+    },
+    {
+     "t": 0.72,
+     "posa": "si_stringe",
+     "busto": 36,
+     "capo": 52,
+     "mano": [
+      20,
+      15
+     ],
+     "vicino": 1.12
+    }
+   ]
+  }
+ ]
+}

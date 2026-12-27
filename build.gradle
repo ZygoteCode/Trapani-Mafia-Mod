@@ -280,3 +280,36 @@ jar {
 	from('LICENSE') { rename { "${it}_trapani_mafia" } }
 	from('NOTICE') { rename { "${it}_trapani_mafia" } }
 }
+
+// ./gradlew ombreJar  -> the second file of the mod (phase 30 [DD-48]): the names of things that do not exist and the shots of a film. Whoever downloads the mod alone does not have them
+def OMBRE = 'data/trapani_mafia/ombre/modulo/**'
+tasks.named('jar') { exclude OMBRE }
+tasks.named('sourcesJar') { exclude OMBRE }
+tasks.register('ombreJar', Jar) {
+	group = 'build'
+	description = 'Il secondo file, «Trapani Mafia — Ombre»: catalogo inventato e inquadrature.'
+	archiveBaseName = "${project.archives_base_name}-ombre"
+	def version = project.version
+	inputs.property 'version', version
+	from(sourceSets.main.output.resourcesDir) { include OMBRE }
+	from('src/ombre') { expand 'version': version }
+	from('LICENSE') { rename { "${it}_trapani_mafia_ombre" } }
+	dependsOn tasks.named('processResources')
+}
+// the first file must have nothing of the second, and the second nothing but its own: looked at in the files themselves, every time they are made
+tasks.register('controllaJar') {
+	group = 'verification'
+	description = 'Il file principale non contiene niente del modulo «Ombre», e il secondo solo quello.'
+	def main = tasks.named('jar').flatMap { it.archiveFile }, second = tasks.named('ombreJar').flatMap { it.archiveFile }
+	inputs.files main, second
+	doLast {
+		def names = { f -> new java.util.zip.ZipFile(f.get().asFile).withCloseable { z -> z.entries().findAll { !it.directory }.collect { it.name } } }
+		def wrong = names(main).findAll { it.contains('ombre/modulo') }
+		def own = names(second).findAll { it != 'META-INF/MANIFEST.MF' && !it.startsWith('LICENSE') }.sort()
+		if (!wrong.empty || own != ['data/trapani_mafia/ombre/modulo/catalogo.json', 'data/trapani_mafia/ombre/modulo/riprese.json', 'fabric.mod.json']) {
+			throw new GradleException("the two files of the mod are mixed: ${wrong} ${own}")
+		}
+		println "file principale: niente del modulo; file «Ombre»: ${own}"
+	}
+}
+tasks.named('assemble') { dependsOn 'controllaJar' }

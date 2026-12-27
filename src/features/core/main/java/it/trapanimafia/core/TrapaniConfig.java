@@ -37,6 +37,7 @@ public final class TrapaniConfig {
 	public Health health = new Health();
 	public Forces forces = new Forces();
 	public Weapons weapons = new Weapons();
+	public Shadows shadows = new Shadows();
 
 	/**
 	 * The armed forces, the civil service and the help of both to the town (phase 28 [FA-1]): a switch for each part. Whoever switches one off keeps the buildings and the signs, without life. The school mode, this one or that of the game,
@@ -76,6 +77,17 @@ public final class TrapaniConfig {
 	public static boolean armi() {
 		TrapaniConfig c = get();
 		return c.weapons.enabled && !c.weapons.schoolMode && !c.gameplay.schoolMode;
+	}
+
+	/**
+	 * Addictions (phase 30 [DD-1]): how much of them one sees. {@code spento}: only prevention and the services; {@code racconto}, as it comes: the people, their families, what the State does, the evenings on which somebody offers something
+	 * and one says no; {@code film}: whoever plays may say yes as well, and a cut says the rest; {@code pieno}: the same with a longer shot. The last two want the second file of the mod, the one with the names of things that do not exist, and
+	 * somebody of age who has read the notice: without them they are a racconto. In school mode there is nothing of it.
+	 */
+	public static final class Shadows {
+		public String level = "racconto";
+		/** Which edition of the notice somebody of age has confirmed; 0: nobody has. */
+		public int noticeConfirmed = 0;
 	}
 
 	/** The hospitals and the 118 (phase 27 [OS-49]); what each player prefers not to see is chosen in the Salute app instead. */
@@ -341,6 +353,9 @@ public final class TrapaniConfig {
 		}
 		if (weapons == null) {
 			weapons = new Weapons();
+		}
+		if (shadows == null) {
+			shadows = new Shadows();
 		}
 	}
 

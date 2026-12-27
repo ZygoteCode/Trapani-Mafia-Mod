@@ -5,6 +5,7 @@ Questa pagina prepara la pubblicazione: i testi, le categorie, i file e i contro
 ## Il file da caricare
 
 - `./gradlew.bat build` produce `build/libs/trapani-mafia-<versione>.jar` (e il `-sources.jar`); le versioni rilasciate sono copiate in `dist/` (fuori dal repository).
+- `./gradlew.bat ombreJar` (gira anche con `build`) produce il **secondo file**, `trapani-mafia-ombre-<versione>.jar`: «Trapani Mafia — Ombre», 18+, da pubblicare come progetto a parte con la sua descrizione, oppure da non pubblicare affatto ([OMBRE.md](OMBRE.md)). Il file principale non ne contiene niente: lo controlla `controllaJar`.
 - Versione: `mod_version` in `gradle.properties` (oggi 0.11.0).
 - Requisiti dichiarati in `fabric.mod.json`: Minecraft `~26.4`, Fabric Loader `>=0.20.1`, Fabric API, Java `>=25`. Lato: client e server (`environment: *`).
 - Licenza: `MIT AND ODbL-1.0` (codice e asset MIT; il database della città derivato da OpenStreetMap sotto ODbL, con le attribuzioni in `NOTICE`).
@@ -27,6 +28,7 @@ Modrinth: Adventure, Social, Worldgen (la città), Game Mechanics; loader Fabric
 2. `ProvenienzaTest`: ogni file distribuito ha fonte e licenza (`docs/PROVENIENZA.json`).
 3. `ContenutiTest` e `NomiBloccatiTest`: nessun nome reale di capi, riti, armi o droghe nelle parole del gioco.
    Il modulo delle armi civili ([ARMI.md](ARMI.md)) nel jar è **spento** finché chi gioca non lo accende (`Weapons.enabled` vale come `isDevelopmentEnvironment()`): nella pagina va descritto come «caccia regolata e tiro sportivo, facoltativi». Le regole di moderazione di CurseForge per Minecraft vanno rilette prima di caricare.
+   Le dipendenze ([OMBRE.md](OMBRE.md)) nel file principale sono solo racconto, servizi e prevenzione: nessuna sostanza si può usare e nessun nome inventato c'è. Le regole di Modrinth vietano di promuovere attività illegali: prima di caricare il secondo file conviene scrivere alla moderazione delle due piattaforme con la descrizione e due immagini, e aspettare. Lo fa il proprietario.
 4. `MigrazioniTest`: i salvataggi delle versioni precedenti si caricano.
 5. Il `CHANGELOG.md` della versione e le immagini della pagina (dalle anteprime in `reports/`).
 6. La prova su server dedicato (fase 33) richiede di accettare l'EULA di Minecraft: lo fa il proprietario, non il codice.

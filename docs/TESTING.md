@@ -222,6 +222,8 @@ Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra:
 | `CentraleTest`, `SalaScreenTest` | la sala operativa: nessun mezzo in due posti, nessuna chiamata senza fine, il server che ritrova il punteggio del client, tutto ciò che si clicca dentro lo schermo; scrive i disegni per `tools/preview_sala.py` |
 | `FeatureDependenciesTest` | la regola di ARCHITECTURE.md: il codice comune di ogni feature nomina solo il core e le feature che la precedono negli entrypoint di `fabric.mod.json` |
 | `TerrainModelTest` | rilievo (tools/build_terrain.py): il centro a pochi metri sul mare, Piazza Vittorio Veneto entro 15 m, la vetta di Erice tra 700 e 790 m, il mare a ovest della penisola sotto zero, nulla fuori dalla regione, quote continue tra blocchi vicini |
+| `OmbreBaseTest`, `VeloTest` | le dipendenze: che cosa c'è a ogni livello, senza secondo file, senza avviso, a scuola; il catalogo rifiuta un campo in più; ogni sostanza toglie più di quello che dà; cento persone in cento modi, sempre con una via d'uscita; chi ricade tiene nove decimi di quello che ha imparato; pose ammesse; nessuna parola vera, nessun gesto; i nomi inventati solo nel secondo file; lo schermo guardato tick per tick: niente lampeggia; scrive i disegni per `tools/preview_velo.py` |
+| `./gradlew controllaJar` | i due file della mod aperti e guardati: niente del secondo nel primo |
 
 ## Test d'integrazione nel client reale — `.\gradlew.bat runAutotestCity`
 

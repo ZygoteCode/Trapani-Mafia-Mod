@@ -835,10 +835,17 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 **Scelte fatte senza aspettare** (le domande della sezione 6 dello studio, da confermare o cambiare): il modulo sta nello stesso file della mod, spento nel jar pubblicato, e si sceglie quando si crea un mondo; con la modalità scuola non c'è mai [1]. Contro le persone mai: `harmToPeople` si scrive solo a mano, e anche acceso nessuno si fa male, resta il reato che toglie armi e licenze [2]. La cacciagione si cucina e si regala, non si vende [3]. Gli animali cacciabili sono quelli della domanda, le specie tutelate ci sono solo per essere guardate [4]. Sezione di tiro, circolo del piattello e armerie sono luoghi inventati [5]. Nelle gare si vince solo stima [6]. Cinque cicli di gioco per cinque anni [7]. Cinque giorni di memoria chiudono tutto [8]. La fondina si vede, sempre chiusa [9].
 **Resta fuori**: i pantani di contrada Pozzillo fra le riserve; una ricetta trapanese per i tordi, che non è stata trovata; un genitore che porta in braccio un figlio; la durata vera del decreto di guardia giurata. Il siciliano dei dialoghi è da far rivedere; prezzi, multe, tempi e punteggi sono `verificato: false`.
 
-## Fase 30 — Droghe e dipendenze ⏳ (richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
+## Fase 30 — Droghe e dipendenze 🟡 (in corso dal 27 dicembre 2026, [OMBRE.md](OMBRE.md); richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
 
 **Interruttori, stato e regole** [DD-1-12]
-⏳ Livelli di contenuto e modulo separato «Ombre»: Spento, Racconto (predefinito), Film, Pieno; conferma e avviso di tema; modalità scuola sempre spenta [DD-1]. Catalogo di sostanze inventate in tre famiglie di gioco, solo dati ammessi: nessuna dose, via o composizione [DD-2]. Stato di dipendenza con tolleranza, bisogno, astinenza e giorni puliti, sempre con una via d'uscita [DD-3]. Effetti di gioco e crollo, mai un bonus stabile, ridotti dall'opzione di accessibilità [DD-4]. Nessun mercato: le sostanze si incontrano (offerte, ritrovate, sequestrate), mai comprate né vendute [DD-5]. Scene d'uso con stacco in stile cinematografico, mai il gesto dettagliato [DD-6]. L'offerta tra pari con la possibilità di dire di no, che dà fiducia [DD-7]. Il costo in denaro e debiti, mai un profitto [DD-8]. Il lavoro perso con tre avvisi [DD-9]. La famiglia e gli amici che reagiscono, fino alla scena di intervento [DD-10]. Voci del quartiere con la loro credibilità [DD-11]. Overdose, 118 e fiala di soccorso generica, in appoggio allo studio Ospedali [DD-12].
+
+✅ (27 dicembre 2026, v0.11.0: `Livello`, `Regole`, `SceltaLivello`, `OmbreBaseTest`) Livelli di contenuto: Spento, Racconto (predefinito), Film, Pieno; avviso con i numeri veri ed età dichiarata per gli ultimi due; modalità scuola sempre spenta; una riga al primo ingresso; su un server decide il server [DD-1].
+
+✅ (27 dicembre 2026, v0.11.0: `Catalogo`, `Stato`, `Effetto`, `Velo`) Sei sostanze inventate in tre famiglie di gioco, in un file che rifiuta un campo in più [DD-2]. Stato con abitudine, bisogno, forze, fermezza e giorni puliti, sempre con una via d'uscita, provato con cento persone che vivono in cento modi [DD-3]. Effetti e caduta: si perde sempre, niente lampeggia, con gli effetti ridotti resta un segno in un angolo [DD-4].
+
+✅ (27 dicembre 2026, v0.11.0: `Ripresa`, `Cinema`) Tre inquadrature disegnate, due o quattro secondi, sei pose ammesse e nessuna con qualcosa in mano [DD-6].
+
+⏳ Nessun mercato: le sostanze si incontrano (offerte, ritrovate, sequestrate), mai comprate né vendute [DD-5]. L'offerta tra pari con la possibilità di dire di no, che dà fiducia [DD-7]. Il costo in denaro e debiti, mai un profitto [DD-8]. Il lavoro perso con tre avvisi [DD-9]. La famiglia e gli amici che reagiscono, fino alla scena di intervento [DD-10]. Voci del quartiere con la loro credibilità [DD-11]. Overdose, 118 e fiala di soccorso generica, in appoggio alla fase 27 [DD-12].
 
 **Dopo l'uso: pronto soccorso, polizia, Prefettura** [DD-13-20]
 ⏳ Notte in osservazione e dimissione con l'indirizzo del SerD [DD-13]. Controlli con unità cinofila a posti di blocco, porto e Birgi [DD-14]. Procedimento amministrativo della Prefettura con colloquio e programma [DD-15]. Guida sotto effetto con verbale e sequestro del mezzo [DD-16]. Detenzione e cessione come reati che non convengono mai [DD-17]. Il percorso al SerD nelle cinque sedi dell'ASP [DD-18]. L'app «Aiuto» con servizi verificati [DD-19]. La telefonata di ascolto [DD-20].
@@ -853,7 +860,10 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ⏳ Cittadini con una storia di dipendenza, senza stigma sui quartieri [DD-34]. Stigma e compassione nei dialoghi [DD-35]. Lutti con rispetto [DD-36]. Notizie e radio [DD-37]. La parrocchia come ponte [DD-38]. L'inchiesta sul traffico delle organizzazioni fittizie, un tema della polizia e non un lavoro del giocatore [DD-39]. Controlli al porto e all'aeroporto [DD-40]. Le organizzazioni: nessuna missione con le sostanze [DD-41]. I minori tenuti lontani [DD-42].
 
 **Dipendenze senza sostanza, qualità e pubblicazione** [DD-43-48]
-⏳ L'app «Tempo» per l'uso del telefono [DD-43]. L'azzardo solo come storia e cura [DD-44]. Alcol e fumo legale (solo se il proprietario lo vuole) [DD-45]. Simulatore di equilibrio: nessuna strategia con uso è mai la migliore [DD-46]. `ContenutiTest` ampliato per il nuovo catalogo [DD-47]. Modulo separato e parere preventivo alle piattaforme [DD-48].
+
+✅ (27 dicembre 2026, v0.11.0: `ombreJar`, `controllaJar`) Secondo file separato, «Trapani Mafia — Ombre», con il catalogo e le inquadrature; un controllo a ogni compilazione che i due file non si mescolino. Il parere alle piattaforme lo chiede il proprietario [DD-48].
+
+⏳ L'app «Tempo» per l'uso del telefono [DD-43]. L'azzardo solo come storia e cura [DD-44]. Alcol e fumo legale (solo se il proprietario lo vuole) [DD-45]. Simulatore di equilibrio: nessuna strategia con uso è mai la migliore [DD-46]. `ContenutiTest` ampliato per il nuovo catalogo [DD-47].
 
 ## Fase 31 — La notte di San Silvestro ⏳ (richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
 
