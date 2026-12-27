@@ -63,7 +63,7 @@ class MezziMeshTest {
 				Path folder = feature.resolve("client/resources/assets/trapani_mafia/meshes");
 				if (Files.isDirectory(folder)) {
 					try (Stream<Path> files = Files.list(folder)) {
-						files.sorted().forEach(out::add);
+						files.filter(Files::isRegularFile).sorted().forEach(out::add); // the animals of the country have a folder of their own, and a test of their own
 					}
 				}
 			}

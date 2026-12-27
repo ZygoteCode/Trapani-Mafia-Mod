@@ -1,6 +1,6 @@
 # Pubblicazione su Modrinth e CurseForge (fase 33)
 
-Questa pagina prepara la pubblicazione: i testi, le categorie, i file e i controlli. **Caricare la mod è un passo del proprietario del progetto**, con i suoi account: niente viene pubblicato da solo, e il repository resta privato finché il proprietario non decide altrimenti (attenzione: alcuni progetti `.bbmodel` e uno studio contengono il percorso locale della cartella dell'utente, da pulire prima di rendere pubblico il codice).
+Questa pagina prepara la pubblicazione: i testi, le categorie, i file e i controlli. **Caricare la mod è un passo del proprietario del progetto**, con i suoi account: niente viene pubblicato da solo, mentre il repository è pubblico per scelta del proprietario dal 20 dicembre 2026.
 
 ## Il file da caricare
 
