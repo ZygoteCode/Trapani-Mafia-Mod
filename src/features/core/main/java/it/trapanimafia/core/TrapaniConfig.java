@@ -40,6 +40,17 @@ public final class TrapaniConfig {
 	public Shadows shadows = new Shadows();
 	public NewYear newYear = new NewYear();
 	public Everyday everyday = new Everyday();
+	public Graphics graphics = new Graphics();
+
+	/** How the town is drawn (phase 32-bis). On a server that is not one's own the server says where, and one may only switch it off for oneself. */
+	public static final class Graphics {
+		/** The walls that run askew drawn on their true line and not in steps [NC2-12]: "no", "prova" (one stretch of the Corso, to look at it), "tutto". */
+		public String trueWalls = "prova";
+		/** The streets that climb drawn, walked and driven as slopes and not as small steps [NC2-13]: "no", "prova" (one street under Erice), "tutto". */
+		public String trueSlopes = "prova";
+		/** Plasters, asphalt, pavings with one drawing for four blocks by four, and not the same at every block [NC2-15]. For one's own screen. */
+		public boolean wideMaterials = true;
+	}
 
 	/**
 	 * The armed forces, the civil service and the help of both to the town (phase 28 [FA-1]): a switch for each part. Whoever switches one off keeps the buildings and the signs, without life. The school mode, this one or that of the game,
@@ -391,6 +402,9 @@ public final class TrapaniConfig {
 		if (everyday == null) {
 			everyday = new Everyday();
 		}
+		if (graphics == null) {
+			graphics = new Graphics();
+		}
 	}
 
 	private void clamp() {
@@ -413,6 +427,12 @@ public final class TrapaniConfig {
 		economy.priceMultiplierPercent = Math.clamp(economy.priceMultiplierPercent, 10, 1000);
 		if (!"scn".equals(dialogue.language) && !"it".equals(dialogue.language) && !"en".equals(dialogue.language)) {
 			dialogue.language = "scn";
+		}
+		if (!"no".equals(graphics.trueWalls) && !"tutto".equals(graphics.trueWalls)) {
+			graphics.trueWalls = "prova";
+		}
+		if (!"no".equals(graphics.trueSlopes) && !"tutto".equals(graphics.trueSlopes)) {
+			graphics.trueSlopes = "prova";
 		}
 		dialogue.ambientCooldownSeconds = Math.clamp(dialogue.ambientCooldownSeconds, 5, 3600);
 		townLife.radius = Math.clamp(townLife.radius, 16, 256);

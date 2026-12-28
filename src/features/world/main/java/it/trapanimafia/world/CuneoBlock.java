@@ -83,6 +83,12 @@ public final class CuneoBlock extends HorizontalDirectionalBlock {
 		return SHAPES[state.getValue(FORMA) * 2 + (state.getValue(SPECCHIO) ? 1 : 0)].get(state.getValue(FACING));
 	}
 
+	/** Where the wall is drawn on its true line (phase 32-bis), one bumps into that and not into the steps of the model. */
+	@Override
+	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return it.trapanimafia.world.gen.Pieghe.urto(level, pos, state, getShape(state, level, pos, context));
+	}
+
 	/** One on top of the other, or one after the other along the same step, they are one piece: nothing is drawn between them. */
 	@Override
 	protected boolean skipRendering(BlockState state, BlockState other, Direction direction) {

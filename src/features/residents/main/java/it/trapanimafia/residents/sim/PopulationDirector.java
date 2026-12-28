@@ -566,7 +566,8 @@ public final class PopulationDirector {
 			return null;
 		}
 		e.setUUID(r.id());
-		e.snapTo(spot.x() + 0.5, spot.y(), spot.z() + 0.5, spot.yaw(), 0f);
+		double[] at = it.trapanimafia.world.gen.Pieghe.posto(spot, spot.x() + 0.5, spot.z() + 0.5); // a balcony on a wall that runs askew
+		e.snapTo(at[0], spot.y(), at[1], spot.yaw(), 0f);
 		e.setYHeadRot(spot.yaw());
 		e.setYBodyRot(spot.yaw());
 		e.bind(r);

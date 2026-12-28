@@ -65,6 +65,12 @@ public final class StradaBlock extends Block {
 		return SHAPES[state.getValue(ALTEZZA)];
 	}
 
+	/** Where the street climbs one walks up a slope (phase 32-bis). */
+	@Override
+	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return Pendio.urto(level, pos, state, getShape(state, level, pos, context));
+	}
+
 	@Override
 	protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
 		return state.getValue(ALTEZZA) >= LOW ? Shapes.block() : SHAPES[state.getValue(ALTEZZA)];

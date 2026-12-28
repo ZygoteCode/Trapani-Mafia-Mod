@@ -49,6 +49,20 @@ Comunicazione senza dipendenze circolari:
 | silvestro | la notte di San Silvestro ([SILVESTRO.md](SILVESTRO.md)). È l'ultima feature. Il server dice solo «questo articolo, con questo seme, qui, adesso»: scintille, fumo e suoni se li calcola ogni schermo (`Regia` è pura e uguale dappertutto) | `Catalogo`, `Regia`, `Botti` (chi ascolta gli scoppi), `Palchi`, `Mezzanotte`, `Cani`, `Mattino`; client: `Fuochi`, `Fiori`, `Volanti`, `Notte` |
 | quotidiano | la vita di tutti i giorni ([QUOTIDIANO.md](QUOTIDIANO.md)). È l'ultima feature, perché tocca un poco di tutto; ogni parte ha il suo pacchetto. Negli sport il server decide e lo schermo di chi gioca rifà la stessa fisica | `Vita`, `Corpo` (che cosa fa chi gioca con le mani), `sportelli.Fila`, `sport.Partite`, `sport.Tempismo`, `ritmo.Ritmo`, `motori.Motori`, `animali.Animali`, `ritorno.Colloqui`; client: `GiocoClient`, `CampiDisegnati`, `PompaDisegnata` |
 
+### Chi disegna il mondo dove non è sulla griglia (v0.11.0, fase 32-bis)
+
+- **world/gen**: `Linea` (la linea vera di ogni muro storto) e `Pieghe` (dove va ogni blocco, e dove si sbatte); **world**: `Pendio` (la salita delle vie). Pure: le usano il gioco, i test e le anteprime.
+- **world/client**: `MuriSbiechi` avvolge i modelli dei blocchi (`ModelLoadingPlugin`), poi chiede a `Pieghe`, a `Pendii` e a `Larghi` in quest'ordine; `Spostati` (arredi) sposta scritte e statue con il loro muro.
+- **arredi**: `Appesi` è l'elenco dei pezzi che pendono dai muri. Il loro corpo dipende dal posto (`dynamicShape`): lo dice il mondo.
+- **core/client**: `Assetto`, come un mezzo sta sul suolo e chi lo porta con sé.
+- Chi mette una persona su un balcone passa da `Pieghe.posto`; chi vuole la quota della via sotto un punto, da `CityTerrain.surfaceY`.
+
+### Quello che si salva, e il cambio d'era (v0.11.0, fase 32-bis)
+
+Tutto quello che la mod salva sta in un elenco, `sessione/salvati.txt`: 278 voci, ognuna con che cosa è. `luogo`: posti sul terreno. `casa`: case, campi, botteghe, che si ritrovano da sé. `persona`: tutto il resto. Chi aggiunge qualcosa lo scrive lì (`SalvatiTest`, `TRAPANI_SALVATI=1` lo fa trovare con un punto interrogativo). Un `luogo` si dichiara nel codice con `Era.luogo(...)`, se serve con la funzione che lo restituisce senza i posti.
+
+I `luogo` si azzerano solo quando la città non ha più nessun pezzo salvato, cioè quando qualcuno l'ha buttata per rifarla: finché i pezzi ci sono, quelle cose sono ancora per strada. Prima di azzerare, e quando la mod sposta il terreno o le case della mappa (`Era.ADESSO` sale di uno), i file dei giocatori si copiano in `<mondo>/trapani_mafia/ere/`, con il segno «fatto» per ultimo. `EraTest` si accorge da solo se la mappa è stata rifatta e chiede di decidere. Il resto in [STRADE_VERE.md](STRADE_VERE.md).
+
 ### La città che vive: chi decide che cosa (v0.11.0)
 
 - **core**: `CityCalendar` e `HolyWeek` (che giorno è), `DailyEvents` (che cosa c'è oggi), `CityWeather` (il vento). Puri, uguali su server e client.

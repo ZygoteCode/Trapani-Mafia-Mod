@@ -75,7 +75,7 @@ public final class Posta implements DialogueOptions.Provider {
 	}
 
 	static final AttachmentType<List<Bolletta>> BOLLETTE = AttachmentRegistry.create(TrapaniIds.id("bollette"), b -> b.persistent(Bolletta.CODEC.listOf()).copyOnDeath());
-	static final AttachmentType<List<Long>> CASSETTE = AttachmentRegistry.create(TrapaniIds.id("cassette_postali_a_terra"), b -> b.persistent(Codec.LONG.listOf()));
+	static final AttachmentType<List<Long>> CASSETTE = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("cassette_postali_a_terra"), b -> b.persistent(Codec.LONG.listOf())));
 
 	private static UUID postman;
 	private static Object postmanOf;

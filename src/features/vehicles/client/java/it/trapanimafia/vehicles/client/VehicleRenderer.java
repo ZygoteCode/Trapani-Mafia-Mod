@@ -1,6 +1,7 @@
 package it.trapanimafia.vehicles.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import it.trapanimafia.client.mesh.Assetto;
 import it.trapanimafia.client.mesh.MeshParts;
 import it.trapanimafia.client.mesh.Mezzo;
 import it.trapanimafia.client.mesh.Passata;
@@ -23,6 +24,8 @@ import net.minecraft.resources.Identifier;
 public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, VehicleRenderState, VehicleModel> {
 	/** From how far the number of a bus is worth writing, in blocks. */
 	private static final double READABLE = 72;
+	/** From how far one sees that a vehicle leans with the street. */
+	private static final double INCLINATI = 112;
 	/** One of the two models, with its sheets. */
 	record Aspetto(VehicleModel body, VehicleModel glass, Identifier[] skins, Identifier lamps, Identifier indicators) {
 		static Aspetto di(VehicleType kind, ModelPart root, boolean mesh) {
@@ -108,13 +111,9 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.steer = going.sterzata(partialTick);
 		state.lean = going.piega(partialTick);
 		state.turned = going.voltata(partialTick);
-		state.pitch = state.roll = state.lift = 0;
-		if (entity.kind().corazzato() && !state.far) {
-			Assetto lies = Assetto.di(entity);
-			state.pitch = lies.muso(partialTick);
-			state.roll = lies.fianco(partialTick);
-			state.lift = lies.alto(partialTick);
-		}
+		boolean tracks = entity.kind().corazzato(), two = entity.kind() == VehicleType.MOTORINO || entity.kind().pedals();
+		state.lies = state.distanceToCameraSq > INCLINATI * INCLINATI ? null
+				: Assetto.di(entity, tracks ? 2.1 : Math.max(0.45, near.body().ruote().passo() / 2), two ? 0 : tracks ? 1.1 : entity.kind().width() * 0.4).ora(partialTick);
 		if (entity.kind().torretta()) {
 			Cingoli.Moto aims = Cingoli.Moto.di(entity);
 			state.turret = aims.giro(partialTick);
@@ -138,6 +137,13 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		}
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
 		state.occupantView = mc.player != null && entity.hasPassenger(mc.player) && mc.options.getCameraType().isFirstPerson();
+	}
+
+	/** As it lies on the ground: the nose up where the street climbs (phase 32-bis [NC2-14]), and all that is drawn on it with it. */
+	@Override
+	protected void setupRotations(VehicleRenderState state, PoseStack pose, float turn, float scale) {
+		super.setupRotations(state, pose, turn, scale);
+		Assetto.inclina(pose, state.lies);
 	}
 
 	@Override

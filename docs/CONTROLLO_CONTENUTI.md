@@ -94,3 +94,14 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 | Le nozze restano un rito serio? | Sì: la chiesa è quella di prima e non è toccata; il corteo comincia quando i petali sono a terra | `Corteo` (codice) |
 | Le cifre sono vere? | Quelle segnate «verificato» o «vero», con la fonte nel file. **Da rifare ogni anno** | una persona: _da fare (nome, data)_ |
 | Il siciliano è giusto? | **Non ancora riletto da un parlante** | una persona: _da fare (nome, data)_ |
+
+## Strade vere (fase 32-bis)
+
+| domanda | risposta | dove si vede |
+|---|---|---|
+| Il mondo di qualcuno cambia senza che lo chieda? | No: cambia il disegno. I soli blocchi in più sono i cunei ai capi delle facciate della prova, nei pezzi di mondo nuovi | `Fronts.capi`, `Linea.PROVA` |
+| Quello che un giocatore ha costruito davanti a un muro viene coperto? | No: lì il muro resta dov'era | `PiegheTest.aMissingBlockSwitchesTheLineOff` |
+| Rifacendo la città da capo si perdono soldi, carriera o amici? | No: si azzerano solo i posti delle cose lasciate per strada, dopo una copia. Finché la città c'è non si tocca niente | `EraTest`, `SalvatiTest` |
+| I disegni nuovi vengono da qualcun altro? | No: li fa `tools/gen_materiali_larghi.py` | `docs/PROVENIENZA.json` |
+| L'idea è di un'altra mod? | Il problema sì (Napulicraft, solo letta); codice, modelli e disegni sono nostri | `docs/studi/NAPULICRAFT.md` |
+| Si è visto nel gioco? | **Non ancora** | il proprietario: _da fare (data)_ |

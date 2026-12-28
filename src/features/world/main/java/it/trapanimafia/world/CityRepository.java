@@ -161,6 +161,11 @@ public final class CityRepository {
 
 	private static final java.util.Set<Long> READING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
+	/** Whether the square of a place is being read aside just now: {@link #ready} will know it in a moment. */
+	public static boolean leggendo(int x, int z) {
+		return READING.contains(key(Math.floorDiv(x, SIDE), Math.floorDiv(z, SIDE)));
+	}
+
 	private static long key(int c, int r) {
 		return (long) c << 32 | r & 0xFFFFFFFFL;
 	}

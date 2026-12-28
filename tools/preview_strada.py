@@ -10,7 +10,7 @@ cell, the shade of every side).
 The yaw is the game's: 0 south, 90 west, 180 north, 270 east. y is the height of the eyes. "giorno", "sera" (the warm light of dusk), "notte" or "pioggia" (a grey sky, and
 the rain that falls from it) may follow, then
 the picture's name and its size; and at the end "figure=<file.json>", the people and the animals to put in it (tools/figure_bb.py), and
-"acqua=#rrggbb", the colour the water has in the biome; "mese=2", the month (the leaves and the grass of world/Stagioni); "fuoco=<file.json>", a fire of the country (CityPreviewTest writes it): its flames, its smoke, the black behind it.
+"vero", the walls on their true line, the slopes of the streets and the wide materials, as the game draws them (phase 32-bis; the town has to be built with TRAPANI_PIEGHE=1); "acqua=#rrggbb", the colour the water has in the biome; "mese=2", the month (the leaves and the grass of world/Stagioni); "fuoco=<file.json>", a fire of the country (CityPreviewTest writes it): its flames, its smoke, the black behind it.
 """
 import json
 import math
@@ -76,6 +76,56 @@ def lamp(state):
     return 0
 
 
+LARGHI = os.path.join(city.ROOT, "src", "features", "world", "main", "resources", "assets", "trapani_mafia", "textures", "block", "larghi")
+
+
+class Largo:
+    """A material four metres wide (world/client/Larghi): each face of a block takes its own sixteenth, by where the block stands."""
+    KNOWN = {}
+
+    def __init__(self, name, files):
+        self.even = name == "intonaco_scrostato"
+        self.squares = [np.asarray(Image.open(f).convert("RGBA")) for f in files]
+        self.small = self.squares[0]
+
+    @classmethod
+    def of(cls, texture):
+        texture = texture.get("sprite", "") if isinstance(texture, dict) else texture
+        name = texture.rsplit("/", 1)[-1]
+        if "block/materiali/" not in texture:
+            return None
+        base = name[:-2] if name.endswith(("_b", "_c")) else name
+        if base not in cls.KNOWN:
+            files = [f for f in (os.path.join(LARGHI, base + e + ".png") for e in ("", "_b", "_c", "_d")) if os.path.exists(f)]
+            cls.KNOWN[base] = cls(base, files) if files else None
+        return cls.KNOWN[base]
+
+    @staticmethod
+    def hash_(x, z, salt):
+        """CityHash.at, for the same square to be in the same place as in the game."""
+        full = (1 << 64) - 1
+        v = ((x & full) << 32 ^ (z & 0xFFFFFFFF) ^ (salt * 0x632BE59BD9B4E019 & full)) & full
+        h = v * 0x9E3779B97F4A7C15 & full
+        h ^= h >> 31
+        h = h * 0xBF58476D1CE4E5B9 & full
+        h ^= h >> 29
+        return (h ^ h >> 32) & 0x7FFFFFFF
+
+    def piece(self, n, x, y, z):
+        k = int(np.argmax(np.abs(n)))
+        face = (("west", "east"), ("down", "up"), ("north", "south"))[k][int(n[k] > 0)]
+        across = {"north": -1 - x, "south": x, "up": x, "down": x, "west": z, "east": -1 - z}[face]
+        down = {"up": z, "down": -1 - z}.get(face, -1 - y)
+        which = 0
+        if len(self.squares) > 1:
+            flat, along = k == 1, k == 2
+            a, d, far = (x >> 2 if flat or along else z >> 2), (z >> 2 if flat else y >> 2), (y >> 5 if flat else (z if along else x) >> 5)
+            h = self.hash_(a * 31 + far * 7, d * 17 + ("down", "up", "north", "south", "west", "east").index(face), 3215)
+            which = h % len(self.squares) if self.even else 0 if h % 5 else 1 + (h >> 4) % (len(self.squares) - 1)
+        i, j = across & 3, down & 3
+        return self.squares[which][j * 16:j * 16 + 16, i * 16:i * 16 + 16]
+
+
 class Scene:
     def __init__(self, name, night=False, dusk=False, month=0):
         self.name = name
@@ -102,6 +152,9 @@ class Scene:
         self.glow = spread(np.array([lamp(s) for s in self.palette], np.int8)[self.blocks], self.opaque)
         self.quads = {}
         self.figures = statues
+        self.folds = {}
+        self.slopes = {}
+        self.wide = False
 
     def statues(self):
         """The statues and the fountains of free faces (tools/gen_statue.py): their blocks show nothing, a figure stands in the place of the first."""
@@ -124,6 +177,43 @@ class Scene:
                 for p in json.load(f):
                     if p["what"] in names:
                         out.append({"model": "statue/" + p["what"], "texture": p["what"], "at": [p["x"], p["y"], p["z"]], "yaw": 180 - p["degrees"]})
+        return out
+
+    def true_lines(self):
+        """The walls that run askew on their true line (world/gen/Pieghe), as CityPreviewTest writes them with TRAPANI_PIEGHE: None for what is not drawn, else the corners of the cell and the bare sides."""
+        with open(os.path.join(city.SRC, self.name + ".pieghe.json"), encoding="utf-8") as f:
+            for x, y, z, to, bare, other in json.load(f):
+                self.folds[(x, y, z)] = None if to is None else (np.array(to, np.float64).reshape(4, 2), {s for k, s in enumerate(("down", "up", "north", "south", "west", "east")) if bare >> k & 1}, other)
+
+    def slopes_of_streets(self):
+        """The pavings that lean on their corners (world/Pendio), as CityPreviewTest writes them: how high the block is, or 0 for what lies on it, and the height of its corners."""
+        with open(os.path.join(city.SRC, self.name + ".pendii.json"), encoding="utf-8") as f:
+            for x, y, z, high, to in json.load(f):
+                self.slopes[(x, y, z)] = (high, np.array(to, np.float64))
+
+    @staticmethod
+    def leaned(c, lean):
+        """Points of a paving that leans."""
+        high, to = lean
+        x, z = c[:, 0], c[:, 2]
+        h = (to[0] * (1 - x) + to[1] * x) * (1 - z) + (to[2] * (1 - x) + to[3] * x) * z
+        return np.stack([c[:, 0], c[:, 1] / high * h if high else c[:, 1] + h, c[:, 2]], 1)
+
+    @staticmethod
+    def bent(c, to):
+        """Points of a cell where the fold takes them."""
+        x, z = c[:, 0:1], c[:, 2:3]
+        plan = (to[0] * (1 - x) + to[1] * x) * (1 - z) + (to[2] * (1 - x) + to[3] * x) * z
+        return np.stack([plan[:, 0], c[:, 1], plan[:, 1]], 1)
+
+    @staticmethod
+    def corners_of(uv, spin):
+        """The places in the picture of the four corners of a face."""
+        out = []
+        for s, t in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            for _ in range(int(spin) // 90 % 4):
+                s, t = t, 1 - s
+            out.append((uv[0] + (uv[2] - uv[0]) * s, uv[1] + (uv[3] - uv[1]) * t))
         return out
 
     def light(self, y, z, x):
@@ -166,7 +256,8 @@ class Scene:
                 for side, normal in NORMALS.items():
                     if np.dot(n, normal) > 0.999 and abs(np.dot(c[0], normal) - (1 if sum(normal) > 0 else 0)) < 1e-3:
                         on = side
-                out.append((c, n, uv, spin, self.assets.texture(texture), tint, glow, on, SHADES.get(as_if)))
+                wide = Largo.of(texture) if self.wide else None
+                out.append((c, n, uv, spin, wide or self.assets.texture(texture), tint, glow, on, SHADES.get(as_if)))
             self.quads[key] = out
         return self.quads[key]
 
@@ -226,8 +317,10 @@ class Scene:
                 corners = []
                 for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1)):  # as whoever reads sees them, from the upper left
                     a, b = turn(middle + way * sx * wide / 2, plane + way * 0.02)
-                    corners.append((w["x"] + a / 16, w["y"] + (y - 16 * row + sy * high / 2) / 16, w["z"] + b / 16))
+                    corners.append((a / 16, w["y"] + (y - 16 * row + sy * high / 2) / 16, b / 16))
                 c = np.array(corners)
+                fold = self.folds.get((w["x"], w["y"], w["z"]), 0)
+                c = (self.bent(c, fold[0]) if fold else c) + np.array((w["x"], 0, w["z"]))
                 normal = np.cross(c[3] - c[0], c[1] - c[0])
                 normal /= np.linalg.norm(normal)
                 here = (w["y"] - self.origin[1], w["z"] - self.origin[2], w["x"] - self.origin[0])
@@ -333,12 +426,22 @@ class Scene:
             y, z, x = int(ys[k]), int(zs[k]), int(xs[k])
             state = self.palette[self.blocks[y, z, x]]
             corner = np.array([x + x0, y + y0, z + z0], np.float64) - eye
+            fold = self.folds.get((x + x0, y + y0, z + z0), 0)
+            if fold is None:
+                continue
+            if fold and fold[2]:
+                state = fold[2]
+            lean = self.slopes.get((x + x0, y + y0, z + z0)) if self.slopes else None
             black = self.fire is not None and self.burnt(x + x0, z + z0, state)
             if reach[k] < 30:  # what is made of free faces, near enough to tell; farther away its boxes
                 round_ones = self.loose(state, self.view.look(state, x + x0, y + y0, z + z0))
                 if round_ones:
                     here_light = self.light(y, z, x)
                     for c, n, uv, texture, glow, side in round_ones:
+                        if fold:
+                            c = self.bent(c, fold[0])
+                            n = np.cross(c[1] - c[0], c[2] - c[0])
+                            n = n / max(1e-12, np.linalg.norm(n))
                         p = c + corner
                         if np.dot(n, p[0]) >= 0:
                             continue
@@ -349,6 +452,32 @@ class Scene:
                             drawn += self.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, fog, far)
                     continue
             for c, n, uv, spin, texture, tint, glow, on, as_if in self.faces(state, self.view.look(state, x + x0, y + y0, z + z0)):
+                if isinstance(texture, Largo):
+                    texture = texture.piece(n, x + x0, y + y0, z + z0)
+                if fold or lean:
+                    cell = (y, z, x)
+                    if on:
+                        cell = tuple(int(v) for v in np.add(cell, STEPS[on]))
+                        inside = 0 <= cell[0] < h and 0 <= cell[1] < d and 0 <= cell[2] < w
+                        if inside and self.opaque[cell]:
+                            if not (on in fold[1] if fold else on not in ("up", "down")):
+                                continue
+                            cell = (y, z, x)
+                    side = as_if or n[0] ** 2 * 0.6 + n[2] ** 2 * 0.8 + n[1] ** 2 * (1.0 if n[1] > 0 else 0.5)
+                    there, places = (self.bent(c, fold[0]) if fold else self.leaned(c, lean)) + corner, self.corners_of(uv, spin)
+                    for three in ((0, 1, 2), (0, 2, 3)):
+                        p = there[list(three)]
+                        m = np.cross(p[1] - p[0], p[2] - p[0])
+                        size_of = np.linalg.norm(m)
+                        if size_of < 1e-9 or np.dot(m, p[0]) <= 0:  # the corners go round the other way than in the free faces
+                            continue
+                        m = -m / size_of
+                        box = self.bounds(np.stack([p @ right, p @ up, p @ ahead], 1), f, width, height)
+                        if box is not None:
+                            shade = side if on is None or on in ("up", "down") else m[0] ** 2 * 0.6 + m[2] ** 2 * 0.8 + m[1] ** 2 * (1.0 if m[1] > 0 else 0.5)
+                            light = np.array([1.1, 1.05, 0.95]) * glow / 15 if glow else self.light(*cell) * shade
+                            drawn += self.fill(canvas, depth, veils, box, p, m, tuple(places[q] for q in three), 0, texture, black or tint, light, right, up, ahead, f, width, height, fog, far)
+                    continue
                 p = c + corner
                 if np.dot(n, p[0]) >= -1e-6:
                     continue
@@ -356,7 +485,10 @@ class Scene:
                 if on:
                     cell = tuple(int(v) for v in np.add(cell, STEPS[on]))
                     if 0 <= cell[0] < h and 0 <= cell[1] < d and 0 <= cell[2] < w and self.opaque[cell]:
-                        continue
+                        beside = self.slopes.get((cell[2] + x0, cell[0] + y0, cell[1] + z0)) if self.slopes else None
+                        if beside is None or beside[1].min() > 0.999:
+                            continue
+                        cell = (y, z, x)
                 cam = np.stack([p @ right, p @ up, p @ ahead], 1)
                 box = self.bounds(cam, f, width, height)
                 if box is None:
@@ -603,7 +735,7 @@ class Scene:
                 return 0
             ha, hb = hit @ e1, hit @ e2
             s, t = (bb * ha - ab * hb) / whole, (aa * hb - ab * ha) / whole
-            ok &= (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001) & (away < depth[a:b, c0:e0])
+            ok &= (s >= -4e-6) & (t >= -4e-6) & (s + t <= 1.000004) & (away < depth[a:b, c0:e0])
         else:
             s, t = hit @ e1 / (e1 @ e1), hit @ e2 / (e2 @ e2)
             ok &= (s >= -1e-4) & (s <= 1.0001) & (t >= -1e-4) & (t <= 1.0001) & (away < depth[a:b, c0:e0])
@@ -642,6 +774,7 @@ def main(argv):
     for a in argv[6:]:
         if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
             city.TINTS["water"] = tuple(int(a[-6:][k:k + 2], 16) for k in (0, 2, 4))
+    rest = [a for a in rest if a != "vero"]
     night = bool(rest) and rest[0] == "notte"
     dusk = bool(rest) and rest[0] == "sera"
     rain = bool(rest) and rest[0] == "pioggia"
@@ -651,6 +784,10 @@ def main(argv):
     size = (int(rest[1]), int(rest[2])) if len(rest) > 2 else (1280, 720)
     scene = Scene(name, night, dusk, next((int(a[5:]) for a in argv[6:] if a.startswith("mese=")), 0))
     scene.rain = rain
+    if "vero" in argv[6:]:
+        scene.true_lines()
+        scene.slopes_of_streets()
+        scene.wide = True
     for a in argv[6:]:
         if a.startswith("fuoco="):
             with open(a[6:], encoding="utf-8") as f:

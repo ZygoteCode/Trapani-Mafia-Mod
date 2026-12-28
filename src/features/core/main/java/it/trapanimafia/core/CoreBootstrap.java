@@ -15,6 +15,7 @@ public final class CoreBootstrap {
 		TrapaniConfig.load();
 		TrapaniScheduler.init();
 		Sessione.register();
+		Era.register();
 		Oggi.register();
 		TrapaniItems.init();
 		TrapaniCommands.init();

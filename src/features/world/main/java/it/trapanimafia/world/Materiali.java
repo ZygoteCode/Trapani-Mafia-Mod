@@ -230,8 +230,8 @@ public final class Materiali {
 		PORTA_ALLUMINIO = block("porta_alluminio", 2.5f, BlockSoundSets.METAL, p -> new DoorBlock(BlockSetType.COPPER, p.noOcclusion()));
 		VOLTA_TUFO = block("volta_tufo", 1.8f, p -> new StairBlock(TUFO.defaultBlockState(), p));
 		VOLTA_ERICE = block("volta_erice", 1.8f, p -> new StairBlock(PIETRA_ERICE.defaultBlockState(), p));
-		CUNEO = block("cuneo", 1.4f, p -> new CuneoBlock(p.noOcclusion()));
-		RIVESTIMENTO = block("rivestimento", 1.0f, p -> new RivestimentoBlock(p.noOcclusion()));
+		CUNEO = block("cuneo", 1.4f, p -> new CuneoBlock(p.noOcclusion().dynamicShape().forceSolidOn()));
+		RIVESTIMENTO = block("rivestimento", 1.0f, p -> new RivestimentoBlock(p.noOcclusion().dynamicShape().forceSolidOn()));
 		TRAMEZZO = block("tramezzo", 1.0f, TramezzoBlock::new);
 		for (String floor : List.of("cementine_stella", "cementine_fiore", "cementine_scacchi", "cementine_esagoni", "graniglia", "graniglia_rossa", "ceramica", "gres", "cotto", "marmo",
 				"cemento")) {
@@ -276,7 +276,7 @@ public final class Materiali {
 	}
 
 	private static Block slab(String name, float strength) {
-		return block(name, strength, SlabBlock::new);
+		return block(name, strength, LastraBlock::new);
 	}
 
 	private static Block stairs(String name, float strength, Block of) {

@@ -30,6 +30,7 @@ public final class SulManubrio {
 	}
 
 	public static final RenderStateDataKey<Posa> KEY = RenderStateDataKey.create(() -> "trapani_mafia: sul manubrio");
+	public static final RenderStateDataKey<it.trapanimafia.client.mesh.Assetto.Posa> ASSETTO = RenderStateDataKey.create(() -> "trapani_mafia: assetto");
 	/** How far the seat of a player is over their feet, and how large they are drawn. */
 	private static final float HIPS = 0.6f * 16, SIZE = 0.9375f;
 	/** What the hands hold, written in the models by tools/gen_mezzi.py: right hand and left hand, in pixels, x to the right, y up, z behind. */

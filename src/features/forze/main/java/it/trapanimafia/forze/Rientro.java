@@ -20,7 +20,9 @@ final class Rientro {
 	}
 
 	static void register() {
-		dove = AttachmentRegistry.create(TrapaniIds.id("forze_rientro"), b -> b.persistent(Codec.DOUBLE.listOf()));
+		// of the old ground only the height is wrong: one still has to be brought back there
+		dove = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("forze_rientro"), b -> b.persistent(Codec.DOUBLE.listOf())),
+				at -> at.size() < 4 ? null : List.of(at.get(0), (double) it.trapanimafia.world.CityTerrain.streetStandY(at.get(0), at.get(2)), at.get(2), at.get(3)));
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> riporta(handler.player));
 	}
 

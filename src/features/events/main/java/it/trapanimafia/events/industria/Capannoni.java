@@ -68,7 +68,7 @@ import java.util.UUID;
  */
 public final class Capannoni implements DialogueOptions.Provider {
 	static final String STREET = "Via Francesco Culcasi";
-	static final AttachmentType<List<Long>> CARTELLI = AttachmentRegistry.create(TrapaniIds.id("cartelli_capannoni_a_terra"), b -> b.persistent(Codec.LONG.listOf()));
+	static final AttachmentType<List<Long>> CARTELLI = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("cartelli_capannoni_a_terra"), b -> b.persistent(Codec.LONG.listOf())));
 	static final int NEAR = 72;
 
 	/** A shed for rent: its building, the square metres, the middle and the point by the street where its board stands. */

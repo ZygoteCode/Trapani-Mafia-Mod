@@ -77,4 +77,9 @@ public class RivestimentoBlock extends HorizontalDirectionalBlock {
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPES.get(state.getValue(FACING));
 	}
+
+	@Override
+	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return it.trapanimafia.world.gen.Pieghe.urto(level, pos, state, getShape(state, level, pos, context));
+	}
 }

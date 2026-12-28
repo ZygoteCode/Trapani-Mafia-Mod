@@ -52,6 +52,15 @@ public final class TrapaniWorld implements ModInitializer {
 		CityServer.register();
 		it.trapanimafia.world.live.TownLife.register();
 		it.trapanimafia.world.live.CalendarSync.register();
+		it.trapanimafia.world.live.MuriVeri.register();
+		it.trapanimafia.core.Era.DOPO.add(p -> { // the ground may have come up over their head
+			if (p.level().dimension() == LEVEL && !Approdo.libero(p.level(), p.blockPosition())) {
+				net.minecraft.core.BlockPos at = Approdo.vicino(p.level(), new net.minecraft.core.BlockPos(p.getBlockX(), CityTerrain.standY(p.getBlockX(), p.getBlockZ()), p.getBlockZ()), 12);
+				if (at != null) {
+					p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+				}
+			}
+		});
 		it.trapanimafia.world.live.mare.Sbarco.register();
 		it.trapanimafia.world.guide.Portami.register();
 		it.trapanimafia.world.live.SetUps.init();

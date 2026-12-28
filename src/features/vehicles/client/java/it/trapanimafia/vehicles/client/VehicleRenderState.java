@@ -40,7 +40,7 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public double turned;
 	public float turret, gun, shot = -1;
 	/** How a heavy one lies on the ground: nose up, right side up, in radians; how far over its box, in blocks. */
-	public float pitch, roll, lift;
+	public float[] lies;
 	/** Too far for more than the model of boxes. */
 	public boolean far;
 	/** How open the doors of its two sides are, 0 to 1 (Sportelli). */

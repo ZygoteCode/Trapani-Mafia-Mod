@@ -98,14 +98,14 @@ public final class EventsFeature implements ModInitializer {
 					.syncWith(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8.apply(net.minecraft.network.codec.ByteBufCodecs.list()),
 							net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.targetOnly()));
 	/** Who died, the notices, who brought the cunsolo (see {@link Lutto}). */
-	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
-			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC));
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = it.trapanimafia.core.Era.luogo(net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC)), d -> new Lutto.Data(d.deceased(), d.day(), java.util.List.of(), d.consoled()));
 	/** Who arrives in town and who leaves it, and the boxes on the pavement (see {@link Traslochi}). */
-	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Traslochi.Data> TRASLOCHI = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
-			it.trapanimafia.core.TrapaniIds.id("traslochi"), b -> b.persistent(Traslochi.Data.CODEC));
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Traslochi.Data> TRASLOCHI = it.trapanimafia.core.Era.luogo(net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("traslochi"), b -> b.persistent(Traslochi.Data.CODEC)), d -> new Traslochi.Data(d.arrival(), d.arrived(), d.departure(), d.leaving(), d.city(), d.reason(), d.gone(), java.util.List.of()));
 	/** The births of the town and their bows on the doors (see {@link Nascite}). */
-	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Nascite.Data> NASCITE = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
-			it.trapanimafia.core.TrapaniIds.id("nascite"), b -> b.persistent(Nascite.Data.CODEC));
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Nascite.Data> NASCITE = it.trapanimafia.core.Era.luogo(net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("nascite"), b -> b.persistent(Nascite.Data.CODEC)), d -> new Nascite.Data(d.child(), d.day(), Long.MIN_VALUE));
 	public static final SoundEvent CIACCULA = TrapaniSounds.register("ciaccula"), TAMBURO = TrapaniSounds.register("tamburo"), RULLO = TrapaniSounds.register("tamburo_rullo");
 	/** The horn of a ferry that leaves, and those of the fishing boats. */
 	public static final SoundEvent SIRENA = TrapaniSounds.register("sirena_nave"), TROMBA = TrapaniSounds.register("tromba_barca");

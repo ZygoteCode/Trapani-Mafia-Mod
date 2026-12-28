@@ -29,6 +29,16 @@ abstract class AvatarRendererMixin {
 			state.xRot = 0;
 		}
 		state.setData(SulManubrio.KEY, how);
+		state.setData(SulManubrio.ASSETTO, it.trapanimafia.client.mesh.Assetto.di(player, partial));
+	}
+
+	/** Who rides leans with what they ride (phase 32-bis [NC2-14]). */
+	@Inject(method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V", at = @At("HEAD"))
+	private void trapani$slope(AvatarRenderState state, PoseStack pose, float turn, float scale, CallbackInfo info) {
+		var lies = state.getData(SulManubrio.ASSETTO);
+		if (lies != null) {
+			lies.porta(pose);
+		}
 	}
 
 	@Inject(method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V", at = @At("TAIL"))

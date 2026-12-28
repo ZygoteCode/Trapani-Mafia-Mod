@@ -274,6 +274,10 @@ Più dodici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `pes
 - **Le mani** [NC3-209]: il modello scrive dove sono (`prese`), `SulManubrio.braccia` calcola i due bracci del giocatore che guida.
 - **Mezzi dei Vigili del fuoco**: solo a facce libere (`VehicleType.soloFacce`, `pompieri()`), moduli in `tools/mezzi_vvf.py`. Scala, gru, serrande e torre faro: `Opera` e `Attrezzi`. Le ossa `lampo_destro` e `lampo_sinistro` sono i lampeggianti accesi. Sirena e precedenza: [POMPIERI.md](POMPIERI.md).
 
+### In salita (fase 32-bis [NC2-14])
+
+`Assetto` (core client, `mesh`) sente il suolo sotto le quattro ruote e inclina il mezzo: muso fino a 0,6 radianti, fianco fino a 0,4, piano piano. Vale per tutti i mezzi, anche per i furgoni e i camion disegnati da `Mezzo`. Chi è a bordo va dove va il suo sedile (`VehicleEntity.inclinato`, solo sullo schermo) e si inclina con lui. Il server non ne sa niente: per lui il mezzo resta una scatola. Prima lo faceva solo chi ha i cingoli ([FORZE.md](FORZE.md)). La salita su cui si va è quella di [STRADE_VERE.md](STRADE_VERE.md).
+
 ### Prove e limiti
 - `MezziMeshTest` (facce rivolte bene, coordinate dentro il foglio, meno di 2.400 facce, ruote a terra, ossa e ruote con gli stessi nomi, vetri da soli), `MezziAnimatiTest` (le clip dei camion trovano le ossa nello stesso punto; le braccia), `RullataTest`.
 - Le anteprime (`tools/figure_bb.py`) mostrano da sole i modelli nuovi al posto dei vecchi, con le stesse clip; `preview_figure.picture(water=True)` disegna il mare.

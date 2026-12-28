@@ -8,6 +8,8 @@ import java.util.Set;
 
 /** Per-frame snapshot of a citizen for rendering: also of whoever else has the body of the citizens (the bosses of the province). */
 public class CittadinoRenderState extends HumanoidRenderState {
+	/** How what they ride lies on the ground; null when it lies flat, or they are on foot. */
+	public it.trapanimafia.client.mesh.Assetto.Posa lies;
 	public Identifier texture;
 	/** What the body has more than the plain one. */
 	public Set<Parte> parts = Set.of();

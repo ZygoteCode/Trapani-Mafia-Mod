@@ -1017,13 +1017,13 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 
 ⏳ Da fare con le persone: il siciliano riletto da un parlante, i detti veri del lunario da chi li sa, i trentasei fatti dell'università riletti da chi li insegna, le cifre dei file rifatte ogni anno.
 
-## Fase 32-bis — Strade vere ⏳ (22 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33)
-Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.
-⏳ Il muro sulla sua linea vera: le vie storte del centro, di Erice e di Mazara senza scalini, disegnate dal client lasciando i blocchi come sono; prima una prova su un isolato solo [NC2-12].
-⏳ La strada che sale davvero: la pendenza continua, prima solo nel disegno, poi anche sotto i piedi [NC2-13]; i mezzi inclinati in salita [NC2-14].
-⏳ Materiali larghi quattro metri: intonaco, tufo, asfalto e marciapiede senza il disegno che si ripete a ogni blocco [NC2-15].
-⏳ La prova di camminata: quanti palazzi si raggiungono fino all'ultimo piano, quante botteghe fino al banco [NC2-23].
-⏳ Il cambio d'era con la copia di riserva: l'elenco dei dati legati a un luogo, azzerati da soli quando il terreno cambia [NC2-29].
+## Fase 32-bis — Strade vere ✅ (chiusa nel codice il 28 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33). Come funziona: [STRADE_VERE.md](STRADE_VERE.md)
+Tocca il disegno di tutto il mondo: muri e salite partono in prova su un tratto solo. Si guardano nel gioco, e poi si decide se allargarli.
+✅ Il muro sulla sua linea vera: le facciate storte senza scalini, disegnate dal client lasciando i blocchi come sono; in prova sulle case del Corso tra la Cattedrale e il mare [NC2-12]. ⏳ Dopo averlo visto: tutto il centro, Erice, Mazara; i monumenti, che hanno piante loro.
+✅ La strada che sale davvero, nel disegno, sotto i piedi e sotto le ruote; in prova su una via sotto Erice [NC2-13]. I mezzi inclinati in salita, dappertutto [NC2-14]. ⏳ Dopo averla vista: tutte le vie; e se serve la pendenza continua anche dove si sale poco.
+✅ Materiali larghi quattro metri: ventitré, senza il disegno che si ripete a ogni blocco [NC2-15].
+✅ La prova di camminata: dalla via fino all'ultimo piano di ogni casa e fino al banco di ogni bottega, un quartiere per epoca e per paese [NC2-23].
+✅ Il cambio d'era con la copia di riserva: l'elenco di tutto quello che si salva, i dati legati a un luogo azzerati da soli quando il terreno cambia [NC2-29].
 
 ## Fase 33 — Qualità finale e collaudo 🟡 (era la fase 18: il controllo qualità con l'autotest si fa alla fine di tutto, dopo la fase 32)
 ✅ test unitari e d'integrazione, report.

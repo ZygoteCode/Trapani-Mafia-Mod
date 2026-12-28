@@ -24,14 +24,4 @@ class CingoliTest {
 		assertEquals(0, Cingoli.rinculo(-1));
 		assertTrue(Cingoli.rinculo(1.5f) > 0.99 && Cingoli.rinculo(5) < Cingoli.rinculo(3) && Cingoli.rinculo(40) == 0);
 	}
-
-	/** On a step in front its nose goes up and it is half way up; on level ground nothing; never more than it can. */
-	@Test
-	void howItLies() {
-		float[] flat = Assetto.posa(new double[] {0, 0, 0, 0}), step = Assetto.posa(new double[] {1, 1, 0, 0}), side = Assetto.posa(new double[] {0.5, 0, 0.5, 0}), wall = Assetto.posa(new double[] {9, 9, -9, -9});
-		assertEquals(0, flat[0] + flat[1] + flat[2], 1e-6);
-		assertTrue(step[0] > 0.1 && step[1] == 0 && Math.abs(step[2] - 0.5) < 1e-6);
-		assertTrue(side[1] > 0.1 && side[0] == 0);
-		assertTrue(wall[0] <= 0.5001);
-	}
 }

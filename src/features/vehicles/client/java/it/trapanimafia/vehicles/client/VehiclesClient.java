@@ -18,6 +18,7 @@ public final class VehiclesClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		it.trapanimafia.vehicles.VehicleEntity.inclinato = it.trapanimafia.client.mesh.Assetto::sposta;
 		Autoradio.register();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(Motori::tick);
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {

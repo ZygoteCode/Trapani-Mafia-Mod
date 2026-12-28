@@ -43,6 +43,7 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 		state.slim = portrait.look().slim();
 		state.breadth = portrait.look().breadth();
 		state.scale = entity.visualScale();
+		state.lies = it.trapanimafia.client.mesh.Assetto.di(entity, partialTick);
 		if (entity.getVehicle() instanceof it.trapanimafia.residents.entity.Portata carrier) {
 			// carries it, or walks with it: on their own feet, all at one step
 			state.isPassenger = false;
@@ -109,6 +110,9 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 
 	@Override
 	protected void setupRotations(CittadinoRenderState state, PoseStack pose, float turn, float scale) {
+		if (state.lies != null) {
+			state.lies.porta(pose); // who rides leans with what they ride
+		}
 		super.setupRotations(state, pose, turn, scale);
 		if (state.steso != null) {
 			stende(pose, state.steso);

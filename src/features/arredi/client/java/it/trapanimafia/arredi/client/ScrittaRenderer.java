@@ -47,6 +47,7 @@ public final class ScrittaRenderer implements BlockEntityRenderer<ScrittaEntity,
 		Drawn words;
 		int ink, length;
 		boolean bright;
+		org.joml.Matrix4f moved;
 	}
 
 	private final Font font;
@@ -86,6 +87,7 @@ public final class ScrittaRenderer implements BlockEntityRenderer<ScrittaEntity,
 		if (!(block.getBlock() instanceof Scritto piece) || !piece.written(block) || entity.lines().isEmpty() && piece.strip().words().isEmpty()) {
 			return;
 		}
+		state.moved = Spostati.di(entity.getLevel(), entity.getBlockPos(), block);
 		state.strip = piece.strip();
 		state.facing = block.getValue(HorizontalDirectionalBlock.FACING);
 		state.words = words(entity, state.strip);
@@ -101,10 +103,15 @@ public final class ScrittaRenderer implements BlockEntityRenderer<ScrittaEntity,
 			return;
 		}
 		Scritto.Strip s = state.strip;
+		pose.pushPose();
+		if (state.moved != null) {
+			pose.mulPose(state.moved);
+		}
 		face(state, pose, collector, s.z(), false);
 		if (!Double.isNaN(s.back())) {
 			face(state, pose, collector, s.back(), true);
 		}
+		pose.popPose();
 	}
 
 	private static void face(State state, PoseStack pose, SubmitNodeCollector collector, double z, boolean behind) {

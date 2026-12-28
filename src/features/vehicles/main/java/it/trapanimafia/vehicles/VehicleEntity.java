@@ -693,10 +693,16 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 	}
 
+	/** On a screen a vehicle leans with the street (phase 32-bis [NC2-14]), and who rides goes with their seat: from where they would be over its foot to where they are. The screens say how. */
+	public static volatile java.util.function.BiFunction<VehicleEntity, Vec3, Vec3> inclinato = (vehicle, at) -> at;
+
 	/** Who rides on a bus looks ahead, and turns the head only so far. */
 	@Override
 	protected void positionRider(Entity passenger, MoveFunction move) {
-		super.positionRider(passenger, move);
+		super.positionRider(passenger, !level().isClientSide() ? move : (who, x, y, z) -> {
+			Vec3 at = inclinato.apply(this, new Vec3(x - getX(), y - getY(), z - getZ()));
+			move.accept(who, getX() + at.x, getY() + at.y, getZ() + at.z);
+		});
 		if (passenger instanceof it.trapanimafia.residents.entity.Giaciglio) { // the stretcher is held fast to the floor
 			passenger.setYRot(getYRot());
 			passenger.yRotO = yRotO;

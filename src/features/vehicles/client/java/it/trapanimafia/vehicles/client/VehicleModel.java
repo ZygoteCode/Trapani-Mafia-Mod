@@ -94,11 +94,6 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		tools.muove(state.opera);
 		doors.muovi(state, !state.occupantView);
 		tracks.muovi(state);
-		if (state.pitch != 0 || state.roll != 0 || state.lift != 0) { // as it lies on the ground
-			body.xRot = -state.pitch;
-			body.zRot = state.roll;
-			body.y -= state.lift * 16;
-		}
 		if (fork != null && glass == null) {
 			body.zRot = -state.lean; // on two wheels
 		}

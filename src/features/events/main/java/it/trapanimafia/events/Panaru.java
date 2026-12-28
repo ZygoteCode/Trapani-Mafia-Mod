@@ -85,8 +85,9 @@ public final class Panaru {
 			this.balcony = balcony;
 			this.wants = wants;
 			this.vendor = vendor;
-			x = balcony.x() + 0.5 + balcony.dx() * 0.95;
-			z = balcony.z() + 0.5 + balcony.dz() * 0.95;
+			double[] at = giu(balcony);
+			x = at[0];
+			z = at[1];
 			street = CityTerrain.streetStandY(x, z);
 		}
 
@@ -200,13 +201,19 @@ public final class Panaru {
 		return false;
 	}
 
+	/** Where the basket goes down: a step before the railing, on the balcony as it is drawn. */
+	private static double[] giu(Spot s) {
+		return it.trapanimafia.world.gen.Pieghe.posto(s, s.x() + 0.5 + s.dx() * 0.95, s.z() + 0.5 + s.dz() * 0.95);
+	}
+
 	/** The balcony is there as the plan says, and the way down is free to the street. */
 	private static boolean clear(ServerLevel city, Spot s) {
 		BlockPos feet = new BlockPos(s.x(), s.y(), s.z());
 		if (!city.isLoaded(feet) || city.getBlockState(feet.below()).isAir() || !city.getBlockState(feet.above()).getCollisionShape(city, feet.above()).isEmpty()) {
 			return false;
 		}
-		int x = s.x() + s.dx(), z = s.z() + s.dz(), street = CityTerrain.streetStandY(x, z);
+		double[] at = giu(s);
+		int x = (int) Math.floor(at[0]), z = (int) Math.floor(at[1]), street = CityTerrain.streetStandY(x, z);
 		if (s.y() - street < 3 || s.y() - street > 12) {
 			return false;
 		}

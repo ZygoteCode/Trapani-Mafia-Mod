@@ -134,7 +134,7 @@ public final class Corrieri implements DialogueOptions.Provider {
 		).apply(i, Data::new));
 	}
 
-	static final AttachmentType<Data> PACCHI = AttachmentRegistry.create(TrapaniIds.id("pacchi"), b -> b.persistent(Data.CODEC));
+	static final AttachmentType<Data> PACCHI = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("pacchi"), b -> b.persistent(Data.CODEC)), d -> new Data(d.all, d.next, List.of(), -1));
 
 	/** Client -> server: open the app («lista») or order something («ordina:id»). */
 	public record Chiedi(String action) implements CustomPacketPayload {

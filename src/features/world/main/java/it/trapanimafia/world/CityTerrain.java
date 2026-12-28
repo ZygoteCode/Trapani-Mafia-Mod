@@ -188,7 +188,14 @@ public final class CityTerrain {
 			return y; // never loads a chunk to find out
 		}
 		BlockState at = level.getBlockState(pos);
-		return at.getBlock() instanceof SlabBlock && at.getValue(SlabBlock.TYPE) == SlabType.BOTTOM ? y + 0.5 : StradaBlock.slope(at) ? y + StradaBlock.high(at) : StradaBlock.low(level.getBlockState(pos.below())) ? y - 0.125 : y;
+		return at.getBlock() instanceof SlabBlock && at.getValue(SlabBlock.TYPE) == SlabType.BOTTOM || StradaBlock.slope(at) ? y + Pendio.sotto(level, x, y, z, at) : y - 1 + Pendio.sotto(level, x, y - 1, z, level.getBlockState(pos.below()));
+	}
+
+	/** Whether the columns as far as some blocks from one can be looked at without loading a chunk for it. */
+	public static boolean intorno(Level level, int x, int z, int far) {
+		int u = x & 15, v = z & 15;
+		return u >= far && u < 16 - far && v >= far && v < 16 - far
+				|| level.hasChunk(x - far >> 4, z - far >> 4) && level.hasChunk(x + far >> 4, z - far >> 4) && level.hasChunk(x - far >> 4, z + far >> 4) && level.hasChunk(x + far >> 4, z + far >> 4);
 	}
 
 	/**

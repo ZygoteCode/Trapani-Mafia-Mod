@@ -75,6 +75,56 @@ class CityPreviewTest {
 		it.trapanimafia.world.signals.Righe.cycle = false;
 	}
 
+	/** What becomes of the blocks of the askew walls: [x, y, z, the eight numbers of the corners or null, the bare sides]. */
+	private static String pieghe(Town town, java.util.Collection<ProtoChunk> chunks, int low, int high) {
+		StringBuilder out = new StringBuilder("[");
+		int n = 0, gone = 0;
+		long t0 = System.nanoTime();
+		for (ProtoChunk c : chunks) {
+			for (int k = 0; k < 256; k++) {
+				int x = c.getPos().getMinBlockX() + (k & 15), z = c.getPos().getMinBlockZ() + (k >> 4);
+				CityRepository.Loaded l = CityRepository.at(x, z);
+				if (l == null || it.trapanimafia.world.gen.Linea.di(l.data(), l.index(), x, z) == null) {
+					continue;
+				}
+				for (int y = low; y <= high; y++) {
+					BlockState s = c.getBlockState(new net.minecraft.core.BlockPos(x, y, z));
+					var p = s.isAir() ? null : it.trapanimafia.world.gen.Pieghe.di(town, x, y, z, s);
+					if (p != null) {
+						out.append(n++ == 0 ? "" : ",\n").append('[').append(x).append(',').append(y).append(',').append(z).append(',').append(p.nascosto() ? "null" : java.util.Arrays.toString(p.angoli())).append(',')
+								.append(p.scoperte()).append(',').append(p.come() == null ? "null" : "\"" + net.minecraft.commands.arguments.blocks.BlockStateParser.serialize(p.come()) + "\"").append(']');
+						gone += p.nascosto() ? 1 : 0;
+					}
+				}
+			}
+		}
+		System.out.printf("pieghe: %d blocchi, di cui %d cunei nascosti, %.1f ms%n", n, gone, (System.nanoTime() - t0) / 1e6);
+		return out.append(']').toString();
+	}
+
+	/** The pavings that lean: [x, y, z, how high the block is, the four corners], or with a height of 0 what lies on them and by how much it goes up at the corners. */
+	private static String pendii(Town town, java.util.Collection<ProtoChunk> chunks, int low, int high) {
+		it.trapanimafia.world.Pendio.dove(it.trapanimafia.world.gen.Linea.Dove.TUTTO);
+		StringBuilder out = new StringBuilder("[");
+		int n = 0;
+		for (ProtoChunk c : chunks) {
+			for (int k = 0; k < 256; k++) {
+				int x = c.getPos().getMinBlockX() + (k & 15), z = c.getPos().getMinBlockZ() + (k >> 4);
+				for (int y = low; y <= high; y++) {
+					BlockState s = c.getBlockState(new net.minecraft.core.BlockPos(x, y, z));
+					boolean flat = it.trapanimafia.world.Pendio.steso(s);
+					float[] h = s.isAir() ? null : flat ? it.trapanimafia.world.Pendio.scarti(town, x, y, z) : it.trapanimafia.world.Pendio.angoli(town, x, y, z, s);
+					if (h != null) {
+						out.append(n++ == 0 ? "" : ",\n").append('[').append(x).append(',').append(y).append(',').append(z).append(',').append(flat ? 0 : it.trapanimafia.world.Pendio.alto(s)).append(',')
+								.append(java.util.Arrays.toString(h)).append(']');
+					}
+				}
+			}
+		}
+		System.out.println("pendii: " + n + " blocchi inclinati");
+		return out.append(']').toString();
+	}
+
 	private static ProtoChunk chunk(ChunkPos pos) {
 		return new ProtoChunk(pos, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 960), containers, null);
 	}
@@ -959,6 +1009,9 @@ class CityPreviewTest {
 		Files.createDirectories(dir);
 		// the cycle lane of the traffic plan on the avenue (phase 19 [UL-46])
 		it.trapanimafia.world.signals.Righe.cycle = System.getenv("TRAPANI_CICLABILE") != null;
+		if (System.getenv("TRAPANI_PIEGHE") != null) {
+			it.trapanimafia.world.gen.Linea.dove(it.trapanimafia.world.gen.Linea.Dove.TUTTO);
+		}
 		String hour = System.getenv("TRAPANI_ORA");
 		if (hour != null && hour.contains(":")) {
 			it.trapanimafia.world.Colture.day(Long.parseLong(hour.split(":")[0])); // the fields in their month
@@ -1068,6 +1121,10 @@ class CityPreviewTest {
 			Files.writeString(dir.resolve(named[0] + ".scritte.json"), words(chunks).toString());
 			Files.writeString(dir.resolve(named[0] + ".vetrine.json"), goods(chunks).toString());
 			Files.writeString(dir.resolve(named[0] + ".portali.json"), portals(chunks).toString());
+			if (System.getenv("TRAPANI_PIEGHE") != null) { // the walls that run askew, as the game draws them on their true line (phase 32-bis)
+				Files.writeString(dir.resolve(named[0] + ".pieghe.json"), pieghe(new Town(chunks), chunks.values(), low, high));
+				Files.writeString(dir.resolve(named[0] + ".pendii.json"), pendii(new Town(chunks), chunks.values(), low, high));
+			}
 			System.out.printf("anteprima %s: %d chunks, %.1f ms each, %d kinds of block, from %d to %d%n", named[0], chunks.size(), ms, palette.size(), low, high);
 			assertEquals(0, palette.keySet().stream().filter(s -> s.is(net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)).count());
 		}

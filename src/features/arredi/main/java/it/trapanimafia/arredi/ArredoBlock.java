@@ -63,4 +63,10 @@ public class ArredoBlock extends HorizontalDirectionalBlock {
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return shapes.get(state.getValue(FACING));
 	}
+
+	@Override
+	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		VoxelShape own = super.getCollisionShape(state, level, pos, context);
+		return hasDynamicShape() ? Appesi.urto(level, pos, state, own) : own;
+	}
 }

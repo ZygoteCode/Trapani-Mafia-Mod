@@ -2,6 +2,13 @@
 
 ## 0.11.0 — in corso
 
+### Strade vere (fase 32-bis)
+- **I muri storti corrono dritti.** Sul Corso, tra la Cattedrale e il mare, niente più scalini nelle facciate: finestre, balconi e cornici stanno in fila come nella via vera. Il tuo mondo non cambia di un blocco, cambia come si disegna. È una prova: se ti piace, si allarga a tutta la città.
+- **Si sale davvero.** Una via sotto Erice non è più una scaletta: è una salita, per gli occhi, per i piedi e per le ruote. Anche questa in prova.
+- **I mezzi puntano il muso in su**, e chi è a bordo con loro. Due ruote sul marciapiede e la macchina pende.
+- **Muri e strade senza mattonelle**: intonaci, tufo, asfalto e basole hanno un disegno largo quattro metri. Una crepa ogni tanto, non una per blocco.
+- **Vuoi una città nuova nello stesso mondo?** Togli la sua cartella e riapri: Trapani si rifà con la mappa di oggi, e tu hai ancora soldi, carriera, amici e le chiavi di casa. I mobili e i blocchi messi a mano no: stavano in quella cartella, tienila da parte.
+
 ### La vita di tutti i giorni (fase 32)
 - **Il numerino**: all'Anagrafe, alla Posta, al CAF si prende il numero e si aspetta la voce. Alle undici lo sportello 2 va a prendere il caffè.
 - **La carta d'identità di carta scade.** Quella elettronica arriva dopo due giorni; finché non hai almeno la ricevuta, notaio e autoscuola aspettano. Nell'app «Carte» trovi tutto quello che hai, con le scadenze.

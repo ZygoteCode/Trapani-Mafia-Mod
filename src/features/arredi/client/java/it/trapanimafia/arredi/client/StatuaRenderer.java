@@ -36,6 +36,7 @@ public final class StatuaRenderer implements BlockEntityRenderer<StatuaEntity, S
 		Figura figure;
 		/** The foot of it from the lower corner of its block, and how it is turned; not a number: as its block is. */
 		float x, y, z, degrees;
+		org.joml.Matrix4f moved;
 	}
 
 	private final Map<String, Figura> known = new HashMap<>();
@@ -56,6 +57,7 @@ public final class StatuaRenderer implements BlockEntityRenderer<StatuaEntity, S
 			ModelPart root = MeshParts.carica(Minecraft.getInstance().getResourceManager(), TrapaniIds.id(n));
 			return new Figura(root, RenderTypes.entityCutout(TrapaniIds.id("textures/entity/statue/" + n + ".png")));
 		});
+		state.moved = Spostati.di(entity.getLevel(), entity.getBlockPos(), entity.getBlockState());
 		state.facing = entity.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
 		state.degrees = Float.isNaN(entity.gradi()) ? 180 - state.facing.toYRot() : entity.gradi();
 		state.x = entity.dx();
@@ -69,6 +71,9 @@ public final class StatuaRenderer implements BlockEntityRenderer<StatuaEntity, S
 			return;
 		}
 		pose.pushPose();
+		if (state.moved != null) {
+			pose.mulPose(state.moved);
+		}
 		pose.translate(state.x, state.y, state.z);
 		pose.rotate(Axis.YP.rotationDegrees(state.degrees));
 		// the parts of a model hang down from a block and a half, with their west on the east

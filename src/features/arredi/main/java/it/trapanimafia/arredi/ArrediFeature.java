@@ -344,8 +344,8 @@ public final class ArrediFeature implements ModInitializer {
 	private static Block openable(String name, int[][] parts, ResourceKey<BlockSoundSet> sound, float strength, SoundEvent openSound,
 			SoundEvent closeSound, VoxelShape[] closed, VoxelShape[] open) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, TrapaniIds.id(name));
-		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion()
-				.pushReaction(PushReaction.IMMOVEABLE).setId(key);
+		BlockBehaviour.Properties properties = Appesi.segna(name, BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion()
+				.pushReaction(PushReaction.IMMOVEABLE).setId(key));
 		Block block = Registry.register(BuiltInRegistries.BLOCK, key,
 				MultiArredoBlock.openable(properties, parts, openSound, closeSound, closed, open));
 		TrapaniItems.register(name, p -> new BlockItem(block, p), new Item.Properties().useBlockDescriptionPrefix());
@@ -417,7 +417,7 @@ public final class ArrediFeature implements ModInitializer {
 	/** @param light the block light the piece gives (lamps: 15) */
 	private static Block arredo(String name, VoxelShape north, ResourceKey<BlockSoundSet> sound, float strength, int light) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, TrapaniIds.id(name));
-		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion().setId(key);
+		BlockBehaviour.Properties properties = Appesi.segna(name, BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion().setId(key));
 		if (light > 0) {
 			properties = properties.lightLevel(state -> light);
 		}
@@ -442,7 +442,7 @@ public final class ArrediFeature implements ModInitializer {
 	/** A piece of one block with a class of its own. */
 	static Block register(String name, ResourceKey<BlockSoundSet> sound, float strength, java.util.function.Function<BlockBehaviour.Properties, Block> made) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, TrapaniIds.id(name));
-		Block block = Registry.register(BuiltInRegistries.BLOCK, key, made.apply(BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion().setId(key)));
+		Block block = Registry.register(BuiltInRegistries.BLOCK, key, made.apply(Appesi.segna(name, BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion().setId(key))));
 		TrapaniItems.register(name, p -> new BlockItem(block, p), new Item.Properties().useBlockDescriptionPrefix());
 		ALL.add(block);
 		return block;

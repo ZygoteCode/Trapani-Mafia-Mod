@@ -8,7 +8,7 @@ entity. Read by tools/preview_strada.py from a list in a .json file:
 
 poses are clips of the project and the seconds gone in each, their turns added together; texture is the name of one of the project's
 textures, the path of a picture, or a picture; the yaw is the game's, the scale 1 is sixteen pixels to the block. "hide" names bones to leave
-out, "turn" turns some by hand ({"right_leg": [30, 0, 0]}). "hand", "other" and "worn" are items (their names) in the right hand, in the left
+out, "turn" turns some by hand ({"right_leg": [30, 0, 0]}). "pitch" and "roll" lay a vehicle on a slope. "hand", "other" and "worn" are items (their names) in the right hand, in the left
 one and on the head, put there with the same turns as the game and with the display of their models.
 """
 import base64
@@ -215,7 +215,8 @@ def faces(spec):
     moved, sized = spec.get("move", {}), spec.get("size", {})  # by how much a bone is moved, and made longer, by hand
     things = {"right_arm": ("hand", lambda n: held(n, False)), "left_arm": ("other", lambda n: held(n, True)), "head": ("worn", worn)}
     yaw = math.radians(180 - spec.get("yaw", 0))
-    facing = turn((0, math.degrees(yaw), 0))
+    # a vehicle lies as the street does: "pitch" is how much its nose is up, "roll" its right side, in degrees
+    facing = turn((0, math.degrees(yaw), 0)) @ turn((spec.get("pitch", 0), 0, 0)) @ turn((0, 0, spec.get("roll", 0)))
     at = np.array(spec["at"], np.float64)
 
     def walk(node, matrix, move):

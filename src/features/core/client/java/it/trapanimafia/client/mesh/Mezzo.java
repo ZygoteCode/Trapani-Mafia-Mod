@@ -36,6 +36,7 @@ public final class Mezzo<S extends Mezzo.Stato> {
 		boolean far, lamps;
 		double road;
 		float steer;
+		float[] lies;
 
 		/** What is the same for all: where it looks, how its wheels are, whether it is evening. */
 		public void leggi(Entity e, float partial, Mezzo<?> kind) {
@@ -44,6 +45,7 @@ public final class Mezzo<S extends Mezzo.Stato> {
 			Rullata r = Rullata.di(e, kind.passo());
 			road = r.strada(partial);
 			steer = r.sterzata(partial);
+			lies = Assetto.di(e, Math.max(0.6, kind.passo() / 2), e.getBbWidth() * 0.4).ora(partial);
 			far = distanceToCameraSq > LONTANO * LONTANO;
 			double hour = CityCalendar.hour(e.level().getOverworldClockTime());
 			lamps = hour < 6.8 || hour >= 18.2 || e.level().isRaining();
@@ -119,6 +121,7 @@ public final class Mezzo<S extends Mezzo.Stato> {
 	public void disegna(S state, PoseStack pose, SubmitNodeCollector nodes) {
 		pose.pushPose();
 		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
+		Assetto.inclina(pose, state.lies); // the nose up where the street climbs
 		pose.scale(-1, -1, 1);
 		pose.translate(0, -1.501, 0);
 		int k = Math.floorMod(state.livery, skins.length);

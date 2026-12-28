@@ -86,8 +86,8 @@ public final class VehiclesFeature implements ModInitializer {
 	/** The can of five litres of petrol from the pump (phase 19 [UL-21]). */
 	public static final Item TANICA_BENZINA = TrapaniItems.register("tanica_benzina", Item::new, new Item.Properties().stacksTo(4));
 	/** The filling stations whose pumps are already in place (see Distributori). */
-	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<java.util.List<Long>> DISTRIBUTORI = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
-			TrapaniIds.id("distributori_a_terra"), b -> b.persistent(Distributori.PLACED));
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<java.util.List<Long>> DISTRIBUTORI = it.trapanimafia.core.Era.luogo(net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			TrapaniIds.id("distributori_a_terra"), b -> b.persistent(Distributori.PLACED)));
 	/** The water tanker of the Protezione civile (phase 19 [UL-7]). */
 	public static final EntityType<AutobotteEntity> AUTOBOTTE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("autobotte"),
 			EntityType.Builder.<AutobotteEntity>of(AutobotteEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)

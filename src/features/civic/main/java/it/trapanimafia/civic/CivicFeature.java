@@ -63,23 +63,23 @@ public final class CivicFeature implements ModInitializer {
 			b -> b.persistent(CivicData.CODEC));
 	/** The register of the committee of free trade (see {@link Committee}). */
 	/** The bins of the collection in the street (see Rifiuti). */
-	static final AttachmentType<Rifiuti.Data> RIFIUTI = AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC));
+	static final AttachmentType<Rifiuti.Data> RIFIUTI = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC)));
 	/** The potholes open and those already counted (see Buche). */
-	static final AttachmentType<Buche.Data> BUCHE = AttachmentRegistry.create(TrapaniIds.id("buche"), b -> b.persistent(Buche.Data.CODEC));
+	static final AttachmentType<Buche.Data> BUCHE = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("buche"), b -> b.persistent(Buche.Data.CODEC)));
 	/** The jackhammer of the road works. */
 	static final net.minecraft.sounds.SoundEvent MARTELLO_PNEUMATICO = it.trapanimafia.core.TrapaniSounds.register("martello_pneumatico");
 	/** The open tickets of the Polizia Municipale (see Verbali). */
 	static final AttachmentType<Verbali.Data> VERBALI = AttachmentRegistry.create(TrapaniIds.id("verbali"), b -> b.persistent(Verbali.Data.CODEC));
 	/** The ZTL gates already put at the kerb (see VarchiZtl). */
-	static final AttachmentType<List<Long>> ZTL_VARCHI = AttachmentRegistry.create(TrapaniIds.id("ztl_varchi_a_terra"), b -> b.persistent(VarchiZtl.PLACED));
+	static final AttachmentType<List<Long>> ZTL_VARCHI = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("ztl_varchi_a_terra"), b -> b.persistent(VarchiZtl.PLACED)));
 	/** The day the ladder and the watering cans were put at the gate of the cemetery (see Cimitero). */
-	static final AttachmentType<Long> CIMITERO = AttachmentRegistry.create(TrapaniIds.id("cimitero"), b -> b.persistent(Cimitero.DONE));
+	static final AttachmentType<Long> CIMITERO = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("cimitero"), b -> b.persistent(Cimitero.DONE)));
 	/** The leaves taken by the pruning and the heaps of branches (see Giardinieri). */
-	static final AttachmentType<Giardinieri.Data> POTATURE = AttachmentRegistry.create(TrapaniIds.id("potature"), b -> b.persistent(Giardinieri.Data.CODEC));
+	static final AttachmentType<Giardinieri.Data> POTATURE = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("potature"), b -> b.persistent(Giardinieri.Data.CODEC)));
 	/** The chainsaw of the crew of the public gardens. */
 	public static final net.minecraft.sounds.SoundEvent MOTOSEGA = it.trapanimafia.core.TrapaniSounds.register("motosega");
 	/** The lamp posts gone out (see Luci). */
-	static final AttachmentType<Luci.Data> LUCI = AttachmentRegistry.create(TrapaniIds.id("luci"), b -> b.persistent(Luci.Data.CODEC));
+	static final AttachmentType<Luci.Data> LUCI = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("luci"), b -> b.persistent(Luci.Data.CODEC)));
 	/** The buzz of a street lamp gone out. */
 	static final net.minecraft.sounds.SoundEvent RONZIO_LAMPIONE = it.trapanimafia.core.TrapaniSounds.register("ronzio_lampione");
 	/** The tanks of the family homes of the players (see Acqua). */
@@ -109,12 +109,12 @@ public final class CivicFeature implements ModInitializer {
 	/** The traffic plan in force and the one before the council (see PianoComune). */
 	static final AttachmentType<PianoComune.Data> PIANO = AttachmentRegistry.create(TrapaniIds.id("piano_traffico"), b -> b.persistent(PianoComune.Data.CODEC));
 	/** The barriers of the crew standing in a street, to be put back as it was (see SquadraStrade). */
-	static final AttachmentType<List<SquadraStrade.Posata>> TRANSENNE = AttachmentRegistry.create(TrapaniIds.id("transenne_squadra"),
-			b -> b.persistent(SquadraStrade.Posata.CODEC.listOf()));
+	static final AttachmentType<List<SquadraStrade.Posata>> TRANSENNE = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("transenne_squadra"),
+			b -> b.persistent(SquadraStrade.Posata.CODEC.listOf())));
 	/** The bags and the bulky things left in the outskirts (see Cumuli). */
-	static final AttachmentType<Cumuli.Data> CUMULI = AttachmentRegistry.create(TrapaniIds.id("cumuli"), b -> b.persistent(Cumuli.Data.CODEC));
-	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
-			b -> b.persistent(Committee.Data.CODEC));
+	static final AttachmentType<Cumuli.Data> CUMULI = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("cumuli"), b -> b.persistent(Cumuli.Data.CODEC)));
+	static final AttachmentType<Committee.Data> COMMITTEE = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("committee"),
+			b -> b.persistent(Committee.Data.CODEC)), d -> new Committee.Data(d.shops(), d.support(), d.nextThreshold(), d.supported(), List.of()));
 	/** The places named after imaginary people who resisted (see {@link Targhe}). */
 	static final AttachmentType<List<String>> TARGHE = AttachmentRegistry.create(TrapaniIds.id("targhe"),
 			b -> b.persistent(Targhe.CODEC));
@@ -144,8 +144,8 @@ public final class CivicFeature implements ModInitializer {
 	static final AttachmentType<Antiracket.Data> ANTIRACKET = AttachmentRegistry.create(TrapaniIds.id("antiracket"),
 			b -> b.persistent(Antiracket.Data.CODEC));
 	/** The stickers at dawn (see {@link Stickers}). */
-	static final AttachmentType<Stickers.Data> STICKERS = AttachmentRegistry.create(TrapaniIds.id("stickers"),
-			b -> b.persistent(Stickers.Data.CODEC));
+	static final AttachmentType<Stickers.Data> STICKERS = it.trapanimafia.core.Era.luogo(AttachmentRegistry.create(TrapaniIds.id("stickers"),
+			b -> b.persistent(Stickers.Data.CODEC)), d -> new Stickers.Data(d.eventDay(), List.of(), d.rolls()));
 	/** Days between the seizure and the opening (seals, confiscation and call for projects, building works). */
 	static final int ASSIGN_AFTER_DAYS = 3;
 	/** Volunteers working at each reused building while a player is near, in the day. */

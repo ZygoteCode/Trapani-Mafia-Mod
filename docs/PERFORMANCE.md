@@ -83,3 +83,12 @@ Test di carico con più giocatori su server dedicato, profilazione con Spark, LO
 - **Gli incendi**: al massimo due insieme, 96 × 96 celle ciascuno, un passo ogni pochi secondi; nessun blocco cambia, il verde bruciato è una tinta che il client rifà a pezzi.
 - **Il traffico dei paesi e le greggi** esistono solo intorno ai giocatori e seguono i limiti della configurazione come in città.
 - Tutto questo è misurato nelle prove fuori dal gioco; il tempo di un tick con la provincia intera va ancora guardato dentro il gioco.
+
+## Strade vere (fase 32-bis): che cosa costa
+
+- **Sapere che cosa si sposta**: 0,31 millesimi per una sezione del centro storico piena di muri storti (`PiegheTest.itCostsLittle`); altrove una ricerca in una tabella per blocco. Il tetto dello studio era il 30% del tempo di una sezione: lo dirà l'autotest («walls on their true line»).
+- **La memoria**: le colonne storte si tengono per chunk, al massimo seimila; di quelli senza muri storti resta solo il segno.
+- **Gli urti**: la forma di un muro o di una salita si calcola una volta per inclinazione e si riusa. Un pavimento in piano guarda i vicini e basta.
+- **I materiali larghi**: trentacinque fogli da 64 × 64 in più nell'atlante.
+- **I mezzi**: quattro sguardi al suolo per mezzo ogni ventesimo di secondo, solo entro 112 blocchi; chi è fermo smette dopo un secondo.
+

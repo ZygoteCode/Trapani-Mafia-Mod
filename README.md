@@ -10,7 +10,9 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 ## Stato del progetto (v0.10.0; v0.11.0 in corso)
 
-**Ultima fase chiusa nel codice, ancora da vedere nel gioco**: la vita di tutti i giorni (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)); prima ancora la notte di San Silvestro (fase 31, [docs/SILVESTRO.md](docs/SILVESTRO.md)), le droghe e le dipendenze (fase 30, [docs/OMBRE.md](docs/OMBRE.md)), le armi civili (fase 29, [docs/ARMI.md](docs/ARMI.md)) e le forze armate (fase 28, [docs/FORZE.md](docs/FORZE.md)). Restano la 32-bis, «Strade vere», e per ultima la 33 con il collaudo nel gioco ([roadmap](docs/ROADMAP.md)).
+**Ultima fase chiusa nel codice, ancora da vedere nel gioco**: strade vere (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)); prima ancora la vita di tutti i giorni (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)), la notte di San Silvestro (fase 31, [docs/SILVESTRO.md](docs/SILVESTRO.md)), le droghe e le dipendenze (fase 30, [docs/OMBRE.md](docs/OMBRE.md)), le armi civili (fase 29, [docs/ARMI.md](docs/ARMI.md)) e le forze armate (fase 28, [docs/FORZE.md](docs/FORZE.md)). Resta la 33, il collaudo nel gioco ([roadmap](docs/ROADMAP.md)).
+
+**Strade vere** (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)): i blocchi del mondo restano dove sono, cambia come si disegnano. Le facciate storte del Corso corrono dritte sulla loro linea vera, con finestre, balconi e cornici in fila; una via sotto Erice è una salita e non una scaletta, per gli occhi, per i piedi e per le ruote. Tutt'e due in prova su un tratto, finché non si sono viste nel gioco. Dappertutto, invece, i mezzi puntano il muso in su con chi c'è a bordo, e intonaci, tufo, asfalto e basole hanno un disegno largo quattro metri. In più una prova che entra in ogni casa a piedi, fino all'ultimo piano e fino al banco, e il cambio d'era: se si butta la città per rifarla con la mappa nuova, si azzera solo quello che era rimasto per strada, dopo una copia.
 
 **La vita di tutti i giorni** (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)): il numerino all'Anagrafe, alla Posta, al CAF; le carte che scadono, il nipote tuttofare, il concorso e poi lo sportello dalla parte di dentro; cinque giorni di previsioni con quanto ne sono sicuri, un'ora senza luce, il gran caldo. **Si gioca davvero** sui 447 campi veri della provincia, chiedendo il posto a chi c'è: basket, tennis, padel, pallavolo, beach volley, calcetto, bocce, judo; un remo in regata, il canto della tonnara, la canna sul molo; campana, nascondino, tombola, valzer, un tamburo, una commedia. Il pieno un gesto alla volta e il sabato mattina alla pompa, revisione e polizza, il meccanico pezzo per pezzo; quattro colonie di gatti, il rifugio, il proprio cane che viene dietro, i gabbiani; l'ora dei colloqui e una promessa da mantenere. La Gazzetta con quattro pagine scritte da quello che succede davvero, le recensioni di Tre Stelle, la chat del quartiere con le sue bufale, il lunario che ogni tanto ci prende, tre cose da mangiare per ogni mese, l'operatore che «resti in linea», una cartolina da leggere a chi non ha gli occhiali. Sei esami su cose vere del territorio, la laurea con l'alloro e il papiro, otto libri in biblioteca, tre film nostri al cinema, la vasca della domenica, il corteo degli sposi, la corsa sul lungomare, la dama e le bocce alla Villa, tre lezioni di vela, le bandiere dei lidi. D'inverno la città è di chi ci abita, d'estate anche degli altri. Tutto si può saltare, niente dà soldi facili, e ogni cifra vera ha la sua fonte nei dati.
 
@@ -253,6 +255,7 @@ La roadmap completa è in [docs/ROADMAP.md](docs/ROADMAP.md). Gli studi da cui n
 | `/trapani adesivi` | la città si sveglia con gli adesivi contro il pizzo (evento unico, cinque giorni) | operatori |
 | `/trapani denuncia` | le organizzazioni provano con un negozio, il titolare denuncia e l'associazione antiracket chiama la città | operatori |
 | `/trapani vai <monumento>` | teletrasporto ai monumenti | tutti (configurabile) |
+| `/trapani disegno` · `guarda muri\|salita` · `muri\|salite no\|prova\|tutto` · `materiali larghi\|piccoli` | com'era e com'è, mentre si guarda: i muri sulla linea vera, le vie in salita, i materiali larghi ([docs/STRADE_VERE.md](docs/STRADE_VERE.md), v0.11.0) | chi gioca nel proprio mondo, chi amministra un server |
 | `/trapani audit` | statistiche del dataset della città | operatori |
 | `/trapani performance` | tempi del direttore della popolazione e della generazione | operatori |
 | `/trapani dialoghi` | statistiche delle battute | operatori |
@@ -281,9 +284,12 @@ I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua:
   "townLife": { "enabled": true, "radius": 112, "changesPerTick": 10 },
   "server": { "trapaniIsTheWorld": false },
   "health": { "faintInsteadOfDying": true, "casesPercent": 100 },
-  "sicilian": { "italianBeside": false, "italianOnHover": true, "italianFallback": true }
+  "sicilian": { "italianBeside": false, "italianOnHover": true, "italianFallback": true },
+  "graphics": { "trueWalls": "prova", "trueSlopes": "prova", "wideMaterials": true }
 }
 ```
+
+`graphics` (v0.11.0): `trueWalls` disegna i muri storti sulla loro linea vera, `trueSlopes` fa delle vie che salgono una salita vera; valgono `"no"`, `"prova"` (un tratto del Corso, una via sotto Erice) e `"tutto"`. Decide il server. `wideMaterials` è solo per il proprio schermo ([docs/STRADE_VERE.md](docs/STRADE_VERE.md)).
 
 `events.misteriChurch` (v0.3.0) sceglie la chiesa da cui escono e rientrano i Misteri: `purgatorio` (sede storica dei venti gruppi) o `collegio` (Chiesa del Collegio dei Gesuiti, come nel 2026 durante i lavori al Purgatorio).
 
@@ -353,7 +359,7 @@ Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I d
 |---|---|
 | [ROADMAP](docs/ROADMAP.md) | le fasi, che cosa è fatto e che cosa manca |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | feature, dipendenze, servizi, dati persistenti |
-| [CITY_DATA_SOURCES](docs/CITY_DATA_SOURCES.md) · [CITY_GENERATION](docs/CITY_GENERATION.md) | da dove vengono i dati e come si costruisce la città |
+| [CITY_DATA_SOURCES](docs/CITY_DATA_SOURCES.md) · [CITY_GENERATION](docs/CITY_GENERATION.md) · [STRADE_VERE](docs/STRADE_VERE.md) | da dove vengono i dati, come si costruisce la città e come si disegna |
 | [NPC_SIMULATION](docs/NPC_SIMULATION.md) | censimento, quartieri, routine, chi viene da fuori |
 | [EVENTS](docs/EVENTS.md) · [CIVIC](docs/CIVIC.md) | calendario, processioni, eventi del giorno, beni confiscati, Memoria |
 | [PROVINCIA](docs/PROVINCIA.md) | i venticinque comuni, chi li governa, il Consorzio, le strade |
