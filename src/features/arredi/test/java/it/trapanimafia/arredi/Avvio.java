@@ -103,6 +103,9 @@ public final class Avvio {
 		if (wrong == 0 && args.length > 0 && args[0].equals("cose")) {
 			TuttoCiSta.prova();
 		}
+		if (wrong == 0 && args.length > 0 && args[0].equals("programmi")) {
+			ProgrammiDelGiorno.prova();
+		}
 		System.exit(wrong == 0 ? 0 : 3);
 	}
 

@@ -99,6 +99,11 @@ final class UsiAutotest {
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(300));
+		steps.add(ctx -> { // whoever has just talked to us has nothing more to say
+			ctx.mc.gui.setScreen(null);
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(4));
 		steps.add(ctx -> {
 			ctx.screenshot("145-il-pesce-sulla-banchina");
 			ctx.onServer(s -> {
@@ -131,6 +136,11 @@ final class UsiAutotest {
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(160));
+		steps.add(ctx -> { // whoever has just talked to us has nothing more to say
+			ctx.mc.gui.setScreen(null);
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(4));
 		steps.add(ctx -> {
 			ctx.screenshot("143-la-crosta-di-sale");
 			ctx.onServer(s -> {
@@ -164,6 +174,11 @@ final class UsiAutotest {
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(160));
+		steps.add(ctx -> { // whoever has just talked to us has nothing more to say
+			ctx.mc.gui.setScreen(null);
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(4));
 		steps.add(ctx -> {
 			ctx.screenshot("144-i-cumuli-crescono");
 			return true;
@@ -445,6 +460,11 @@ final class UsiAutotest {
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(200));
+		steps.add(ctx -> { // whoever has just talked to us has nothing more to say
+			ctx.mc.gui.setScreen(null);
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(4));
 		steps.add(ctx -> {
 			long shop = 0;
 			int windows = 0;

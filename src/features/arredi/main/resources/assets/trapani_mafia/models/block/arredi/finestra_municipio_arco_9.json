@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_municipio_arco.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/municipio",
+    "particle": "trapani_mafia:block/arredi/municipio"
+  },
+  "elements": [
+    {
+      "name": "sopra",
+      "from": [
+        -16.0,
+        -3.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        32.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            6.6667,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5.3333,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            2.6667,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5.3333,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            9.6,
+            2.6667,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

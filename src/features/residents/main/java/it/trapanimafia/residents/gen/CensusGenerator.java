@@ -119,6 +119,9 @@ public final class CensusGenerator {
 			double lotArea = b.shape().areaSquareMetres() / Math.max(1, b.lots().size());
 			boolean historic = b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE);
 			Monument drawn = Monument.ofBuilding(data, index);
+			if (drawn != null && !drawn.abitato()) {
+				continue;
+			}
 			for (Lot lot : b.lots()) {
 				if (drawn != null && lot != b.lots().getFirst() && !drawn.keepsDoor(lot.doorX(), lot.doorZ())) {
 					continue; // a building drawn by hand has kept only some of its doors

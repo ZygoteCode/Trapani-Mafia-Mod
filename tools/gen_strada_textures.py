@@ -723,7 +723,7 @@ def alloro_porta():
 def manifesto_funebre():
     """32x24: the death notice glued on the walls of the quarter: white paper with the black band of mourning, a small cross on top, the paper a little
     wrinkled where the glue is; what it says is written on it by the game"""
-    a = Sheet(32, 24, 4711)
+    a = Sheet(32, 32, 4711)
     paper, black = hexc("#F4F2EC"), hexc("#16161A")
     a.flat(0, 0, 32, 24, paper, 0.02)
     for _ in range(18):
@@ -743,7 +743,7 @@ def manifesto_funebre():
 
 def targa_restituita():
     """32x24: the plaque of a property taken from the mafia and given back: white marble in a frame of brass, a stud at each corner"""
-    a = Sheet(32, 24, 4701)
+    a = Sheet(32, 32, 4701)
     marble, brass = hexc("#F2EFE8"), hexc("#C2A050")
     a.flat(0, 0, 32, 24, marble, 0.012)
     for k in range(6):
@@ -766,7 +766,7 @@ def targa_restituita():
 
 def cifre():
     """80x12: the ten digits of the house numbers, eight pixels each, nothing round them"""
-    a = Sheet(80, 12, 4710)
+    a = Sheet(80, 16, 4710)
     for k in range(10):
         put(a, vector(8, 12, lambda p, k=k: p.text(4, 6, str(k), "segnaletica", 10, "#1F3A78")), 8 * k, 0)
     a.save("cifre")

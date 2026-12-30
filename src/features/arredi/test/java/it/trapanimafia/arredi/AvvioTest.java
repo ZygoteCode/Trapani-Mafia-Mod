@@ -46,6 +46,23 @@ class AvvioTest {
 		assertEquals(List.of(), out.stream().filter(l -> l.contains("CISTA MAI ")).toList(), "what would never be seen in the game");
 	}
 
+	/** What everybody has to do now is worked out for the whole town in a couple of seconds of work, spread over some ticks: one wakes up in a town that is up already (phase 33). */
+	@Test
+	void theDayOfTheWholeTownIsPlannedInAMoment() throws Exception {
+		List<String> out = avvia("programmi");
+		List<String> said = out.stream().filter(l -> l.startsWith("PROGRAMMI")).toList();
+		said.forEach(System.out::println);
+		if (!out.getLast().equals("USCITA 0")) {
+			out.stream().skip(Math.max(0, out.size() - 40)).forEach(System.out::println);
+		}
+		assertEquals("USCITA 0", out.getLast());
+		assertEquals(4, said.size());
+		for (String l : said) {
+			int ms = Integer.parseInt(l.replaceAll("^.* in ([0-9]+) ms .*$", "$1"));
+			org.junit.jupiter.api.Assertions.assertTrue(ms < 3000, l);
+		}
+	}
+
 	@Test
 	void theWholeModStarts() throws Exception {
 		List<String> out = avvia("client");

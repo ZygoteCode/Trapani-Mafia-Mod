@@ -24,6 +24,11 @@
 - **Di notte i lampioni fanno luce per terra.**
 - **L'elicottero del 118 arriva davvero** sulla piazzola del Sant'Antonio Abate.
 - **Nessuna finestra ti si apre più in faccia.** Il Comune che ti chiede un parere, una lettera, un cane smarrito: una riga in chat, e apri quando vuoi.
+- **Il municipio è il municipio**: portone alto due piani, balcone con le bandiere, persiane marroni, il nome sotto il cornicione. Come nella foto.
+- **San Martino, a Erice, è rosa**, con l'orologio in cima. E alla Torre di Ligny si arriva su una passeggiata lastricata, tra due parapetti bassi.
+- **Il grande ficus della Villa** ha il tronco che si merita: cinque metri, e le radici che scendono dai rami.
+- **Dormi, ti svegli, e la città è già in piedi.** Prima le strade restavano vuote per quasi un minuto.
+- **Sul palco c'è chi suona**, anche se eri lì ad aspettare dal pomeriggio.
 
 ### Strade vere (fase 32-bis)
 - **I muri storti corrono dritti.** Sul Corso, tra la Cattedrale e il mare, niente più scalini nelle facciate: finestre, balconi e cornici stanno in fila come nella via vera. Il tuo mondo non cambia di un blocco, cambia come si disegna. È una prova: se ti piace, si allarga a tutta la città.

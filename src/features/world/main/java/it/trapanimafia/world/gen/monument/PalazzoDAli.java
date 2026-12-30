@@ -5,17 +5,20 @@ import it.trapanimafia.world.city.CityFeatures.Building;
 import java.util.List;
 
 /**
- * Palazzo D'Alì, the town hall, on the square before the Poste: the ground floor in smooth rustication with the great portal
- * under its balcony, over it two storeys of windows in round recesses between Ionic pilasters, a strong cornice with its
- * balustrade; the court in the middle, open to the sky.
+ * Palazzo D'Alì, the town hall, on the square before the Poste, from its photographs (phase 33): the two lower rows of windows in smooth ashlar, small ones at the foot and over them those with a
+ * round head; the great door between them as high as both, with the wicket one goes in by; the noble floor in pale plaster, brown shutters under blind arches, the balcony with its flags in the
+ * middle, the name under the cornice; the court in the middle, open to the sky.
  * <p>
  * Its front crosses the grid at a slant, a step every two blocks: the windows and the piers go in pairs, each pair on a
  * plane of its own.
  */
 final class PalazzoDAli extends Palazzo {
 	static final long OSM = -14917017L;
-	private static final int FIRST = 7, SECOND = 14, TOP = 21; // 22 metres with its balustrade (laser)
-	private static final Storeys STOREYS = new Storeys(new int[] {FIRST, SECOND, TOP}, CREMA, PIETRA, 5, LISCIA);
+	private static final int FIRST = 7, SECOND = 14, TOP = 21; // 22 metres with its parapet (laser)
+	private static final String BUGNATO = "trapani_mafia:bugnato_liscio", INTONACO = "trapani_mafia:intonaco_paglierino";
+	private static final Storeys STOREYS = new Storeys(new int[] {FIRST, SECOND, TOP}, INTONACO, BUGNATO, 6, PIETRA);
+	/** How far from the middle the great door and the balcony go. */
+	private static final int MIDDLE = 2;
 
 	/** The hall to the left of the way in, where the town receives (phase 29 [AR-22]): two windows, a number to take, benches along the wall. */
 	private final Mobilia sportelli = new Mobilia();
@@ -96,63 +99,68 @@ final class PalazzoDAli extends Palazzo {
 		}
 	}
 
+	@Override
+	protected String shutters() {
+		return "marrone";
+	}
+
 	private void front(int t, double s, double a, Column c) {
-		// pairs of blocks from the portal outwards: pier, window, pier, window
-		boolean window = a >= 3 && (int) (a - 3) % 4 >= 2, inner = (int) (a - 3) % 2 == 0;
+		boolean middle = a <= MIDDLE;
+		int k = (int) (a - 3) % 4; // pairs of blocks from the door outwards: pier, window, pier, window
 		for (int y = 1; y < TOP; y++) {
-			c.set(y, y < FIRST ? y % 2 == 0 ? LISCIA : PIETRA : CREMA);
+			c.set(y, y < SECOND ? BUGNATO : INTONACO);
 		}
-		c.set(FIRST, LISCIA).set(SECOND, LISCIA).set(TOP, LISCIA);
-		String pane = t == 0 ? VETRO : AIR;
-		if (window) {
-			c.fill(2, 4, pane).fill(FIRST + 1, FIRST + 4, pane).fill(SECOND + 2, SECOND + 4, pane);
-			// the round heads of the recesses
-			String head = stairs("minecraft:smooth_sandstone", inner == s > 0 ? front.left : front.right, true);
-			c.set(FIRST + 4, head).set(FIRST + 5, LISCIA);
-		} else if (a >= 3) {
-			c.fill(FIRST + 1, SECOND - 1, inner ? LISCIA : CREMA).fill(SECOND + 1, TOP - 1, inner ? LISCIA : CREMA); // the pilasters
-		} else {
-			portal(s, t, a, c);
-			c.fill(FIRST + 1, FIRST + 4, a <= 1 ? pane : LISCIA).fill(SECOND + 2, SECOND + 4, a <= 1 ? pane : LISCIA);
-		}
-		if (t == 0) {
-			c.set(TOP + 1, window ? balustrade(front.alongZ()) : PIETRA);
-			if (a <= 2) {
-				c.set(TOP + 1, PIETRA).set(TOP + 2, a <= 1 ? PIETRA : cap()).set(TOP + 3, a <= 1 ? cap() : null); // the shield over the middle
+		c.set(SECOND, PIETRA).set(TOP, PIETRA);
+		if (t == 1) { // behind the face: the rooms look out, the way in goes on
+			if (middle) {
+				c.clear(1, a <= 1 ? 3 : 0).clear(SECOND + 1, a <= 1 ? SECOND + 3 : 0);
+			} else if (k >= 2) {
+				c.clear(2, 3).clear(FIRST + 1, FIRST + 4).clear(SECOND + 1, SECOND + 4);
 			}
+			return;
+		}
+		if (middle) {
+			int right = (int) Math.round(MIDDLE - s);
+			piece(c, 1, 9, 5, "portone_municipio", right);
+			if (a <= 1) {
+				piece(c, SECOND + 1, 5, 3, "finestra_municipio_grande", (int) Math.round(1 - s));
+			}
+			piece(c, SECOND + 6, 1, 5, "scritta_municipio", right);
+		} else if (k >= 2) {
+			int right = (k == 2) == s > 0 ? 1 : 0;
+			piece(c, 2, 3, 2, "finestra_municipio_bassa", right);
+			piece(c, FIRST, 6, 2, "finestra_municipio_arco", right);
+			piece(c, SECOND + 1, 6, 2, "finestra_municipio", right);
+		}
+		c.set(TOP + 1, PIETRA);
+	}
+
+	/** A column of a piece of the front, {@code right} columns from its right end as one sees it from the square. */
+	private void piece(Column c, int y, int rows, int wide, String id, int right) {
+		for (int row = 0; row < rows; row++) {
+			c.set(y + row, "trapani_mafia:" + id + "[facing=" + front.out + ",part=" + (wide * row + right) + "]");
 		}
 	}
 
-	private void portal(double s, int t, double a, Column c) {
-		if (a <= 1) {
-			if (t == 0) {
-				leaf(c, 1, front.out, s).fill(3, 4, a == 0 ? LEGNO : null).set(3, LEGNO)
-						.set(4, a == 0 ? LEGNO : stairs("minecraft:smooth_sandstone", s > 0 ? front.right : front.left, true));
-			} else {
-				c.clear(1, 4);
-			}
-			c.set(5, LISCIA);
-		} else {
-			c.fill(1, 5, LISCIA);
-		}
-	}
-
-	/** The balcony over the portal on its two columns, and the cornice. */
+	/** Before the front: the cornice, the balcony over the door on its corbels, with the flags, and two lanterns. */
 	private void balcony(int t, double a, Column c) {
 		if (t == -1) {
 			c.set(TOP, mould(front.in));
+			if (a == 4) {
+				c.set(4, "trapani_mafia:lanterna_braccio[facing=" + front.out + "]");
+			}
 		}
-		if (a > 2) {
+		if (a > MIDDLE) {
 			return;
 		}
-		if (t == -1 && a == 2) {
-			c.set(1, LISCIA).fill(2, FIRST - 2, COLONNA).set(FIRST - 1, LISCIA);
+		if (t == -1 && a != 1) {
+			c.set(SECOND - 1, stairs("minecraft:smooth_sandstone", front.in, true));
 		}
-		c.set(FIRST, LISCIA);
+		c.set(SECOND, LISCIA);
 		if (t == -2) {
-			c.set(FIRST + 1, balustrade(front.alongZ()));
-		} else if (a == 2) {
-			c.set(FIRST + 1, balustrade(!front.alongZ()));
+			c.set(SECOND + 1, balustrade(front.alongZ()));
+		} else if (a == MIDDLE) {
+			c.set(SECOND + 1, balustrade(!front.alongZ())).set(SECOND + 3, "trapani_mafia:bandiere_facciata[facing=" + front.out + "]");
 		}
 	}
 }

@@ -82,7 +82,7 @@ public final class Materiali {
 	public static Block LASTRE_GRIGIE_LASTRA, BASOLE_LASTRA, CIOTTOLI_LASTRA, ASFALTO_LASTRA, MARCIAPIEDE_LASTRA;
 	/** The light bark of the ficus and of the coral trees of the avenues; what is set in the asphalt: manholes, gullies, patches. */
 	public static Block PILONE_ZINCATO;
-	public static Block TRONCO_GRIGIO, TRONCO_SOTTILE, ASFALTO_TOMBINO, ASFALTO_CADITOIA, ASFALTO_RATTOPPO, ASFALTO_BUCA, PAVIMENTO_TATTILE;
+	public static Block TRONCO_GRIGIO, CORTECCIA_GRIGIA, TRONCO_SOTTILE, ASFALTO_TOMBINO, ASFALTO_CADITOIA, ASFALTO_RATTOPPO, ASFALTO_BUCA, PAVIMENTO_TATTILE;
 	/** The ground of the road works that take half a street (phase 19 [UL-19]): the hole, the milled asphalt, the fresh one. */
 	public static Block SCAVO, PIETRISCO, ASFALTO_FRESATO, ASFALTO_FRESCO;
 	/** The paint of the streets (ST-06), a layer on the asphalt: lines white and blue, the stripes of the crossings. */
@@ -130,6 +130,7 @@ public final class Materiali {
 		PISTA_CICLABILE = paint("pista_ciclabile");
 		SIMBOLO_BICI = paint("simbolo_bici", SimboloBiciBlock::new);
 		TRONCO_GRIGIO = block("tronco_grigio", 2.0f, BlockSoundSets.WOOD, net.minecraft.world.level.block.RotatedPillarBlock::new);
+		CORTECCIA_GRIGIA = block("corteccia_grigia", 2.0f, BlockSoundSets.WOOD, Block::new);
 		TRONCO_SOTTILE = block("tronco_sottile", 2.0f, BlockSoundSets.WOOD, p -> new FustoBlock(p.noOcclusion(), 10));
 		PILONE_ZINCATO = block("pilone_zincato", 4.0f, BlockSoundSets.METAL, p -> new FustoBlock(p.noOcclusion(), 14)); // the pylons of the cableway
 		ASFALTO_TOMBINO = block("asfalto_tombino", 1.4f, StradaBlock::new);

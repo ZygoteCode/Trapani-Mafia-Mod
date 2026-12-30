@@ -95,6 +95,11 @@ final class PalazzoVisto extends Palazzo {
 	}
 
 	@Override
+	protected String shutters() {
+		return d == Disegno.CHIARO ? "verde" : "marrone";
+	}
+
+	@Override
 	public String name() {
 		return "palazzo_" + d.name().toLowerCase(java.util.Locale.ROOT);
 	}

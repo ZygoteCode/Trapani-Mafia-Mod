@@ -426,6 +426,7 @@ public final class CityDataIO {
 			if (zones) {
 				ZoneMilitari.adatta(buildings, roads, areas, pois, barriers, trees, fixtures, minX, minZ, maxX, maxZ);
 				TerreniNostri.adatta(areas, barriers, trees, fixtures, minX, minZ, maxX, maxZ);
+				strings = Ritocchi.adatta(strings, areas, barriers, trees, minX, minZ, maxX, maxZ);
 			}
 			return new CityData(timestamp, sourceText, originE, originN, zone, minX, minZ, maxX, maxZ, strings, mask,
 					comune, List.copyOf(buildings), List.copyOf(roads), List.copyOf(areas), List.copyOf(pois), List.copyOf(barriers),

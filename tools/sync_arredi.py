@@ -34,7 +34,9 @@ always, "est" and "ovest" where the balcony ends. Pilasters (STAGES) have an exp
 import json
 import os
 import shutil
+import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arredi_interni as interni  # noqa: E402
@@ -738,6 +740,9 @@ def boxes(name, piece):
     out = []
     tall = max(p[1] for p in parts)
     for dx, dy, dz in parts:
+        if (dx, dy) in piece.get("voids", {}):  # a cell one goes through: nothing in it but a strip up there
+            out.append(piece["voids"][(dx, dy)])
+            continue
         cell = [16 * dx, 16 * dy, -16 * dz]
         # what stands a little higher than its last cell is still of that cell, as the fences of the game are
         top = 24 if dy == tall else 16
@@ -805,10 +810,9 @@ def catalogue():
     return len(pieces)
 
 
-if __name__ == "__main__":
+def main():
     doubles()
     folder = os.path.join(ART, "export", "block", "arredi")
-    shutil.rmtree(os.path.join(ASSETS, "models", "block", "arredi"), ignore_errors=True)
     others = {name for looks in LOOKS.values() for state in looks for name, _ in state} - set(LOOKS)
     others |= {block + "_" + value for block, (_, values) in STAGES.items() for value in values}
     others |= {p["switch"] for p in interni.PIECES.values() if isinstance(p.get("switch"), str)}
@@ -818,3 +822,22 @@ if __name__ == "__main__":
         done.append(block)
     print("synced:", len(done), "models;", catalogue(), "pieces of the inside")
     print("models:", len(written))
+
+
+if __name__ == "__main__":
+    # the models are written again from nothing: a piece that cannot be cut stops here, and those of before come back
+    models = os.path.join(ASSETS, "models", "block", "arredi")
+    before = os.path.join(tempfile.mkdtemp(prefix="arredi-"), "arredi")
+    if os.path.isdir(models):
+        shutil.move(models, before)
+    try:
+        main()
+    except BaseException:
+        shutil.rmtree(models, ignore_errors=True)
+        shutil.move(before, models)
+        raise
+    shutil.rmtree(os.path.dirname(before), ignore_errors=True)
+    # what comes after every generator: drawings with sides that sixteen divides, no face that nobody sees
+    here = os.path.dirname(os.path.abspath(__file__))
+    subprocess.run([sys.executable, "-X", "utf8", os.path.join(here, "sedici.py"), "fai"], check=True)
+    subprocess.run([sys.executable, "-P", "-E", os.path.join(here, "facce_nascoste.py")], check=True)

@@ -17,7 +17,7 @@ from gen_interni import ALL, SIDES, R
 from gen_strada_textures import FLAGS, PAINTED, PLASTIC, SIGNS
 
 draft.OUT = os.path.join(PACK, "models", "block", "strada")
-draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "manifesto_funebre": (32, 24), "alloro_porta": (32, 16), "campagna": (32, 16), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
+draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 32), "manifesto_funebre": (32, 32), "alloro_porta": (32, 16), "campagna": (32, 16), "cifre": (80, 16), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
                     "colonnine": 64, "verde_vasi": 64, "soglia": 64, "livello": 64, "giochi": 64})
 draft.SIZES.update({"cartello_" + s: (64, 32) for s in SIGNS})
 draft.SIZES.update({"insegna_luminosa_" + c: 32 for c in PLASTIC})

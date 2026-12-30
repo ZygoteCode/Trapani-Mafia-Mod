@@ -34,6 +34,9 @@ final class AlTatami extends Incontro {
 	static BlockPos tappeto(ServerPlayer p) {
 		ServerLevel level = (ServerLevel) p.level();
 		BlockPos at = p.blockPosition();
+		if (!it.trapanimafia.world.Arrivo.intorno(p, 8)) {
+			return null;
+		}
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-7, -1, -7), at.offset(7, 1, 7))) {
 			BlockState s = level.getBlockState(q);
 			if (!s.isAir() && BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().equals("tatami")) {

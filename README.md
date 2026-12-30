@@ -10,7 +10,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 ## Stato del progetto (v0.10.0; v0.11.0 in corso)
 
-**Adesso: il collaudo dentro il gioco** (fase 33, [docs/COLLAUDO.md](docs/COLLAUDO.md)), l'ultima. Il gioco è acceso, si guarda e si corregge. Finora: si sale di nuovo su funivia, aliscafo e treno, i Misteri hanno i loro portatori, le piazze si riempiono quando ci arrivi, il telefono ha le sue icone, e **la città si vede da lontano**, casa per casa, da Erice alle saline.
+**Adesso: il collaudo dentro il gioco** (fase 33, [docs/COLLAUDO.md](docs/COLLAUDO.md)), l'ultima. Il gioco è acceso, si guarda e si corregge. Finora: si sale di nuovo su funivia, aliscafo e treno, i Misteri hanno i loro portatori, le piazze si riempiono quando ci arrivi, il telefono ha le sue icone, e **la città si vede da lontano**, casa per casa, da Erice alle saline. Ventotto fotografie vere stanno accanto alla stessa vista nel gioco: da lì vengono il municipio col suo portone, San Martino rosa a Erice, la passeggiata della Torre di Ligny, il grande ficus della Villa. E dopo una notte di sonno la città è in piedi in due secondi, non in quaranta.
 
 **Ultima fase chiusa nel codice**: strade vere (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)); prima ancora la vita di tutti i giorni (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)), la notte di San Silvestro (fase 31, [docs/SILVESTRO.md](docs/SILVESTRO.md)), le droghe e le dipendenze (fase 30, [docs/OMBRE.md](docs/OMBRE.md)), le armi civili (fase 29, [docs/ARMI.md](docs/ARMI.md)) e le forze armate (fase 28, [docs/FORZE.md](docs/FORZE.md)). ([roadmap](docs/ROADMAP.md))
 

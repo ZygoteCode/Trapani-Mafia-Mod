@@ -32,6 +32,16 @@ abstract class Palazzo extends Monument {
 		}
 	}
 
+	/** The colour of the shutters of the other sides. */
+	protected String shutters() {
+		return "verde";
+	}
+
+	/** Which way the outer wall of a column looks. */
+	private String outside(int x, int z) {
+		return !inside(x - 1, z) ? "west" : !inside(x + 1, z) ? "east" : !inside(x, z - 1) ? "north" : "south";
+	}
+
 	/** A column behind the front: the outer walls with their windows, the floors, a wall between two rooms every nine blocks. */
 	protected final void storeys(int x, int z, Storeys s, Column c) {
 		boolean wall = distance(x, z) < 1.3, edge = edge(x, z);
@@ -44,7 +54,11 @@ abstract class Palazzo extends Monument {
 		boolean window = edge && Math.floorMod(alongZ ? z : x, 4) == 1;
 		for (int floor : s.floors) {
 			c.set(floor, wall ? s.course : floor == s.top() ? "minecraft:smooth_stone" : SOLAIO);
-			if (window) {
+			if (window && floor - below >= 6) {
+				for (int k = 0; k < 3; k++) {
+					c.set(below + 2 + k, "trapani_mafia:finestra_palazzo_" + shutters() + "[facing=" + outside(x, z) + ",part=" + k + "]");
+				}
+			} else if (window) {
 				c.fill(below + 2, Math.min(below + 4, floor - 2), VETRO);
 			} else if (wall && !edge && Math.floorMod(alongZ ? z : x, 4) == 1) {
 				c.clear(below + 2, Math.min(below + 4, floor - 2));

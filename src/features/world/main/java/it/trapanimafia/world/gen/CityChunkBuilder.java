@@ -1741,8 +1741,8 @@ public final class CityChunkBuilder {
 			case WALL, RETAINING_WALL -> {
 				int top = GROUND + Math.min(3, Math.max(1, br.height())), dx = x - gx, dz = z - gz;
 				if (dx < 0 || dz < 0 || dx >= W || dz >= W || !erice(dz * W + dx)) {
-					if (waterWithin(dx, dz, M)) {
-						// along the shore a low parapet, as on the way to the Torre di Ligny
+					if (waterWithin(dx, dz, M) || br.kind() == BarrierKind.WALL && br.height() == 1) {
+						// along the shore a low parapet, as on the way to the Torre di Ligny, and where a photograph says so (Ritocchi)
 						set(x, fromY, z, it.trapanimafia.world.Materiali.PARAPETTO_MURA.defaultBlockState());
 						return;
 					}
@@ -4023,6 +4023,9 @@ public final class CityChunkBuilder {
 				} else if (ak == AreaKind.INDUSTRIAL && inChunk(x, z)) {
 					// the yard of the works: the weeds where there is earth, a pallet left along a wall
 					BlockState ground = get(x, GROUND, z);
+					if (!get(x, GROUND + 1, z).isAir()) {
+						continue; // a stack of containers, a crane
+					}
 					if (ground == GRASS && h % 5 == 0) {
 						set(x, GROUND + 1, z, h % 35 == 0 ? Blocks.TALL_GRASS.defaultBlockState() : Blocks.SHORT_GRASS.defaultBlockState());
 						if (h % 35 == 0) {
@@ -4097,7 +4100,7 @@ public final class CityChunkBuilder {
 					int c = front.column(x, z);
 					for (int y = archway(i) ? 4 : 1; y < sheet.out[c].length; y++) {
 						BlockState piece = sheet.out[c][y] == null ? null : state(sheet.out[c][y]);
-						if (piece != null) {
+						if (piece != null && (monuments.isEmpty() || get(ox, GROUND + y, oz).isAir())) { // not over the arch or the fountain that leans on the house
 							setSafe(ox, GROUND + y, oz, piece);
 						}
 					}
@@ -4431,6 +4434,9 @@ public final class CityChunkBuilder {
 	 * wall and lantern only if the furniture is missing.
 	 */
 	private void lamp(int x, int z) {
+		if (!inChunk(x, z) || beforeDoor(x, z)) {
+			return;
+		}
 		// the old town (west of Via Trenta Gennaio) has the cast-iron lamp posts; the new city, and the seafront from one end to the
 		// other (E-05), the steel poles with their arm and lamp reaching out over the carriageway
 		BlockState[] parts = oldTown(x) && !it.trapanimafia.world.Lungomare.of(data).by(x, z) ? historicLamp() : modernLamp(towardRoad(x, z));
@@ -4453,6 +4459,36 @@ public final class CityChunkBuilder {
 			setSafe(x, y, z, POST);
 		}
 		setSafe(x, GROUND + 4, z, LANTERN);
+	}
+
+	/** Whether a column is on the way out of a door: no post stands right in front of a house, nor in the first blocks before the door of a church or of a palace. */
+	private boolean beforeDoor(int x, int z) {
+		for (Monument m : monuments) {
+			int[] door = m.entrance();
+			if (straightOut(door[0], door[1], x, z, 6, 1)) {
+				return true;
+			}
+		}
+		for (int b : index.buildings(x - 2, z - 2, x + 2, z + 2)) {
+			for (Lot l : data.buildings().get(b).lots()) {
+				if (l.doorX() != Integer.MIN_VALUE && straightOut(l.doorX(), l.doorZ(), x, z, 2, 0)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private boolean straightOut(int doorX, int doorZ, int x, int z, int far, int wide) {
+		if (Math.abs(doorX - x) > far || Math.abs(doorZ - z) > far) {
+			return false;
+		}
+		int[] out = it.trapanimafia.world.CityTerrain.doorSide(data, index, doorX, doorZ);
+		if (out == null) {
+			return false;
+		}
+		int ox = out[0] - doorX, oz = out[1] - doorZ, ahead = (x - doorX) * ox + (z - doorZ) * oz;
+		return ahead >= 1 && ahead <= far && Math.abs((x - doorX) * oz) + Math.abs((z - doorZ) * ox) <= wide;
 	}
 
 	/**
@@ -4878,16 +4914,22 @@ public final class CityChunkBuilder {
 
 	/** Builds a tree inside this chunk only, where nothing stands yet. */
 	private final Trees.Placer treePlacer = (x, y, z, state) -> {
-		if (inChunk(x, z) && getRaw(x, y, z).isAir()) {
+		if (inChunk(x, z) && (getRaw(x, y, z).isAir() || !(state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) && planted(getRaw(x, y, z)))) {
 			setRaw(x, y, z, state);
 		}
 	};
 
-	/** A tree of OpenStreetMap stands within five blocks: the park does not add one of its own. */
+	/** What gives way to a trunk: the grass, the flowers and the hedges of a bed. A tree whose foot was a daisy hung in the air. */
+	private static boolean planted(BlockState s) {
+		return s.canBeReplaced() && s.getFluidState().isEmpty() || s.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock || s.is(it.trapanimafia.world.Verde.SIEPE) || s.is(Blocks.FLOWERING_AZALEA);
+	}
+
+	/** A tree of OpenStreetMap stands within five blocks, or the great ficus over the place: the park does not add one of its own. */
 	private boolean nearMappedTree(int x, int z) {
 		for (int t : index.trees(x - 5, z - 5, x + 5, z + 5)) {
 			CityFeatures.Tree tree = data.trees().get(t);
-			if (Math.abs(tree.blockX() - x) <= 5 && Math.abs(tree.blockZ() - z) <= 5) {
+			int far = Math.max(Math.abs(tree.blockX() - x), Math.abs(tree.blockZ() - z));
+			if (far <= 5 || far <= 11 && TreeKind.of(data.string(tree.species())) == TreeKind.FICUS_GRANDE) {
 				return true;
 			}
 		}
@@ -4914,11 +4956,29 @@ public final class CityChunkBuilder {
 				kind = CityHash.at(tx, tz, 83) % 3 == 0 ? TreeKind.WASHINGTONIA : TreeKind.PHOENIX_CANARIENSIS; // the Viale delle Palme, where the map only says that there is a tree
 			}
 			int height = Trees.height(kind, tree.heightDm(), CityHash.at(tx, tz, 31));
+			if (kind == TreeKind.FICUS_GRANDE) {
+				ficusBed(tx, ground, tz);
+			}
 			Trees.build(kind, tx, ground, tz, height, CityIndex.TREE_MARGIN, treePlacer);
 			if (inChunk(tx, tz)) {
 				GenerationStats.trees.incrementAndGet();
 				if (stepSlabMap().containsKey(getRaw(tx, ground, tz).getBlock())) {
 					setRaw(tx, ground, tz, it.trapanimafia.world.Materiali.FORMELLA_ALBERO.defaultBlockState()); // a square of earth in the paving
+				}
+			}
+		}
+	}
+
+	/** The round bed of a great ficus: earth and roots, as far as its buttresses go, without hedges and flowers; never over a path. */
+	private void ficusBed(int tx, int ground, int tz) {
+		for (int z = Math.max(z0, tz - 7); z <= Math.min(z0 + 15, tz + 7); z++) {
+			for (int x = Math.max(x0, tx - 7); x <= Math.min(x0 + 15, tx + 7); x++) {
+				int i = (z - gz) * W + x - gx, d = (x - tx) * (x - tx) + (z - tz) * (z - tz);
+				if (d <= 50 && road[i] < 0 && building[i] < 0 && plan[i] == null && land[i] && getRaw(x, ground, z).canOcclude()) {
+					if (planted(getRaw(x, ground + 1, z))) {
+						setRaw(x, ground + 1, z, AIR);
+					}
+					setRaw(x, ground, z, (CityHash.at(x, z, 77) % 3 == 0 ? Blocks.ROOTED_DIRT : CityHash.at(x, z, 78) % 4 == 0 ? Blocks.PODZOL : Blocks.COARSE_DIRT).defaultBlockState());
 				}
 			}
 		}

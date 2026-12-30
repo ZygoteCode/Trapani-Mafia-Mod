@@ -376,7 +376,7 @@ abstract class Church extends Monument {
 		if (t == 0) {
 			leaf(c, 1, front.out, d).fill(3, high, LEGNO);
 			if (shoulder) {
-				c.set(high, stairs("minecraft:smooth_sandstone", d > 0 ? front.right : front.left, true));
+				c.set(high, stairs(frame.equals(CONCI) ? CONCI : "minecraft:smooth_sandstone", d > 0 ? front.right : front.left, true));
 			}
 		} else {
 			c.clear(1, high);

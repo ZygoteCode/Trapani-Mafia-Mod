@@ -4,7 +4,8 @@ The first draft of the openings of some palaces of Trapani as their photographs 
 old Grand Hotel on Piazza Garibaldi, with its balconies of stone under gables like shells; the Palazzo del Governo, white ashlar below,
 red bricks and white pediments above; the custom house on the harbour, barred arches in the ashlar, shutters and pediments in the bricks, the
 arms over its middle part; the police headquarters, narrow windows in travertine; Palazzo Lucatelli, the great windows of tufa in the white
-plaster and the portal between its grey columns; the pale palace on the corner of Viale Regina Elena, white frames in the yellow. Each piece is a piece of wall too, in the same stone as the
+plaster and the portal between its grey columns; the pale palace on the corner of Viale Regina Elena, white frames in the yellow; the town hall in
+Palazzo D'Alì, arches in the ashlar, brown shutters under blind arches, the great door with its wicket. Each piece is a piece of wall too, in the same stone as the
 blocks round it.
 
     python -E tools/gen_palazzi.py                     the textures (art/blockbench/textures) and the drafts (.../bozze/.../block/palazzi)
@@ -23,7 +24,8 @@ from gen_interni import ALL, R
 from gen_monumenti import BLOCKS, TEXTURES, hexc, tint
 
 draft.OUT = os.path.join(PACK, "models", "block", "palazzi")
-draft.SIZES.update({"grand_hotel": 96, "governo": 128, "portone_governo": (64, 128), "dogana": 128, "questura": (48, 48), "lucatelli": (192, 128), "palazzo_chiaro": 128})
+draft.SIZES.update({"grand_hotel": 96, "governo": 128, "portone_governo": (64, 128), "dogana": 128, "questura": (48, 48), "lucatelli": (192, 128), "palazzo_chiaro": 128,
+                    "municipio": (192, 160), "finestra_palazzo_verde": 48, "finestra_palazzo_marrone": 48})
 NOT_BACK = "north east west up down"
 
 
@@ -213,6 +215,60 @@ def textures():
     pen.columns(96, 100, 128, 110, "#E9E3D3")
     img.save(os.path.join(TEXTURES, "palazzo_chiaro.png"))
 
+    # the town hall: pale plaster and smooth ashlar, white mouldings, brown shutters, the great door in panels, the name over the balcony
+    img = sheet((192, 160), {"intonaco_paglierino": (0, 0, 3, 6), "bugnato_liscio": (48, 0, 5, 9)})
+    pen = Pen(img, 728)
+    pen.moulding(0, 96, 32, 112, "#EFE7D2")
+    pen.louvres(128, 0, 146, 44, "#5B4332")
+    pen.sash(146, 0, 164, 20, "#5B4332", "#38464C", 2)
+    pen.columns(0, 112, 48, 122, "#EFE7D2")
+    for y in range(20):  # the fan of glass over a window with a round head
+        for x in range(28):
+            r = math.hypot(x - 13.5, 19.5 - y)
+            ray = int(math.atan2(19.5 - y, x - 13.5) / math.pi * 6.0 + 0.5) != int((math.atan2(19.5 - y, x - 13.5) + 0.09) / math.pi * 6.0 + 0.5)
+            img.putpixel((164 + x, y), tint(hexc("#5B4332" if ray or r < 3 or r > 12.6 else "#38464C"), 1 + pen.rng.uniform(-0.03, 0.03)))
+    for y in range(94):  # half of the great door: panels between rails, nails along them, a round boss in the middle of the largest
+        for x in range(27):
+            f = 0.6 if x in (0, 26) or y in (0, 93) else 1.0
+            for (py0, py1) in ((4, 24), (28, 50), (54, 90)):
+                if 4 <= x < 23 and py0 <= y < py1:
+                    edge = x in (4, 22) or y in (py0, py1 - 1)
+                    inner = 7 <= x < 20 and py0 + 3 <= y < py1 - 3
+                    f = 0.58 if edge else 1.1 if inner else 0.82
+                    r = math.hypot(x - 13, y - (py0 + py1) / 2)
+                    if py1 - py0 > 30 and r < 6.5:
+                        f = 1.22 if r < 2.4 else 0.66 if r < 3.6 else 1.12 if r < 5.4 else 0.6
+            if (x in (2, 24)) and y % 8 == 4:
+                f = 1.35
+            img.putpixel((128 + x, 48 + y), tint(hexc("#4F3625"), f * (1 + pen.rng.uniform(-0.05, 0.05))))
+    for y in range(28):  # the half of the wood under the arch: rays from the middle
+        for x in range(27):
+            r = math.hypot(26.5 - x, 27.5 - y)
+            a = math.atan2(27.5 - y, 26.5 - x + 0.01)
+            f = 0.58 if 8 < r < 9.6 or 25 < r or abs((a / (math.pi / 2) * 4) % 1 - 0.5) > 0.42 else 1.02
+            img.putpixel((160 + x, 48 + y), tint(hexc("#4F3625"), f * (1 + pen.rng.uniform(-0.05, 0.05))))
+    letters = {"M": ("10001", "11011", "10101", "10001", "10001"), "U": ("1001", "1001", "1001", "1001", "0110"), "N": ("1001", "1101", "1011", "1001", "1001"), "I": ("1", "1", "1", "1", "1"),
+               "C": ("0111", "1000", "1000", "1000", "0111"), "P": ("1110", "1001", "1110", "1000", "1000"), "O": ("0110", "1001", "1001", "1001", "0110")}
+    pen.rect(0, 144, 80, 160, "#EFE2B4", 0.02)
+    long = sum(len(letters[ch][0]) for ch in "MUNICIPIO") + 8 * 3
+    x = (80 - long) // 2
+    for ch in "MUNICIPIO":
+        for gy, line in enumerate(letters[ch]):
+            for gx, on in enumerate(line):
+                if on == "1":
+                    img.putpixel((x + gx, 150 + gy), tint(hexc("#6B5F4C"), 1))
+        x += len(letters[ch][0]) + 3
+    img.save(os.path.join(TEXTURES, "municipio.png"))
+
+    # the plain window of the other sides of a palace: a frame of pale stone, the leaves half open; green or brown
+    for name, colour in (("verde", "#3E6B4A"), ("marrone", "#5B4332")):
+        img = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
+        pen = Pen(img, 731)
+        pen.moulding(0, 0, 32, 16, "#E9E1CE")
+        pen.sash(32, 0, 48, 42, "#EDE8DA", "#3A474D", 3, "#D8D3C4")
+        pen.louvres(0, 16, 12, 48, colour)
+        img.save(os.path.join(TEXTURES, "finestra_palazzo_%s.png" % name))
+
     # the police headquarters: travertine, bronze glass, the dark metal between two floors
     img = sheet((48, 48), {"travertino": (0, 0, 1, 3)})
     pen = Pen(img, 725)
@@ -284,7 +340,9 @@ class Wall:
             x0, y = self.at
             paint = R(self.t, x0 + self.wide - b[0], y + self.high - high, x0 + self.wide - a[0], y + self.high - low)
             which = " ".join(f for f in faces.split() if not (f == "up" and k < len(cuts) - 2) and not (f == "down" and k > 0))
-            self.p.box(name + ("_%d" % k if len(cuts) > 2 else ""), (a[0], low, a[2]), (b[0], high, b[2]), self.mould, which, {"north": paint})
+            side = R(self.t, x0, y + self.high - high, x0 + 16, y + self.high - low)  # where the next block stands back, on a front that goes in steps, one sees the end of the wall
+            which += (" west" if a[0] == 0 else "") + (" east" if b[0] == self.wide else "")
+            self.p.box(name + ("_%d" % k if len(cuts) > 2 else ""), (a[0], low, a[2]), (b[0], high, b[2]), self.mould, which, {"north": paint, **({"west": side} if a[0] == 0 else {}), **({"east": side} if b[0] == self.wide else {})})
 
     def hole(self, x0, x1, y0, y1, mould):
         """The wall round a rectangular opening."""
@@ -422,8 +480,8 @@ C, Q = "dogana", "questura"
 CM, CSASH, CBLIND, CGRATE, CDOOR, CSHIELD = R(C, 96, 0, 128, 16, True), R(C, 96, 16, 114, 62), R(C, 96, 62, 118, 108), R(C, 48, 96, 74, 128), R(C, 74, 96, 96, 128), R(C, 112, 118, 124, 128)
 
 
-def arched(w, x0, x1, sill, spring, mould):
-    """The wall round an opening with a round arch, in courses of three pixels, and the long stones of the arch over it."""
+def arched(w, x0, x1, sill, spring, mould, smooth=False):
+    """The wall round an opening with a round arch, in courses of three pixels, and over it the long stones of the arch, one in two standing out, or a smooth moulding."""
     p, middle, half = w.p, (x0 + x1) / 2, (x1 - x0) / 2
     w.mould = mould
     if sill > 0:
@@ -436,6 +494,13 @@ def arched(w, x0, x1, sill, spring, mould):
         w.stone("fianco_a_%d" % k, (0, y, 0), (round(middle - cut, 2), y + 3, 16), "north south east down")
         w.stone("fianco_b_%d" % k, (round(middle + cut, 2), y, 0), (w.wide, y + 3, 16), "north south west down")
     w.stone("sopra", (0, spring + 3 * n, 0), (w.wide, w.high, 16), "north south down")
+    if smooth:
+        n, thick = 15, 3.6
+        reach = (half + thick) * math.tan(math.radians(90 / n)) + 0.15
+        for k in range(n):
+            p.box("ghiera_%d" % k, (middle - reach, spring + half, -1.2), (middle + reach, spring + half + thick, 0), mould, NOT_BACK, turn=("z", -90 + 180 / n * (k + 0.5), (middle, spring, 0)))
+        p.box("chiave", (middle - 2, spring + half - 0.6, -2.4), (middle + 2, spring + half + thick + 1.6, 0), mould, NOT_BACK)
+        return spring + half
     for k in range(9):
         p.box("ghiera_%d" % k, (middle - 2.5, spring + half, -1.3 - 0.5 * (k % 2)), (middle + 2.5, spring + half + 6, 0), mould, NOT_BACK, turn=("z", -80 + 20 * k, (middle, spring, 0)))
     p.box("chiave", (middle - 2.6, spring + half - 1, -3), (middle + 2.6, spring + half + 8, 0), mould, NOT_BACK)
@@ -719,6 +784,122 @@ def pale():
     p.write()
 
 
+def plain():
+    # one block wide, whatever the wall is made of: its own frame is all there is of it
+    N = "finestra_palazzo_verde"
+    mould, sash = R(N, 0, 0, 32, 16, True), R(N, 32, 0, 48, 42)
+    p = Piece("finestra_palazzo", N, ao=False)
+    p.box("soglia", (0, 0, 0), (16, 4, 16), mould, "north south up east west")
+    for side, x, face in (("a", 0, "east"), ("b", 13.4, "west")):
+        tall(p, "stipite_" + side, (x, 4, 0), (x + 2.6, 43, 16), mould, "north south east west")
+    p.box("architrave", (0, 43, 0), (16, 48, 16), mould, "north south down east west")
+    tall(p, "infisso", (2.6, 4, 3), (13.4, 43, 3), sash, "north south")
+    for side, x in (("a", 2.6), ("b", 10.2)):
+        tall(p, "anta_" + side, (x, 4, 1.4), (x + 3.2, 43, 2.2), R(N, 0 if side == "a" else 6, 16, 6 if side == "a" else 12, 48), "north east west")
+    p.box("davanzale", (-0.8, 2.6, -1.6), (16.8, 4.2, 0), mould, NOT_BACK)
+    p.box("cimasa", (-0.8, 44.6, -1.4), (16.8, 46.4, 0), mould, NOT_BACK)
+    p.write()
+
+
+M = "municipio"
+MM, MBLIND, MSASH, MFAN, MRAIL = R(M, 0, 96, 32, 112, True), R(M, 128, 0, 146, 44), R(M, 146, 0, 164, 20), R(M, 164, 0, 192, 20), R(M, 0, 112, 48, 122)
+MLEAF, MRAYS, MNAME = R(M, 128, 48, 155, 142), R(M, 160, 48, 187, 76), R(M, 0, 144, 80, 160)
+
+
+def flipped(paint):
+    """The same picture seen in a mirror."""
+    x0, y0, x1, y1 = paint.box
+    return R(paint.texture, x1, y0, x0, y1)
+
+
+def town_hall():
+    # at the foot, in the ashlar: small windows with their shutters closed
+    w = Wall("finestra_municipio_bassa", M, 2, 3, at=(48, 0))
+    p = w.p
+    w.hole(8, 24, 14, 38, MM)
+    tall(p, "persiana", (8, 14, 2.4), (24, 38, 2.4), R(M, 128, 0, 146, 28), "north south")
+    w.frame(8, 24, 14, 38, 2, 0.9, MM)
+    p.box("davanzale", (5, 11.6, -2), (27, 14, 0), MM, NOT_BACK)
+    p.write()
+
+    # over them, in the ashlar too: windows with a round head, shutters below and a fan of glass above
+    w = Wall("finestra_municipio_arco", M, 2, 6, at=(48, 0))
+    p = w.p
+    top = arched(w, 7, 25, 12, 52, MM, True)
+    tall(p, "persiana", (7, 12, 3), (25, 52, 3), MBLIND, "north south")
+    p.box("lunetta", (7, 52, 3), (25, top, 3), MFAN, "north south")
+    p.box("traversa", (7, 50.6, 2), (25, 53, 4), MM, "north up down")
+    p.box("davanzale", (4, 9.4, -2.4), (28, 12, 0), MM, NOT_BACK)
+    p.write()
+
+    # the noble floor: a window in its frame, its leaves half open, under a blind arch as wide as the bay
+    w = Wall("finestra_municipio", M, 2, 6, at=(0, 0))
+    p = w.p
+    arched(w, 4, 28, 6, 58, MM, True)
+    tall(p, "fondo", (4, 6, 2.6), (28, 70, 2.6), R(M, 4, 0, 28, 64), "north south")
+    tall(p, "infisso", (9, 10, 2), (23, 52, 2), R(M, 146, 0, 164, 20), "north")
+    for side, x in (("a", 4.2), ("b", 20.6)):
+        half = R(M, 128 if side == "a" else 137, 0, 137 if side == "a" else 146, 44)
+        tall(p, "anta_" + side, (x, 10, 0.8), (x + 7.2, 52, 1.6), half, "north east west")
+    p.box("architrave", (6, 52, 0.6), (26, 55.4, 2.6), MM, NOT_BACK)
+    p.box("cimasa", (4.6, 55.4, -0.6), (27.4, 57.4, 2.6), MM, NOT_BACK)
+    p.box("davanzale", (4, 6, -1.6), (28, 9, 2.6), MM, NOT_BACK)
+    p.box("imposta_a", (0, 56.4, -1), (4, 59, 0), MM, NOT_BACK)
+    p.box("imposta_b", (28, 56.4, -1), (32, 59, 0), MM, NOT_BACK)
+    p.write()
+
+    # the one in the middle, that opens on the balcony, down to its floor
+    w = Wall("finestra_municipio_grande", M, 3, 5, at=(0, 0))
+    p = w.p
+    arched(w, 7, 41, 0, 56, MM, True)
+    tall(p, "fondo", (7, 0, 2.6), (41, 73, 2.6), R(M, 7, 0, 41, 73), "north south")
+    tall(p, "infisso", (15, 0, 2), (33, 50, 2), R(M, 146, 0, 164, 20), "north")
+    for side, x in (("a", 7.6), ("b", 31.4)):
+        half = R(M, 128 if side == "a" else 137, 0, 137 if side == "a" else 146, 44)
+        tall(p, "anta_" + side, (x, 0, 0.8), (x + 9, 50, 1.6), half, "north east west")
+    p.box("architrave", (12, 50, 0.4), (36, 54, 2.6), MM, NOT_BACK)
+    p.box("cimasa", (10, 54, -1), (38, 56.4, 2.6), MM, NOT_BACK)
+    p.write()
+
+    # the great door: the arch of long stones, two leaves of walnut in panels that never open but for a procession, and in them the wicket one goes in by
+    w = Wall("portone_municipio", M, 5, 9, at=(48, 0))
+    p = w.p
+    w.mould = MM
+    w.stone("spalla_a", (0, 0, 0), (13, 94, 16), "north south east")
+    w.stone("spalla_b", (67, 0, 0), (80, 94, 16), "north south west")
+    for k in range(9):
+        y, half = 94 + 3 * k, math.sqrt(max(0.0, 27 * 27 - (3 * k + 1.5) ** 2))
+        w.stone("fianco_a_%d" % k, (0, y, 0), (round(40 - half, 2), y + 3, 16), "north south east down")
+        w.stone("fianco_b_%d" % k, (round(40 + half, 2), y, 0), (80, y + 3, 16), "north south west down")
+    w.stone("sopra_a", (0, 121, 0), (40, 144, 16), "north south down")
+    w.stone("sopra_b", (40, 121, 0), (80, 144, 16), "north south down")
+    for side in ("a", "b"):
+        paint = (lambda y0, y1, x0=0, x1=27, s=side: R(M, (128 + x0) if s == "a" else (128 + x1), 48 + 94 - y1, (128 + x1) if s == "a" else (128 + x0), 48 + 94 - y0))
+        x = 13 if side == "a" else 40
+        tall(p, "anta_" + side, (x, 44, 6), (x + 27, 94, 7.4), paint(44, 94), "north south")
+        rays = MRAYS if side == "a" else flipped(MRAYS)
+        p.box("raggi_" + side, (x, 94, 6), (x + 27, 121, 7.4), rays, "north south")
+        # beside the wicket the door goes on to the ground
+        q0, q1 = (13, 24) if side == "a" else (56, 67)
+        tall(p, "anta_bassa_" + side, (q0, 0, 6), (q1, 44, 7.4), paint(0, 44, 0, 11), "north south")
+        tall(p, "stipite_portina_" + side, (24 if side == "a" else 54.4, 0, 5.4), (25.6 if side == "a" else 56, 44, 8), R(M, 128, 60, 130, 62, True), "north south east west")
+        tall(p, "cornice_" + side, (8.6 if side == "a" else 67, 0, -1.4), (13 if side == "a" else 71.4, 94, 0), MM, NOT_BACK)
+        p.box("imposta_" + side, (7.6 if side == "a" else 66.4, 91, -2.4), (13.6 if side == "a" else 72.4, 95, 0), MM, NOT_BACK)
+    p.box("architrave_portina", (24, 42.4, 5.4), (56, 44, 8), R(M, 128, 60, 130, 62, True), "north south down up")
+    for k in range(13):
+        p.box("ghiera_%d" % k, (40 - 4, 121, -1.4 - 0.5 * (k % 2)), (40 + 4, 126.4, 0), MM, NOT_BACK, turn=("z", -84 + 14 * k, (40, 94, 0)))
+    p.box("chiave", (36.4, 119.6, -3), (43.6, 133, 0), MM, NOT_BACK)
+    p.box("soglia_a", (13, 0, 0), (40, 0.5, 16), MM, "north up")
+    p.box("soglia_b", (40, 0, 0), (67, 0.5, 16), MM, "north up")
+    p.write()
+
+    # the name under the cornice, over the balcony
+    p = Piece("scritta_municipio", M, ao=False)
+    for k in range(5):
+        p.box("fregio_%d" % k, (16 * k, 0, 0), (16 * k + 16, 16, 16), R(M, 0, 0, 16, 16, True), "north south up down" + (" west" if k == 0 else " east" if k == 4 else ""), {"north": R(M, 64 - 16 * k, 144, 80 - 16 * k, 160)})
+    p.write()
+
+
 if __name__ == "__main__":
     textures()
     hotel()
@@ -727,3 +908,5 @@ if __name__ == "__main__":
     headquarters()
     lucatelli()
     pale()
+    plain()
+    town_hall()

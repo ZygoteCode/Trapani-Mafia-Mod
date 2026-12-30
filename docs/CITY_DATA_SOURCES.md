@@ -136,6 +136,10 @@ python -X utf8 -P -E tools/build_suolo.py                  # suolo.tpls e suolo_
 
 `tools/shapefile.py` legge gli shapefile dentro gli zip senza scompattarli. `TRAPANI_MAPPE=1` disegna la pianta di ogni riquadro in `build/anteprime-provincia/mappe`.
 
+## Dove una fotografia sa più della mappa
+
+`city/ritocchi.json` (`Ritocchi`, fase 33) corregge la mappa quando si legge, senza toccare i dati importati: un parapetto più basso di un muro (si cita il suo numero di OSM), un pavimento che nessuno ha disegnato, un albero che ha un nome. Ogni voce dice da quale fotografia libera di Wikimedia Commons viene. Quello che la mappa ha già resta al suo posto negli elenchi; quello che si aggiunge va in fondo.
+
 ## Fonti consultate ma non usate
 
 - **SITR del Comune di Trapani** (WebGIS: ortofoto, CTR, PRG): consultabile, ma le condizioni di riuso dei singoli livelli non sono state verificate. Nessun dato di questi livelli è incluso.

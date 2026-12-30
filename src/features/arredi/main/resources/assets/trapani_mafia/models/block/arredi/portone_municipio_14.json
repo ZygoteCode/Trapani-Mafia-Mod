@@ -1,0 +1,105 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_municipio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/municipio",
+    "particle": "trapani_mafia:block/arredi/municipio"
+  },
+  "elements": [
+    {
+      "name": "spalla_b_1",
+      "from": [
+        3.0,
+        -0.667,
+        0.0
+      ],
+      "to": [
+        16.0,
+        30.667,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8.1333,
+            5.0833,
+            11.2667
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            8.1333,
+            5.3333,
+            11.2667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.0833,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cornice_b_1",
+      "from": [
+        3.0,
+        -0.667,
+        -1.4
+      ],
+      "to": [
+        7.4,
+        30.667,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9.6,
+            0.3667,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            0.1167,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            9.6,
+            0.1167,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

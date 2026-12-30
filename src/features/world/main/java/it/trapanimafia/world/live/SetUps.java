@@ -597,7 +597,7 @@ public final class SetUps {
 
 	private static boolean loaded(ServerLevel city, Map<BlockPos, BlockState> blocks) {
 		for (BlockPos at : blocks.keySet()) {
-			if (city.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) {
+			if (!it.trapanimafia.world.Arrivo.ce(city, at.getX() - 1, at.getZ() - 1, at.getX() + 1, at.getZ() + 1)) { // what it leans on may be of the next piece
 				return false;
 			}
 		}

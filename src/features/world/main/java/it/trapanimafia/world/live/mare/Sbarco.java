@@ -25,7 +25,7 @@ public final class Sbarco {
 		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 9) {
 				for (ServerPlayer p : level.players()) {
-					if (!p.isSpectator() && level.getBlockState(p.blockPosition().below()).is(Colture.PONTE_NAVE)) {
+					if (!p.isSpectator() && it.trapanimafia.world.Arrivo.intorno(p, 0) && level.getBlockState(p.blockPosition().below()).is(Colture.PONTE_NAVE)) {
 						aboard(level, p);
 					}
 				}

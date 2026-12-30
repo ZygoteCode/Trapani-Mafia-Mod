@@ -1,0 +1,129 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_municipio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/municipio",
+    "particle": "trapani_mafia:block/arredi/municipio"
+  },
+  "elements": [
+    {
+      "name": "spalla_b_1",
+      "from": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        26.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.8,
+            0.3333,
+            6.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            3.8,
+            1.3333,
+            6.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            0.3333,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "infisso_1",
+      "from": [
+        -7.0,
+        -1.0,
+        2.0
+      ],
+      "to": [
+        7.0,
+        20.0,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.1667,
+            0,
+            13.6667,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anta_b_1",
+      "from": [
+        4.6,
+        -1.0,
+        0.8
+      ],
+      "to": [
+        11.8,
+        20.0,
+        1.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.4167,
+            0,
+            12.1667,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11.4167,
+            0,
+            12.1667,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11.4167,
+            0,
+            12.1667,
+            2.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

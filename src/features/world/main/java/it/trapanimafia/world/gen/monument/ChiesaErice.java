@@ -8,7 +8,8 @@ import java.util.List;
  * The smaller churches of Erice, each a plain hall of rubble under a roof of tiles behind a front with one thing to
  * remember: San Giuliano, pink between its corners of squared stone, with an arched window in a frame over the portal, the
  * bell tower under its pink onion and the dome behind; San Cataldo, a bare wall with a great round door and a small window
- * high up; San Martino, with its baroque portal and the bell tower at the side.
+ * high up; San Martino, from its photograph (phase 33): a pink wall between corners of grey stone, under a great cornice a narrower
+ * storey with three small grated windows, the clock on the top of it, and in the middle of the wall the baroque portal.
  */
 final class ChiesaErice extends Church {
 	static final long SAN_GIULIANO = 240297978L, SAN_CATALDO = 360695531L, SAN_MARTINO = 182261041L;
@@ -29,6 +30,9 @@ final class ChiesaErice extends Church {
 	 */
 	private record Kind(String plaster, int foot, int quoins, int shoulder, double slope, int portal, int high, boolean baroque, int[] tower, int[] dome) {
 	}
+
+	/** San Martino: its cornice, the top of the storey over it, half the width of that. */
+	private static final int CORNICE = 10, ATTICO = 14, STRETTO = 4;
 
 	private final Kind kind;
 	private final Hall hall;
@@ -51,7 +55,7 @@ final class ChiesaErice extends Church {
 		return ref == SAN_GIULIANO ? new ChiesaErice(buildings, index, new Kind(ROSA, 3, 2, 11, 0.5, 1, 5, true, new int[] {6722, -1940}, new int[] {6724, -1953}),
 				6697.7, -1954, 6702.4, -1938.7, 34)
 				: ref == SAN_CATALDO ? new ChiesaErice(buildings, index, new Kind(CREMA, 1, 1, 12, 0, 1, 5, false, null, null), 6730.2, -2078.4, 6726.7, -2091.7, 32)
-				: ref == SAN_MARTINO ? new ChiesaErice(buildings, index, new Kind(CREMA, 2, 2, 11, 0.45, 1, 5, true, new int[] {6514, -1965}, null),
+				: ref == SAN_MARTINO ? new ChiesaErice(buildings, index, new Kind(ROSA, 1, 2, 11, 0.45, 1, 5, false, new int[] {6514, -1965}, null),
 				6508.1, -1996.4, 6491.3, -1991.4, 36)
 				: null;
 	}
@@ -83,13 +87,19 @@ final class ChiesaErice extends Church {
 		double s = front.s(x, z), a = Math.abs(s);
 		if (t == 0 || t == 1) {
 			c.own().set(0, CONCI);
-			front(x, z, t, s, a, c);
+			if (martino()) {
+				martino(t, s, a, c);
+			} else {
+				front(x, z, t, s, a, c);
+			}
 		} else if (t == -1) {
 			if (inside(x, z)) {
 				c.own().set(0, RIQUADRI);
 			}
 			if (kind.baroque) {
 				relief(s, a, c);
+			} else if (martino()) {
+				martinoRelief(s, a, c);
 			}
 		} else if (t != FAR && t < 0 && inside(x, z)) {
 			c.own().set(0, RIQUADRI);
@@ -112,6 +122,9 @@ final class ChiesaErice extends Church {
 		}
 		if (kind.dome != null) {
 			dome(x, z, c);
+		}
+		if (martino()) {
+			round(front, x, z, 0, ATTICO + 2, 1, "trapani_mafia:quadrante_ore", CONCI, c);
 		}
 		if (kind.tower != null) {
 			bells(x - kind.tower[0], z - kind.tower[1], c);
@@ -137,6 +150,65 @@ final class ChiesaErice extends Church {
 			}
 		} else if (a == 0) {
 			c.fill(9, 10, t == 0 ? VETRO : AIR).set(11, PIETRA);
+		}
+	}
+
+	private boolean martino() {
+		return building.osmRef() == SAN_MARTINO;
+	}
+
+	/** The front of San Martino, in its thickness. */
+	private void martino(int t, double s, double a, Column c) {
+		double half = (front.rows() - 1) / 2.0;
+		for (int y = 1; y < CORNICE; y++) {
+			c.set(y, a > half - 2 ? CONCI : ROSA);
+		}
+		c.set(CORNICE, CONCI);
+		if (a <= STRETTO) {
+			for (int y = CORNICE + 1; y < ATTICO; y++) {
+				c.set(y, a > STRETTO - 1 ? CONCI : ROSA);
+			}
+			c.set(ATTICO, CONCI);
+			if (a == 0) {
+				c.fill(CORNICE + 2, CORNICE + 3, t == 0 ? SBARRE : AIR); // the grate in the middle, and a small one on each side
+			} else if (a == 2) {
+				c.set(CORNICE + 2, t == 0 ? SBARRE : AIR);
+			} else if (a == 1) {
+				c.fill(CORNICE + 2, CORNICE + 3, CONCI);
+			}
+			if (a <= 1) { // the block of the clock, with the little bell over it
+				c.fill(ATTICO + 1, ATTICO + 3, CONCI).set(ATTICO + 4, a == 0 ? CONCI : slab(CONCI, false));
+				if (a == 0 && t == 0) {
+					c.set(ATTICO + 5, "minecraft:bell[attachment=floor,facing=" + front.out + "]");
+				}
+			}
+		} else { // the shoulders come down to the corners
+			int high = (int) Math.max(0, 3 - (a - STRETTO - 1));
+			if (high > 0) {
+				c.fill(CORNICE + 1, CORNICE + high, ROSA).set(CORNICE + high + 1, stairs(CONCI, s > 0 ? front.left : front.right, false));
+			} else {
+				c.set(CORNICE + 1, a > half - 1 ? "trapani_mafia:pietra_erice_muretto" : slab(CONCI, false));
+			}
+		}
+		portal(s, t, kind.portal, kind.high, CONCI, c);
+	}
+
+	/** What stands out of it: the two cornices, the columns of the portal under their broken pediment, the pots of green beside the door. */
+	private void martinoRelief(double s, double a, Column c) {
+		String in = s > 0 ? front.left : front.right;
+		c.set(CORNICE, stairs(CONCI, front.in, true));
+		if (a <= STRETTO) {
+			c.set(ATTICO, stairs(CONCI, front.in, true));
+		}
+		int h = kind.high;
+		if (a == 2) {
+			c.set(1, CONCI).fill(2, h - 1, "trapani_mafia:pietra_erice_muretto").set(h, CONCI).set(h + 1, stairs(CONCI, in, false));
+		} else if (a == 1) {
+			c.set(h + 1, CONCI).set(h + 2, stairs(CONCI, in, false));
+		} else if (a == 0) {
+			c.set(h + 1, CONCI).set(h + 2, CONCI).set(h + 3, slab(CONCI, false));
+		} else if (a == 4 || a == 7) {
+			c.set(1, "trapani_mafia:vaso_gerani[facing=" + front.out + "]");
 		}
 	}
 

@@ -138,7 +138,11 @@ final class TownAutotest {
 			});
 			return true;
 		});
-		steps.add(ctx -> ctx.stepTicks > 1200 || SetUps.count("mercato/") >= 60);
+		int[] up = {0};
+		steps.add(ctx -> {
+			ctx.onServer(s -> up[0] = SetUps.count("mercato/")); // the server is putting them up: it knows how many
+			return ctx.stepTicks > 1200 || up[0] >= 60;
+		});
 		steps.add(ClientAutotest.waitTicks(500));
 		steps.add(ctx -> {
 			ctx.check(SetUps.count("mercato/") >= 55, "the stalls are up: " + SetUps.count("mercato/") + " of " + Fairs.MARKET.stalls().size());
@@ -233,6 +237,7 @@ final class TownAutotest {
 			ctx.onServer(s -> {
 				int listening = about(s, 40, r -> r.onDuty && r.activity == Activity.PASSEGGIATA).size(), playing = about(s, 40, r -> r.onDuty && r.activity == Activity.WORK).size();
 				ctx.check(listening >= 10, "the town listens: " + listening);
+				ctx.log(ResidentsFeature.director().comparse());
 				ctx.check(playing >= 3, "musicians on the stage: " + playing);
 			});
 			ctx.screenshot("99-concerto-in-piazza");
@@ -336,6 +341,8 @@ final class TownAutotest {
 			ctx.onServer(s -> {
 				int guests = about(s, 80, r -> Visitors.get(r.id()) != null).size();
 				long walking = ResidentsFeature.census().residents().stream().filter(r -> r.journey != null).count();
+				long due = Visitors.of(CityCalendar.day(s.overworld().getOverworldClockTime())).stream().filter(r -> r.onDuty && r.activity.outdoors() && Math.hypot(r.targetX - player(s).getX(), r.targetZ - player(s).getZ()) < 60).count();
+				ctx.log("visitors who should be about: " + due + "; " + ResidentsFeature.director().comparse());
 				ctx.check(guests >= 3, "passengers of the ship along the Corso: " + guests);
 				ctx.log("citizens on their way and not seen: " + walking);
 			});

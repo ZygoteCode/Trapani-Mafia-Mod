@@ -93,6 +93,11 @@ public abstract class Monument {
 	 */
 	public abstract int[] entrance();
 
+	/** Whether somebody may have their home in it. */
+	public boolean abitato() {
+		return true;
+	}
+
 	/** Whether the door that OSM has at (x, z), other than the main one, is kept as a plain way in: not in the middle of a front drawn by hand. */
 	public boolean keepsDoor(int x, int z) {
 		return true;

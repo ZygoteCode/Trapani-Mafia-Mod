@@ -48,8 +48,9 @@ public final class OpenGround {
 		}
 		for (int t : index.trees(x, z, x, z)) {
 			var tree = data.trees().get(t);
-			if (Math.abs(tree.blockX() - x) <= 1 && Math.abs(tree.blockZ() - z) <= 1) {
-				return false;
+			int dx = tree.blockX() - x, dz = tree.blockZ() - z;
+			if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1 || dx * dx + dz * dz <= 64 && it.trapanimafia.world.city.TreeKind.of(data.string(tree.species())) == it.trapanimafia.world.city.TreeKind.FICUS_GRANDE) {
+				return false; // under the great ficus there are its roots
 			}
 		}
 		for (int p : index.pois(x - 3, z - 3, x + 3, z + 3)) {

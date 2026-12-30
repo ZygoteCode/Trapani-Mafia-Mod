@@ -135,7 +135,7 @@ public final class Programme {
 		MANNED.put(fair, manned);
 		// the same shopkeepers do not do every fair
 		int half = fair == Fairs.MARKET || fair == Fairs.MARKET_SOUTH ? 1 : 0;
-		List<Resident> fruit = new ArrayList<>(), fish = new ArrayList<>(), others = new ArrayList<>(), sea = new ArrayList<>();
+		List<Resident> fruit = new ArrayList<>(), fish = new ArrayList<>(), others = new ArrayList<>(), spare = new ArrayList<>(), sea = new ArrayList<>();
 		for (Resident r : census.residents()) {
 			if (!r.alive || r.identity().age() < 18) {
 				continue;
@@ -144,11 +144,7 @@ public final class Programme {
 				case FRUTTIVENDOLO -> fruit.add(r);
 				case PESCIVENDOLO -> fish.add(r);
 				case PESCATORE -> sea.add(r);
-				case COMMERCIANTE -> {
-					if (Math.floorMod(r.id().getLeastSignificantBits(), 2L) == half) {
-						others.add(r);
-					}
-				}
+				case COMMERCIANTE -> (Math.floorMod(r.id().getLeastSignificantBits(), 2L) == half ? others : spare).add(r);
 				default -> {
 				}
 			}
@@ -159,7 +155,7 @@ public final class Programme {
 				case FISHMONGER -> fish;
 				default -> others;
 			};
-			Resident who = !trade.isEmpty() ? trade.removeFirst() : !others.isEmpty() ? others.removeFirst() : null;
+			Resident who = !trade.isEmpty() ? trade.removeFirst() : !others.isEmpty() ? others.removeFirst() : !spare.isEmpty() ? spare.removeLast() : null; // in a small town the others give a hand
 			if (who != null) {
 				selling.put(who.id(), s);
 				manned.add(s.number());
@@ -362,6 +358,10 @@ public final class Programme {
 
 	/** What somebody has to do now, or null when it is a moment like any other. */
 	public static Duty of(Resident r, long clock) {
+		return of(r, clock, null);
+	}
+
+	private static Duty of(Resident r, long clock, Asking but) {
 		if (!read()) {
 			return null;
 		}
@@ -389,7 +389,7 @@ public final class Programme {
 			return sea;
 		}
 		for (Asking a : ASKING) {
-			Duty asked = a.of(r, day, hour);
+			Duty asked = a == but ? null : a.of(r, day, hour);
 			if (asked != null) {
 				return asked;
 			}
@@ -402,6 +402,35 @@ public final class Programme {
 			}
 		}
 		return null;
+	}
+
+	/** Whether nobody else asks anything of somebody at a moment, neither a fair nor the events of the day: for who is looking for somebody free. */
+	public static boolean libero(Resident r, long day, double hour, Asking but) {
+		return of(r, Math.round((day * 24 + hour - 6) * 1000), but) == null;
+	}
+
+	/** How long each feature takes to say what it asks of some people at a moment, in nanoseconds, by its name: for the tests that measure. */
+	public static Map<String, Long> tempi(List<Resident> people, long clock) {
+		Map<String, Long> out = new java.util.TreeMap<>();
+		long day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		for (Asking a : ASKING) {
+			long began = System.nanoTime();
+			for (Resident r : people) {
+				a.of(r, day, hour);
+			}
+			out.merge(a.getClass().getName().replaceAll("^.*\\.([A-Za-z]+)\\$\\$Lambda.*$", "$1"), System.nanoTime() - began, Long::sum);
+		}
+		long began = System.nanoTime();
+		people.forEach(r -> event(r, day, hour));
+		out.put("(eventi)", System.nanoTime() - began);
+		began = System.nanoTime();
+		people.forEach(r -> Bathers.duty(of, r, day, hour));
+		out.put("(bagnanti)", System.nanoTime() - began);
+		began = System.nanoTime();
+		people.forEach(r -> of(r, clock));
+		out.put("(tutto)", System.nanoTime() - began);
+		return out;
 	}
 
 	/** The market, the doors: for the tests and the commands. */

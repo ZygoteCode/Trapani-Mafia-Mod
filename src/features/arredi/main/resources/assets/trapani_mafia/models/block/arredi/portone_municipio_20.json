@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_municipio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/municipio",
+    "particle": "trapani_mafia:block/arredi/municipio"
+  },
+  "elements": [
+    {
+      "name": "spalla_a_2",
+      "from": [
+        0.0,
+        -1.333,
+        0.0
+      ],
+      "to": [
+        13.0,
+        30.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5833,
+            5,
+            10.6667,
+            8.1333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.0833,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            5,
+            5.3333,
+            8.1333
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cornice_a_2",
+      "from": [
+        8.6,
+        -1.333,
+        -1.4
+      ],
+      "to": [
+        13.0,
+        30.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9.6,
+            0.3667,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            0.1167,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            9.6,
+            0.1167,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            9.6,
+            0.3667,
+            9.74
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

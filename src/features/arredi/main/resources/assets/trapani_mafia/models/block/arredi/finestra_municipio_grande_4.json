@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_municipio_grande.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/municipio",
+    "particle": "trapani_mafia:block/arredi/municipio"
+  },
+  "elements": [
+    {
+      "name": "fondo_0",
+      "from": [
+        -9.0,
+        -16.0,
+        2.6
+      ],
+      "to": [
+        25.0,
+        20.5,
+        2.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5833,
+            3.65,
+            3.4167,
+            7.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.5833,
+            3.65,
+            3.4167,
+            7.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

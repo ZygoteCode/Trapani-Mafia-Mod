@@ -89,7 +89,7 @@ public final class Viste {
 			dz = o.getAsJsonArray("guarda").get(1).getAsInt() + 0.5 - z;
 		}
 		double up = o.get("su").getAsDouble();
-		return new Vista(o.get("id").getAsString(), o.get("nome").getAsString(), o.get("foto").getAsString(), x, CityTerrain.standY(x, z) + OCCHI, z, (float) Math.toDegrees(Math.atan2(-dx, dz)),
+		return new Vista(o.get("id").getAsString(), o.get("nome").getAsString(), o.get("foto").getAsString(), x, Math.max(CityTerrain.standY(x, z), it.trapanimafia.world.geo.TrapaniGrid.SEA_SURFACE_Y + 1.2) + OCCHI, z, (float) Math.toDegrees(Math.atan2(-dx, dz)),
 				(float) -Math.toDegrees(Math.atan2(up, Math.hypot(dx, dz))));
 	}
 }

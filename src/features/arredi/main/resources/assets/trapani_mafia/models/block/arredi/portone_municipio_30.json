@@ -1,0 +1,323 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_municipio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/municipio",
+    "particle": "trapani_mafia:block/arredi/municipio"
+  },
+  "elements": [
+    {
+      "name": "fianco_a_1",
+      "from": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "to": [
+        13.38,
+        4.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5517,
+            4.4,
+            10.6667,
+            4.7
+          ],
+          "texture": "#0",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.115,
+            9.9
+          ],
+          "texture": "#0",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.4,
+            5.3333,
+            4.7
+          ],
+          "texture": "#0",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            0,
+            9.6,
+            1.115,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_a_2",
+      "from": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "to": [
+        14.06,
+        7.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.495,
+            4.1,
+            10.6667,
+            4.4
+          ],
+          "texture": "#0",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.1717,
+            9.9
+          ],
+          "texture": "#0",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.1,
+            5.3333,
+            4.4
+          ],
+          "texture": "#0",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            0,
+            9.6,
+            1.1717,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_a_3",
+      "from": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "to": [
+        15.13,
+        10.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.4058,
+            3.8,
+            10.6667,
+            4.1
+          ],
+          "texture": "#0",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.2608,
+            9.9
+          ],
+          "texture": "#0",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            4,
+            3.8,
+            5.3333,
+            4.1
+          ],
+          "texture": "#0",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            0,
+            9.6,
+            1.2608,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_a_4",
+      "from": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "to": [
+        16.62,
+        13.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.2817,
+            3.5,
+            10.6667,
+            3.8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.385,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            3.5,
+            5.3333,
+            3.8
+          ],
+          "texture": "#0",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            0,
+            9.6,
+            1.385,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_a_5",
+      "from": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "to": [
+        18.63,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.1142,
+            3.2,
+            10.6667,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            9.6,
+            1.3333,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            9.6,
+            1.5525,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            3.2,
+            5.3333,
+            3.5
+          ],
+          "texture": "#0",
+          "cullface": "west"
+        },
+        "down": {
+          "uv": [
+            0,
+            9.6,
+            1.5525,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

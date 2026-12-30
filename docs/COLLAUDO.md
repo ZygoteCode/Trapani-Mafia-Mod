@@ -47,6 +47,23 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | Lo schermo del conto alla rovescia scriveva sette quadratini: il carattere delle lampadine aveva solo le cifre. Senza virgola anche i prezzi del benzinaio | le lettere, i due punti, la virgola | `LuminoseTest` |
 | La piazza di San Silvestro mezza vuota, i fuochi piccoli come polvere | sessanta persone intorno a chi gioca invece di quaranta; una scintilla lontana resta un punto di luce | giro di San Silvestro |
 | I lampioni alti facevano luce per aria e non per terra | una parte della luce scende (`aTerra`) | a occhio |
+| Dopo aver dormito, o aprendo il mondo, le strade restavano vuote anche per tre quarti di minuto: 3.700 persone dovevano sapere che cosa fare e glielo si diceva un pezzetto al secondo | un pezzetto a ogni passo: in uno o due secondi la città è in piedi (`PopulationDirector`) | `AvvioTest` misura i programmi di tutti; `parte Usi`, `parte Events` |
+| Chi doveva comparire davanti agli occhi non compariva mai: i musicisti non salivano sul palco se il pubblico era già lì, i crocieristi mancavano dal Corso | arriva a piedi da dietro l'angolo | `parte Events` |
+| Chi racconta la storia di un luogo quel giorno era all'asta del pesce | tocca a chi è libero, giorno per giorno | `parte Events` |
+| Un albero nato dove il giardiniere aveva messo una margherita restava per aria | il tronco si fa posto tra erba, fiori e siepi | `parte City` |
+| L'ambulante col motocarro spesso non passava | prova più strade prima di rinunciare | `parte Events` |
+| Nel Bastione Conca abitava gente, con il portoncino di legno nel muro | nei castelli e nei bastioni non abita nessuno | `MonumentsTest` |
+| Erbacce dentro i container, un marcapiano sopra l'arco del Vescovado, un pluviale nella fontana di Saturno, pali della luce davanti ai portoni | ognuno sta dove c'è posto | `parte Monumenti` |
+
+**Le foto a confronto.** Ventotto punti di vista, ognuno accanto alla fotografia di Wikimedia Commons fatta da lì (`tools` li disegna senza il gioco, `parte Viste` dentro il gioco). Corretti guardandole:
+- **Palazzo D'Alì, il municipio**: era una facciata di finestre tutte uguali. Adesso ha il bugnato con le finestrelle, le finestre ad arco, il portone alto due piani con la porticina, il piano nobile con le persiane, il balcone con le bandiere, il nome sotto il cornicione. Otto pezzi fatti in Blockbench (`tools/gen_palazzi.py`).
+- **San Martino, a Erice**: da crema a rosa, tra cantonali di pietra grigia, con l'attico, le tre grate e l'orologio in cima.
+- **La strada della Torre di Ligny**: lastricata, tra due parapetti bassi, invece che tra due muri con l'erba.
+- **Il grande ficus della Villa**: un albero solo, al posto giusto (le coordinate della foto), con un tronco di cinque metri, i contrafforti e le radici che scendono dai rami.
+- Le finestre degli altri palazzi avevano solo il vetro: hanno le persiane, verdi o marroni come nelle foto. Dove una facciata va a gradini si vede la testata del muro e non un buco.
+- Tre punti di vista guardavano altrove, uno stava sotto il pelo dell'acqua, e la foto del mulino era di Marsala.
+
+Le correzioni alla mappa stanno in un file solo, ognuna con la sua fotografia (`city/ritocchi.json`, `Ritocchi`).
 
 **I soldi due volte** [NC3-350]: 122 punti in cui la mod dà denaro, letti uno per uno. Quindici modi per farsi pagare due volte la stessa cosa (il raccolto pesato due volte, la stessa casa venduta all'infinito, l'assicurazione per un incendio più vecchio della polizza, la paga di oggi incassata di nuovo uscendo e rientrando…), chiusi. Le caparre degli inquilini si restituiscono anche quando sono già state spese: il resto è un debito, e si prende appena c'è (`Debiti`).
 
@@ -63,6 +80,7 @@ Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che 
 | La piazza più larga di un paese, il posto per il consorzio, il percorso delle processioni, i vigili agli incroci | da 40 a 450 ms al primo che chiedeva | si cercano da parte (`Preparativi`) |
 | Il salvataggio, ogni cinque minuti | 190 ms per scrivere 3.600 cittadini | 12 ms: chi sono si scrive una volta (`Compatto`); i mondi di prima si leggono ancora |
 | Il primo sguardo a una nave, a un aereo, a una statua | un fotogramma da 70 a 280 ms | il modello si costruisce da parte (`Aparte`) |
+| Arrivare vicino a un tavolo da gioco, a una palestra, a un viale da potare | da 90 a 725 ms, ad aspettare il pezzo di mondo accanto | si guarda solo quello che c'è già (`Arrivo.intorno`) |
 
 **La batteria intera dei test**, il 30 dicembre alle 18: 1.988 prove, tutte verdi (una sola rossa, un elenco da riscrivere, subito rifatta).
 

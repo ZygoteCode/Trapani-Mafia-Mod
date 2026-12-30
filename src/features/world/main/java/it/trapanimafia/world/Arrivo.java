@@ -55,6 +55,11 @@ public final class Arrivo {
 		return true;
 	}
 
+	/** Whether what is about a player, so many blocks each way, is there to be looked at: they may have come from elsewhere a moment ago. */
+	public static boolean intorno(ServerPlayer p, int reach) {
+		return ce(p.level(), p.getBlockX() - reach, p.getBlockZ() - reach, p.getBlockX() + reach, p.getBlockZ() + reach);
+	}
+
 	/** Whether somebody plays within some blocks of a place: the ground of a town far away is not to be read for nobody. */
 	public static boolean qualcuno(ServerLevel level, double x, double z, double reach) {
 		return level.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < reach);

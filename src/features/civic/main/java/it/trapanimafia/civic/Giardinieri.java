@@ -146,8 +146,8 @@ final class Giardinieri {
 		Block heap = ArrediInterni.all().get("rami_potati");
 		for (Tree t : data.data().trees()) {
 			int x = Math.floorDiv(t.xDm(), 10), z = Math.floorDiv(t.zDm(), 10);
-			if (Math.abs(x - p.getX()) > NEAR || Math.abs(z - p.getZ()) > NEAR || city.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
-				continue;
+			if (Math.abs(x - p.getX()) > NEAR || Math.abs(z - p.getZ()) > NEAR || !it.trapanimafia.world.Arrivo.ce(city, x - 5, z - 5, x + 5, z + 5)) {
+				continue; // the whole crown, and a block beyond it: what one cuts the game looks at from all sides
 			}
 			CityLocator.StreetHit by = CityLocator.nearestStreet(data, x, z, 12);
 			if (by == null || !street.name().equals(by.name())) {

@@ -163,6 +163,7 @@ FAMILIES = {
         "slab": ("Mezzo blocco di sale", "Sea Salt Slab", "Menzu bloccu di sali"),
         "stairs": ("Fianco del cumulo di sale", "Salt Heap Side", "Ciancu dû munzeddu di sali")}),
     "tronco_grigio": ("log", {"full": ("Tronco grigio di ficus", "Grey Ficus Log", "Truncu griciu di ficu")}),
+    "corteccia_grigia": ("bark", {"full": ("Corteccia di ficus", "Ficus Bark", "Scorcia di ficu")}),
     "tronco_sottile": ("trunk", {"full": ("Fusto grigio di ficus", "Slim Grey Ficus Trunk", "Fustu griciu di ficu")}),
     "pilone_zincato": ("pylon", {"full": ("Fusto di pilone zincato", "Galvanised Pylon Shaft", "Fustu di piluni zincatu")}),
     "asfalto_tombino": ("full", {"full": ("Asfalto con il tombino", "Asphalt with Manhole", "Asfaltu cû tumminu")}),
@@ -279,7 +280,7 @@ def loot(name, slab=False):
 
 
 def finish(name, label, kind=None):
-    tagged["mineable/axe" if name.startswith(("legno_", "tronco_", "porta_noce", "porta_verde", "porta_interna", "porta_caposcala")) else "mineable/pickaxe"].append(MOD + name)
+    tagged["mineable/axe" if name.startswith(("legno_", "tronco_", "corteccia_", "porta_noce", "porta_verde", "porta_interna", "porta_caposcala")) else "mineable/pickaxe"].append(MOD + name)
     if kind:
         tagged[kind].append(MOD + name)
     for lang, text in zip(LANGS, label):
@@ -400,6 +401,15 @@ def terrace(base, labels):
 
 def masonry(base, pieces, labels):
     texture = TEX + base
+    if "bark" in pieces:
+        # the bark all round, for the roots and the limbs that are cut nowhere
+        bark = TEX + "tronco_grigio"
+        model(base, {"parent": "minecraft:block/cube_all", "textures": {"all": bark}})
+        state(base, {"variants": {"": {"model": texture}}})
+        item(base, base)
+        loot(base)
+        finish(base, labels["full"])
+        return
     if "trunk" in pieces:
         # ten pixels thick: the trunk of a tree in a street is not a metre wide
         bark, end = TEX + "tronco_grigio", TEX + "tronco_grigio_testa"

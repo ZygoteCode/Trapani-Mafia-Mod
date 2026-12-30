@@ -217,7 +217,7 @@ def unisci(names):
                 lo, hi = [round(min(u, v) - 0.2, 2) for u, v in zip(x, y)], [round(max(u, v) + 0.2, 2) for u, v in zip(x, y)]
                 side, face = next(iter(a["faces"].items()))
                 u, v = (min(max((face["uv"][k] + face["uv"][k + 2]) / 2, 0.2), 15.8) for k in (0, 1))  # never out of the drawing: the game would not make the model
-                e = {"name": "perno_%d" % len(pins), "from": lo, "to": hi, "faces": {k: {"uv": [u - 0.2, v - 0.2, u + 0.2, v + 0.2], "texture": face["texture"]} for k in ("north", "south", "east", "west", "up", "down")}}
+                e = {"name": "perno_%d" % len(pins), "from": lo, "to": hi, "faces": {k: {"uv": [min(max(u, 0.2), 15.8) - 0.2, min(max(v, 0.2), 15.8) - 0.2, min(max(u, 0.2), 15.8) + 0.2, min(max(v, 0.2), 15.8) + 0.2], "texture": face["texture"]} for k in ("north", "south", "east", "west", "up", "down")}}
                 elements.append(e)
                 pins.append((e, far))
             if not pins:

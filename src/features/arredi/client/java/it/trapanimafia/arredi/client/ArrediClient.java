@@ -206,9 +206,11 @@ public final class ArrediClient implements ClientModInitializer {
 				// the generated city around the square uses the furniture too: lamp posts (cast iron in the old town,
 				// steel in the new city), balconies, shutters
 				int lamps = 0, balconies = 0, shutters = 0, materials = 0, sandstone = 0;
+				java.util.Map<String, Integer> about = new java.util.HashMap<>();
 				for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-40, 0, -40), origin.offset(40, 24, 40))) {
 					BlockState state = city.getBlockState(pos);
 					String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+					about.merge(id, 1, Integer::sum);
 					if (id.startsWith("trapani_mafia:ringhiera_") || id.startsWith("trapani_mafia:parapetto_")) {
 						balconies++;
 					} else if (id.matches("trapani_mafia:(porta)?finestra_.*")) {
@@ -228,6 +230,7 @@ public final class ArrediClient implements ClientModInitializer {
 				}
 				ctx.check(lamps > 1 && balconies > 0 && shutters > 0, "the generated city has the furniture's lamp posts, balconies and shutters: "
 						+ lamps + " lamps within 100 blocks, " + balconies + " balconies and " + shutters + " shutters within 40");
+				ctx.log("about " + origin.toShortString() + ": " + about.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(16).map(e -> e.getKey().replace("trapani_mafia:", "") + " " + e.getValue()).toList());
 				ctx.check(materials > 500 && sandstone == 0, "the houses around are plastered and built of tufa, no creeper face of chiseled sandstone: "
 						+ materials + " blocks of the Trapani materials, " + sandstone + " of sandstone");
 				// a few steps back, in front of the bar, looking at it (straight ahead, so the lantern is in the frame)

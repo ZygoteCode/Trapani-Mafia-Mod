@@ -147,7 +147,7 @@ class MonumentsTest {
 			assertTrue(m.covers(e[0], e[1]) || m.afloat(), m.name() + ": the door is on its ground");
 			for (int y = 1; y <= 2; y++) {
 				String s = m.plan(e[0], e[1], c).get(y);
-				assertTrue(s == null || s.equals(Column.AIR) || s.contains("_door[") || s.contains("_aperto["), m.name() + ": the door is closed by " + s);
+				assertTrue(s == null || s.equals(Column.AIR) || s.contains("_door[") || s.contains("_aperto[") || wicket(s, y), m.name() + ": the door is closed by " + s);
 			}
 			boolean free = false;
 			for (int[] d : new int[][] {{0, -1}, {0, 1}, {-1, 0}, {1, 0}}) {
@@ -156,6 +156,25 @@ class MonumentsTest {
 			}
 			assertTrue(free, m.name() + ": nothing free before the door at " + e[0] + "," + e[1]);
 		}
+	}
+
+	/** Whether one goes through that cell of a great door: its wicket is cut in the piece, and the shape of the cell leaves the room of a person. */
+	private static boolean wicket(String state, int y) {
+		var m = java.util.regex.Pattern.compile("trapani_mafia:([a-z_]+)\\[.*part=([0-9]+)").matcher(state);
+		if (!m.find()) {
+			return false;
+		}
+		try (var in = new java.io.InputStreamReader(MonumentsTest.class.getResourceAsStream("/data/trapani_mafia/arredi/interni.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+			for (var e : com.google.gson.JsonParser.parseReader(in).getAsJsonObject().getAsJsonArray("pieces")) {
+				if (e.getAsJsonObject().get("id").getAsString().equals(m.group(1))) {
+					var box = e.getAsJsonObject().getAsJsonArray("boxes").get(Integer.parseInt(m.group(2))).getAsJsonArray();
+					return y == 1 ? box.get(4).getAsDouble() <= 2 : box.get(1).getAsDouble() >= 14.5;
+				}
+			}
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		return false;
 	}
 
 	/** Whatever the plan writes is written the same in every chunk, and what carries a name of the game has no typing mistake. */

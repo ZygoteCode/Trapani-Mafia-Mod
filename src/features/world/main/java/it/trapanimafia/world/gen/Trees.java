@@ -21,9 +21,6 @@ final class Trees {
 		void put(int x, int y, int z, BlockState state);
 	}
 
-	private static final BlockState PALE_LOG = Blocks.PALE_OAK_LOG.defaultBlockState();
-	private static final BlockState PALE_WOOD = Blocks.PALE_OAK_WOOD.defaultBlockState();
-	private static final BlockState PALE_FENCE = Blocks.PALE_OAK_FENCE.defaultBlockState();
 	private static final BlockState OLIVE_LOG = Blocks.DARK_OAK_LOG.defaultBlockState();
 	private static final BlockState PINE_LOG = Blocks.SPRUCE_LOG.defaultBlockState();
 	private static final BlockState GARDEN_LOG = Blocks.OAK_LOG.defaultBlockState();
@@ -171,52 +168,85 @@ final class Trees {
 		}
 	}
 
-	/** The great ficus of the Villa Margherita: two-block trunk, buttresses, limbs, a vast dome and aerial roots (VE-02). */
+	/**
+	 * The great ficus of the Villa Margherita (VE-02), as in its photograph: a trunk that is many grown together, four or five blocks through, on buttresses that run out over the ground like fins; limbs
+	 * as thick as trees, almost level; from them the aerial roots come down, some hanging in the air, some grown into the ground, where they hold the limb up; over all of it a wide dark dome.
+	 */
 	private static void greatFicus(int x, int g, int z, int h, int maxRadius, Placer p) {
-		int trunk = Math.max(3, (int) Math.round(h * 0.38));
-		int r = Math.max(4, Math.min(maxRadius, (int) Math.round(h * 0.8)));
-		for (int dz = 0; dz <= 1; dz++) {
-			for (int dx = 0; dx <= 1; dx++) {
-				column(x + dx, z + dz, g + 1, g + trunk, PALE_WOOD, p);
-			}
-		}
+		int fork = g + Math.max(4, (int) Math.round(h * 0.3)), r = Math.max(5, Math.min(maxRadius, (int) Math.round(h * 0.8)));
 		int seed = CityHash.at(x, z, 72);
-		// buttresses: fins of wood that run out from the foot and sink into the ground
-		for (int k = 0; k < 6; k++) {
-			double a = Math.toRadians(seed % 60 + k * 60);
-			for (int s = 1; s <= 4; s++) {
-				int bx = x + (int) Math.round(Math.cos(a) * (s + 0.5)), bz = z + (int) Math.round(Math.sin(a) * (s + 0.5));
-				column(bx, bz, g + 1, g + Math.max(1, 3 - s), PALE_WOOD, p);
+		BlockState bark = it.trapanimafia.world.Materiali.CORTECCIA_GRIGIA.defaultBlockState();
+		// the trunk: its stems end at different heights, the middle ones go on into the crown
+		for (int dz = -3; dz <= 3; dz++) {
+			for (int dx = -3; dx <= 3; dx++) {
+				int d = dx * dx + dz * dz, stem = CityHash.at(x + dx, z + dz, 73) % 3;
+				int top = d <= 1 ? fork + 3 : d <= 2 ? fork + 1 : d <= 5 ? fork - stem % 2 : d <= 8 ? g + 2 + stem : g;
+				column(x + dx, z + dz, g + 1, top, bark, p);
 			}
 		}
-		// limbs, almost level, into the crown
+		// the buttresses, lower and lower as they go away from it
+		for (int k = 0; k < 7; k++) {
+			double a = Math.toRadians(seed % 51 + k * 360.0 / 7);
+			int[] at = {x, z};
+			for (int s = 1; s <= 7; s++) {
+				int far = s;
+				reach(at, x + (int) Math.round(Math.cos(a) * s), z + (int) Math.round(Math.sin(a) * s), (bx, bz) -> column(bx, bz, g + 1, g + (far <= 4 ? 3 : far == 5 ? 2 : 1), bark, p));
+			}
+		}
+		// the limbs, each with its roots
 		for (int k = 0; k < 8; k++) {
 			double a = Math.toRadians(seed % 45 + k * 45);
-			limb(x, g + trunk, z, x + (int) Math.round(Math.cos(a) * r * 0.7), g + trunk + 2, z + (int) Math.round(Math.sin(a) * r * 0.7), PALE_LOG, p);
+			int long1 = (int) Math.round(r * (k % 2 == 0 ? 0.8 : 0.6)), from = fork - k % 2;
+			int[] at = {x, z};
+			for (int s = 1; s <= long1; s++) {
+				int y = from + s / 4, far = s, limb = k;
+				reach(at, x + (int) Math.round(Math.cos(a) * s), z + (int) Math.round(Math.sin(a) * s), (bx, bz) -> {
+					p.put(bx, y, bz, bark);
+					if (far <= long1 / 2 || far % 4 == 0) {
+						p.put(bx, y + 1, bz, bark); // thick near the trunk, and never two pieces that only touch at a corner
+					}
+					int root = CityHash.at(bx, bz, 74) % 7;
+					if (far == 4 && limb % 2 == 1) {
+						column(bx, bz, g + 1, y - 1, bark, p); // the great ones, close to the trunk
+					} else if (far >= 5 && root < 3) {
+						if (root == 0) {
+							column(bx, bz, g + 1, y - 1, trunk(), p); // thinner than the first ones
+						} else {
+							p.put(bx, y - 1, bz, Blocks.HANGING_ROOTS.defaultBlockState());
+						}
+					}
+				});
+			}
 		}
-		int crown = Math.max(4, h - trunk);
+		// the dome: flat below, at the height of the limbs
+		int crown = Math.max(5, g + h - fork);
 		for (int oy = 0; oy <= crown; oy++) {
 			double v = oy / (double) crown;
 			for (int oz = -r; oz <= r; oz++) {
 				for (int ox = -r; ox <= r; ox++) {
-					double d = (ox * ox + oz * oz) / (double) (r * r) + v * v * 1.15;
-					if (d <= 1.0 && chance(x + ox, g + trunk + oy, z + oz, 6, d > 0.8 ? 0.7 : 0.93)) {
-						p.put(x + ox, g + trunk + oy, z + oz, leaves(Verde.FOGLIE_FICUS));
+					double d = (ox * ox + oz * oz) / (double) (r * r) + v * v * 1.05;
+					if (d <= 1.0 && !(oy == 0 && d < 0.35) && chance(x + ox, fork + oy, z + oz, 6, d > 0.8 ? 0.72 : 0.93)) {
+						p.put(x + ox, fork + oy, z + oz, leaves(Verde.FOGLIE_FICUS));
 					}
 				}
 			}
 		}
-		// aerial roots hanging from the underside of the crown; some reach the ground and become pillars
-		for (int k = 0; k < r * 3; k++) {
-			int hx = x + Math.floorMod(CityHash.at(x, z, 100 + k), 2 * r - 1) - (r - 1);
-			int hz = z + Math.floorMod(CityHash.at(x, z, 200 + k), 2 * r - 1) - (r - 1);
-			if ((hx - x) * (hx - x) + (hz - z) * (hz - z) < 9 || (hx - x) * (hx - x) + (hz - z) * (hz - z) > (r - 1) * (r - 1)) {
-				continue;
+	}
+
+	/** Goes from where {@code at} is to a column, a side at a time, so that what is built on the way holds together; every column on the way is handed over. */
+	private static void reach(int[] at, int x, int z, Passo each) {
+		while (at[0] != x || at[1] != z) {
+			if (Math.abs(x - at[0]) >= Math.abs(z - at[1])) {
+				at[0] += Integer.signum(x - at[0]);
+			} else {
+				at[1] += Integer.signum(z - at[1]);
 			}
-			boolean pillar = CityHash.at(hx, hz, 7) % 5 == 0;
-			int from = pillar ? g + 1 : g + trunk - 1 - CityHash.at(hx, hz, 8) % 3;
-			column(hx, hz, from, g + trunk - 1, pillar ? PALE_LOG : PALE_FENCE, p);
+			each.at(at[0], at[1]);
 		}
+	}
+
+	private interface Passo {
+		void at(int x, int z);
 	}
 
 	private static final int[][] EIGHT = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}};

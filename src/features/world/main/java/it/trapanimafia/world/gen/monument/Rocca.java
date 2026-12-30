@@ -25,6 +25,18 @@ abstract class Rocca extends Monument {
 		return true;
 	}
 
+	/** Nobody lives in a castle, nor in a bastion. */
+	@Override
+	public boolean abitato() {
+		return false;
+	}
+
+	/** No plain door in a wall of these: one goes in where their plan has it. */
+	@Override
+	public boolean keepsDoor(int x, int z) {
+		return false;
+	}
+
 	/** Every other block, from the corners of a tower with an odd number of blocks to a side: the merlons, the corbels. */
 	protected static boolean even(int a, int b) {
 		return Math.floorMod(a + b, 2) == 0;

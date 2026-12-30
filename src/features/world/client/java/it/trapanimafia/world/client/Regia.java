@@ -31,7 +31,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -131,6 +130,11 @@ final class Regia {
 		ctx.log(TAG + what);
 	}
 
+	/** A height as it is written in a line: a number, or {@code ~2} for two blocks over the ground of a place. */
+	private static double quota(String y, double x, double z) {
+		return y.startsWith("~") ? it.trapanimafia.world.CityTerrain.standY(x, z) + (y.length() > 1 ? Double.parseDouble(y.substring(1)) : 0) : Double.parseDouble(y);
+	}
+
 	/** Does a line; what it gives back goes on doing it at each tick, null if it is done. */
 	private static Step fa(Context ctx, String line, String[] w) {
 		Minecraft mc = ctx.mc;
@@ -143,8 +147,10 @@ final class Regia {
 			}
 			case "vai" -> // vai x y|~|~2 z [yaw pitch]: on foot if y is ~, in the air otherwise
 				vai(ctx, Double.parseDouble(w[1]), w[2], Double.parseDouble(w[3]), w.length > 4 ? Float.parseFloat(w[4]) : mc.player.getYRot(), w.length > 5 ? Float.parseFloat(w[5]) : 0);
-			case "guarda" -> { // guarda x y z x2 y2 z2: the eyes at the first, looking at the second
-				double[] n = Arrays.stream(w).skip(1).mapToDouble(Double::parseDouble).toArray();
+			case "guarda" -> { // guarda x y z x2 y2 z2: the eyes at the first, looking at the second; ~3 is three blocks over the ground there
+				double[] n = {Double.parseDouble(w[1]), 0, Double.parseDouble(w[3]), Double.parseDouble(w[4]), 0, Double.parseDouble(w[6])};
+				n[1] = quota(w[2], n[0], n[2]);
+				n[4] = quota(w[5], n[3], n[5]);
 				double dx = n[3] - n[0], dy = n[4] - n[1], dz = n[5] - n[2];
 				vai(ctx, n[0], Double.toString(n[1] - 1.62), n[2], (float) Math.toDegrees(Math.atan2(-dx, dz)), (float) -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))));
 			}
@@ -217,6 +223,7 @@ final class Regia {
 				double r = Double.parseDouble(w[1]);
 				List<Entity> all = mc.level.getEntities(mc.player, mc.player.getBoundingBox().inflate(r));
 				say(ctx, "chi " + all.size() + " entro " + w[1]);
+				ctx.onServer(s -> say(ctx, "comparse: " + it.trapanimafia.residents.ResidentsFeature.director().comparse()));
 				all.stream().sorted(Comparator.comparingDouble(e -> e.distanceToSqr(mc.player))).limit(w.length > 2 ? Integer.parseInt(w[2]) : 40).forEach(e -> say(ctx, String.format(Locale.ROOT, "  %s «%s» %.1f %.1f %.1f",
 						BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()), e.getName().getString(), e.getX(), e.getY(), e.getZ())));
 			}

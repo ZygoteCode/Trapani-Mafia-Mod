@@ -110,7 +110,7 @@ final class Vecchi {
 
 	/** Looks for a table with two old people at it who have nothing to do. */
 	private static void cerca(ServerPlayer p) {
-		if (!(p.level() instanceof ServerLevel level) || TAVOLI.size() > 5) {
+		if (!(p.level() instanceof ServerLevel level) || TAVOLI.size() > 5 || !it.trapanimafia.world.Arrivo.intorno(p, 9)) {
 			return;
 		}
 		for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-8, -1, -8), p.blockPosition().offset(8, 1, 8))) {

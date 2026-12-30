@@ -119,8 +119,19 @@ public final class Ambulante {
 		if (data == null || p.isPassenger()) {
 			return;
 		}
-		double behind = Math.atan2(p.getLookAngle().z, p.getLookAngle().x) + Math.PI + (city.getRandom().nextDouble() - 0.5) * 1.6, x = p.getX(), z = p.getZ();
-		way = CompletableFuture.supplyAsync(() -> round(data, x, z, behind), Util.backgroundExecutor()).exceptionally(error -> List.of());
+		double behind = Math.atan2(p.getLookAngle().z, p.getLookAngle().x) + Math.PI + (city.getRandom().nextDouble() - 0.5) * 0.8, x = p.getX(), z = p.getZ();
+		way = CompletableFuture.supplyAsync(() -> about(data, x, z, behind), Util.backgroundExecutor()).exceptionally(error -> List.of());
+	}
+
+	/** The first way there is, of those that come from behind or a little from the side: not every street goes straight on. */
+	private static List<double[]> about(CityRepository.Loaded data, double x, double z, double behind) {
+		for (double off : new double[] {0, 0.6, -0.6, 1.1, -1.1}) {
+			List<double[]> path = round(data, x, z, behind + off);
+			if (path.size() > 1) {
+				return path;
+			}
+		}
+		return List.of();
 	}
 
 	/** A way along the streets that comes from {@code behind} (an angle), passes by the point and goes on; empty where the street is too busy, or there is none. */

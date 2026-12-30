@@ -66,7 +66,8 @@ public final class SceneOptions implements DialogueOptions.Provider {
 
 	private final Map<UUID, Asked> asked = new HashMap<>();
 	private static Census of;
-	private static long shift = Long.MIN_VALUE;
+	private static long chosen = Long.MIN_VALUE;
+	private static final Programme.Asking OURS = SceneOptions::duty;
 	private static final Map<UUID, Luogo> TELLING = new HashMap<>();
 
 	private SceneOptions() {
@@ -76,20 +77,20 @@ public final class SceneOptions implements DialogueOptions.Provider {
 		SceneOptions options = new SceneOptions();
 		DialogueOptions.register(options);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> options.asked.remove(handler.player.getUUID()));
-		Programme.register(SceneOptions::duty);
+		Programme.register(OURS);
 		Premises.open(SceneOptions::place);
 	}
 
 	// ------------------------------------------------------------------ who stands there
 
-	/** Chooses who tells at each place: two people of the right trades for each, one day the one and one day the other. */
+	/** Chooses who tells at each place: two people of the right trades for each, one day the one and one day the other; who has something else to do that day gives the turn to the next. */
 	private static void choose(long day) {
 		Census census = ResidentsFeature.census();
-		if (census == null || census == of && shift == Math.floorMod(day, 2L)) {
+		if (census == null || census == of && chosen == day) {
 			return;
 		}
 		of = census;
-		shift = Math.floorMod(day, 2L);
+		chosen = day;
 		TELLING.clear();
 		for (Luogo l : Scene.all()) {
 			List<Resident> fit = new ArrayList<>();
@@ -100,7 +101,13 @@ public final class SceneOptions implements DialogueOptions.Provider {
 			}
 			fit.sort(Comparator.comparingInt((Resident r) -> l.jobs().indexOf(r.profession().name())).thenComparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ l.id().hashCode())));
 			if (!fit.isEmpty()) {
-				TELLING.put(fit.get((int) Math.min(shift, fit.size() - 1)).id(), l);
+				int turn = (int) Math.min(Math.floorMod(day, 2L), fit.size() - 1);
+				Resident who = null;
+				for (int k = 0; k < fit.size() && who == null; k++) {
+					Resident r = fit.get((turn + k) % fit.size());
+					who = Programme.libero(r, day, l.from() + 0.2, OURS) && Programme.libero(r, day, (l.from() + l.to()) / 2.0, OURS) && Programme.libero(r, day, l.to() - 0.2, OURS) ? r : null;
+				}
+				TELLING.put((who == null ? fit.get(turn) : who).id(), l);
 			}
 		}
 	}

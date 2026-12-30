@@ -42,6 +42,9 @@ public final class PopulationDirector {
 	private final Map<Long, List<Resident>> outdoorGrid = new HashMap<>();
 	/** Time allowed per run for the first planning pass over the census. */
 	private static final long INITIAL_PLAN_BUDGET_NANOS = 4_000_000L;
+	/** How long the pass that is going on has taken: how many ticks, how much work. */
+	private int passTicks;
+	private long passNanos;
 
 	private int cursor;
 	private int initCursor;
@@ -69,7 +72,8 @@ public final class PopulationDirector {
 	}
 
 	public void tick(ServerLevel city, Census census) {
-		if (++ticks % 20 != 0 || census == null) {
+		boolean second = ++ticks % 20 == 0;
+		if (census == null || !second && planned && !fresh) {
 			return;
 		}
 		long t0 = System.nanoTime();
@@ -80,32 +84,40 @@ public final class PopulationDirector {
 		if (lastClock != Long.MIN_VALUE && (clock < lastClock || clock > lastClock + LEAP)) {
 			planned = false;
 			initCursor = 0;
+			provinceCursor = 0;
+			fresh = !province.isEmpty();
 		}
 		lastClock = clock;
 		if (!planned) {
-			// first pass over the whole census, spread over several runs so that no tick is blocked
-			// (the first plans run before the JIT has warmed up)
+			// everybody has to be told what to do now, when the world opens and when the clock leaps (one has slept, a command): a little at
+			// every tick, so that none is blocked. Once a second it took minutes, and one woke up in an empty town (phase 33)
+			passTicks = initCursor == 0 ? 1 : passTicks + 1;
+			passNanos = initCursor == 0 ? 0 : passNanos;
 			while (initCursor < all.size()) {
 				plan(all.get(initCursor++), clock, places, census, false);
 				if (System.nanoTime() - t0 > INITIAL_PLAN_BUDGET_NANOS) {
 					break;
 				}
 			}
+			passNanos += System.nanoTime() - t0;
 			planned = initCursor >= all.size();
-		} else {
+			if (planned) {
+				it.trapanimafia.TrapaniMafiaMod.LOGGER.info("Popolazione: {} programmi da capo in {} passi, {} ms di lavoro", all.size(), passTicks, ms(passNanos));
+			}
+		} else if (second) {
 			for (int i = 0; i < cfg.simulationSlice && !all.isEmpty(); i++) {
 				plan(all.get(cursor++ % all.size()), clock, places, census, true);
 			}
 		}
 		long t1 = System.nanoTime();
-		List<Resident> far = Paesani.near(city);
+		List<Resident> far = second ? Paesani.near(city) : province;
 		if (far != province) {
 			province = far;
 			provinceCursor = 0;
-			fresh = true; // those who have just been made are where they have to be, and do not set out for it now
+			fresh = !far.isEmpty(); // those who have just been made are where they have to be, and do not set out for it now
 		}
 		long t2 = System.nanoTime();
-		for (int i = 0; i < Math.max(cfg.simulationSlice, far.size() / 8) && !far.isEmpty(); i++) {
+		for (int i = 0; i < (fresh ? far.size() : second ? Math.max(cfg.simulationSlice, far.size() / 8) : 0) && !far.isEmpty(); i++) {
 			if (i % 8 == 7 && System.nanoTime() - t2 > INITIAL_PLAN_BUDGET_NANOS) {
 				break; // the others at the next second: a town of two thousand is not planned in one go
 			}
@@ -120,6 +132,9 @@ public final class PopulationDirector {
 				provinceCursor = 0;
 				fresh = false;
 			}
+		}
+		if (!second) {
+			return; // a new day has to begin at once, for everybody: that goes on at every tick, the rest once a second
 		}
 		long t3 = System.nanoTime();
 		rebuildGrid(all, far, clock);
@@ -324,8 +339,19 @@ public final class PopulationDirector {
 		return gatherings.computeIfAbsent(((long) x << 32) | (z & 0xFFFFFFFFL), k -> java.util.Optional.ofNullable(Premises.gathering(x, z))).orElse(null);
 	}
 
+	/** What became of who might have appeared in the last run: how many there were, and why the others did not. For the tests in the game. */
+	private int looking, unknown, tooMany, reading, full, nowhere, watched, around;
+	private boolean late;
+
+	public String comparse() {
+		return looking + " possibili, " + around + " gia' intorno, " + active.size() + " in tutto; per strada senza strada " + unknown + ", venditori di troppo " + tooMany + ", al chiuso o da leggere " + reading
+				+ ", senza posto " + full + ", senza terreno " + nowhere + ", davanti agli occhi " + watched + (late ? ", tempo finito" : "") + "; pianificati " + (planned ? "tutti" : initCursor + " di " + everybody.size());
+	}
+
 	private void spawn(ServerLevel city, List<ServerPlayer> players, TrapaniConfig.Population cfg, long clock) {
 		long began = System.nanoTime();
+		looking = unknown = tooMany = reading = full = nowhere = watched = around = 0;
+		late = false;
 		slow = looked = null;
 		slowFor = 0;
 		arrivals(players);
@@ -347,6 +373,7 @@ public final class PopulationDirector {
 					selling += e.activity() == Activity.WORK && e.place() != null ? 1 : 0;
 				}
 			}
+			around = near;
 			if (near >= cfg.maxActivePerPlayer) {
 				continue;
 			}
@@ -377,9 +404,11 @@ public final class PopulationDirector {
 			}
 			// a stall with nobody behind it is seen at once: who sells comes before who walks by, the nearest first
 			candidates.sort(java.util.Comparator.comparingDouble(c -> c.onDuty && c.activity == Activity.WORK ? Math.hypot(c.targetX - player.getX(), c.targetZ - player.getZ()) : 1000));
+			looking = candidates.size();
 			for (Resident c : candidates) {
 				slowest(c);
 				if (budget <= 0 || near >= cfg.maxActivePerPlayer || active.size() - carrying >= cfg.maxActive || System.nanoTime() - began > SPAWN_BUDGET_NANOS) {
+					late = System.nanoTime() - began > SPAWN_BUDGET_NANOS;
 					break; // the others at the next second
 				}
 				BlockPos pos;
@@ -387,6 +416,7 @@ public final class PopulationDirector {
 				if (c.journey != null) {
 					if (!c.journey.known()) {
 						c.journey.lookUp(Util.backgroundExecutor());
+						unknown++;
 						continue;
 					}
 					double[] at = c.journey.at(clock);
@@ -395,20 +425,31 @@ public final class PopulationDirector {
 					Premises.Place outside = gathering(c.targetX, c.targetZ);
 					boolean open = outside != null;
 					if (open && c.activity == Activity.WORK && selling >= cfg.maxActivePerPlayer / 2) {
+						tooMany++;
 						continue; // and there must be somebody who buys
 					}
 					Premises.Place inside = open ? outside : Seating.placed(c.activity) ? Premises.at(c.targetX, c.targetZ, Util.backgroundExecutor()) : Premises.NOWHERE;
 					if (inside == null || !open && !inside.empty() && Math.hypot(c.targetX - player.getX(), c.targetZ - player.getZ()) > INDOORS) {
+						reading++;
 						continue; // its plan is being read, or nobody would see who is in there
 					}
 					spot = inside.empty() ? null : open ? Seating.near(inside, c.id(), c.activity, city.getRandom(), player.getX(), player.getZ(), cfg.spawnRadius)
 							: Seating.take(inside, c.id(), c.activity, city.getRandom());
 					if (open && spot == null && c.activity != Activity.PASSEGGIATA) {
+						full++;
 						continue; // the stalls are still coming up, or every place is taken
 					}
 					pos = spot == null ? spawnPosition(city, c) : loaded(city, spot) ? Seating.beside(city, spot) : null;
 				}
-				if (pos == null || !unobserved(players, pos, cfg)) {
+				boolean seen = pos == null || !unobserved(players, pos, cfg);
+				if (seen && pos != null && c.journey == null && (spot == null ? c.activity.outdoors() : gathering(c.targetX, c.targetZ) != null)) {
+					// one already stands before the stage, or looks along the street: who has to be there comes on foot from round the corner
+					pos = spot == null ? aside(city, players, c.targetX, c.targetZ, cfg) : aside(city, players, spot.x(), spot.z(), cfg);
+					seen = pos == null;
+				}
+				if (seen) {
+					nowhere += pos == null ? 1 : 0;
+					watched += pos == null ? 0 : 1;
 					Seating.leave(c.id());
 					continue;
 				}
@@ -552,6 +593,22 @@ public final class PopulationDirector {
 			}
 		}
 		return true;
+	}
+
+	/** A point of a street about a place that nobody has before their eyes, from where one walks to it; null when a few tries find none. */
+	private BlockPos aside(ServerLevel city, List<ServerPlayer> players, int x, int z, TrapaniConfig.Population cfg) {
+		for (int attempt = 0; attempt < 8; attempt++) {
+			double way = city.getRandom().nextDouble() * Math.PI * 2, far = 14 + city.getRandom().nextInt(24);
+			int px = x + (int) Math.round(Math.cos(way) * far), pz = z + (int) Math.round(Math.sin(way) * far);
+			if (city.getChunkSource().getChunkNow(px >> 4, pz >> 4) == null) {
+				continue;
+			}
+			BlockPos pos = new BlockPos(px, it.trapanimafia.world.CityTerrain.standY(px, pz), pz);
+			if (walkable(city, pos) && unobserved(players, pos, cfg)) {
+				return pos;
+			}
+		}
+		return null;
 	}
 
 	private void converse(ServerLevel city) {

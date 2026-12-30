@@ -574,7 +574,7 @@ final class CityAutotest {
 					}
 				}
 				BlockState trunk = level.getBlockState(new BlockPos(fx, ground + 1, fz));
-				ctx.check(trunk.is(Blocks.PALE_OAK_WOOD) && leaves >= 150, "the great ficus stands with its trunk and a vast crown: "
+				ctx.check(wood(trunk) && leaves >= 150, "the great ficus stands with its trunk and a vast crown: "
 						+ trunk.getBlock().getName().getString() + ", " + leaves + " leaves");
 				// the mapped trees around it, where one can stand: a trunk or leaves above the ground
 				int standing = 0, mapped = 0;
@@ -591,8 +591,10 @@ final class CityAutotest {
 					}
 					mapped++;
 					BlockState at = level.getBlockState(new BlockPos(tx, it.trapanimafia.world.CityTerrain.streetY(tx, tz) + 1, tz));
-					if (at.is(net.minecraft.tags.BlockTags.LOGS) || at.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) {
+					if (wood(at)) {
 						standing++;
+					} else if (mapped - standing <= 6) {
+						ctx.log("no tree at " + tx + " " + tz + ": " + at + ", " + city.data().string(tree.species()));
 					}
 				}
 				ctx.check(mapped >= 5 && standing >= mapped * 85 / 100, "trees of OSM standing where they are mapped, around the ficus: "
@@ -602,6 +604,12 @@ final class CityAutotest {
 			ctx.screenshot("72-il-grande-ficus");
 			return true;
 		});
+	}
+
+	/** The foot of a tree: a trunk of the game or of ours, a shrub that begins at the ground. */
+	private static boolean wood(BlockState at) {
+		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(at.getBlock()).getPath();
+		return at.is(net.minecraft.tags.BlockTags.LOGS) || at.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock || id.startsWith("tronco_") || id.startsWith("corteccia_") || id.startsWith("palma_");
 	}
 
 	private static boolean inPark(CityRepository.Loaded city, int x, int z) {
@@ -1035,16 +1043,12 @@ final class CityAutotest {
 					if (monument == null) {
 						return;
 					}
-					int[] door = monument.entrance(), out = it.trapanimafia.world.CityTerrain.doorSide(city.data(), city.index(), door[0], door[1]);
-					int dx = out == null ? 0 : out[0] - door[0], dz = out == null ? 1 : out[1] - door[1];
+					run(server, "time set 6000"); // at noon, all of them
+					int[] door = monument.entrance(), side = monumentSide(city, monument);
 					// the castles of Erice from farther and higher: they stand over a cliff
 					int back = monument.onCrag() ? 52 : 26, up = monument.onCrag() ? 20 : 9;
-					int x = door[0] + dx * back, z = door[1] + dz * back, y = monument.level(city.data(), city.index()) + up;
-					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-					player.teleportTo(TrapaniWorld.level(server), x + 0.5, y, z + 0.5, Set.of(), net.minecraft.core.Direction.getApproximateNearest(-dx, 0, -dz).toYRot(),
-							-8f, true);
-					player.getAbilities().flying = true;
-					player.onUpdateAbilities();
+					see(server, door[0] + side[0] * back + 0.5, monument.level(city.data(), city.index()) + up, door[1] + side[1] * back + 0.5,
+							net.minecraft.core.Direction.getApproximateNearest(-side[0], 0, -side[1]).toYRot(), -8f);
 				});
 				return true;
 			});
@@ -1053,10 +1057,12 @@ final class CityAutotest {
 				ctx.onServer(server -> {
 					if (monument != null) {
 						checkMonument(ctx, TrapaniWorld.level(server), CityRepository.get(), monument);
+						bestView(server, CityRepository.get(), monument);
 					}
 				});
 				return true;
 			});
+			steps.add(ctx -> monument == null || ctx.stepTicks >= 30);
 			steps.add(ctx -> {
 				if (monument != null) {
 					ctx.screenshot("80-monumento-" + monument.name());
@@ -1064,6 +1070,99 @@ final class CityAutotest {
 				return true;
 			});
 		}
+	}
+
+	private static void see(net.minecraft.server.MinecraftServer server, double x, double y, double z, float yaw, float pitch) {
+		ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+		player.teleportTo(TrapaniWorld.level(server), x, y, z, Set.of(), yaw, pitch, true);
+		player.getAbilities().flying = true;
+		player.onUpdateAbilities();
+	}
+
+	/** Which way the main door of a monument looks, {dx, dz}. */
+	private static int[] monumentSide(CityRepository.Loaded city, it.trapanimafia.world.gen.monument.Monument m) {
+		int[] door = m.entrance(), out = it.trapanimafia.world.CityTerrain.doorSide(city.data(), city.index(), door[0], door[1]);
+		return out == null ? new int[] {0, 1} : new int[] {out[0] - door[0], out[1] - door[1]};
+	}
+
+	/**
+	 * Where one sees a monument best: of the points in the air before its door, nearer and farther, lower and higher, a little to the side, the one from which the most of it is in the picture,
+	 * with nothing else close to the eyes (phase 33: half of the photographs were of the inside of the house on the other side of the street).
+	 */
+	private static void bestView(net.minecraft.server.MinecraftServer server, CityRepository.Loaded city, it.trapanimafia.world.gen.monument.Monument m) {
+		ServerLevel level = TrapaniWorld.level(server);
+		int ground = m.level(city.data(), city.index());
+		int[] door = m.entrance(), side = monumentSide(city, m);
+		var column = new it.trapanimafia.world.gen.monument.Column();
+		// as high as it is over its door, or in the middle of it when it is small
+		boolean small = m.maxX() - m.minX() < 24 && m.maxZ() - m.minZ() < 24;
+		double tx = small ? (m.minX() + m.maxX()) / 2.0 + 0.5 : door[0] + 0.5, tz = small ? (m.minZ() + m.maxZ()) / 2.0 + 0.5 : door[1] + 0.5;
+		int top = 3;
+		for (int z = Math.max(m.minZ(), door[1] - 8); z <= Math.min(m.maxZ(), door[1] + 8); z += 2) {
+			for (int x = Math.max(m.minX(), door[0] - 8); x <= Math.min(m.maxX(), door[0] + 8); x += 2) {
+				m.plan(x, z, column);
+				for (int y = it.trapanimafia.world.gen.monument.Column.MAX - 1; y > top; y--) {
+					if (column.solid(y)) {
+						top = y;
+					}
+				}
+			}
+		}
+		net.minecraft.world.phys.Vec3 target = new net.minecraft.world.phys.Vec3(tx, ground + Math.min(top, 24) * 0.45 + 0.5, tz), best = null;
+		int most = 0;
+		for (int far : small ? new int[] {9, 14, 20, 28} : new int[] {18, 26, 34, 44, 56}) {
+			for (int turn = -75; turn <= 75; turn += 15) {
+				for (int up : new int[] {2, 5, 9, 14, 20}) {
+					double a = Math.atan2(side[1], side[0]) + Math.toRadians(turn);
+					var eye = new net.minecraft.world.phys.Vec3(tx + Math.cos(a) * far, ground + up + 1.62, tz + Math.sin(a) * far);
+					if (!level.isLoaded(BlockPos.containing(eye)) || !level.getBlockState(BlockPos.containing(eye)).isAir() || !level.canSeeSky(BlockPos.containing(eye))) {
+						continue; // in the open, not in the house over the way, nor in the church itself
+					}
+					int seen = seen(level, m, column, ground, side, eye, target) * 40 - Math.abs(turn) * 6 - up * 8;
+					if (seen > most) {
+						most = seen;
+						best = eye;
+					}
+				}
+			}
+		}
+		if (best != null) {
+			var look = target.subtract(best);
+			see(server, best.x, best.y - 1.62, best.z, (float) Math.toDegrees(Math.atan2(-look.x, look.z)), (float) -Math.toDegrees(Math.atan2(look.y, Math.hypot(look.x, look.z))));
+		}
+	}
+
+	/** How many different pieces of a monument, two blocks wide, are in a picture taken from there, those of its front three times; none when something else fills it. */
+	private static int seen(ServerLevel level, it.trapanimafia.world.gen.monument.Monument m, it.trapanimafia.world.gen.monument.Column column, int ground, int[] side, net.minecraft.world.phys.Vec3 eye,
+							net.minecraft.world.phys.Vec3 target) {
+		var ahead = target.subtract(eye).normalize();
+		var right = ahead.cross(new net.minecraft.world.phys.Vec3(0, 1, 0)).normalize();
+		var over = right.cross(ahead);
+		Set<Long> pieces = new java.util.HashSet<>(), front = new java.util.HashSet<>();
+		int near = 0;
+		for (int b = -4; b <= 4; b++) {
+			for (int a = -8; a <= 8; a++) {
+				var way = ahead.add(right.scale(a * 0.14)).add(over.scale(b * 0.15)).normalize();
+				var hit = level.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(way.scale(80)), net.minecraft.world.level.ClipContext.Block.VISUAL,
+						net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+				if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+					continue;
+				}
+				BlockPos at = hit.getBlockPos();
+				boolean own = at.getX() >= m.minX() && at.getX() <= m.maxX() && at.getZ() >= m.minZ() && at.getZ() <= m.maxZ();
+				if (own) {
+					m.plan(at.getX(), at.getZ(), column);
+					int y = at.getY() - ground;
+					own = y > 0 && y < it.trapanimafia.world.gen.monument.Column.MAX && column.solid(y);
+				}
+				if (own) {
+					(hit.getDirection().getStepX() * side[0] + hit.getDirection().getStepZ() * side[1] > 0 ? front : pieces).add(BlockPos.asLong(at.getX() >> 1, at.getY() >> 1, at.getZ() >> 1));
+				} else if (hit.getLocation().distanceTo(eye) < 6) {
+					near++;
+				}
+			}
+		}
+		return near > 12 ? 0 : pieces.size() + front.size() * 3;
 	}
 
 	/**
@@ -1311,7 +1410,7 @@ final class CityAutotest {
 		}
 		for (int z = m.minZ(); z <= m.maxZ(); z++) {
 			for (int x = m.minX(); x <= m.maxX(); x++) {
-				if (grounded && !m.covers(x, z) || level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
+				if (grounded && !m.covers(x, z) || level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null || serviceDoor(m, x, z) || !m.covers(x, z) && house(city, m, x, z)) {
 					continue;
 				}
 				m.plan(x, z, column);
@@ -1330,6 +1429,28 @@ final class CityAutotest {
 			}
 		}
 		ctx.check(right > 0 && wrong * 200 <= right, "monument " + m.name() + ": " + right + " blocks as planned, " + wrong + " different" + first);
+	}
+
+	/** Whether one of the other doors of a monument may have changed a column: they are cut in it afterwards, at the level of their own street. */
+	private static boolean serviceDoor(it.trapanimafia.world.gen.monument.Monument m, int x, int z) {
+		var lots = m.building() == null || !m.whole() ? List.<it.trapanimafia.world.city.CityFeatures.Lot>of() : m.building().lots();
+		for (int k = 1; k < lots.size(); k++) {
+			var l = lots.get(k);
+			if (l.doorX() != Integer.MIN_VALUE && m.keepsDoor(l.doorX(), l.doorZ()) && Math.abs(l.doorX() - x) + Math.abs(l.doorZ() - z) <= 3) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Whether the house next door has a column: a gate never cuts into it. */
+	private static boolean house(CityRepository.Loaded city, it.trapanimafia.world.gen.monument.Monument m, int x, int z) {
+		for (int b : city.index().buildings(x, z, x, z)) {
+			if (b != m.index() && city.data().buildings().get(b).shape().containsBlock(x, z)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static it.trapanimafia.world.signals.Benches.Bench bench;
