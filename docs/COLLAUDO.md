@@ -53,6 +53,13 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | Un albero nato dove il giardiniere aveva messo una margherita restava per aria | il tronco si fa posto tra erba, fiori e siepi | `parte City` |
 | L'ambulante col motocarro spesso non passava | prova più strade prima di rinunciare | `parte Events` |
 | Nel Bastione Conca abitava gente, con il portoncino di legno nel muro | nei castelli e nei bastioni non abita nessuno | `MonumentsTest` |
+| `/trapani vai comune …` in nove paesi su ventiquattro metteva dentro una casa: la mappa conosce un paese da un punto, non dalla sua piazza | si arriva nella piazza che ha un nome, la più vicina al municipio e alla chiesa madre, o dove si vede più lontano; mai con un lampione in faccia (`InPiazza`) | `InPiazzaTest` |
+| Una chioma ad altezza d'uomo chiudeva la passeggiata di tramontana | sopra strade e passeggiate una chioma sta più in alto di chi passa | `parte City` |
+| Il pino in piazza a Castelvetrano aveva il tronco in due pezzi, uno accanto all'altro | tronchi e rami storti girano un lato per volta (`Trees.limb`) | a occhio |
+| Due targhe di Marsala restavano scritte nei dati anche dove il blocco non c'era più | chi copre un blocco ne porta via anche i dati (`CityChunkBuilder.leftovers`) | il registro del gioco |
+| Il mondo di prova chiedeva «parametri sperimentali» a ogni apertura | era il mondo piatto dei test del gioco, non la mod: adesso il collaudo ne fa uno come quelli di chi gioca, e controlla che la domanda non ci sia | ogni avvio |
+| Due postierle su cinque nelle mura di Erice non si attraversavano: sotto l'architrave passava un sentiero in salita, e chi andava a piedi non ci stava | dove il sentiero sale l'architrave è un blocco più in alto (`CityChunkBuilder.architrave`) | `PostierleTest`, `parte City` |
+| Attorno a Garibaldi c'erano spezzoni di ringhiera, di traverso sui gradini | il monumento ha la sua, aperta dove si sale | `parte Monumenti` |
 | Erbacce dentro i container, un marcapiano sopra l'arco del Vescovado, un pluviale nella fontana di Saturno, pali della luce davanti ai portoni | ognuno sta dove c'è posto | `parte Monumenti` |
 
 **Le foto a confronto.** Ventotto punti di vista, ognuno accanto alla fotografia di Wikimedia Commons fatta da lì (`tools` li disegna senza il gioco, `parte Viste` dentro il gioco). Corretti guardandole:
@@ -80,6 +87,8 @@ Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che 
 | La piazza più larga di un paese, il posto per il consorzio, il percorso delle processioni, i vigili agli incroci | da 40 a 450 ms al primo che chiedeva | si cercano da parte (`Preparativi`) |
 | Il salvataggio, ogni cinque minuti | 190 ms per scrivere 3.600 cittadini | 12 ms: chi sono si scrive una volta (`Compatto`); i mondi di prima si leggono ancora |
 | Il primo sguardo a una nave, a un aereo, a una statua | un fotogramma da 70 a 280 ms | il modello si costruisce da parte (`Aparte`) |
+| Il primo viaggio di un mondo nuovo | 1,8 s: dopo il salto il gioco guardava ancora il blocco sotto i piedi del posto lasciato, e aspettava che tornasse | chi va lontano dimentica il terreno di prima (`EntityMixin`): vale anche per `/tp` e per chi scende dal treno |
+| Aprire un mondo già cominciato | 1,8 s fermi nei primi passi, per disporre i posti di tutti i parcheggi | si fa dietro la schermata del caricamento, più parcheggi insieme |
 | Arrivare vicino a un tavolo da gioco, a una palestra, a un viale da potare | da 90 a 725 ms, ad aspettare il pezzo di mondo accanto | si guarda solo quello che c'è già (`Arrivo.intorno`) |
 
 **La batteria intera dei test**, il 30 dicembre alle 18: 1.988 prove, tutte verdi (una sola rossa, un elenco da riscrivere, subito rifatta).

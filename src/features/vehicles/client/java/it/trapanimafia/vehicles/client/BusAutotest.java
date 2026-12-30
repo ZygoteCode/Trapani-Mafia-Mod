@@ -2,6 +2,8 @@ package it.trapanimafia.vehicles.client;
 
 import it.trapanimafia.client.test.ClientAutotest;
 import it.trapanimafia.client.test.ClientAutotest.Step;
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.vehicles.LineBuses;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.VehicleType;
@@ -109,10 +111,18 @@ final class BusAutotest {
 				ctx.check(LineBuses.get().lines().size() == Linee.all().size(), "real bus lines with a driving route: " + LineBuses.get().lines().size());
 				ServerPlayer p = player(s);
 				p.stopRiding();
-				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set 2000");
+				// a working day like any other, a little before the bus is due
+				long d = CityCalendar.day(s.overworld().getOverworldClockTime());
+				while (CityCalendar.weekday(d) < 1 || CityCalendar.weekday(d) > 3 || CityCalendar.holiday(d) || DailyEvents.of(d) != DailyEvents.Event.NONE) {
+					d++;
+				}
+				long day = d;
 				// the middle of the longest line
 				LineBuses.get().lines().stream().max(Comparator.comparingInt(l -> l.route().size())).ifPresent(l -> {
 					double[] mid = l.route().get(l.route().size() / 2);
+					int wait = l.linea().next(day, 8, l.scheduled(l.along()[l.route().size() / 2]));
+					ctx.log("line " + l.label() + ": due in " + wait + " minutes, seen " + LineBuses.LEAD + " before");
+					s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set " + (day * 24000 + 2000 + (long) (Math.max(0, wait - LineBuses.LEAD) * LineBuses.TICKS_A_MINUTE)));
 					p.teleportTo(TrapaniWorld.level(s), mid[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(mid[0] + 0.5, mid[1] + 0.5), mid[1] + 0.5, Set.of(), 0f, 10f, true);
 				});
 			});

@@ -6,6 +6,15 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 > Organizzazioni, capi e fatti criminali del gioco sono inventati e satirici. La Sicilia non è la mafia: la mod mette in scena soprattutto la vita ordinaria di una città vera.
 
+| | |
+|:---:|:---:|
+| ![Il municipio, Palazzo D'Alì](docs/foto/municipio.jpg)<br>Il municipio, Palazzo D'Alì | ![I Misteri escono dal Purgatorio](docs/foto/misteri.jpg)<br>I Misteri escono dal Purgatorio |
+| ![Da Erice: la funivia, la città, le Egadi](docs/foto/erice.jpg)<br>Da Erice: la funivia, la città, le Egadi | ![Via Fardella dall'alto](docs/foto/via-fardella.jpg)<br>Via Fardella dall'alto |
+| ![I Vigili del fuoco in centro](docs/foto/vigili-del-fuoco.jpg)<br>I Vigili del fuoco in centro | ![La passeggiata della Torre di Ligny](docs/foto/torre-di-ligny.jpg)<br>La passeggiata della Torre di Ligny |
+| ![Il mulino e le vasche di Nubia](docs/foto/saline.jpg)<br>Il mulino e le vasche di Nubia | ![Il viale delle Palme, Villa Margherita](docs/foto/villa-margherita.jpg)<br>Il viale delle Palme, Villa Margherita |
+
+*Foto fatte dentro il gioco il 30 dicembre 2026: nessun ritocco, nessuno shader.*
+
 **Indice:** [Stato del progetto](#stato-del-progetto-v0100-v0110-in-corso) · [Requisiti](#requisiti) · [Installazione](#installazione) · [Come si gioca](#come-si-gioca) · [Comandi](#comandi) · [Configurazione](#configurazione) · [Multiplayer](#multiplayer) · [Il repository](#il-repository) · [Compilazione](#compilazione) · [Sviluppo](#sviluppo) · [Documentazione](#documentazione) · [Crediti e licenze](#crediti-e-licenze)
 
 ## Stato del progetto (v0.10.0; v0.11.0 in corso)

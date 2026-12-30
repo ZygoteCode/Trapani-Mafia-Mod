@@ -60,12 +60,40 @@ public final class Derivato<T> {
 		return v == null || v == NONE ? null : (T) v;
 	}
 
+	/** The datasets it is being worked out for, aside. */
+	private final java.util.Set<CityData> inCorso = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	/** The same for who is on the thread of the game and can do without for a moment: it is worked out aside, and until it is known the answer is {@code meanwhile}. */
+	public T oppure(CityData data, CityIndex index, T meanwhile) {
+		if (data.kept().get(slot) != null || !Preparativi.gioco()) {
+			return of(data, index);
+		}
+		chiesto = true;
+		if (inCorso.add(data)) {
+			net.minecraft.util.Util.backgroundExecutor().execute(() -> {
+				try {
+					work(data, index);
+				} catch (RuntimeException e) {
+					it.trapanimafia.TrapaniMafiaMod.LOGGER.error("Preparazione di un riquadro della mappa", e);
+				} finally {
+					inCorso.remove(data);
+				}
+			});
+		}
+		return meanwhile;
+	}
+
 	@SuppressWarnings("unchecked")
 	public T of(CityData data, CityIndex index) {
 		Object v = data.kept().get(slot);
 		if (v == null) {
 			chiesto = true;
+			long began = System.nanoTime();
 			v = work(data, index);
+			long ms = (System.nanoTime() - began) / 1_000_000;
+			if (ms >= 25 && Preparativi.gioco()) { // everybody has waited for it: it wants to be prepared
+				it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Il gioco ha aspettato {} ms: {}", ms, Preparativi.chi());
+			}
 		}
 		return v == NONE ? null : (T) v;
 	}

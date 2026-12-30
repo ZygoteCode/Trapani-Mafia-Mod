@@ -215,7 +215,7 @@ public final class ArrediClient implements ClientModInitializer {
 						balconies++;
 					} else if (id.matches("trapani_mafia:(porta)?finestra_.*")) {
 						shutters++;
-					} else if (id.matches("trapani_mafia:(tufo|pietra_da_taglio|intonaco|fasce|conci|bugnato|cortina|travertino|cemento).*")) {
+					} else if (id.matches("trapani_mafia:(tufo|pietra_da_taglio|intonaco|graffiato|fasce|conci|bugnato|cortina|travertino|cemento).*")) {
 						materials++;
 					} else if (state.is(Blocks.CHISELED_SANDSTONE)) {
 						sandstone++;

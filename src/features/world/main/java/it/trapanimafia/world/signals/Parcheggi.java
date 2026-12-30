@@ -45,18 +45,17 @@ public final class Parcheggi {
 	}
 
 	private static List<Lot> plan(CityData data, CityIndex index) {
-		List<Lot> out = new ArrayList<>();
-		for (int a = 0; a < data.areas().size(); a++) {
+		// each by itself, several at a time: there are hundreds of them, and the world waits for them when it opens
+		return java.util.stream.IntStream.range(0, data.areas().size()).parallel().filter(a -> {
 			Area area = data.areas().get(a);
 			// where the buses stand there are no cars
-			if (area.kind() == AreaKind.PARKING && area.shape().areaSquareMetres() >= SMALLEST && !area.shape().contains(Linee.BAYS[1][0] * 10, Linee.BAYS[1][1] * 10)) {
-				Lot lot = lot(data, index, a);
-				if (!lot.stalls.isEmpty()) {
-					out.add(lot);
-				}
-			}
-		}
-		return List.copyOf(out);
+			return area.kind() == AreaKind.PARKING && area.shape().areaSquareMetres() >= SMALLEST && !area.shape().contains(Linee.BAYS[1][0] * 10, Linee.BAYS[1][1] * 10);
+		}).mapToObj(a -> lot(data, index, a)).filter(lot -> !lot.stalls.isEmpty()).toList();
+	}
+
+	/** The same for the thread of the game, that never waits: none, until they are known. */
+	public static List<Lot> pronti(CityData data, CityIndex index, int x0, int z0, int x1, int z1) {
+		return KEPT.oppure(data, index, List.of()).stream().filter(l -> l.x0 <= x1 && l.x1 >= x0 && l.z0 <= z1 && l.z1 >= z0).toList();
 	}
 
 	/** The car parks that touch a rectangle. */

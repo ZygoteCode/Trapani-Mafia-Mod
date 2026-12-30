@@ -195,6 +195,9 @@ public final class ClientAutotest {
 			from[1] = ctx.failures.size();
 			ctx.log("PART " + part + ": " + steps.size() + " steps");
 			ctx.onServer(s -> { // a sky that does not change by itself in the middle of a picture
+				if (WORLD == null && s.getWorldData().worldGenSettingsLifecycle() != com.mojang.serialization.Lifecycle.stable()) {
+					ctx.fail("the game calls our world experimental: it would ask about it each time one opens it");
+				}
 				for (String line : List.of("gamerule advance_weather false", "weather clear")) {
 					s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), line);
 				}
@@ -206,6 +209,25 @@ public final class ClientAutotest {
 			ctx.log("PART " + part + " done in " + (System.nanoTime() - from[0]) / 1_000_000_000L + " s, " + (ctx.failures.size() - from[1]) + " failed");
 			return true;
 		});
+	}
+
+	private static String chiede = "";
+
+	/** What the game asks before it opens a world (a copy, settings it calls experimental): it is written down, and the answer is to go on. The world of a test is a copy already. */
+	private static void domande(Minecraft mc) {
+		var screen = mc.gui.screen();
+		if (context == null || screen == null || waitingForWorld % 20 != 19 || screen instanceof TitleScreen) {
+			return;
+		}
+		List<net.minecraft.client.gui.components.Button> buttons = screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button).map(c -> (net.minecraft.client.gui.components.Button) c).toList();
+		String what = screen.getClass().getSimpleName() + " «" + screen.getTitle().getString() + "» " + buttons.stream().map(b -> b.getMessage().getString()).toList();
+		if (!what.equals(chiede)) {
+			chiede = what;
+			context.log("mentre il mondo si apre: " + what);
+		}
+		String on = net.minecraft.network.chat.Component.translatable("selectWorld.backupJoinSkipButton").getString(), yes = net.minecraft.network.chat.CommonComponents.GUI_PROCEED.getString();
+		buttons.stream().filter(b -> b.active && (b.getMessage().getString().equals(on) || b.getMessage().getString().equals(yes))).findFirst()
+				.ifPresent(b -> b.onPress(new net.minecraft.client.input.KeyEvent(257, 257, 0, false)));
 	}
 
 	private static void tick(Minecraft mc) {
@@ -231,12 +253,13 @@ public final class ClientAutotest {
 				LevelSettings settings = new LevelSettings("trapani-autotest", GameType.CREATIVE,
 						new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
 				mc.createWorldOpenFlows().createFreshLevel("trapani-autotest-" + System.currentTimeMillis(), settings,
-						SelectWorldScreen.TEST_OPTIONS, WorldPresets::createTestWorldDimensions, new TitleScreen());
+						SelectWorldScreen.TEST_OPTIONS, WorldPresets::createNormalWorldDimensions, new TitleScreen()); // a world like the ones of the players, not the flat one of the tests of the game
 				context.log("creating world");
 			}
 			return;
 		}
 		if (mc.player == null || mc.level == null || context == null) {
+			domande(mc);
 			if (context != null && (++waitingForWorld > 20 * 180 || mc.gui.screen() instanceof DatapackLoadFailureScreen)) {
 				context.fail("the world does not load: " + (mc.gui.screen() == null ? "three minutes" : mc.gui.screen().getClass().getSimpleName() + " after " + waitingForWorld / 20 + " s"));
 				finish(mc);

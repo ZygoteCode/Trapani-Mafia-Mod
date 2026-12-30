@@ -8,7 +8,7 @@
 - **Da lontano i muri non sfarfallano più.**
 - **Infermieri in corsia, macellai al banco**, un giornalista in ogni città: prima capitava che non ci fosse nessuno. Vale anche per il tuo mondo.
 - **Soldi puliti**: quindici modi per farsi pagare due volte la stessa cosa, chiusi. E la caparra dell'inquilino gli torna, anche se l'hai già spesa.
-- **`/trapani vai comune`** porta in tutti e venticinque i comuni della provincia.
+- **`/trapani vai comune`** porta in tutti e venticinque i comuni della provincia, e proprio in piazza: la Repubblica a Marsala, Cavour a Pantelleria. Prima capitava di finire in una cucina.
 - **Telefono più leggibile**: nomi, numeri e date non si accavallano più. E ogni app ha la sua icona, non due lettere.
 - **La città si vede da lontano.** Sali a Erice: Trapani è tutta lì sotto, casa per casa, con le saline rosa e le Egadi. Di notte si accendono le finestre.
 - **Si sale a bordo.** Funivia, aliscafo, treno, barella: prima si restava a terra. E sotto i Misteri adesso c'è chi li porta.
@@ -28,6 +28,8 @@
 - **San Martino, a Erice, è rosa**, con l'orologio in cima. E alla Torre di Ligny si arriva su una passeggiata lastricata, tra due parapetti bassi.
 - **Il grande ficus della Villa** ha il tronco che si merita: cinque metri, e le radici che scendono dai rami.
 - **Dormi, ti svegli, e la città è già in piedi.** Prima le strade restavano vuote per quasi un minuto.
+- **Le mura di Erice si attraversano**: due passaggi su cinque erano troppo bassi per starci in piedi.
+- **Aprire il mondo e fare il primo viaggio non dà più lo scatto** di quasi due secondi.
 - **Sul palco c'è chi suona**, anche se eri lì ad aspettare dal pomeriggio.
 
 ### Strade vere (fase 32-bis)

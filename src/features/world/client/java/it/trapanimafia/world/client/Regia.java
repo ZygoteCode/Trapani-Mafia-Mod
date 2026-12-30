@@ -80,7 +80,7 @@ final class Regia {
 	private static boolean tick(Context ctx) {
 		if (doing != null) {
 			ticks++;
-			if (!doing.run(ctx)) {
+			if (!doing.run(ctx) && !(ticks % 20 == 0 && basta())) { // «basta» and «fine» do not wait for their turn
 				return false;
 			}
 			doing = null;
@@ -128,6 +128,12 @@ final class Regia {
 
 	private static void say(Context ctx, String what) {
 		ctx.log(TAG + what);
+	}
+
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static boolean dubbia(net.minecraft.core.Registry registry, net.minecraft.resources.ResourceKey key) {
+		java.util.Optional<net.minecraft.core.RegistrationInfo> info = registry.registrationInfo(key);
+		return info.isEmpty() || info.get().lifecycle() != com.mojang.serialization.Lifecycle.stable();
 	}
 
 	/** A height as it is written in a line: a number, or {@code ~2} for two blocks over the ground of a place. */
@@ -257,6 +263,16 @@ final class Regia {
 						mc.level.dimension().identifier(), mc.level.getMaxLocalRawBrightness(at), mc.level.getBlockState(at.below()),
 						hit instanceof EntityHitResult e ? e.getEntity().getName().getString() : hit instanceof BlockHitResult b ? b.getBlockPos().toShortString() + " " + mc.level.getBlockState(b.getBlockPos()) : "niente"));
 			}
+			case "stabile" -> // why the game calls a world experimental, and asks about it each time it is opened: which registries, and what in them
+				ctx.onServer(s -> {
+					say(ctx, "il mondo: " + s.getWorldData().worldGenSettingsLifecycle());
+					s.registryAccess().registries().forEach(r -> {
+						if (r.value().registryLifecycle() != com.mojang.serialization.Lifecycle.stable()) {
+							say(ctx, "  " + r.key().identifier() + ": " + r.value().registryLifecycle() + " " + r.value().registryKeySet().stream()
+									.filter(k -> dubbia(r.value(), k)).limit(6).map(k -> k.identifier().toString()).toList());
+						}
+					});
+				});
 			case "blocco" -> {
 				BlockPos p = new BlockPos(Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3]));
 				say(ctx, "blocco " + p.toShortString() + " " + mc.level.getBlockState(p));

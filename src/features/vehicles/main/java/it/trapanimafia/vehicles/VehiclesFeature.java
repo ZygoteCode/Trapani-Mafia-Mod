@@ -141,6 +141,7 @@ public final class VehiclesFeature implements ModInitializer {
 				KEYS.put(kind, TrapaniItems.register("chiavi_" + kind.id(), p -> new VehicleKeyItem(p, kind), new Item.Properties().stacksTo(1)));
 			}
 		}
+		it.trapanimafia.world.Preparativi.aggiungi("parcheggi", city -> it.trapanimafia.world.signals.Parcheggi.of(city.data(), city.index()));
 		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				TrafficDirector.get().tick(level);

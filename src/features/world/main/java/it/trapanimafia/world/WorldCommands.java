@@ -221,7 +221,7 @@ final class WorldCommands {
 	 */
 	/** To any of the comuni of the province, by its name: Trapani is reached on its Corso, the others in the middle of their town. */
 	private static int goComune(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim(), q = CityPlaces.norm(query);
+		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim().replace('_', ' '), q = CityPlaces.norm(query);
 		it.trapanimafia.core.provincia.Comuni.Profilo town = it.trapanimafia.core.provincia.Comuni.all().stream()
 				.filter(k -> !q.isEmpty() && (CityPlaces.norm(k.nome()).startsWith(q) || CityPlaces.norm(k.id().replace('_', ' ')).equals(q))).findFirst().orElse(null);
 		if (town == null) {
@@ -336,6 +336,21 @@ final class WorldCommands {
 		if (f == null) {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.go.not_found", query));
 			return 0;
+		}
+		if (kind.equals("paese")) { // a town is known by a point of the map, that may be in a kitchen: one arrives in its square
+			int px = f.x(), pz = f.z();
+			java.util.UUID who = player.getUUID();
+			var server = c.getSource().getServer();
+			java.util.concurrent.CompletableFuture.supplyAsync(() -> InPiazza.di(px, pz), net.minecraft.util.Util.backgroundExecutor()).whenCompleteAsync((at, error) -> {
+				ServerPlayer now = server.getPlayerList().getPlayer(who);
+				int[] to = at == null ? new int[] {px, pz, 0} : at;
+				if (now != null) {
+					TrapaniWorld.enter(now, to[0], to[1], () -> InPiazza.sguardo(TrapaniWorld.level(server), to[0], to[1], to[2]));
+				}
+			}, server);
+			Component town = f.name() == null ? Component.translatable(f.kindKey()) : Component.literal(f.name());
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.world.go.done", town), false);
+			return 1;
 		}
 		// looking at it, when it is a door: the map of a town far away is there when one gets there
 		int x = f.x(), z = f.z();

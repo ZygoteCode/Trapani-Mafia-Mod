@@ -85,9 +85,24 @@ public final class TrapaniWorld implements ModInitializer {
 			Thread loader = new Thread(TrapaniWorld::load, "trapani-city-loader");
 			loader.setDaemon(true);
 			loader.start();
+			preparing = loader;
+		});
+		// the first steps of the world would ask for the same things: better a moment more behind the picture that says «one moment» than a town that starts by jerks
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			Thread loader = preparing;
+			preparing = null;
+			if (loader != null) {
+				try {
+					loader.join(8_000);
+				} catch (InterruptedException e) {
+					Thread.currentThread().interrupt();
+				}
+			}
 		});
 		TrapaniMafiaMod.LOGGER.info("Dimensione Trapani registrata");
 	}
+
+	private static volatile Thread preparing;
 
 	/** The city, and what the first day would otherwise work out on the server thread: the stalls, the places of the events, the streets. */
 	private static void load() {
@@ -107,6 +122,11 @@ public final class TrapaniWorld implements ModInitializer {
 			Beaches.of(city.data());
 			Livellamento.of(city.data());
 			it.trapanimafia.world.gen.Abitato.of(city.data());
+			Viali.of(city.data());
+			it.trapanimafia.world.gen.Cave.at(city.data(), 0, 0);
+			it.trapanimafia.world.gen.FishMarket.of(city.data());
+			CityExits.cached(city.data());
+			it.trapanimafia.world.signals.StreetThings.of(city.data(), city.index());
 			it.trapanimafia.world.gen.Camposanto.of(city.data(), city.index());
 			it.trapanimafia.world.live.treno.Ferrovia.railY(0);
 			WallWalk walls = WallWalk.of(city.data());

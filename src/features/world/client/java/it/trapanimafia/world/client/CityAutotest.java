@@ -694,6 +694,32 @@ final class CityAutotest {
 
 	private static boolean hudWasHidden;
 
+	/** A journey by a command: one is there as soon as the place is, and then it has to be the right one. */
+	private static void goes(List<Step> steps, String command, java.util.function.Supplier<CityPlaces.Target> where, double within) {
+		steps.add(ctx -> {
+			ctx.onServer(server -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withEntity(server.getPlayerList().getPlayers().getFirst()), command));
+			return true;
+		});
+		steps.add(ctx -> {
+			if (ctx.stepTicks % 5 != 0) {
+				return false;
+			}
+			boolean[] there = {false};
+			String[] name = {"-"};
+			ctx.onServer(server -> {
+				CityPlaces.Target t = where.get();
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				there[0] = t != null && player.distanceToSqr(t.x() + 0.5, player.getY(), t.z() + 0.5) < within * within;
+				name[0] = t == null ? "-" : t.label();
+			});
+			if (!there[0] && ctx.stepTicks < 400) {
+				return false;
+			}
+			ctx.check(there[0], "/" + command + " leads to " + name[0]);
+			return true;
+		});
+	}
+
 	/** {@code /trapani vai} to a house number, a square and a neighbourhood; the location panel on the screen. */
 	private static void addGoAndHud(List<Step> steps) {
 		steps.add(ctx -> {
@@ -702,13 +728,10 @@ final class CityAutotest {
 				player.getAbilities().flying = false;
 				player.onUpdateAbilities();
 				run(server, "time set 6000");
-				server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withEntity(player), "trapani vai via Fardella 159");
-				CityPlaces.Target t = CityPlaces.street(CityRepository.get(), "Fardella 159");
-				ctx.check(t != null && player.distanceToSqr(t.x() + 0.5, player.getY(), t.z() + 0.5) < 4 * 4,
-						"/trapani vai via Fardella 159 leads to the door of " + (t == null ? "-" : t.label()));
 			});
 			return true;
 		});
+		goes(steps, "trapani vai via Fardella 159", () -> CityPlaces.street(CityRepository.get(), "Fardella 159"), 4);
 		steps.add(ClientAutotest.waitTicks(60));
 		steps.add(ctx -> {
 			List<String> text = LocationHud.lines().stream().map(c -> c.getString()).toList();
@@ -746,21 +769,11 @@ final class CityAutotest {
 			}
 			return true;
 		});
+		goes(steps, "trapani vai piazza vittorio emanuele", () -> CityPlaces.square(CityRepository.get(), "vittorio emanuele"), 3);
+		goes(steps, "trapani vai quartiere Il Palazzo", () -> CityPlaces.quarter(CityRepository.get(), "Il Palazzo"), 3);
 		steps.add(ctx -> {
 			ctx.onServer(server -> {
 				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-				server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withEntity(player), "trapani vai piazza vittorio emanuele");
-				CityPlaces.Target sq = CityPlaces.square(CityRepository.get(), "vittorio emanuele");
-				ctx.check(sq != null && player.distanceToSqr(sq.x() + 0.5, player.getY(), sq.z() + 0.5) < 3 * 3, "/trapani vai piazza vittorio emanuele");
-				List<String> quarters = CityPlaces.names(CityRepository.get(), "quartiere");
-				if (!quarters.isEmpty()) {
-					String q = quarters.contains("Il Palazzo") ? "Il Palazzo" : quarters.contains("Xitta") ? "Xitta" : quarters.getFirst();
-					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withEntity(player), "trapani vai quartiere " + q);
-					CityPlaces.Target qt = CityPlaces.quarter(CityRepository.get(), q);
-					ctx.check(qt != null && player.distanceToSqr(qt.x() + 0.5, player.getY(), qt.z() + 0.5) < 3 * 3, "/trapani vai quartiere " + q);
-				} else {
-					ctx.fail("no neighbourhoods in the data");
-				}
 				// back on the Corso, where the next steps expect the town around the player
 				int[] arrival = CityRepository.get().streetMidpoint(TrapaniWorld.ARRIVAL_STREET);
 				player.teleportTo(TrapaniWorld.level(server), arrival[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(arrival[0] + 0.5, arrival[1] + 0.5), arrival[1] + 0.5, Set.of(), 90f, 5f, true);
@@ -793,7 +806,10 @@ final class CityAutotest {
 							continue;
 						}
 						level.getChunk(x >> 4, z >> 4);
-						boolean solid = !level.getBlockState(new BlockPos(x, deck, z)).isAir() && level.getBlockState(new BlockPos(x, deck + 2, z)).isAir();
+						// what hangs on the houses along it (plates, pipes, pilasters) is in nobody's way; a crown at the height of the face is
+						BlockState face = level.getBlockState(new BlockPos(x, deck + 2, z));
+						boolean solid = !level.getBlockState(new BlockPos(x, deck, z)).isAir() && !(face.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock)
+								&& !face.isCollisionShapeFullBlock(level, new BlockPos(x, deck + 2, z));
 						paved += solid ? 1 : 0;
 						wrong += solid ? 0 : 1;
 						if (!solid) {
@@ -923,7 +939,7 @@ final class CityAutotest {
 		});
 		addRoom(steps, "94d-casa", 259, -107, it.trapanimafia.world.gen.interior.Use.LIVING, 12500, false);
 		addRoom(steps, "94e-cucina", 259, -107, it.trapanimafia.world.gen.interior.Use.KITCHEN, 12500, false);
-		addRoom(steps, "94f-aula-di-tribunale", 188, 290, it.trapanimafia.world.gen.interior.Use.SHOP, 4000, true);
+		addRoom(steps, "94f-aula-di-tribunale", 192, 265, it.trapanimafia.world.gen.interior.Use.SHOP, 4000, true);
 		addPhoto(steps, "94g-chiesa", -75.5, -19.5, 1, -76, -34, 2f, () -> 4000);
 	}
 
@@ -1002,6 +1018,10 @@ final class CityAutotest {
 					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 					var people = level.getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, player.getBoundingBox().inflate(24), e -> e.place() != null);
 					long settled = people.stream().filter(it.trapanimafia.residents.entity.CittadinoEntity::inPlace).count(), seated = people.stream().filter(e -> e.place().seat() && e.seated()).count();
+					if (settled == 0) { // who should be there, and what they do instead
+						ctx.log(name + ": " + it.trapanimafia.residents.ResidentsFeature.census().residents().stream().filter(r -> r.alive && Math.hypot(r.work().x() - player.getX(), r.work().z() - player.getZ()) < 45).limit(8)
+								.map(r -> r.fullName() + " " + r.profession() + " " + r.activity + " a " + r.targetX + " " + r.targetZ + (r.onDuty ? " di turno" : "")).toList() + "; " + it.trapanimafia.residents.ResidentsFeature.director().comparse());
+					}
 					ctx.check(settled >= 1, name + ": who serves and who comes have their place: " + people.size() + " with one, " + settled + " in it, " + seated + " sitting");
 				}
 			});
@@ -1215,10 +1235,13 @@ final class CityAutotest {
 					}
 				}
 				for (int[] p : villa.palms()) {
-					if (level.getBlockState(new BlockPos(p[0], it.trapanimafia.world.CityTerrain.groundY(p[0], p[1]) + 2, p[1])).is(Blocks.JUNGLE_LOG)
-							|| !level.getBlockState(new BlockPos(p[0], it.trapanimafia.world.CityTerrain.groundY(p[0], p[1]) + 2, p[1])).isAir()) {
-						palms++;
+					// where the map has a tree of its own beside the place, the palm is that one
+					boolean found = false;
+					for (BlockPos at : BlockPos.betweenClosed(p[0] - 6, it.trapanimafia.world.CityTerrain.groundY(p[0], p[1]) + 2, p[1] - 6, p[0] + 6, it.trapanimafia.world.CityTerrain.groundY(p[0], p[1]) + 2, p[1] + 6)) {
+						BlockState s = level.getBlockState(at);
+						found |= s.is(it.trapanimafia.world.Verde.TRONCO_CANARIE) || s.is(it.trapanimafia.world.Verde.TRONCO_WASHINGTONIA) || s.is(it.trapanimafia.world.Verde.TRONCO_DATTERO);
 					}
+					palms += found ? 1 : 0;
 				}
 				ctx.check(there >= 30 && missing * 8 <= there, "furniture of the Villa Margherita: " + there + " pieces in place, " + missing + " missing" + first);
 				ctx.check(palms >= 12, "palms along the Viale delle Palme: " + palms + " of " + villa.palms().size());
@@ -1366,12 +1389,15 @@ final class CityAutotest {
 							level.getChunk(x >> 4, z >> 4);
 							var cell = it.trapanimafia.world.gen.EriceWalls.cell(city.data(), plan, w, x, z);
 							int ground = it.trapanimafia.world.CityTerrain.groundY(x, z);
-							if (cell.postern()) {
-								boolean free = level.getBlockState(new BlockPos(x, ground + 1, z)).isAir() && level.getBlockState(new BlockPos(x, ground + 2, z)).isAir();
+							if (cell.postern() && it.trapanimafia.world.gen.monument.Monument.near(city.data(), x, z, x, z).isEmpty()) { // where a gate stands on it, one goes through the gate
+								// the paving of the way through may lie a step higher than the ground of the map
+								boolean above = level.getBlockState(new BlockPos(x, ground + 2, z)).isAir();
+								boolean free = above && (level.getBlockState(new BlockPos(x, ground + 1, z)).isAir() || level.getBlockState(new BlockPos(x, ground + 3, z)).isAir());
 								open += free ? 1 : 0;
 								closed += free ? 0 : 1;
 								if (!free) {
-									why.merge("in a postern " + nome(level.getBlockState(new BlockPos(x, ground + 1, z))) + "/" + nome(level.getBlockState(new BlockPos(x, ground + 2, z))) + " ground " + (ground - cell.crest()), 1, Integer::sum);
+									int px = x, pz = z;
+									why.merge("in a postern at " + x + " " + z + ", from the ground " + ground + ": " + java.util.stream.IntStream.rangeClosed(ground, ground + 5).mapToObj(y -> nome(level.getBlockState(new BlockPos(px, y, pz)))).toList(), 1, Integer::sum);
 								}
 							} else if (level.getBlockState(new BlockPos(x, cell.crest(), z)).isAir()) {
 								low++;
@@ -1515,6 +1541,7 @@ final class CityAutotest {
 				ctx.check(sitter != null, "a citizen near the bench: " + npcs.size());
 				if (sitter != null) {
 					sitter.teleportTo(bench.ax() + 0.5 + bench.fx(), it.trapanimafia.world.CityTerrain.streetStandY(bench.ax() + 0.5 + bench.fx(), bench.az() + 0.5 + bench.fz()), bench.az() + 0.5 + bench.fz());
+					sitter.pinnedUntil = level.getGameTime() + 200; // nobody calls them elsewhere meanwhile
 					boolean sat = sitter.sitOn(bench, 0);
 					double expected = it.trapanimafia.world.CityTerrain.streetStandY(bench.seatX(0), bench.seatZ(0)) + 0.5 - 0.58 * sitter.visualScale();
 					ctx.check(sat && sitter.seated(), "the citizen sits on the bench: " + sitter.getName().getString());
@@ -1763,7 +1790,7 @@ final class CityAutotest {
 								} else if (id.startsWith("trapani_mafia:ringhiera_") && !id.endsWith("_vano") || id.startsWith("trapani_mafia:parapetto_vetro") || id.startsWith("trapani_mafia:parapetto_muratura")) {
 									rails++;
 									String under = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(bx, by - 1, bz)).getBlock()).getPath();
-									if (!under.endsWith("_balcone") && floating++ < 6) {
+									if (!under.endsWith("_balcone") && !under.startsWith("terrazza_") && floating++ < 6) { // over the arch of the bishop's palace there is a terrace
 										ctx.log("railing " + id + " at " + bx + " " + by + " " + bz + " stands on " + under);
 									}
 								} else if (id.equals("trapani_mafia:lesena")) {

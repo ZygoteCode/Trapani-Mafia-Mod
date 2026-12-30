@@ -128,7 +128,7 @@ public final class ParkedCars {
 					}
 				}
 			}
-			for (Parcheggi.Lot lot : Parcheggi.in(loaded.data(), loaded.index(), x - RADIUS, z - RADIUS, x + RADIUS, z + RADIUS)) {
+			for (Parcheggi.Lot lot : Parcheggi.pronti(loaded.data(), loaded.index(), x - RADIUS, z - RADIUS, x + RADIUS, z + RADIUS)) {
 				for (ParkingSpots.Spot s : spotsByLot.computeIfAbsent(new Key(set, lot.area()), k -> ParkingSpots.of(lot))) {
 					double dx = s.x() - px, dz = s.z() - pz;
 					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt, share) && !(town && ParkingSpots.cleared(loaded.data(), s.key(), day, hour))) {

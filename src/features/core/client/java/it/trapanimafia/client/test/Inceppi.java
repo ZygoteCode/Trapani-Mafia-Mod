@@ -85,12 +85,15 @@ public final class Inceppi {
 			String name = c.substring(c.lastIndexOf('.') + 1) + "." + m + ":" + e.getLineNumber();
 			if (c.startsWith("it.trapanimafia.") && !c.contains(".mixin.") && !c.contains(".Riparo")) {
 				ours.add(name);
-			} else if (!c.startsWith("java.") && !c.startsWith("jdk.") && (ours.isEmpty() ? game.size() < 5 : false)) {
+			} else if (!c.startsWith("java.") && !c.startsWith("jdk.") && ours.isEmpty() && game.size() < 18) {
 				game.add(name);
 			}
 		}
-		if (ours.isEmpty()) {
+		if (ours.isEmpty()) { // the game by itself: more of it, or one never knows what it was after
 			return String.join(" < ", game);
+		}
+		if (game.size() > 5) {
+			game.subList(5, game.size()).clear();
 		}
 		if (ours.size() > 12) { // who does it, and who has asked for it
 			ours = new java.util.ArrayList<>(ours);

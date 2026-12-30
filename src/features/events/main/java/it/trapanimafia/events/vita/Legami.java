@@ -216,6 +216,7 @@ public final class Legami implements DialogueOptions.Provider {
 			cold.add(l.a());
 			cold.add(l.b());
 		});
+		Posti places = Posti.di(all);
 		for (int k = 0; k < all.size(); k++) {
 			Resident r = all.get(k);
 			if (!r.alive || r.identity().age() < 12) {
@@ -247,7 +248,7 @@ public final class Legami implements DialogueOptions.Provider {
 			if (friends.size() >= AMICI || cold.contains(r.id()) || Math.floorMod(roll, friends.isEmpty() ? 5L : friends.size() == 1 ? 60L : 900L) != 0) {
 				continue;
 			}
-			Resident o = compagno(c, r, roll);
+			Resident o = compagno(places, r, roll);
 			if (o != null) {
 				lega(r, o);
 				made++;
@@ -273,17 +274,38 @@ public final class Legami implements DialogueOptions.Provider {
 		}
 	}
 
+	/** Where everybody lives, works and has a coffee, in a row: on the first days a friend is looked for among thousands of people for a hundred of them, all in the same step. */
+	private record Posti(List<Resident> all, int[] age, int[] x, int[] z, long[] bar, long[] work) {
+		static Posti di(List<Resident> all) {
+			int n = all.size();
+			Posti p = new Posti(all, new int[n], new int[n], new int[n], new long[n], new long[n]);
+			for (int i = 0; i < n; i++) {
+				Resident r = all.get(i);
+				p.age[i] = r.identity().age();
+				p.x[i] = r.home().doorX();
+				p.z[i] = r.home().doorZ();
+				p.bar[i] = dove(r.habits().barX(), r.habits().barZ());
+				p.work[i] = dove(r.work().x(), r.work().z());
+			}
+			return p;
+		}
+
+		static long dove(int x, int z) {
+			return (long) x << 32 | z & 0xFFFFFFFFL;
+		}
+	}
+
 	/** Somebody of about the same age who goes to the same bar, works or studies in the same place, or lives near. */
-	private static Resident compagno(Census c, Resident r, long roll) {
+	private static Resident compagno(Posti p, Resident r, long roll) {
 		Resident best = null;
-		long least = Long.MAX_VALUE;
-		for (Resident o : c.residents()) {
-			if (o == r || !o.alive || o.identity().age() < 12 || Math.abs(o.identity().age() - r.identity().age()) > (r.identity().age() < 20 ? 2 : 12) || o.family().friends().size() >= AMICI
-					|| r.family().friends().contains(o.id()) || r.family().isRelative(o.id()) || o.home().household() == r.home().household()) {
+		long least = Long.MAX_VALUE, bar = r.identity().age() >= 16 ? Posti.dove(r.habits().barX(), r.habits().barZ()) : Long.MIN_VALUE, work = r.work().hasPlace() ? Posti.dove(r.work().x(), r.work().z()) : Long.MIN_VALUE;
+		int age = r.identity().age(), span = age < 20 ? 2 : 12, x = r.home().doorX(), z = r.home().doorZ();
+		for (int i = 0; i < p.age.length; i++) {
+			if (p.age[i] < 12 || Math.abs(p.age[i] - age) > span || p.bar[i] != bar && p.work[i] != work && Math.hypot(p.x[i] - x, p.z[i] - z) > 90) {
 				continue;
 			}
-			boolean bar = r.identity().age() >= 16 && o.habits().barX() == r.habits().barX() && o.habits().barZ() == r.habits().barZ(), work = r.work().hasPlace() && o.work().x() == r.work().x() && o.work().z() == r.work().z();
-			if (!bar && !work && Math.hypot(o.home().doorX() - r.home().doorX(), o.home().doorZ() - r.home().doorZ()) > 90) {
+			Resident o = p.all.get(i);
+			if (o == r || !o.alive || o.family().friends().size() >= AMICI || r.family().friends().contains(o.id()) || r.family().isRelative(o.id()) || o.home().household() == r.home().household()) {
 				continue;
 			}
 			long h = CityHash.mix(o.id().getMostSignificantBits() ^ roll) >>> 1;

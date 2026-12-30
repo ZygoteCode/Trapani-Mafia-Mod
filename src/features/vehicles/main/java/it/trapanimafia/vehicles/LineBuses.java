@@ -118,7 +118,7 @@ public final class LineBuses {
 		}
 
 		/** How far along the way of the timetable a distance along the way of today is. */
-		double scheduled(double way) {
+		public double scheduled(double way) {
 			int i = leg(way);
 			double d = along[i + 1] - along[i];
 			return d < 1e-6 ? plain[i] : plain[i] + (plain[i + 1] - plain[i]) * Math.clamp((way - along[i]) / d, 0, 1);

@@ -3,11 +3,13 @@ package it.trapanimafia.world.gen.monument;
 /**
  * The monument to Garibaldi in the square that has his name, before the quay (1890), from its photographs: two steps of stone, the
  * pedestal of white marble with its four words, the general in his poncho who looks at the sea, and at his feet the lion of bronze
- * gone green with its paws on a shield. Round it the little garden inside the iron railing, which OSM has.
+ * gone green with its paws on a shield. Round it the little garden inside its iron railing, open where the steps are: the one OSM has
+ * goes askew over the steps, and is left out (Ritocchi).
  */
 final class Garibaldi extends Monument {
 	static final long OSM = 1213843854L;
-	private static final int HALF = 5;
+	/** Half the side of the garden, and of the railing round it. */
+	private static final int GARDEN = 5, HALF = GARDEN + 1;
 
 	private final int cx, cz;
 
@@ -36,6 +38,13 @@ final class Garibaldi extends Monument {
 	protected void column(int x, int z, Column c) {
 		int dx = x - cx, dz = z - cz, a = Math.max(Math.abs(dx), Math.abs(dz)), b = Math.min(Math.abs(dx), Math.abs(dz));
 		if (a > HALF) {
+			return;
+		}
+		if (a == HALF) {
+			c.own().set(-1, PIETRA).set(0, LASTRE);
+			if (railing(dx, dz)) {
+				c.set(1, "minecraft:iron_bars[east=" + railing(dx + 1, dz) + ",north=" + railing(dx, dz - 1) + ",south=" + railing(dx, dz + 1) + ",west=" + railing(dx - 1, dz) + "]");
+			}
 			return;
 		}
 		c.own().set(-1, PIETRA).set(0, LISCIA);
@@ -70,6 +79,10 @@ final class Garibaldi extends Monument {
 		} else if (dz == 3 && dx == -1) {
 			c.set(2, lion(4));
 		}
+	}
+
+	private static boolean railing(int dx, int dz) {
+		return Math.max(Math.abs(dx), Math.abs(dz)) == HALF && Math.min(Math.abs(dx), Math.abs(dz)) >= 2;
 	}
 
 	private static String lion(int part) {

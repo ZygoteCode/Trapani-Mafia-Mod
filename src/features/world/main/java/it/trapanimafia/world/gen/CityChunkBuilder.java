@@ -239,6 +239,7 @@ public final class CityChunkBuilder {
 		portali();
 				paint();
 			}
+			leftovers();
 		} finally {
 			for (LevelChunkSection s : sections) {
 				s.release();
@@ -403,6 +404,9 @@ public final class CityChunkBuilder {
 				continue; // drawn with its parapet
 			}
 			Barrier br = data.barriers().get(w);
+			if (br.height() < 0) {
+				continue; // a monument has its own there (Ritocchi)
+			}
 			if (br.kind() == BarrierKind.STREAM) {
 				bed(br);
 				continue;
@@ -1045,9 +1049,13 @@ public final class CityChunkBuilder {
 		BlockState massi = it.trapanimafia.world.Materiali.MEGALITI_ERICE.defaultBlockState(), conci = it.trapanimafia.world.Materiali.CONCI_ERICE.defaultBlockState(),
 				pietrame = it.trapanimafia.world.Materiali.PIETRA_ERICE.defaultBlockState();
 		int crest = Math.max(GROUND + 3, cell.crest() - lift[i]);
+		boolean postern = cell.postern();
+		for (int w : index.barriers(x - 1, z - 1, x + 1, z + 1)) { // where two curtains touch, the way through one goes through the other as well
+			postern |= !postern && w != barrier[i] && ericePlan.wall(w) && data.barriers().get(w).line().distance(x * 10.0 + 5, z * 10.0 + 5) <= 12 && EriceWalls.cell(data, ericePlan, w, x, z).postern();
+		}
 		for (int y = GROUND - Math.max(1, drop(i)); y <= crest; y++) {
 			int over = y - GROUND, h = CityHash.at(x, z, y) % 5;
-			if (cell.postern() && over >= 0 && over <= 3) {
+			if (postern && over >= 0 && over <= 3) {
 				set(x, y, z, over == 0 ? ciottoli : over == 3 ? massi : AIR);
 			} else {
 				set(x, y, z, over <= 2 ? h == 0 ? conci : massi : over <= 5 ? h <= 1 ? massi : conci : h <= 1 ? conci : pietrame);
@@ -3022,7 +3030,7 @@ public final class CityChunkBuilder {
 				tag.putFloat("dx", (float) (x - bx));
 				tag.putFloat("dy", level + 1 - y);
 				tag.putFloat("dz", (float) (z - bz));
-				chunk.setBlockEntityNbt(tag);
+				content(tag);
 			}
 		}
 	}
@@ -3560,7 +3568,7 @@ public final class CityChunkBuilder {
 		if (!font.isEmpty()) {
 			tag.putString("carattere", font);
 		}
-		chunk.setBlockEntityNbt(tag);
+		content(tag);
 		GenerationStats.signs.incrementAndGet();
 	}
 
@@ -3645,6 +3653,23 @@ public final class CityChunkBuilder {
 		}
 	}
 
+	/** Where something has a content of its own: words, a dial, the goods of a window. */
+	private final java.util.List<net.minecraft.core.BlockPos> contents = new java.util.ArrayList<>();
+
+	private void content(CompoundTag tag) {
+		chunk.setBlockEntityNbt(tag);
+		contents.add(new net.minecraft.core.BlockPos(tag.getIntOr("x", 0), tag.getIntOr("y", 0), tag.getIntOr("z", 0)));
+	}
+
+	/** What has been written over since (a plate in the way of a step of the street) leaves no content behind: the game would look for its block, and complain. */
+	private void leftovers() {
+		for (net.minecraft.core.BlockPos at : contents) {
+			if (!(getRaw(at.getX(), at.getY(), at.getZ()).getBlock() instanceof net.minecraft.world.level.block.EntityBlock)) {
+				chunk.removeBlockEntity(at);
+			}
+		}
+	}
+
 	/** Gives the block just written at (x, y, z) its block entity (a bell, the hands of a dial), as the game expects it in a new chunk. */
 	private void blockEntity(int x, int y, int z, BlockState state) {
 		if (!(state.getBlock() instanceof net.minecraft.world.level.block.EntityBlock block)) {
@@ -3660,7 +3685,7 @@ public final class CityChunkBuilder {
 		tag.putInt("x", pos.getX());
 		tag.putInt("y", pos.getY());
 		tag.putInt("z", pos.getZ());
-		chunk.setBlockEntityNbt(tag);
+		content(tag);
 	}
 
 	/**
@@ -3785,7 +3810,7 @@ public final class CityChunkBuilder {
 				tag.putLong("negozio", shop.osmRef());
 				tag.putString("tipo", shop.kind().name());
 				tag.putInt("posto", mine);
-				chunk.setBlockEntityNbt(tag);
+				content(tag);
 			}
 		}
 		liftOverride = NO_LIFT;
@@ -3911,6 +3936,7 @@ public final class CityChunkBuilder {
 							.defaultBlockState().setValue(StairBlock.FACING, up);
 					if (getRaw(x, level + 1, z).isAir() && getRaw(x, level + 2, z).isAir()) {
 						setRaw(x, level + 1, z, stair);
+						architrave(x, z, i, level);
 						GenerationStats.stepSlabs.incrementAndGet();
 					}
 					continue;
@@ -3919,8 +3945,19 @@ public final class CityChunkBuilder {
 				if (slab != null && getRaw(x, level + 1, z).isAir() && getRaw(x, level + 2, z).isAir()) {
 					setRaw(x, level, z, it.trapanimafia.world.StradaBlock.at(getRaw(x, level, z), it.trapanimafia.world.StradaBlock.WHOLE)); // the half step rests on a whole block
 					setRaw(x, level + 1, z, slab);
+					architrave(x, z, i, level);
 					GenerationStats.stepSlabs.incrementAndGet();
 				}
+			}
+		}
+	}
+
+	/** A piece of slope under the lintel of a postern of the walls of Erice leaves less than the height of who walks through: the lintel is laid a block higher there. */
+	private void architrave(int x, int z, int i, int level) {
+		if (barrier[i] >= 0 && ericePlan.wall(barrier[i]) && getRaw(x, level + 2, z).isAir() && !getRaw(x, level + 3, z).isAir()) {
+			setRaw(x, level + 3, z, AIR);
+			if (!getRaw(x, level + 4, z).isAir()) {
+				setRaw(x, level + 4, z, it.trapanimafia.world.Materiali.MEGALITI_ERICE.defaultBlockState());
 			}
 		}
 	}
@@ -3950,6 +3987,7 @@ public final class CityChunkBuilder {
 					BlockState paving = getRaw(x, level, z);
 					setRaw(x, level, z, it.trapanimafia.world.StradaBlock.at(paving, it.trapanimafia.world.StradaBlock.WHOLE));
 					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(it.trapanimafia.world.Materiali.asphalted(paving) ? asfalto : paving, 3 - far));
+					architrave(x, z, i, level);
 					GenerationStats.stepSlabs.incrementAndGet();
 					return true;
 				}
@@ -3981,6 +4019,7 @@ public final class CityChunkBuilder {
 				}
 				if (same) {
 					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(paving, 3 - far));
+					architrave(x, z, i, level);
 					GenerationStats.stepSlabs.incrementAndGet();
 					return true;
 				}
@@ -4913,11 +4952,20 @@ public final class CityChunkBuilder {
 	}
 
 	/** Builds a tree inside this chunk only, where nothing stands yet. */
-	private final Trees.Placer treePlacer = (x, y, z, state) -> {
-		if (inChunk(x, z) && (getRaw(x, y, z).isAir() || !(state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) && planted(getRaw(x, y, z)))) {
+	private final Trees.Placer treePlacer = this::plant;
+
+	private void plant(int x, int y, int z, BlockState state) {
+		if (!inChunk(x, z)) {
+			return;
+		}
+		int i = (z - gz) * W + x - gx;
+		if (y <= GROUND + lift[i] + 2 && (deck[i] || road[i] >= 0) && state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock && !state.is(it.trapanimafia.world.Verde.FOGLIE_OLEANDRO)) {
+			return; // a crown that comes up from the street below never closes the way of who walks up here
+		}
+		if (getRaw(x, y, z).isAir() || !(state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) && planted(getRaw(x, y, z))) {
 			setRaw(x, y, z, state);
 		}
-	};
+	}
 
 	/** What gives way to a trunk: the grass, the flowers and the hedges of a bed. A tree whose foot was a daisy hung in the air. */
 	private static boolean planted(BlockState s) {

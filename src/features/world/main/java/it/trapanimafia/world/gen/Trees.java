@@ -82,9 +82,21 @@ final class Trees {
 	/** A line of wood from one point to another (branches, limbs, leaning trunks). */
 	private static void limb(int x0, int y0, int z0, int x1, int y1, int z1, BlockState state, Placer p) {
 		int n = Math.max(Math.abs(x1 - x0), Math.max(Math.abs(y1 - y0), Math.abs(z1 - z0)));
-		for (int s = 0; s <= n; s++) {
-			double f = n == 0 ? 0 : (double) s / n;
-			p.put((int) Math.round(x0 + (x1 - x0) * f), (int) Math.round(y0 + (y1 - y0) * f), (int) Math.round(z0 + (z1 - z0) * f), state);
+		int x = x0, y = y0, z = z0;
+		p.put(x, y, z, state);
+		for (int s = 1; s <= n; s++) { // a side at a time: two pieces of a trunk that touch only at an edge look like a broken one
+			double f = (double) s / n;
+			int nx = (int) Math.round(x0 + (x1 - x0) * f), ny = (int) Math.round(y0 + (y1 - y0) * f), nz = (int) Math.round(z0 + (z1 - z0) * f);
+			if (nx != x) {
+				p.put(nx, y, z, state);
+			}
+			if (nz != z) {
+				p.put(nx, y, nz, state);
+			}
+			p.put(nx, ny, nz, state);
+			x = nx;
+			y = ny;
+			z = nz;
 		}
 	}
 

@@ -220,6 +220,13 @@ public final class PopulationDirector {
 		r.targetZ = t[1];
 		r.lastPlannedTick = clock;
 		CittadinoEntity e = entityOf(r.id());
+		if (e != null && !it.trapanimafia.world.Arrivo.ce(e.level(), e.blockPosition())) {
+			// left behind in a piece of world that is going away: to make them stand up the game would have to bring it back, and everybody would wait
+			e.discard();
+			Seating.leave(r.id());
+			active.remove(r.id());
+			e = null;
+		}
 		if (e != null) {
 			e.setTarget(t[0], t[1], a, RoutinePlanner.roamRadius(a));
 		}

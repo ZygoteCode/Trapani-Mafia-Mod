@@ -28,6 +28,12 @@ Quello che dura più di qualche millesimo non si fa mai mentre si gioca. Quattro
 - **`Preparativi.aggiungi(nome, fa)`** per quello che si sa fin dall'inizio (percorsi, incroci), calcolato da parte appena letta la mappa; **`Preparativi.aparte(tabella, chiave, calcola)`** per quello che dipende da un posto: sul filo del gioco risponde `null` finché non si sa, altrove calcola subito. Chi monta cose in strada (`SetUps.Around`) risponde `null`, che vuol dire «non lo so ancora».
 - **`Derivato`**: quello che è stato chiesto una volta di un riquadro della mappa viene preparato da parte per i prossimi, novecento blocchi prima di arrivarci (`CityRepository.intorno`). `.pigro()` per quello che è grosso e serve di rado.
 
+- **`Derivato.oppure(dati, indice, intanto)`** per chi sul filo del gioco può farne a meno un momento: si calcola da parte, e finché non si sa la risposta è `intanto` (le macchine parcheggiate: nessuna, per un attimo). **`Arrivo.intorno(player, raggio)`** prima di guardare i blocchi attorno a qualcuno.
+- **Aprendo un mondo** si aspetta che la mappa sia pronta (`TrapaniWorld`, otto secondi al massimo) dietro la schermata del caricamento: meglio lì che a scatti nei primi passi.
+- **Chi viene portato lontano dimentica il terreno di prima** (`EntityMixin`): il gioco guardava ancora il blocco che aveva sotto i piedi alla partenza, in un pezzo di mondo che se ne stava andando, e fermava tutti finché non era tornato.
+
+Chi sul filo del gioco fa aspettare più di venticinque millesimi per una cosa della mappa finisce nel registro con nome e cognome: «Il gioco ha aspettato 69 ms: …».
+
 E nel client **`Aparte`**, per i modelli di quello che si disegna senza un'entità. Per vedere chi non rispetta la regola: `[INCEPPO]` nel registro del collaudo, e «letto mentre il gioco aspetta» quando un riquadro viene letto sul filo del server.
 
 ## Un chunk della città (v0.11.0, dopo gli interni)

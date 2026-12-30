@@ -77,8 +77,8 @@ public final class Visitors {
 	private static DailyEvents.Event madeFor;
 	private static List<Resident> here = List.of();
 	private static final Map<UUID, Guest> BY_ID = new HashMap<>();
-	private static CityData placed;
-	private static final Map<String, int[]> SIGHTS = new HashMap<>();
+	/** The open ground about the points one goes to, once it has been found: it takes some thousandths each, and there are dozens. */
+	private static final it.trapanimafia.world.Derivato<Map<Long, int[]>> VICINO = new it.trapanimafia.world.Derivato<>((data, index) -> new java.util.concurrent.ConcurrentHashMap<>());
 
 	private Visitors() {
 	}
@@ -157,17 +157,26 @@ public final class Visitors {
 
 	/** The free ground about a place of the atlas, {x, z}; null when there is none. */
 	private static int[] sight(CityRepository.Loaded city, String meta) {
-		if (placed != city.data()) {
-			placed = city.data();
-			SIGHTS.clear();
-		}
-		return SIGHTS.computeIfAbsent(meta, k -> {
-			Atlante.Meta m = Atlante.get(k);
-			return m == null ? null : near(city.data(), city.index(), m.x(), m.z());
+		Atlante.Meta m = Atlante.get(meta);
+		return m == null ? null : near(city.data(), city.index(), m.x(), m.z());
+	}
+
+	/** Before anybody comes: where they will go. Aside, when the map has been read. */
+	public static void register() {
+		it.trapanimafia.world.Preparativi.aggiungi("mete dei visitatori", city -> {
+			OLD_TOWN.forEach(m -> sight(city, m));
+			FARTHER.forEach(m -> sight(city, m));
+			sight(city, "stazione");
+			near(city.data(), city.index(), Linee.TERMINAL_X - 3, Linee.TERMINAL_Z + 2);
+			near(city.data(), city.index(), Linee.TERMINAL_X, Linee.TERMINAL_Z);
 		});
 	}
 
 	static int[] near(CityData data, CityIndex index, int x, int z) {
+		return VICINO.of(data, index).computeIfAbsent((long) x << 32 | z & 0xFFFFFFFFL, k -> cerca(data, index, x, z)).clone();
+	}
+
+	private static int[] cerca(CityData data, CityIndex index, int x, int z) {
 		for (int r = 0; r < 50; r++) {
 			for (int dz = -r; dz <= r; dz++) {
 				for (int dx = -r; dx <= r; dx++) {

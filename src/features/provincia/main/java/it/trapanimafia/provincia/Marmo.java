@@ -241,11 +241,10 @@ public final class Marmo implements DialogueOptions.Provider {
 		// the saw one hears from the road
 		if (now % 160 == 6 && hour >= 7.5 && hour < 16.5) {
 			for (Opificio o : Opificio.tutti()) {
-				if (o.cosa().equals("segheria") && Opifici.aperto(o, day, hour)) {
-					BlockPos at = new BlockPos(o.x() + o.largo() / 2, CityTerrain.streetY(o.x(), o.z()) + 2, o.z() + o.lungo() / 2);
-					if (city.players().stream().anyMatch(p -> p.blockPosition().closerThan(at, 48))) {
-						city.playSound(null, at, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1.6f, 0.5f);
-					}
+				int x = o.x() + o.largo() / 2, z = o.z() + o.lungo() / 2;
+				// first who is there to hear it: the height of the ground of a town far away is a map to read
+				if (o.cosa().equals("segheria") && city.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < 48) && Opifici.aperto(o, day, hour)) {
+					city.playSound(null, new BlockPos(x, CityTerrain.streetY(o.x(), o.z()) + 2, z), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1.6f, 0.5f);
 				}
 			}
 		}

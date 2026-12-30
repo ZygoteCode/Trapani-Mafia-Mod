@@ -104,6 +104,10 @@ public final class RacketClient implements ClientModInitializer {
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
 				setRank(p, 1);
+				Mission other = RacketService.active(p); // the organisation may have asked for something by itself, that same day
+				if (other != null) {
+					it.trapanimafia.missions.MissionsFeature.finish(p, other, "fail", false);
+				}
 				Mission m = RacketService.start(p, RacketService.BUSTA);
 				ctx.check(m != null, "the organisation asks to collect an envelope");
 				if (m != null) {

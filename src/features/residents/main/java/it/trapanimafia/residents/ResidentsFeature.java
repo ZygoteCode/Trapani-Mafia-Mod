@@ -81,6 +81,7 @@ public final class ResidentsFeature implements ModInitializer {
 		TrapaniCommands.contribute(ResidentCommands::register);
 		it.trapanimafia.world.live.TownLife.tenants(it.trapanimafia.residents.sim.Households::awake);
 		it.trapanimafia.residents.sim.Programme.register();
+		it.trapanimafia.residents.sim.Visitors.register();
 		it.trapanimafia.residents.sim.Paesani.register();
 	}
 
