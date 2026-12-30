@@ -43,7 +43,8 @@ public final class TrapaniMafiaClient implements ClientModInitializer {
 			ctx.check("Nutizzi".equals(news), "Sicilian interface: Notizie -> " + news);
 			ctx.check(memoria.startsWith("Vittime innocenti"), "keys kept in Italian on purpose (Memoria) stay Italian, not English: " + memoria);
 			String done = I18n.get("gui.done");
-			ctx.check("Fatto".equals(done), "Minecraft's own texts fall back on Italian instead of English: gui.done -> " + done);
+			String given = I18n.get("commands.gamemode.success.self", "x");
+			ctx.check("Fattu".equals(done) && given.contains("modalità"), "Minecraft's own texts are in Sicilian where the mod has them, in Italian and not in English elsewhere: gui.done -> " + done + ", a command -> " + given);
 			Component chat = Talianu.decorate(Component.translatable("trapani_mafia.world.goodbye"));
 			String hover = chat.getStyle().getHoverEvent() instanceof HoverEvent.ShowText text ? text.value().getString() : "";
 			ctx.check(hover.contains("Hai lasciato Trapani"), "a Sicilian chat message shows its Italian on hover: " + hover);

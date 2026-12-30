@@ -226,8 +226,8 @@ public final class EventsClient implements ClientModInitializer {
 				ctx.check(misteri.vare().size() == 20, "twenty groups: " + misteri.vare().size());
 				ctx.check(misteri.percorso().length() > 4500 && misteri.percorso().length() < 7500, "the official itinerary, street by street: " + Math.round(misteri.percorso().length()) + " blocks");
 				progressBefore = misteri.vare().getFirst().way();
-				double[] ahead = misteri.percorso().point(26, 2.6);
-				p.teleportTo(TrapaniWorld.level(s), ahead[0], it.trapanimafia.world.CityTerrain.standY(ahead[0], ahead[1]), ahead[1], Set.of(), misteri.percorso().yaw(26) + 180, 4f, true);
+				double[] ahead = misteri.percorso().point(36, 0.4);
+				p.teleportTo(TrapaniWorld.level(s), ahead[0], it.trapanimafia.world.CityTerrain.standY(ahead[0], ahead[1]), ahead[1], Set.of(), misteri.percorso().yaw(36) + 180, 4f, true);
 			});
 			return true;
 		});
@@ -258,7 +258,7 @@ public final class EventsClient implements ClientModInitializer {
 					// three hours after they have left, in Corso Italia
 					misteri.place(Rito.MISTERI.orario.leaves() + 3);
 					Corteo.Vara v = misteri.vare().get(4);
-					double[] at = misteri.percorso().point(v.way() + 13, 2.4);
+					double[] at = misteri.percorso().point(v.way() + 13, 0.6);
 					p.teleportTo(level, at[0], it.trapanimafia.world.CityTerrain.standY(at[0], at[1]), at[1], Set.of(), misteri.percorso().yaw(v.way() + 13) + 168, 2f, true);
 				}
 			});
@@ -491,16 +491,15 @@ public final class EventsClient implements ClientModInitializer {
 					continue;
 				}
 				var st = level.getBlockState(top);
-				var below = level.getBlockState(top.below());
 				if (st.is(net.minecraft.world.level.block.Blocks.DIRT_PATH) || st.is(it.trapanimafia.world.Materiali.TUFO)) {
 					banks++;
-				} else if (st.is(net.minecraft.world.level.block.Blocks.WATER)) {
+				} else if (st.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
 					water++;
-					if (below.is(net.minecraft.world.level.block.Blocks.CLAY)) {
+					if (st.is(it.trapanimafia.world.Materiali.FANGO_SALINA_LASTRA)) {
 						kinds.add("evaporazione");
-					} else if (below.is(net.minecraft.world.level.block.Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.PINK))) {
+					} else if (st.is(it.trapanimafia.world.Materiali.FANGO_ROSA_LASTRA)) {
 						kinds.add("concentrazione");
-					} else if (below.is(it.trapanimafia.world.Materiali.SALE)) {
+					} else if (st.is(it.trapanimafia.world.Materiali.SALE_LASTRA)) {
 						kinds.add("salamoia");
 					}
 				} else if (st.is(it.trapanimafia.world.Materiali.SALE) || st.is(net.minecraft.world.level.block.Blocks.CALCITE)
@@ -644,8 +643,8 @@ public final class EventsClient implements ClientModInitializer {
 					return;
 				}
 				madonnaBefore = madonna.vare().getFirst().way();
-				double[] ahead = madonna.percorso().point(22, 2.2);
-				p.teleportTo(TrapaniWorld.level(s), ahead[0], it.trapanimafia.world.CityTerrain.standY(ahead[0], ahead[1]), ahead[1], Set.of(), madonna.percorso().yaw(22) + 180, 4f, true);
+				double[] ahead = madonna.percorso().point(32, 0.4);
+				p.teleportTo(TrapaniWorld.level(s), ahead[0], it.trapanimafia.world.CityTerrain.standY(ahead[0], ahead[1]), ahead[1], Set.of(), madonna.percorso().yaw(32) + 180, 4f, true);
 			});
 			return true;
 		});
@@ -718,7 +717,7 @@ public final class EventsClient implements ClientModInitializer {
 					var p = s.getPlayerList().getPlayers().getFirst();
 					double yaw = Math.toRadians(head.getYRot());
 					double fx = -Math.sin(yaw), fz = Math.cos(yaw), rx = -Math.cos(yaw), rz = -Math.sin(yaw);
-					double cx = head.getX() + fx * 11 + rx * 5, cz = head.getZ() + fz * 11 + rz * 5, cy = it.trapanimafia.world.CityTerrain.streetStandY(cx, cz) + 5;
+					double cx = head.getX() + fx * 11 + rx * 1.2, cz = head.getZ() + fz * 11 + rz * 1.2, cy = it.trapanimafia.world.CityTerrain.streetStandY(cx, cz) + 5;
 					double dx = head.getX() - cx, dz = head.getZ() - cz;
 					float look = (float) Math.toDegrees(Math.atan2(-dx, dz));
 					float pitch = (float) Math.toDegrees(Math.atan2(cy - (head.getY() + 1.5), Math.hypot(dx, dz)));

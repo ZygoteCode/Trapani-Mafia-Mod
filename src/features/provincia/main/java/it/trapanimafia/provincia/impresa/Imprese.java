@@ -386,7 +386,7 @@ public final class Imprese {
 			} else {
 				EconomyService.earn(one, price, false, "trapani_mafia.ledger.impresa", i.nome);
 			}
-		}), new Scelte.Opzione(Component.translatable(K + "invito_no"), one -> {
+		}), Scelte.Opzione.esce(Component.translatable(K + "invito_no"), one -> {
 		})));
 	}
 

@@ -252,6 +252,22 @@ public final class WallWalk {
 		return b[0] < 45 && b[2] < 0 && b[1] > 0; // it goes from west to east: the sea is on its left
 	}
 
+	/** How far behind the walls the ground may have a pit in it that is not there, in blocks. */
+	private static final double BEHIND = 16;
+	private final Terrapieno earth = new Terrapieno((x, z) -> {
+		double level = level(x, z);
+		return !Double.isNaN(level) ? block(x, z) : shore(x, z) ? Integer.MIN_VALUE : CityTerrain.terrainY(x, z);
+	});
+
+	/** The ground behind the walls, on the side of the town, without the pits that are not there ({@link Terrapieno}); {@link Integer#MIN_VALUE} anywhere else. */
+	public int behind(int x, int z) {
+		if (!near(x, z, x, z) || shore(x, z)) {
+			return Integer.MIN_VALUE;
+		}
+		double px = x + 0.5, pz = z + 0.5;
+		return walk.nearest(px, pz)[0] < BEHIND || bank != null && bank.nearest(px, pz)[0] < BEHIND ? earth.y(x, z) : Integer.MIN_VALUE;
+	}
+
 	/**
 	 * The way under the promenade at column (x, z): how far from its axis the column is, in blocks, or -1 outside it and its
 	 * arch. Its floor is the terrain there.

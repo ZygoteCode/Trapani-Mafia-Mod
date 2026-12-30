@@ -73,7 +73,8 @@
             12,
             4
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "down"
         }
       }
     },
@@ -142,7 +143,8 @@
             12,
             4
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "down"
         }
       }
     },
@@ -403,15 +405,6 @@
           "texture": "#0"
         },
         "up": {
-          "uv": [
-            8,
-            4,
-            12,
-            8
-          ],
-          "texture": "#0"
-        },
-        "down": {
           "uv": [
             8,
             4,

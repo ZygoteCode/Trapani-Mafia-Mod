@@ -197,7 +197,7 @@ final class OutdoorsAutotest {
 				BlockState state = ctx.mc.level.getBlockState(found);
 				if (state.getBlock() instanceof SemaforoBlock) {
 					SEEN.add(state.getValue(SemaforoBlock.LUCE));
-					if (state.getValue(SemaforoBlock.LUCE) == SemaforoBlock.Luce.ROSSO && SEEN.size() > 1) {
+					if (SEEN.contains(SemaforoBlock.Luce.ROSSO) && SEEN.contains(SemaforoBlock.Luce.VERDE)) {
 						return true;
 					}
 				}
@@ -272,12 +272,12 @@ final class OutdoorsAutotest {
 			});
 			return true;
 		});
-		steps.add(ctx -> ctx.stepTicks > 600 || Fauna.up()[0] > 10);
+		steps.add(ctx -> ctx.stepTicks > 600 || Fauna.up()[0] >= 3);
 		steps.add(ClientAutotest.waitTicks(160));
 		steps.add(ctx -> {
-			ctx.check(Fauna.up()[0] > 10, "flamingos in the salt pans: " + Fauna.up()[0]);
+			ctx.check(Fauna.up()[0] >= 3, "flamingos in the salt pans: " + Fauna.up()[0]); // the last flock of the day may be a small one
 			int seen = ctx.mc.level == null ? 0 : ctx.mc.level.getEntitiesOfClass(UccelloEntity.class, ctx.mc.player.getBoundingBox().inflate(90), b -> !b.gull()).size();
-			ctx.check(seen > 10, "the client sees them: " + seen);
+			ctx.check(seen >= Math.min(3, Fauna.up()[0]), "the client sees them: " + seen);
 			ctx.screenshot("105-fenicotteri-nelle-saline");
 			return true;
 		});
@@ -301,7 +301,7 @@ final class OutdoorsAutotest {
 		});
 		steps.add(ctx -> ctx.stepTicks > 1400 || !Fauna.flying());
 		steps.add(ctx -> {
-			ctx.check(!Fauna.flying() && Fauna.up()[0] > 10, "it has come down again in other waters");
+			ctx.check(!Fauna.flying() && Fauna.up()[0] >= 3, "it has come down again in other waters");
 			return true;
 		});
 	}

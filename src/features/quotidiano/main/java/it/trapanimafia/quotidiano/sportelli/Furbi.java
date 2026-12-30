@@ -79,7 +79,7 @@ final class Furbi {
 					Vita.affetto(q, e.resident(), 1);
 					Vita.sotto(q, ChatFormatting.GREEN, "fila.furbo.sala");
 				}),
-				new Scelte.Opzione(Component.translatable(T + "anche_io"), q -> {
+				Scelte.Opzione.esce(Component.translatable(T + "anche_io"), q -> {
 					e.gesture(Gesto.RIDE);
 					Vita.dice(e, "fila.furbo.ride");
 				})));

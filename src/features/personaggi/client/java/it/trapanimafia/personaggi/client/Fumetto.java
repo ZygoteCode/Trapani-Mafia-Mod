@@ -35,8 +35,7 @@ public final class Fumetto {
 		}
 		out.add(Component.literal(row.toString()).withStyle(ChatFormatting.YELLOW));
 		lines = out.toArray(Component[]::new);
-		String translated = Component.translatable(key + ".sub").getString();
-		sub = translated.isBlank() || translated.equals(key + ".sub") ? null : Component.literal(translated).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+		sub = net.minecraft.locale.Language.getInstance().has(key + ".sub") ? Component.translatable(key + ".sub").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC) : null;
 	}
 
 	void submit(double high, int light, double distanceSq, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {

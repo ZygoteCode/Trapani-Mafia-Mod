@@ -236,13 +236,13 @@ public final class Soccorsi {
 
 	static void chiediTrasporto(ServerPlayer p, Soccorso s) {
 		Scelte.chiedi(p, Component.translatable("trapani_mafia.sanita.chiede.titolo"), Component.translatable("trapani_mafia.sanita.chiede.vieni", s.dove.verso().nome()),
-				List.of(new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.chiede.vengo"), q -> s.risponde(true)), new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.chiede.no"), q -> s.risponde(false))));
+				List.of(new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.chiede.vengo"), q -> s.risponde(true)), Scelte.Opzione.esce(Component.translatable("trapani_mafia.sanita.chiede.no"), q -> s.risponde(false))));
 	}
 
 	static void chiediSveglio(ServerPlayer p, Soccorso s, Trasporto.Viaggio v) {
 		Scelte.chiedi(p, Component.translatable("trapani_mafia.sanita.strada.titolo"), Component.translatable(v.tutto() ? "trapani_mafia.sanita.strada.lunga" : "trapani_mafia.sanita.strada.lontana", v.minuti()),
 				List.of(new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.strada.occhi"), q -> {
-				}), new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.strada.sveglio"), q -> s.sveglio())));
+				}), Scelte.Opzione.esce(Component.translatable("trapani_mafia.sanita.strada.sveglio"), q -> s.sveglio())));
 	}
 
 	/** One would rather not wait: one opens one's eyes at the hospital. */
@@ -308,7 +308,7 @@ public final class Soccorsi {
 		long gone = now - t.da;
 		if (gone == 50 && !t.chiesto) {
 			t.chiesto = true;
-			Scelte.chiedi(p, Component.translatable("trapani_mafia.sanita.svieni.titolo"), Component.translatable("trapani_mafia.sanita.svieni.testo"), List.of(new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.svieni.aspetta"), q -> {
+			Scelte.chiedi(p, Component.translatable("trapani_mafia.sanita.svieni.titolo"), Component.translatable("trapani_mafia.sanita.svieni.testo"), List.of(Scelte.Opzione.esce(Component.translatable("trapani_mafia.sanita.svieni.aspetta"), q -> {
 			}), new Scelte.Opzione(Component.translatable("trapani_mafia.sanita.svieni.salta"), Soccorsi::salta)));
 		}
 		if (now % 20 == 5) {

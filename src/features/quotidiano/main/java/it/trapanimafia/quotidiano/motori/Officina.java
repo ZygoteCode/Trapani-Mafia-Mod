@@ -184,6 +184,7 @@ final class Officina {
 				attrezzo(who, car, k + 1, right + (good ? 1 : 0));
 			}));
 		}
+		options.add(Scelte.Opzione.basta(who -> attrezzo(who, car, DOMANDE, right)));
 		Scelte.chiedi(p, Component.translatable(K + "aiuto", k + 1, DOMANDE), Component.translatable(K + "serve." + q[0]), options);
 	}
 

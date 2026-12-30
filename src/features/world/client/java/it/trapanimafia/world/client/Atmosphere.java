@@ -33,6 +33,16 @@ public final class Atmosphere {
 		// the season, and the wind that sweeps the sky (phase 14 [TF-25])
 		builder.addPositionalLayer(EnvironmentAttributes.SKY_COLOR, (colour, at, interpolator) -> season(level, colour, 1));
 		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> season(level, colour, 0.5f));
+		// up in Erice the clouds are still over one's head, and not white slabs lying on the plain
+		builder.addPositionalLayer(EnvironmentAttributes.CLOUD_HEIGHT, (value, at, interpolator) -> Float.valueOf((float) Math.max(value, at.y + 130)));
+		// the rain by day (phase 33): the game turns a storm at noon into night; here the sky is of lead and one sees where one walks
+		builder.addPositionalLayer(EnvironmentAttributes.SKY_LIGHT_FACTOR, (value, at, interpolator) -> {
+			double wet = piove(level);
+			return wet <= 0 || value >= PIOGGIA_LUCE ? value : Float.valueOf((float) (value + (PIOGGIA_LUCE - value) * wet));
+		});
+		builder.addPositionalLayer(EnvironmentAttributes.SKY_LIGHT_COLOR, (colour, at, interpolator) -> piombo(colour, 0.93f, 0.96f, 1f, piove(level) * 0.9));
+		builder.addPositionalLayer(EnvironmentAttributes.SKY_COLOR, (colour, at, interpolator) -> piombo(colour, 0.50f, 0.54f, 0.59f, piove(level) * 0.85));
+		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> piombo(colour, 0.60f, 0.64f, 0.69f, piove(level) * 0.85));
 		// the scirocco (phase 11 [3]): the sand of Africa in the air, the horizon gone, the sky the colour of milk and ochre
 		hazy(level, builder, EnvironmentAttributes.FOG_END_DISTANCE, HAZE);
 		hazy(level, builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, HAZE * 1.4);
@@ -45,6 +55,24 @@ public final class Atmosphere {
 		smoky(builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, 1);
 		smoky(builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, 1);
 		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> soot(colour, fumo.applyAsDouble(at)));
+	}
+
+	/** How light the light of the sky is at noon in the rain, of 1. */
+	private static final double PIOGGIA_LUCE = 0.84;
+
+	/** How much it rains and how much it is day, from 0 to 1 together: at night the rain is as dark as the game makes it. */
+	private static double piove(ClientLevel level) {
+		float rain = level.getRainLevel(1);
+		return rain <= 0 ? 0 : rain * giorno(it.trapanimafia.core.CityCalendar.hour(level.getOverworldClockTime()));
+	}
+
+	/** Whether it is day, from 0 to 1, with an hour and a half of dawn and as much of dusk. */
+	static double giorno(double hour) {
+		return Math.clamp(Math.min(hour - 5.8, 18.7 - hour) / 1.5, 0, 1);
+	}
+
+	private static Vector3fc piombo(Vector3fc colour, float r, float g, float b, double part) {
+		return part <= 0 ? colour : new Vector3f(colour).lerp(new Vector3f(r, g, b), (float) part);
 	}
 
 	private static Vector3fc season(ClientLevel level, Vector3fc colour, float part) {

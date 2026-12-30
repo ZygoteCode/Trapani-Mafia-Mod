@@ -90,7 +90,7 @@ public final class MiniMap {
 				bad |= !e.getEffect().value().isBeneficial();
 			}
 		}
-		int left = g.guiWidth() - SIZE - 6, top = 6 + (bad ? 52 : good ? 26 : 0);
+		int left = g.guiWidth() - SIZE - 6, top = bad ? 58 : good ? 32 : 21; // under the money in the pocket
 		picture.draw(g, left, top, SIZE, SIZE);
 		Font font = mc.font;
 		// the north, on the rim

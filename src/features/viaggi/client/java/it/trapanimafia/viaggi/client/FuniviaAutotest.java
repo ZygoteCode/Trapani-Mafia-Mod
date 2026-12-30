@@ -36,8 +36,10 @@ final class FuniviaAutotest {
 				ServerPlayer p = player(s);
 				p.stopRiding();
 				long day = CityCalendar.day(s.overworld().getOverworldClockTime());
-				CityWeather.force(day, CityWeather.Wind.CALMO);
-				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set 5000"); // eleven in the morning
+				while (it.trapanimafia.world.live.funivia.Funivia.shut(day) != null) { // the day of the maintenance, and those of the north-west wind
+					day++;
+				}
+				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set " + (day * 24 + 5) * 1000); // eleven in the morning
 				double[] at = Linea.column(5, Linea.HALF + 2.4);
 				p.teleportTo(TrapaniWorld.level(s), at[0], Linea.VALLE_FLOOR, at[1], Set.of(), Linea.yawUp() + 90, 8f, true);
 			});

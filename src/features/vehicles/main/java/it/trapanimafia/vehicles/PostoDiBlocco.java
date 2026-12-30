@@ -113,7 +113,7 @@ public final class PostoDiBlocco {
 			if (it.trapanimafia.justice.JusticeService.heat(p) > 0) {
 				p.stopRiding();
 				p.sendSystemMessage(Component.translatable("trapani_mafia.posto_blocco.fermato").withStyle(ChatFormatting.RED));
-				it.trapanimafia.justice.JusticeService.arrest(p, Component.translatable("trapani_mafia.posto_blocco.carabinieri"), false);
+				it.trapanimafia.justice.JusticeService.arrest(p, Component.translatable("trapani_mafia.posto_blocco.carabinieri"), false, it.trapanimafia.residents.model.Profession.CARABINIERE);
 				it.trapanimafia.dialogue.Voci.nasce("trapani_mafia.voce.posto_blocco", at[0], at[1], day, it.trapanimafia.dialogue.Voci.street(at[0], at[1]));
 			} else if (p.getVehicle() instanceof VehicleEntity v && v.getControllingPassenger() == p && p.getUUID().equals(v.owner()) && !Autoscuola.licensed(p, v.kind())) {
 				// licence and registration: without the licence, the ticket and the vehicle held (phase 19 [UL-22])

@@ -374,6 +374,11 @@ final class UsiAutotest {
 				return true;
 			});
 			steps.add(ClientAutotest.waitTicks(20));
+			steps.add(ctx -> { // two old men may be playing there: one asks for a place
+				ctx.premi("trapani_mafia.usi.vecchi.posso");
+				return true;
+			});
+			steps.add(ClientAutotest.waitTicks(8));
 			steps.add(ctx -> {
 				ctx.check(cards ? ctx.mc.gui.screen() instanceof CarteScreen : ctx.mc.gui.screen() instanceof BiliardoScreen, "somebody plays with who sits down at the " + piece + ": " + ctx.mc.gui.screen());
 				if (cards && ctx.mc.gui.screen() != null) {
@@ -458,7 +463,8 @@ final class UsiAutotest {
 		steps.add(ctx -> {
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
-				var near = p.level().getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, p.getBoundingBox().inflate(48), e -> e.resident() != null);
+				var near = p.level().getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, p.getBoundingBox().inflate(48),
+						e -> e.resident() != null && e.resident().profession() != it.trapanimafia.residents.model.Profession.TURISTA);
 				ctx.check(!near.isEmpty(), "somebody to give a tray of pastries to");
 				if (near.isEmpty()) {
 					return;
@@ -466,6 +472,7 @@ final class UsiAutotest {
 				var who = near.getFirst();
 				Item tray = it.trapanimafia.arredi.ArrediInterni.all().get("guantiera").asItem();
 				p.getInventory().add(new ItemStack(tray, 2));
+				p.teleportTo(p.level(), who.getX(), who.getY(), who.getZ() + 2.2, Set.of(), 180f, 8f, true); // from hand to hand
 				var rel = who.resident().relation(p.getUUID());
 				int before = rel.affinity;
 				it.trapanimafia.dialogue.Dialogue.ask(p, who, "guantiera");

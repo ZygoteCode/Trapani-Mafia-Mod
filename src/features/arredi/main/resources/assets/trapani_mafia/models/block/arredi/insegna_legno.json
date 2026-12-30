@@ -284,7 +284,8 @@
             8.95,
             5.7
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "west"
         },
         "up": {
           "uv": [
@@ -326,7 +327,8 @@
             9.3,
             0.6
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "west"
         }
       }
     },
@@ -359,7 +361,8 @@
             8.95,
             5.7
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "east"
         },
         "west": {
           "uv": [
@@ -410,7 +413,8 @@
             9.3,
             0.6
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "east"
         }
       }
     }

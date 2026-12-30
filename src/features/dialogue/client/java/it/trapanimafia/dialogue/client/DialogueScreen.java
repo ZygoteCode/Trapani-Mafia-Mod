@@ -76,8 +76,7 @@ public final class DialogueScreen extends Screen {
 			String id = opt.id();
 			int col = i / rows, row = i % rows;
 			// with the Sicilian language the Italian of the option shows on hover
-			addRenderableWidget(it.trapanimafia.client.Talianu.tip(Button.builder(opt.label(), b -> choose(id))
-					.bounds(left + 12 + col * (colW + 6), top + header + row * 22, colW, 20).build()));
+			addRenderableWidget(it.trapanimafia.client.Talianu.tip(new it.trapanimafia.client.Voce(left + 12 + col * (colW + 6), top + header + row * 22, colW, 20, opt.label(), b -> choose(id))));
 			i++;
 		}
 		// «Chiedi in siciliano» (phase 16): a question written freely, matched with the options on the server

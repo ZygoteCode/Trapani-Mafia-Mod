@@ -240,6 +240,8 @@ public final class TrapaniConfig {
 		/** Log a warning when the mod's per-tick work exceeds this many milliseconds. */
 		public int tickBudgetWarnMillis = 8;
 		public boolean telemetry = false;
+		/** The houses of the towns seen from afar, beyond the pieces of world that are loaded (phase 33); off on a slow graphics card. */
+		public boolean farHouses = true;
 	}
 
 	public static final class Justice {

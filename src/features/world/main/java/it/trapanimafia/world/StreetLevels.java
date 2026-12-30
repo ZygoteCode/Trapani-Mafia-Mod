@@ -47,6 +47,48 @@ public final class StreetLevels {
 		};
 	}
 
+	/** How far from a loose end of a street for those on foot its paving gives way to the lane it comes out on, in decimetres. */
+	private static final double GIVES_WAY = 60;
+	/** The ends of the streets for those on foot at which no other of them goes on: twice the number of the road, and one more for its last point. */
+	private static final Derivato<java.util.BitSet> LOOSE = new Derivato<>((data, index) -> {
+		java.util.Map<Long, Integer> met = new java.util.HashMap<>();
+		for (Road r : data.roads()) {
+			if (r.kind() == RoadKind.PEDESTRIAN) {
+				java.util.Set<Long> own = new java.util.HashSet<>();
+				for (int s = 0; s < r.line().size(); s++) {
+					own.add(((long) r.line().x(s) << 32) ^ (r.line().z(s) & 0xFFFFFFFFL));
+				}
+				own.forEach(p -> met.merge(p, 1, Integer::sum));
+			}
+		}
+		java.util.BitSet out = new java.util.BitSet();
+		for (int k = 0; k < data.roads().size(); k++) {
+			Polyline2 l = data.roads().get(k).line();
+			if (data.roads().get(k).kind() == RoadKind.PEDESTRIAN) {
+				out.set(2 * k, met.get(((long) l.x(0) << 32) ^ (l.z(0) & 0xFFFFFFFFL)) < 2);
+				out.set(2 * k + 1, met.get(((long) l.x(l.size() - 1) << 32) ^ (l.z(l.size() - 1) & 0xFFFFFFFFL)) < 2);
+			}
+		}
+		return out;
+	});
+
+	/**
+	 * Which of two streets has a point that is on both, the higher: that of {@link #rank}, twice; but the paving of a street for those on foot runs on whole over the lanes that cross
+	 * it, as the slabs of the Corso do in the old town, and only the busier streets cut it. Where it ends, it gives way.
+	 *
+	 * @param qx the point of its axis nearest to the column, in decimetres
+	 */
+	public static int precedence(CityData data, int road, double qx, double qz) {
+		Road rd = data.roads().get(road);
+		if (rd.kind() != RoadKind.PEDESTRIAN) {
+			return 2 * rank(rd.kind());
+		}
+		java.util.BitSet loose = LOOSE.of(data);
+		Polyline2 l = rd.line();
+		boolean end = loose.get(2 * road) && Math.hypot(qx - l.x(0), qz - l.z(0)) < GIVES_WAY || loose.get(2 * road + 1) && Math.hypot(qx - l.x(l.size() - 1), qz - l.z(l.size() - 1)) < GIVES_WAY;
+		return end ? 2 * rank(RoadKind.PEDESTRIAN) : 2 * rank(RoadKind.RESIDENTIAL) + 1;
+	}
+
 	/** Half the width of a road in decimetres, at least a metre. */
 	public static double halfWidthDm(Road rd) {
 		return Math.max(10.0, rd.widthDm() / 2.0);
@@ -122,7 +164,7 @@ public final class StreetLevels {
 		double d = Math.sqrt(ox * ox + oz * oz); // as Polygon2.segmentDistance, which draws the roads
 		double hw = halfWidthDm(rd);
 		if (d <= hw) {
-			int rank = rank(rd.kind());
+			int rank = precedence(data, r, qx, qz);
 			if (rank > pick.rank || (rank == pick.rank && (d < pick.distance
 					|| (d == pick.distance && (r < pick.road || (r == pick.road && s < pick.segment)))))) {
 				pick.road = r;
@@ -189,8 +231,9 @@ public final class StreetLevels {
 		if (pick.side >= 0) {
 			return axis(data, pick.side, pick.sideSegment, pick.spx, pick.spz);
 		}
-		// the wet sand of a beach is level with the water
-		return Beaches.wet(data, x, z) ? TrapaniGrid.SEA_SURFACE_Y : CityTerrain.terrainY(x, z);
+		// the wet sand of a beach is level with the water; behind the walls there are no pits
+		int behind = walls == null ? Integer.MIN_VALUE : walls.behind(x, z);
+		return behind != Integer.MIN_VALUE ? behind : Beaches.wet(data, x, z) ? TrapaniGrid.SEA_SURFACE_Y : CityTerrain.terrainY(x, z);
 	}
 
 	/** The level of a street at a point of its axis: the terrain there, without the false humps in the town ({@link Livellamento}). */

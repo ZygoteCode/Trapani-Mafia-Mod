@@ -45,6 +45,8 @@ public final class VillaMargherita {
 	private final List<Piece> pieces = new ArrayList<>();
 	private final List<int[]> palms = new ArrayList<>();
 	private final List<Monument> plans = new ArrayList<>();
+	/** The hedges of the map in the garden. */
+	private final List<Polyline2> hedges = new ArrayList<>();
 
 	/** The garden of the city data, or null when the data has none. */
 	public static VillaMargherita of(CityData data) {
@@ -92,6 +94,11 @@ public final class VillaMargherita {
 		for (Monument m : Monument.all(data)) {
 			if (m.minX() >= minX() - 2 && m.maxX() <= maxX() + 2 && m.minZ() >= minZ() - 2 && m.maxZ() <= maxZ() + 2) {
 				plans.add(m);
+			}
+		}
+		for (it.trapanimafia.world.city.CityFeatures.Barrier b : data.barriers()) {
+			if (b.kind() == it.trapanimafia.world.city.CityEnums.BarrierKind.HEDGE && b.line().maxX >= park.minX && b.line().minX <= park.maxX && b.line().maxZ >= park.minZ && b.line().minZ <= park.maxZ) {
+				hedges.add(b.line());
 			}
 		}
 		for (Road r : data.roads()) {
@@ -288,6 +295,30 @@ public final class VillaMargherita {
 		});
 	}
 
+	/** Whether one of the hedges of the map takes a column: every one its line goes through, as the generator draws them (CityChunkBuilder.line). */
+	public boolean hedge(int x, int z) {
+		double px = x * 10.0 + 5, pz = z * 10.0 + 5;
+		for (Polyline2 l : hedges) {
+			for (int s = 1; s < l.size(); s++) {
+				double ax = l.x(s - 1), az = l.z(s - 1), bx = l.x(s), bz = l.z(s), length = Math.hypot(bx - ax, bz - az);
+				if (Polygon2.segmentDistance(px, pz, ax, az, bx, bz) <= (length > 0 ? 5 * (Math.abs(bx - ax) + Math.abs(bz - az)) / length : 5)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Whether a tree the map says nothing about is one of the palms of the avenue that has their name. */
+	public boolean palm(int x, int z) {
+		for (int[] p : palms) {
+			if (Math.abs(p[0] - x) <= 5 && Math.abs(p[1] - z) <= 5) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** Not on the ground of the theatre, the lake or the aviaries, nor right beside them. */
 	private boolean free(int x, int z) {
 		for (Monument m : plans) {
@@ -315,8 +346,15 @@ public final class VillaMargherita {
 					return null;
 				}
 				case BED -> {
-					// the hedge stands on the edge of the bed, half on the paving: the piece keeps a block from it
-					int[] piece = {(int) Math.floor(x + ox * (d - 1.2)), (int) Math.floor(z + oz * (d - 1.2))};
+					// the hedge stands on the edge of the bed, half on the paving: the piece keeps a block from it, and off any other hedge
+					double back = 1.2;
+					while (back < 3.4 && back < d && hedge((int) Math.floor(x + ox * (d - back)), (int) Math.floor(z + oz * (d - back)))) {
+						back += 0.5;
+					}
+					int[] piece = {(int) Math.floor(x + ox * (d - back)), (int) Math.floor(z + oz * (d - back))};
+					if (wanted == Ground.AVENUE && hedge(piece[0], piece[1])) {
+						return null;
+					}
 					return wanted == Ground.BED ? new int[] {bx, bz} : d < 2.2 || last == null || ground(piece[0], piece[1]) != Ground.AVENUE ? null : piece;
 				}
 				default -> last = new int[] {bx, bz};

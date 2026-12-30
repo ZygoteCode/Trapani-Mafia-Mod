@@ -281,7 +281,7 @@ public final class Fiere {
 					q.drop(one.copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
 				}
 			}
-		}), new it.trapanimafia.core.Scelte.Opzione(t("grazie"), q -> {
+		}), it.trapanimafia.core.Scelte.Opzione.esce(t("grazie"), q -> {
 		})));
 		return true;
 	}

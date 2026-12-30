@@ -42,7 +42,7 @@ public final class FarBackdrop {
 	/** The world beyond the chunks made this much smaller round the eye: 45 km come to some four hundred blocks. */
 	private static final float SMALL = 1 / 110f;
 	/** Blocks the camera moves, along the ground and up or down, before a new picture. */
-	private static final double ALONG = 14, UP = 5;
+	private static final double ALONG = 20, UP = 6;
 	/** The part of the view distance from which the picture begins: under the last chunks, in case some have not come yet. */
 	private static final double FROM = 0.55;
 	/** Bytes of a corner: three floats and a colour. */
@@ -94,10 +94,10 @@ public final class FarBackdrop {
 				}
 			}
 			Vec3 eye = mc.gameRenderer.mainCamera().position();
-			double nearest = Math.max(72, mc.options.getEffectiveRenderDistance() * 16 * FROM);
+			double view = mc.options.getEffectiveRenderDistance() * 16, nearest = Math.max(72, view * FROM);
 			double cloud = Nebbia.density(Panorama.ERICE_X, Panorama.ERICE_Y, Panorama.ERICE_Z, mc.level.getOverworldClockTime(), mc.level.getRainLevel(1));
 			if (making == null && (shown == null || shown.nearest() != nearest || Math.abs(cloud - shown.cloud()) > 0.1 || Math.hypot(eye.x - shown.x(), eye.z - shown.z()) > ALONG || Math.abs(eye.y - shown.y()) > UP)) {
-				making = CompletableFuture.supplyAsync(() -> make(eye, nearest, cloud), Util.backgroundExecutor());
+				making = CompletableFuture.supplyAsync(() -> make(eye, nearest, cloud, view), Util.backgroundExecutor());
 			}
 			if (shown != null) {
 				// the shared indices grow here, not while the sky is being drawn
@@ -109,8 +109,8 @@ public final class FarBackdrop {
 		}
 	}
 
-	private static Ready make(Vec3 eye, double nearest, double cloud) {
-		Panorama.Mesh mesh = Panorama.from(eye.x, eye.y, eye.z, nearest, cloud);
+	private static Ready make(Vec3 eye, double nearest, double cloud, double view) {
+		Panorama.Mesh mesh = Panorama.from(eye.x, eye.y, eye.z, nearest, cloud, it.trapanimafia.core.TrapaniConfig.get().performance.farHouses ? Math.max(nearest, view - 6) : Double.MAX_VALUE);
 		return mesh == null ? null : new Ready(eye.x, eye.y, eye.z, nearest, cloud, bytes(mesh.corners(), mesh.colours()), mesh.vertices(), bytes(mesh.lights(), mesh.lightColours()),
 				mesh.lightColours().length);
 	}

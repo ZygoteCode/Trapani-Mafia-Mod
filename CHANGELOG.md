@@ -9,7 +9,15 @@
 - **Infermieri in corsia, macellai al banco**, un giornalista in ogni città: prima capitava che non ci fosse nessuno. Vale anche per il tuo mondo.
 - **Soldi puliti**: quindici modi per farsi pagare due volte la stessa cosa, chiusi. E la caparra dell'inquilino gli torna, anche se l'hai già spesa.
 - **`/trapani vai comune`** porta in tutti e venticinque i comuni della provincia.
-- **Telefono più leggibile**: nomi, numeri e date non si accavallano più.
+- **Telefono più leggibile**: nomi, numeri e date non si accavallano più. E ogni app ha la sua icona, non due lettere.
+- **La città si vede da lontano.** Sali a Erice: Trapani è tutta lì sotto, casa per casa, con le saline rosa e le Egadi. Di notte si accendono le finestre.
+- **Si sale a bordo.** Funivia, aliscafo, treno, barella: prima si restava a terra. E sotto i Misteri adesso c'è chi li porta.
+- **Arrivi in piazza e la gente c'è.** Al concerto, al mercato, davanti al pescivendolo.
+- **Chi parla con te ti ascolta**: non torna al bancone a metà discorso.
+- **Il tasto Esc chiude, e basta.** Prima in certe finestre rispondeva al posto tuo.
+- **Piove meglio**: a mezzogiorno un temporale è grigio, non è notte.
+- **Nessuno resta più chiuso in un muro.**
+- **Il viale delle Palme ha le palme.** E dietro le Mura non c'è più il buco nell'asfalto.
 
 ### Strade vere (fase 32-bis)
 - **I muri storti corrono dritti.** Sul Corso, tra la Cattedrale e il mare, niente più scalini nelle facciate: finestre, balconi e cornici stanno in fila come nella via vera. Il tuo mondo non cambia di un blocco, cambia come si disegna. È una prova: se ti piace, si allarga a tutta la città.

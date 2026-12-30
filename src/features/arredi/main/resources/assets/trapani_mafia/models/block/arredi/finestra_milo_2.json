@@ -28,7 +28,8 @@
             5.3333,
             1.75
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "north"
         },
         "east": {
           "uv": [
@@ -46,7 +47,8 @@
             6,
             1.75
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "south"
         },
         "west": {
           "uv": [
@@ -55,7 +57,8 @@
             4,
             1.75
           ],
-          "texture": "#0"
+          "texture": "#0",
+          "cullface": "west"
         }
       }
     },

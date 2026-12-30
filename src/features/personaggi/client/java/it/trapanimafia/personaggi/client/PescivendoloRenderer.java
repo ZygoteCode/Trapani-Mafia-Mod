@@ -45,9 +45,7 @@ public final class PescivendoloRenderer extends MobRenderer<PescivendoloEntity, 
 		}
 		String key = "trapani_mafia.pescivendolo.line." + line;
 		state.speech = Component.translatable(key).withStyle(ChatFormatting.YELLOW);
-		String sub = Component.translatable(key + ".sub").getString();
-		state.subtitle = sub.isBlank() || sub.equals(key + ".sub") ? null
-				: Component.literal(sub).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+		state.subtitle = net.minecraft.locale.Language.getInstance().has(key + ".sub") ? Component.translatable(key + ".sub").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC) : null;
 	}
 
 	@Override

@@ -96,6 +96,11 @@ public final class LocationHud {
 		lines = List.copyOf(out);
 	}
 
+	/** Where the panel ends, for who writes under it on the same side of the screen; the top of the screen when it is not there. */
+	public static int sotto() {
+		return visible && !lines.isEmpty() ? 6 + lines.size() * 11 + 6 + 3 : 4;
+	}
+
 	private static void draw(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		List<Component> l = lines;

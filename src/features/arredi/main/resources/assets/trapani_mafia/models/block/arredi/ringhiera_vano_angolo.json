@@ -446,7 +446,8 @@
             4.4,
             8.35
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "east"
         },
         "south": {
           "uv": [
@@ -464,7 +465,8 @@
             4.4,
             8.35
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "west"
         },
         "up": {
           "uv": [
@@ -473,7 +475,8 @@
             8,
             8.4
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "up"
         },
         "down": {
           "uv": [
@@ -524,7 +527,8 @@
             4.4,
             8.35
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "south"
         },
         "west": {
           "uv": [
@@ -542,7 +546,8 @@
             4.4,
             11.55
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "up"
         },
         "down": {
           "uv": [

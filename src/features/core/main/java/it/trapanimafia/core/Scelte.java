@@ -16,6 +16,7 @@ import net.minecraft.server.dialog.MultiActionDialog;
 import net.minecraft.server.dialog.action.StaticAction;
 import net.minecraft.server.dialog.body.PlainMessage;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 
 import java.security.SecureRandom;
 import java.util.ArrayList;
@@ -32,8 +33,24 @@ import java.util.function.Consumer;
  * for a few minutes; a second click, or somebody else's, finds nothing.
  */
 public final class Scelte {
-	/** A button: what it says, and what it does for who presses it. */
-	public record Opzione(Component label, Consumer<ServerPlayer> then) {
+	/** A button: what it says, what it does for who presses it, and whether it is also what Escape does. */
+	public record Opzione(Component label, Consumer<ServerPlayer> then, boolean esce) {
+		public Opzione(Component label, Consumer<ServerPlayer> then) {
+			this(label, then, false);
+		}
+
+		/**
+		 * The answer of who would rather not: it stands by itself under the others, and Escape gives it too. Of the answers of a question one at most
+		 * is of these, and it must be the one that does no harm: a debt, a theft, a purchase are never taken with a key pressed to close a window.
+		 */
+		public static Opzione esce(Component label, Consumer<ServerPlayer> then) {
+			return new Opzione(label, then, true);
+		}
+
+		/** The way out of a job of many questions: what has been done so far counts. */
+		public static Opzione basta(Consumer<ServerPlayer> then) {
+			return esce(Component.translatable("trapani_mafia.scelta.basta"), then);
+		}
 	}
 
 	/** The questions waiting for their answer: pure, so the rules of the tokens are tested without the game. */
@@ -94,21 +111,61 @@ public final class Scelte {
 				})))));
 	}
 
-	/** Asks somebody a question with a window of buttons; the last one, when there is more than one, also closes it with Escape. */
-	public static synchronized void chiedi(ServerPlayer p, Component title, Component body, List<Opzione> options) {
+	/** How many letters a narrow button holds: beyond, the game makes the words run back and forth inside it. */
+	private static final int STRETTO = 21;
+
+	/**
+	 * Asks somebody a question with a window of buttons. The answer that {@link Opzione#esce closes} stands by itself at the bottom, and Escape gives
+	 * it; when none does, at the bottom there is «Non ora», that does nothing. Whoever is driving is asked when they have stopped.
+	 */
+	public static void chiedi(ServerPlayer p, Component title, Component body, List<Opzione> options) {
+		if (p.getControlledVehicle() == null) {
+			apre(p, title, body, options);
+		} else {
+			fermo(p, p.position(), 0, () -> apre(p, title, body, options));
+		}
+	}
+
+	/** At the wheel no window comes before one's eyes: it waits half a second at a time that the vehicle stands still, up to its five minutes. */
+	private static void fermo(ServerPlayer p, Vec3 where, int waited, Runnable then) {
+		TrapaniScheduler.later(10, server -> {
+			if (p.hasDisconnected() || p.isRemoved() || waited > LASTS) {
+				return;
+			}
+			if (p.getControlledVehicle() == null || p.position().distanceToSqr(where) < 0.04) {
+				then.run();
+			} else {
+				fermo(p, p.position(), waited + 10, then);
+			}
+		});
+	}
+
+	private static synchronized void apre(ServerPlayer p, Component title, Component body, List<Opzione> options) {
 		String token = REGISTRO.put(p.getUUID(), options.size(), p.level().getGameTime(), LASTS);
 		ACTIONS.keySet().removeIf(t -> !t.equals(token) && REGISTRO.waiting.get(t) == null);
 		ACTIONS.put(token, List.copyOf(options));
+		boolean wide = options.stream().anyMatch(o -> o.label().getString().length() > STRETTO);
 		List<ActionButton> buttons = new ArrayList<>();
+		ActionButton exit = null;
 		for (int k = 0; k < options.size(); k++) {
-			buttons.add(new ActionButton(new CommonButtonData(options.get(k).label(), Optional.empty(), 150),
-					Optional.of(new StaticAction(new ClickEvent.RunCommand("/trapani scelta " + token + " " + k)))));
+			Opzione o = options.get(k);
+			ActionButton one = new ActionButton(new CommonButtonData(o.label(), Optional.empty(), wide ? LARGO : 150),
+					Optional.of(new StaticAction(new ClickEvent.RunCommand("/trapani scelta " + token + " " + k))));
+			if (o.esce() && options.size() > 1) {
+				exit = one;
+			} else {
+				buttons.add(one);
+			}
 		}
-		Optional<ActionButton> exit = buttons.size() > 1 ? Optional.of(buttons.getLast()) : Optional.empty();
-		Dialog dialog = new MultiActionDialog(new CommonDialogData(title, Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(body, 260)), List.of()),
-				buttons, exit, Math.min(2, buttons.size()));
+		if (exit == null && options.size() > 1) {
+			exit = new ActionButton(new CommonButtonData(Component.translatable("trapani_mafia.scelta.non_ora"), Optional.empty(), 150), Optional.empty());
+		}
+		Dialog dialog = new MultiActionDialog(new CommonDialogData(title, Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(body, LARGO)), List.of()),
+				buttons, Optional.ofNullable(exit), wide ? 1 : Math.min(2, buttons.size()));
 		p.openDialog(Holder.direct(dialog));
 	}
+
+	private static final int LARGO = 300;
 
 	private static synchronized void answer(ServerPlayer p, String token, int n) {
 		int choice = REGISTRO.take(token, p.getUUID(), n, p.level().getGameTime());

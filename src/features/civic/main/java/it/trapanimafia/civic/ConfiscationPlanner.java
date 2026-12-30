@@ -7,6 +7,7 @@ import it.trapanimafia.world.city.CityEnums.Landmark;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Lot;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -35,6 +36,7 @@ public final class ConfiscationPlanner {
 	static final String[] ASSOCIATIONS = {"Associazione «Cortile Aperto»", "Cooperativa sociale «Saline Pulite»",
 			"Associazione «Strade di Luce»", "Doposcuola «I Picciriddi»", "Biblioteca popolare «Pagine di Mare»",
 			"Associazione «Vela Bianca»"};
+	static final String PRESIDIO = "presidio", COMUNE = "Comune di Trapani";
 
 	private ConfiscationPlanner() {
 	}
@@ -168,8 +170,19 @@ public final class ConfiscationPlanner {
 		return USES[Math.floorMod(n, USES.length)];
 	}
 
-	/** The association that receives the n-th confiscated building. */
-	public static String association(int n) {
-		return ASSOCIATIONS[Math.floorMod(n * 7 + 3, ASSOCIATIONS.length)];
+	/** Who receives the n-th confiscated building for a use: a library is not given to an after-school club, and the post of the municipal police is the Comune's own. */
+	public static String association(int n, String use) {
+		return switch (use) {
+			case "doposcuola" -> ASSOCIATIONS[3];
+			case "biblioteca" -> ASSOCIATIONS[4];
+			case "cooperativa" -> ASSOCIATIONS[1];
+			case PRESIDIO -> COMUNE;
+			default -> ASSOCIATIONS[new int[] {0, 2, 5}[Math.floorMod(n, 3)]];
+		};
+	}
+
+	/** Whether it is one of those of the game, and not somebody who has come with a project of their own. */
+	static boolean nostra(String association) {
+		return COMUNE.equals(association) || List.of(ASSOCIATIONS).contains(association);
 	}
 }

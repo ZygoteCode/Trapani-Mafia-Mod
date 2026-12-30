@@ -411,7 +411,7 @@ final class Velocita {
 			return true;
 		}
 		Scelte.chiedi(p, Component.translatable("trapani_mafia.velocita.titolo"), body, List.of(new Scelte.Opzione(Component.translatable("trapani_mafia.velocita.firma_si"), q -> firma(q, true)),
-				new Scelte.Opzione(Component.translatable("trapani_mafia.velocita.firma_no"), q -> firma(q, false)), new Scelte.Opzione(Component.translatable("trapani_mafia.velocita.non_firmo"), q -> {
+				new Scelte.Opzione(Component.translatable("trapani_mafia.velocita.firma_no"), q -> firma(q, false)), Scelte.Opzione.esce(Component.translatable("trapani_mafia.velocita.non_firmo"), q -> {
 				})));
 		return true;
 	}

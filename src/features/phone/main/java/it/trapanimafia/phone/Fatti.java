@@ -93,7 +93,7 @@ public final class Fatti {
 		Scelte.chiedi(p, Component.translatable(k + "titolo"), Component.translatable(k + "domanda"), List.of(new Scelte.Opzione(Component.translatable(k + "si"), who -> {
 			who.setAttached(NOME, true);
 			goes.accept(nome(who, true));
-		}), new Scelte.Opzione(Component.translatable(k + "no"), who -> {
+		}), Scelte.Opzione.esce(Component.translatable(k + "no"), who -> {
 			who.setAttached(NOME, false);
 			goes.accept(nome(who, false));
 		})));

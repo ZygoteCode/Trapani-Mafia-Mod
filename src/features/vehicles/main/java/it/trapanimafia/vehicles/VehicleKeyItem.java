@@ -130,11 +130,19 @@ public final class VehicleKeyItem extends Item {
 		tag.putString("vehicle", v.getUUID().toString());
 		stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 		p.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.called", Component.translatable(key.kind.nameKey())).withStyle(ChatFormatting.AQUA));
-		if (!Autoscuola.licensed(p, key.kind)) {
+		if (!Autoscuola.licensed(p, key.kind) && !AVVISATI.getOrDefault(p.getUUID() + "/" + key.kind, -1L).equals(day(level))) {
+			AVVISATI.put(p.getUUID() + "/" + key.kind, day(level)); // once a day is enough for who knows it already
 			// without the licence one may still drive, at one's risk: the checks fine heavily (phase 19 [UL-22])
 			p.sendSystemMessage(Component.translatable("trapani_mafia.patente.avviso_chiavi", Component.translatable(key.kind.nameKey()), Autoscuola.NAME).withStyle(ChatFormatting.GOLD));
 		}
 		return v;
+	}
+
+	/** Who has been told today that they have no licence for a kind of vehicle. */
+	private static final java.util.Map<String, Long> AVVISATI = new java.util.concurrent.ConcurrentHashMap<>();
+
+	private static long day(ServerLevel level) {
+		return it.trapanimafia.core.CityCalendar.day(level.getServer().overworld().getOverworldClockTime());
 	}
 
 	/** Three blocks ahead, else beside the player: a spot with room for the vehicle. */

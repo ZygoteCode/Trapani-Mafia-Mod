@@ -2,6 +2,7 @@ package it.trapanimafia.world.gen;
 
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.city.CityData;
+import it.trapanimafia.world.city.TreeKind;
 import it.trapanimafia.world.city.CityDataIO;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -91,9 +92,34 @@ class VillaMargheritaTest {
 		for (VillaMargherita.Piece p : villa.pieces()) {
 			assertEquals(VillaMargherita.Ground.AVENUE, villa.ground(p.x(), p.z()), p + " stands in a bed");
 			assertTrue(taken.add(((long) p.x() << 32) | (p.z() & 0xFFFFFFFFL)), p + " stands on another piece");
+			assertTrue(!villa.hedge(p.x(), p.z()), p + " stands in a hedge: in the game there is only the hedge");
 		}
 		assertTrue(villa.palms().size() >= 16, "palms of the avenue: " + villa.palms().size());
 		villa.palms().forEach(p -> assertEquals(VillaMargherita.Ground.BED, villa.ground(p[0], p[1])));
+	}
+
+	/** In the game there were three palms along the avenue of the palms: the trees of the map stood in their place, whatever they were. */
+	@Test
+	void theAvenueOfThePalmsHasThem() {
+		CityIndex index = new CityIndex(data);
+		int palms = 0, others = 0;
+		java.util.Map<String, Integer> said = new java.util.TreeMap<>();
+		for (int[] p : villa.palms()) {
+			boolean mapped = false, palm = false;
+			for (int t : index.trees(p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5)) {
+				var tree = data.trees().get(t);
+				if (Math.abs(tree.blockX() - p[0]) <= 5 && Math.abs(tree.blockZ() - p[1]) <= 5) {
+					mapped = true;
+					String species = data.string(tree.species());
+					said.merge(String.valueOf(species), 1, Integer::sum);
+					palm |= species == null || TreeKind.of(species, false, true).name().contains("PHOENIX") || TreeKind.of(species, false, true) == TreeKind.WASHINGTONIA;
+				}
+			}
+			palms += !mapped || palm ? 1 : 0;
+			others += mapped && !palm ? 1 : 0;
+		}
+		System.out.println("viale delle palme: " + palms + " palme, " + others + " altri alberi; la mappa dice " + said);
+		assertTrue(palms >= 12, palms + " palms, " + others + " other trees: " + said);
 	}
 
 	@Test

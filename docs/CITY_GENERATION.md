@@ -135,6 +135,12 @@ Le profondità sono quelle di EMODnet (`TerrainModel`); di cosa è fatto il fond
 
 `PanoramaTest` disegna le stesse viste in `build/panorama/*.png`, senza il gioco.
 
+**La città lontana (fase 33).** Dove finiscono i pezzi di mondo caricati cominciano le case di `Lontane`: per ogni edificio il rettangolo più stretto che lo contiene, diviso tra i suoi lotti (due file se è profondo), ognuno con la sua altezza, i suoi piani, il colore medio del suo intonaco e del suo tetto (`colori_lontani.json`, misurato da `tools/gen_colori_lontani.py`). Con loro le strade per le auto e i lastricati, viste dall'alto, e gli alberi della mappa. `Panorama` le mette tra gli anelli della terra, le più lontane prima: niente profondità, chi è più vicino copre. Fino a 420 metri si contano le finestre, fino a 1.300 i piani, fino a 9.000 le case; di notte una o due finestre accese per casa. Si usano la città e i riquadri della provincia già in memoria, senza caricarne altri. Si spegne con `performance.farHouses`.
+
+**Le strade a piedi restano intere** (fase 33): dove un vicolo attraversa una via pedonale vince il lastricato di questa (`StreetLevels.precedence`); solo le strade più importanti la tagliano, e in fondo, dove la via pedonale finisce, cede lei.
+
+**Dietro le mura sul mare** (fase 33) il laser del rilievo vede il muro e la spiaggia come una discesa sola: `Terrapieno` riempie le buche più strette di una strada.
+
 ### Monumenti fatti a mano (v0.11.0)
 
 Con i pezzi su misura di `tools/gen_monumenti.py`, `tools/gen_palazzi.py` e `tools/gen_rua_nova.py` (finestre, archi e portoni che sono anche muro, con i giunti che continuano quelli dei blocchi intorno): `Stazione`, `PalazzoVisto` (Grand Hotel, Palazzo del Governo, Dogana, palazzo chiaro: una fronte dritta, gli assi e gli ordini in un elenco), `PalazzoLucatelli`, `Questura`, `StazioneMarittima`, `Garibaldi`, `Casina`, `Terminal`, `Vele`, `FontanaLucatelli`.

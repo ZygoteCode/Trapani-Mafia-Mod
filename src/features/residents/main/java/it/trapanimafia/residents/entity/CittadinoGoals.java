@@ -27,12 +27,12 @@ final class CittadinoGoals {
 
 		@Override
 		public boolean canUse() {
-			return npc.panicTicks <= 0 && !npc.atTarget(npc.place() == null ? 2 : TakePlace.NEAR);
+			return npc.panicTicks <= 0 && !npc.ascolta() && !npc.atTarget(npc.place() == null ? 2 : TakePlace.NEAR);
 		}
 
 		@Override
 		public boolean canContinueToUse() {
-			return npc.panicTicks <= 0 && !npc.atTarget(npc.place() == null ? 0.5 : TakePlace.NEAR - 4);
+			return npc.panicTicks <= 0 && !npc.ascolta() && !npc.atTarget(npc.place() == null ? 0.5 : TakePlace.NEAR - 4);
 		}
 
 		@Override
@@ -92,7 +92,7 @@ final class CittadinoGoals {
 
 		@Override
 		public boolean canUse() {
-			if (npc.panicTicks > 0 || npc.place() != null || !npc.atTarget(1) || npc.speaking()) {
+			if (npc.panicTicks > 0 || npc.place() != null || !npc.atTarget(1) || npc.speaking() || npc.ascolta()) {
 				return false;
 			}
 			if (--cooldown > 0) {
@@ -170,6 +170,10 @@ final class CittadinoGoals {
 			var place = npc.place();
 			if (place == null) { // given up since the last look: whether to go on is asked only every other tick
 				npc.getNavigation().stop();
+				return;
+			}
+			if (npc.ascolta() && !npc.inPlace()) {
+				npc.getNavigation().stop(); // the counter can wait: somebody is asking for something
 				return;
 			}
 			if (npc.inPlace()) {

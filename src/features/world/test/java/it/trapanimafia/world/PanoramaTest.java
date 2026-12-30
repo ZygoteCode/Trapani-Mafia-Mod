@@ -19,6 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * pictures of build/panorama/*.png show it without the game, as a camera at that point would.
  */
 class PanoramaTest {
+	@org.junit.jupiter.api.BeforeAll
+	static void theGame() throws Exception {
+		it.trapanimafia.arredi.GameBlocks.containers(); // the colours of the houses are those of their materials
+	}
+
 	/** The highest point of the land seen between two bearings (degrees from north), as an angle over the horizontal. */
 	private static double highest(Panorama.Mesh m, double from, double to, double nearest, double farthest) {
 		double best = -90;
@@ -128,10 +133,46 @@ class PanoramaTest {
 		picture("mura-di-tramontana", -700, 100, 8, 60, 90, false);
 		picture("erice-verso-trapani", 6480, -1700, 26, 258, 80, false);
 		picture("erice-di-notte", 6480, -1700, 26, 258, 80, true);
+		picture("saline-verso-trapani", 1896, 2460, 6, 350, 70, false);
+		picture("dal-mare", 300, 1900, 5, 355, 80, false);
+		picture("via-fardella-dall-alto", 1206, -205, 40, 280, 80, false);
+		picture("museo-del-sale", -1457, 3816, 12, 20, 70, false);
+	}
+
+	/** Beyond the pieces of world of the game there is the town, and not a plain the colour of sand: thousands of houses from Erice, and the picture ready in the blink of an eye. */
+	@Test
+	void theTownIsThereFromAfar() {
+		assertNotNull(CityRepository.get());
+		double y = TerrainModel.groundBlock(6480, -1700) + 27;
+		long t0 = System.nanoTime();
+		Panorama.from(6480, y, -1700, 105, 0, 192);
+		long t1 = System.nanoTime();
+		Panorama.Mesh with = null;
+		for (int k = 0; k < 5; k++) {
+			with = Panorama.from(6480 + k, y, -1700, 105, 0, 192);
+		}
+		long t2 = System.nanoTime();
+		Panorama.Mesh without = Panorama.from(6484, y, -1700, 105, 0);
+		int houses = (with.vertices() - without.vertices()) / 4;
+		System.out.printf(java.util.Locale.ROOT, "case lontane da Erice: %d riquadri, %d luci; la prima volta %d ms, poi %d ms%n", houses, with.lightColours().length / 4, (t1 - t0) / 1_000_000, (t2 - t1) / 5_000_000);
+		assertTrue(houses > 15_000 && houses < 400_000, "" + houses);
+		assertTrue(with.lightColours().length > without.lightColours().length + 4 * 1000);
+		assertTrue(Lontane.colours().size() > 100 && Lontane.colours().containsKey("intonaco_crema"));
+	}
+
+	@Test
+	void theRectangleRoundAHouse() {
+		double[] b = Lontane.box(new int[] {0, 200, 200, 0}, new int[] {0, 0, 80, 80}); // twenty blocks by eight
+		assertEquals(10, b[0], 1e-6);
+		assertEquals(4, b[1], 1e-6);
+		assertEquals(10, Math.hypot(b[2], b[3]), 1e-6);
+		assertEquals(4, Math.hypot(b[4], b[5]), 1e-6);
+		assertEquals(0, b[2] * b[4] + b[3] * b[5], 1e-6);
 	}
 
 	private static void picture(String name, double x, double z, double up, double bearing, double fov, boolean night) throws Exception {
-		Panorama.Mesh m = from(x, z, up);
+		assertNotNull(CityRepository.get());
+		Panorama.Mesh m = Panorama.from(x, TerrainModel.groundBlock(x, z) + 1 + up, z, 105, 0, 192);
 		int w = 1400, h = 560;
 		BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
 		Graphics2D g = im.createGraphics();

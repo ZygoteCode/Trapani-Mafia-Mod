@@ -51,7 +51,7 @@ final class Nottata {
 		if (TaxiService.destinations(p).stream().noneMatch(d -> d.id().equals("casa"))) {
 			return;
 		}
-		Scelte.chiedi(p, Component.translatable(T + "taxi.titolo"), Component.translatable(T + "taxi"), List.of(new Scelte.Opzione(Component.translatable(T + "taxi.si"), q -> TaxiService.call(q, "casa")), new Scelte.Opzione(Component.translatable(T + "taxi.no"), q -> {
+		Scelte.chiedi(p, Component.translatable(T + "taxi.titolo"), Component.translatable(T + "taxi"), List.of(new Scelte.Opzione(Component.translatable(T + "taxi.si"), q -> TaxiService.call(q, "casa")), Scelte.Opzione.esce(Component.translatable(T + "taxi.no"), q -> {
 		})));
 	}
 }

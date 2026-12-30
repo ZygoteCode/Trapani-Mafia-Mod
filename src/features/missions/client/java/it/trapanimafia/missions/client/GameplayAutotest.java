@@ -168,10 +168,11 @@ final class GameplayAutotest {
 			});
 			return true;
 		});
-		// buy from a barista at work, if one is on duty nearby
+		// buy from a barista at work, if one is on duty nearby; at noon, for the arancine come out of the fryer at eleven
 		steps.add(ctx -> {
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
+				s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set " + (Math.floorDiv(s.overworld().getOverworldClockTime(), 24000L) * 24000 + 6000));
 				CittadinoEntity bar = null;
 				for (var r : ResidentsFeature.census().residents()) {
 					if (r.profession() == Profession.BARISTA && r.activity == Activity.WORK && r.work().hasPlace()) {
@@ -212,9 +213,10 @@ final class GameplayAutotest {
 		steps.add(ClientAutotest.waitTicks(25));
 		steps.add(ctx -> {
 			if (npcId >= 0) {
+				ctx.log("after the purchase: " + (ctx.mc.gui.screen() instanceof DialogueScreen d ? "«" + d.view().italian() + "»" : "the conversation is closed"));
 				ctx.onServer(s -> {
 					ServerPlayer p = player(s);
-					ctx.check(p.getInventory().contains(new ItemStack(it.trapanimafia.food.FoodFeature.ARANCINA)), "arancina bought at the bar");
+					ctx.check(p.getInventory().contains(st -> st.is(it.trapanimafia.food.FoodFeature.ARANCINA)), "arancina bought at the bar");
 					ctx.check(EconomyService.wallet(p).total() == cashBefore - 250, "paid € 2,50: total " + EconomyService.wallet(p).total());
 				});
 			}
@@ -341,7 +343,7 @@ final class GameplayAutotest {
 	private static void chooseOption(ClientAutotest.Context ctx, String option) {
 		if (ctx.mc.gui.screen() instanceof DialogueScreen screen) {
 			boolean offered = screen.view().options().stream().anyMatch(o -> o.id().equals(option));
-			ctx.check(offered, "option offered: " + option);
+			ctx.check(offered, "option offered: " + option + (offered ? "" : " among " + screen.view().options().stream().map(DialoguePayloads.View.Opt::id).toList()));
 		} else {
 			ctx.fail("no conversation open for option " + option);
 		}

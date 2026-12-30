@@ -208,13 +208,12 @@ public final class ArrediClient implements ClientModInitializer {
 				int lamps = 0, balconies = 0, shutters = 0, materials = 0, sandstone = 0;
 				for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-40, 0, -40), origin.offset(40, 24, 40))) {
 					BlockState state = city.getBlockState(pos);
-					if (state.is(ArrediFeature.RINGHIERA_BALCONE)) {
+					String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+					if (id.startsWith("trapani_mafia:ringhiera_") || id.startsWith("trapani_mafia:parapetto_")) {
 						balconies++;
-					} else if (state.is(ArrediFeature.PERSIANA) && state.getValue(((MultiArredoBlock) ArrediFeature.PERSIANA).partProperty()) == 0) {
+					} else if (id.matches("trapani_mafia:(porta)?finestra_.*")) {
 						shutters++;
-					} else if (state.is(Materiali.TUFO) || state.is(Materiali.PIETRA_DA_TAGLIO) || state.is(Materiali.INTONACO_OCRA)
-							|| state.is(Materiali.INTONACO_CREMA) || state.is(Materiali.INTONACO_ROSA) || state.is(Materiali.INTONACO_BIANCO)
-							|| state.is(Materiali.INTONACO_GRIGIO)) {
+					} else if (id.matches("trapani_mafia:(tufo|pietra_da_taglio|intonaco|fasce|conci|bugnato|cortina|travertino|cemento).*")) {
 						materials++;
 					} else if (state.is(Blocks.CHISELED_SANDSTONE)) {
 						sandstone++;

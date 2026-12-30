@@ -157,14 +157,14 @@ public final class Usure implements DialogueOptions.Provider {
 
 	/** The voice on the telephone. Before one says yes, it is said what it is. */
 	private static void offre(ServerPlayer p) {
-		Scelte.chiedi(p, Component.translatable(K + "mittente"), Component.translatable(K + "offerta", Money.format(Tabella.cents("usura.prestito"))), List.of(new Scelte.Opzione(Component.translatable(K + "offerta_no"), q -> {
+		Scelte.chiedi(p, Component.translatable(K + "mittente"), Component.translatable(K + "offerta", Money.format(Tabella.cents("usura.prestito"))), List.of(Scelte.Opzione.esce(Component.translatable(K + "offerta_no"), q -> {
 			Debito d = TUTTI.get(q.getUUID().toString());
 			if (d != null) {
 				d.rifiuti++;
 				salva(q.level().getServer());
 			}
 			q.sendSystemMessage(Component.translatable(K + "msg.no").withStyle(ChatFormatting.GREEN));
-		}), new Scelte.Opzione(Component.translatable(K + "offerta_si"), q -> Scelte.chiedi(q, Component.translatable(K + "titolo"), Component.translatable(K + "avviso", Debito.tassoAnnuo()), List.of(new Scelte.Opzione(Component.translatable(K + "avviso_no"), x -> {
+		}), new Scelte.Opzione(Component.translatable(K + "offerta_si"), q -> Scelte.chiedi(q, Component.translatable(K + "titolo"), Component.translatable(K + "avviso", Debito.tassoAnnuo()), List.of(Scelte.Opzione.esce(Component.translatable(K + "avviso_no"), x -> {
 		}), new Scelte.Opzione(Component.translatable(K + "avviso_si"), x -> {
 			Debito d = TUTTI.computeIfAbsent(x.getUUID().toString(), k -> new Debito());
 			if (!d.aperto()) {
@@ -217,7 +217,7 @@ public final class Usure implements DialogueOptions.Provider {
 			r.relation(q.getUUID()).changeAffinity(25);
 			FactionsFeature.setProfile(q, FactionsFeature.profile(q).withReputation(Profile.CITY, 3));
 			q.sendSystemMessage(Component.translatable(K + "msg.accompagnato", r.fullName()).withStyle(ChatFormatting.GREEN));
-		}), new Scelte.Opzione(Component.translatable(K + "confida_no"), q -> {
+		}), Scelte.Opzione.esce(Component.translatable(K + "confida_no"), q -> {
 		})));
 		return Dialogue.say(npc, r, p, "usura.confida", null).map(DialogueOptions.Reply::of).orElse(null);
 	}

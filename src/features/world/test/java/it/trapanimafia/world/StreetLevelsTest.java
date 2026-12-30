@@ -116,6 +116,38 @@ class StreetLevelsTest {
 		assertTrue(level >= pairs * 9 / 10, "level across: " + level + " of " + pairs);
 	}
 
+	/** The slabs of the Corso go on over the lanes that cross it: in the game there was a patch of asphalt at every corner (30 December 2026). */
+	@Test
+	void thePavingOfTheCorsoIsWhole() {
+		int looked = 0, cut = 0;
+		StringBuilder by = new StringBuilder();
+		for (int r = 0; r < data.roads().size(); r++) {
+			Road rd = data.roads().get(r);
+			if (rd.kind() != it.trapanimafia.world.city.CityEnums.RoadKind.PEDESTRIAN || rd.name() < 0 || !"Corso Vittorio Emanuele".equals(data.string(rd.name()))) {
+				continue;
+			}
+			Polyline2 l = rd.line();
+			for (int s = 1; s < l.size(); s++) {
+				double dx = l.x(s) - l.x(s - 1), dz = l.z(s) - l.z(s - 1), length = Math.hypot(dx, dz);
+				for (double at = 0; at < length; at += 10) {
+					for (int side = -1; side <= 1; side++) {
+						double off = side * Math.max(0, StreetLevels.halfWidthDm(rd) - 8);
+						int x = (int) Math.floor((l.x(s - 1) + dx * at / length - dz / length * off) / 10), z = (int) Math.floor((l.z(s - 1) + dz * at / length + dx / length * off) / 10);
+						int road = StreetLevels.pick(data, index, x, z, true).road();
+						looked++;
+						if (road < 0 || data.roads().get(road).kind() != rd.kind()) {
+							cut++;
+							by.append(x).append(',').append(z).append(road < 0 ? "" : ":" + data.roads().get(road).kind()).append(' ');
+						}
+					}
+				}
+			}
+		}
+		System.out.println("Corso Vittorio Emanuele: " + looked + " punti, " + cut + " non lastricati " + (by.length() > 400 ? by.substring(0, 400) : by));
+		assertTrue(looked > 900, "" + looked);
+		assertTrue(cut < looked / 25, cut + " of " + looked + ": " + by);
+	}
+
 	@Test
 	void theCorsoStandsAFewMetresAboveTheSea() {
 		int[] corso = null;

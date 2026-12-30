@@ -588,7 +588,7 @@ final class Benzinaio {
 				lascia(who, city);
 				AllaPompa.comincia(who, v, pump, sums.contains(0L) ? 0 : sums.isEmpty() ? EconomyService.wallet(who).total() : sums.getLast(), null);
 			}));
-			options.add(new Scelte.Opzione(Component.translatable(AllaPompa.K + "risponde.niente"), who -> lascia(who, city)));
+			options.add(Scelte.Opzione.esce(Component.translatable(AllaPompa.K + "risponde.niente"), who -> lascia(who, city)));
 			Scelte.chiedi(p, Component.translatable(AllaPompa.K + "titolo"), Component.translatable(AllaPompa.K + "u_pienu", Money.format(price)), options);
 		} else if (++attesa > PAZIENZA) {
 			lascia(p, city);

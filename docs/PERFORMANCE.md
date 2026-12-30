@@ -69,6 +69,7 @@ Misurato senza il gioco il 15 dicembre 2026:
 
 - `/trapani performance` (admin): cittadini attivi, comparsi e rimossi, tempi medio e massimo del direttore della popolazione, statistiche di generazione dei chunk.
 - `config/trapani-mafia.json` → `performance.tickBudgetWarnMillis` (default 8): avviso nel log, al massimo una volta al minuto, se un'esecuzione del direttore supera il budget.
+- `performance.farHouses` (default `true`): le case, le strade e gli alberi oltre i pezzi di mondo caricati (fase 33). L'immagine si rifà ogni venti blocchi, fuori dal gioco, in 30–50 ms; sulla RTX 2060, con un altro programma che la usava per un terzo, sul Corso 213 fotogrammi al secondo (uno su cento oltre 7,3 ms) e sopra via Fardella 248. Su una scheda lenta conviene spegnerla.
 - `performance.telemetry: true`: riepilogo nel log ogni minuto.
 
 ## Da fare

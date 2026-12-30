@@ -181,9 +181,14 @@ public final class PhoneScreen extends Screen {
 		for (int i = page * PAGE; i < Math.min(apps.size(), (page + 1) * PAGE); i++) {
 			PhoneApps.App app = apps.get(i);
 			int cx = x + (i % COLS) * (w / COLS) + (w / COLS - ICON) / 2, cy = y + 20 + (i % PAGE / COLS) * ROW;
-			g.fill(cx + 2, cy, cx + ICON - 2, cy + ICON, app.color());
-			g.fill(cx, cy + 2, cx + ICON, cy + ICON - 2, app.color());
-			app.icon(g, font, cx + ICON / 2, cy + ICON / 2);
+			var icon = Icone.di(app.id());
+			if (icon != null) {
+				Icone.disegna(g, icon, cx, cy, ICON);
+			} else {
+				g.fill(cx + 2, cy, cx + ICON - 2, cy + ICON, app.color());
+				g.fill(cx, cy + 2, cx + ICON, cy + ICON - 2, app.color());
+				app.icon(g, font, cx + ICON / 2, cy + ICON / 2);
+			}
 			g.centeredText(font, app.name(), cx + ICON / 2, cy + ICON + 3, TEXT);
 			it.trapanimafia.client.Talianu.hover(g, font, app.name(), cx, cy, ICON, ICON + 13);
 			int badge = app.badge();

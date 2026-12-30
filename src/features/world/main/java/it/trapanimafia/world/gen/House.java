@@ -350,12 +350,12 @@ public final class House {
 	}
 
 	/** Whether a ground block is of Erice, the town on the mountain, more than four hundred metres up. */
-	static boolean onTheMountain(int level) {
+	public static boolean onTheMountain(int level) {
 		return level >= TrapaniGrid.SEA_SURFACE_Y + 400;
 	}
 
 	/** Whether a building has a terrace instead of a roof of tiles: the little rooms down in the city, not the low houses of Erice. */
-	static boolean flat(Building b, int height, boolean erice) {
+	public static boolean flat(Building b, int height, boolean erice) {
 		if (Stili.dammuso(b)) {
 			return false; // the vault of a dammuso, however low it is
 		}

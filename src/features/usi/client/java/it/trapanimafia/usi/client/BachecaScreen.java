@@ -69,13 +69,17 @@ public final class BachecaScreen extends Screen {
 		}
 		ty++;
 		out:
-		for (Component text : f.lines()) {
-			for (var line : font.split(text, most)) {
-				if (ty + 8 > end) {
-					g.text(font, "…", w / letters - 12, end - 8, INK, false);
+		for (int k = 0; k < f.lines().size(); k++) {
+			var lines = font.split(f.lines().get(k), most);
+			for (int n = 0; n < lines.size(); n++) {
+				boolean more = n + 1 < lines.size() || k + 1 < f.lines().size();
+				if (more && ty + 9 + 8 > end) { // the last that fits says that there is more
+					StringBuilder words = new StringBuilder();
+					lines.get(n).accept((at, style, point) -> words.appendCodePoint(point) != null);
+					g.text(font, font.plainSubstrByWidth(words.toString(), most - font.width("…")).stripTrailing() + "…", tx, ty, INK, false);
 					break out;
 				}
-				g.text(font, line, tx, ty, INK, false);
+				g.text(font, lines.get(n), tx, ty, INK, false);
 				ty += 9;
 			}
 			ty += whole && !large ? 3 : 1;

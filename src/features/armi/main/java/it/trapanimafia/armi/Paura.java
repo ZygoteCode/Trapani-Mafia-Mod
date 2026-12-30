@@ -218,7 +218,7 @@ final class Paura {
 		if (!pronta(p)) {
 			ALLARMI.remove(p.getUUID());
 			p.sendSystemMessage(Component.translatable(T + (a.parlano < 0 ? "gia_via" : "grazie")).withStyle(ChatFormatting.AQUA));
-			JusticeService.arrest(p, Component.literal(officer.fullName()), true);
+			JusticeService.arrest(p, Component.literal(officer.fullName()), true, officer.profession());
 			return true;
 		}
 		if (a.parlano < 0) {

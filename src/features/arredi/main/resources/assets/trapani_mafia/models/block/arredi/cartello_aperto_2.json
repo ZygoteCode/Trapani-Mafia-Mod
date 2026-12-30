@@ -64,7 +64,8 @@
             4,
             6
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "up"
         },
         "down": {
           "uv": [
@@ -73,7 +74,8 @@
             4,
             6
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "down"
         }
       }
     },
@@ -142,7 +144,8 @@
             4,
             6
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "down"
         }
       }
     }

@@ -125,11 +125,16 @@ public final class Seating {
 		TAKEN.clear();
 	}
 
+	/** Who has a place, or null. */
+	public static UUID chi(Premises.Spot s) {
+		return TAKEN.get(s);
+	}
+
 	/** A column where one can appear to take a place: the place itself, or one beside the chair. */
 	public static BlockPos beside(ServerLevel city, Premises.Spot s) {
 		BlockPos at = new BlockPos(s.x(), s.y(), s.z());
-		// behind the counter of a hut of Christmas there is just room for one
-		if (!s.seat() && (PopulationDirector.walkable(city, at) || city.getBlockState(at.below()).isSolidRender() || it.trapanimafia.world.StradaBlock.low(city.getBlockState(at.below()))
+		// behind the counter of a hut of Christmas there is just room for one; and the boards of a stage bear people, though one sees through under them
+		if (!s.seat() && (PopulationDirector.walkable(city, at) || city.getBlockState(at.below()).isFaceSturdy(city, at.below(), Direction.UP) || it.trapanimafia.world.StradaBlock.low(city.getBlockState(at.below()))
 				&& city.noCollision(new AABB(at.getX() + 0.2, at.getY() + 0.01, at.getZ() + 0.2, at.getX() + 0.8, at.getY() + 1.8, at.getZ() + 0.8)))) {
 			return at;
 		}

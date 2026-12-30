@@ -64,7 +64,7 @@ public final class JusticeClient implements ClientModInitializer {
 		if (mc.player == null || mc.level == null || mc.gui.screen() != null) {
 			return;
 		}
-		int y = 4;
+		int y = it.trapanimafia.world.client.LocationHud.sotto(); // under where one is
 		int heat = heat();
 		if (heat > 0) {
 			Component label = Component.translatable("trapani_mafia.justice.hud.wanted");

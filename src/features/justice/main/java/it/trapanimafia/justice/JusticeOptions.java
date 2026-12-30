@@ -33,7 +33,7 @@ final class JusticeOptions implements DialogueOptions.Provider {
 		TrapaniScheduler.later(10, server -> {
 			ServerPlayer p = server.getPlayerList().getPlayer(id);
 			if (p != null) {
-				JusticeService.arrest(p, officer, true);
+				JusticeService.arrest(p, officer, true, resident.profession());
 			}
 		});
 		Spoken line = Dialogue.sayWith(npc, resident, player, "police_surrender", Map.of()).orElse(null);

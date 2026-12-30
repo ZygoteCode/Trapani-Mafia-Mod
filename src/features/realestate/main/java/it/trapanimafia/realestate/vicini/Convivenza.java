@@ -133,7 +133,7 @@ public final class Convivenza {
 			for (ServerPlayer each : List.of(p, other)) {
 				each.sendSystemMessage(Component.translatable(K + "insieme", p.getName(), other.getName(), label, part).withStyle(ChatFormatting.GREEN));
 			}
-		}), new Scelte.Opzione(Component.translatable(K + "no_grazie"), q -> p.sendSystemMessage(Component.translatable(K + "rifiuta", other.getName()).withStyle(ChatFormatting.GRAY)))));
+		}), Scelte.Opzione.esce(Component.translatable(K + "no_grazie"), q -> p.sendSystemMessage(Component.translatable(K + "rifiuta", other.getName()).withStyle(ChatFormatting.GRAY)))));
 		return null;
 	}
 

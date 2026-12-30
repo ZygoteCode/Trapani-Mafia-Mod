@@ -215,7 +215,7 @@ final class Vecchi {
 			alza(level, t);
 			Tavolino.siede(who, level, pos);
 		}));
-		options.add(new Scelte.Opzione(Component.translatable(k + "guarda"), who -> {
+		options.add(Scelte.Opzione.esce(Component.translatable(k + "guarda"), who -> {
 		}));
 		Scelte.chiedi(p, Component.translatable(k + "titolo"), Component.translatable(k + "testo", t.nome(0), t.vinte[0], t.nome(1), t.vinte[1]), options);
 		return true;

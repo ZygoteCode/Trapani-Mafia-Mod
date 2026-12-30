@@ -49,6 +49,31 @@ class WallWalkTest {
 		Files.write(Path.of("build/mura.csv"), rows);
 	}
 
+	/** Between the wall that holds up the ground and the houses there was a pit in the asphalt, four metres deep (seen in the game, 30 December 2026). */
+	@Test
+	void noPitsBehindTheWalls() {
+		StringBuilder map = new StringBuilder();
+		int deep = 0, filled = 0;
+		for (int z = 4; z < 22; z++) {
+			for (int x = -1000; x < -880; x++) {
+				int own = CityTerrain.terrainY(x, z), level = StreetLevels.at(data, index, x, z, CityTerrain.land(data, x, z));
+				map.append(walls.shore(x, z) ? '~' : Character.forDigit(Math.clamp(level - SEA, 0, 15), 16));
+				filled += level > own && !walls.shore(x, z) ? 1 : 0;
+				if (walls.behind(x, z) != Integer.MIN_VALUE && !CityTerrain.built(data, index, x, z)) {
+					int high = 0;
+					for (int[] d : new int[][] {{6, 0}, {-6, 0}, {0, 6}, {0, -6}}) {
+						int there = walls.shore(x + d[0], z + d[1]) ? 0 : StreetLevels.at(data, index, x + d[0], z + d[1], CityTerrain.land(data, x + d[0], z + d[1]));
+						high += there > level + 1 ? 1 : 0;
+					}
+					deep += high == 4 ? 1 : 0;
+				}
+			}
+			map.append('\n');
+		}
+		System.out.println("il terrapieno, metri sul mare (~ la spiaggia sotto):\n" + map + filled + " colonne rialzate, " + deep + " in fondo a una buca");
+		assertEquals(0, deep);
+	}
+
 	private static Road road(long osm) {
 		return data.roads().stream().filter(r -> r.osmRef() == osm).findFirst().orElseThrow();
 	}

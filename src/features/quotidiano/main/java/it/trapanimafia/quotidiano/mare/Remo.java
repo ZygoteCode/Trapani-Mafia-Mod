@@ -198,7 +198,7 @@ public final class Remo implements DialogueOptions.Provider {
 				options.add(new Scelte.Opzione(Component.translatable(crews.get(k).key()), who -> siede(who, lane, trial)));
 			}
 		}
-		options.add(new Scelte.Opzione(Component.translatable("trapani_mafia.sport.voga.no"), who -> {
+		options.add(Scelte.Opzione.esce(Component.translatable("trapani_mafia.sport.voga.no"), who -> {
 		}));
 		Scelte.chiedi(p, Component.translatable("trapani_mafia.sport.voga.titolo"), Component.translatable(trial ? "trapani_mafia.sport.voga.prova" : "trapani_mafia.sport.voga.gara"), options);
 		return new DialogueOptions.Reply(Spoken.key("trapani_mafia.sport.voga.siediti"), true);

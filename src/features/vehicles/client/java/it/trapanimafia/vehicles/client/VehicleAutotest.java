@@ -145,6 +145,7 @@ final class VehicleAutotest {
 			// city traffic on a main road
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
+				p.stopRiding();
 				double[] h = streetHeading("Via Giovanbattista Fardella");
 				if (h != null) {
 					p.teleportTo(TrapaniWorld.level(s), h[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(h[0] + 0.5, h[1] + 0.5) + 5, h[1] + 0.5, Set.of(), (float) h[2], 20f, true);

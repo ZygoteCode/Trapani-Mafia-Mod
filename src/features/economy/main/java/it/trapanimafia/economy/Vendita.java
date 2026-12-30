@@ -74,7 +74,7 @@ final class Vendita {
 		it.trapanimafia.core.Scelte.chiedi(buyer, Component.translatable("trapani_mafia.vendita.finestra"),
 				Component.translatable("trapani_mafia.vendita.offerta", seller.getName(), hand.getCount(), hand.getHoverName(), Money.format(cents)),
 				java.util.List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.vendita.compra"), b -> accept(b, who)),
-						new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.scelta.no"), b -> OFFERS.remove(b.getUUID()))));
+						it.trapanimafia.core.Scelte.Opzione.esce(Component.translatable("trapani_mafia.scelta.no"), b -> OFFERS.remove(b.getUUID()))));
 	}
 
 	static void accept(ServerPlayer buyer, String who) {

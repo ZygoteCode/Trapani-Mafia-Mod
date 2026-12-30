@@ -30,8 +30,33 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | In città nessuno era infermiere o macellaio; in un mondo su tre nemmeno giornalista, in altri nessun magistrato o salinaro | c'è sempre qualcuno, anche nei mondi già cominciati | `RuoliTest` |
 | Nel telefono nomi e numeri accavallati, righe tagliate, «per per la pioggia» | vanno a capo | `parte Telefono` |
 
+| **Nessuno poteva salire** su quello che non si salva col mondo: niente portatori sotto i Misteri, niente funivia, aliscafo, treno, barella, elicottero, gommone. Era così da quando esistono | un aggancio solo, per i mezzi di oggi e di domani (`EntityMixin`) | `MixinTest`, `parte Events`, `parte Funivia`, `parte Treno` |
+| Nelle finestre a scelta l'ultimo pulsante compariva due volte e il tasto Esc lo premeva da solo: con l'usuraio voleva dire accettare | 72 domande rilette una per una: Esc chiude senza danno, chi guida viene interrogato quando si ferma | lo scenario legge ogni finestra |
+| Due abitanti morti soffocati in un muro montato dove stavano | la gente e gli animali della mod non si fanno male con la città: ne escono (`Incolumi`) | lo scenario conta i morti |
+| Il posto di chi se ne andava restava preso per sempre: banconi vuoti, panchine «occupate» | si libera quando se ne va | `parte Town` |
+| Ci si arrivava, e la piazza era vuota: nessuno compare mai davanti agli occhi | nei primi cinque secondi la città si prepara: al concerto adesso c'è il pubblico | `parte Town` |
+| Il barista tornava al bancone a metà dell'ordine | chi parla con te sta fermo e ascolta | `parte Gameplay` |
+| Un temporale a mezzogiorno era buio come la notte, con la pioggia a strisce blu | cielo di piombo e pioggia sottile (`Atmosphere`, `tools/gen_pioggia.py`) | a occhio |
+| Una buca di quattro metri nell'asfalto dietro le Mura di Tramontana: il laser aveva visto muro e spiaggia come una discesa sola | riempita (`Terrapieno`) | `WallWalkTest` |
+| Il viale delle Palme della Villa aveva tre palme su ventuno, e gli arredi finivano nelle siepi | palme al loro posto, siepi con il varco | `VillaMargheritaTest` |
+| Si finiva in stato di fermo alla Guardia di Finanza o alla Forestale | Carabinieri o Questura, secondo chi ti ferma | a occhio |
+| Una biblioteca di quartiere affidata a un doposcuola | a ogni uso la sua associazione | `ConfiscationPlannerTest` |
+| Uno stormo di fenicotteri nato a metà restava a metà | si completa mentre lo stagno compare | `parte Outdoors` |
+| Scritte che uscivano dai pulsanti e dalle pagine, una sull'altra | si stringono o vanno a capo | ogni pagina aperta viene letta da `Scritte` |
+
 **I soldi due volte** [NC3-350]: 122 punti in cui la mod dà denaro, letti uno per uno. Quindici modi per farsi pagare due volte la stessa cosa (il raccolto pesato due volte, la stessa casa venduta all'infinito, l'assicurazione per un incendio più vecchio della polizza, la paga di oggi incassata di nuovo uscendo e rientrando…), chiusi. Le caparre degli inquilini si restituiscono anche quando sono già state spese: il resto è un debito, e si prende appena c'è (`Debiti`).
+
+## Che cosa c'è di nuovo, a guardarla
+
+- **La città lontana.** Oltre i pezzi di mondo caricati Trapani era una distesa color sabbia. Adesso ci sono le case, una per fronte, con l'altezza e il colore che hanno, le strade e gli alberi: fino a nove chilometri, da Erice, dalle saline, dal mare; di notte le finestre accese (`Lontane`, `Panorama`; si spegne con `performance.farHouses`). Le immagini di prova stanno in `build/panorama`.
+- **Le icone del telefono**: 42 disegni al posto di due o tre lettere (`tools/gen_icone_telefono.py`).
+- **Facce che nessuno vede** [NC2-30]: su 174.940 facce dei modelli, 1.127 coperte da altri pezzi sono state tolte e 4.068 sul bordo hanno il loro lato, così dietro un muro il gioco non le disegna (`tools/facce_nascoste.py`, `FacceNascosteTest`).
+- **In cima a Erice le nuvole stanno sopra la testa**, e non stese sulla piana.
 
 ## Che cosa si è visto
 
-Muri dritti, salite, luce di sera sul Corso, gente al bar di notte, 88 monumenti come da progetto, 1.707 blocchi posati a mano e cento creature e mezzi senza un pezzo mancante, 310 comandi e 111 domande diverse senza un errore. Sul Corso, con una RTX 2060, 288 fotogrammi al secondo.
+Muri dritti, salite, luce di sera sul Corso, gente al bar di notte; i primi 10 monumenti su 88 come da progetto (gli altri 78 sono da rifare: la prova si era fermata lì); 1.707 blocchi posati a mano senza un errore; cento creature e mezzi che nascono senza un errore, i grandi guardati uno per uno, i piccoli no; 310 comandi e 111 domande diverse senza un errore. Sul Corso, con una RTX 2060, 288 fotogrammi al secondo prima della città lontana e 211 dopo, con un altro programma che usava la scheda.
+
+## Che cosa resta
+
+Gli altri monumenti; i giri delle fasi 19–32 (pompieri, ospedale, forze armate, San Silvestro, una giornata intera); un mondo vecchio riaperto; i 25 comuni con i tempi; la batteria intera dei test; le foto a confronto; il server dedicato e i GameTest, che aspettano il sì del proprietario.

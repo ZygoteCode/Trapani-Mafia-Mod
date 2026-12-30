@@ -132,7 +132,8 @@ public record CivicData(List<CivicData.Confiscation> confiscations, int nextId) 
 
 		/** The call for projects is closed: the use is final. */
 		public Confiscation decidedAs(String finalUse) {
-			return new Confiscation(id, key, x, z, label, finalUse, association, faction, seizedDay, assigned, plaque, sign, proposals, proposers, true, restartDay);
+			String who = ConfiscationPlanner.nostra(association) ? ConfiscationPlanner.association(id, finalUse) : association;
+			return new Confiscation(id, key, x, z, label, finalUse, who, faction, seizedDay, assigned, plaque, sign, proposals, proposers, true, restartDay);
 		}
 
 		/**

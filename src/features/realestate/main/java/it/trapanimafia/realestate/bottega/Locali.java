@@ -211,7 +211,7 @@ public final class Locali {
 			p.sendSystemMessage(t("vieni_qui").withStyle(ChatFormatting.GRAY));
 			return;
 		}
-		Scelte.chiedi(p, t("titolo"), t("firmi", f.via(), Contratto.ANNI), List.of(new Scelte.Opzione(t("firmo"), q -> firma(q, f, start)), new Scelte.Opzione(t("ci_penso"), q -> {
+		Scelte.chiedi(p, t("titolo"), t("firmi", f.via(), Contratto.ANNI), List.of(new Scelte.Opzione(t("firmo"), q -> firma(q, f, start)), Scelte.Opzione.esce(t("ci_penso"), q -> {
 		})));
 	}
 

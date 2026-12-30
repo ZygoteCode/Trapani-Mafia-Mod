@@ -260,6 +260,11 @@ public final class SetUps {
 		return up == null || up.blocks().isEmpty() ? null : BlockPos.of(up.blocks().getFirst().pos());
 	}
 
+	/** The names of what is up now, for the tests in the game. */
+	public static java.util.Set<String> nomi() {
+		return standing == null ? java.util.Set.of() : java.util.Set.copyOf(standing.keySet());
+	}
+
 	/** How many of the things whose name begins so are up. */
 	public static int count(String prefix) {
 		return standing == null ? 0 : (int) standing.keySet().stream().filter(k -> k.startsWith(prefix)).count();
@@ -291,8 +296,18 @@ public final class SetUps {
 	/** The things of a day, whoever puts them up. */
 	public static List<SetUp> of(long day) {
 		List<SetUp> out = new ArrayList<>();
+		long start = System.nanoTime(), last = start;
+		Map<String, Long> slow = new HashMap<>();
 		for (Provider p : PROVIDERS) {
 			out.addAll(p.of(day));
+			long now = System.nanoTime();
+			if (now - last > 5_000_000L) {
+				slow.merge(p.getClass().getName().replaceAll("^.*\\.|\\$\\$Lambda.*$", ""), (now - last) / 1_000_000, Long::sum);
+			}
+			last = now;
+		}
+		if (last - start > 60_000_000L) { // all in one tick: who takes that long is to be known
+			TrapaniMafiaMod.LOGGER.warn("Allestimenti del giorno {}: {} ms, {} cose; i piu' lenti {}", day, (last - start) / 1_000_000, out.size(), slow);
 		}
 		return out;
 	}

@@ -326,6 +326,30 @@ public final class CittadinoEntity extends PathfinderMob {
 		return place != null ? inPlace() : atTarget(2);
 	}
 
+	/** For how long after the last word it goes on listening, in ticks, and how far one may stand. */
+	private static final int ASCOLTA = 300;
+	private static final double A_PORTATA = 7;
+	private net.minecraft.world.entity.player.Player parlaCon;
+	private long parlaFino;
+
+	/**
+	 * Somebody is talking to it: it stands where it is and looks at them, until they say goodbye (null), go away, or have said nothing for a quarter of a minute. Without it the barman
+	 * went back to his counter in the middle of the order, and the conversation was over.
+	 */
+	public void ascolta(net.minecraft.world.entity.player.Player who) {
+		parlaCon = who;
+		parlaFino = level().getGameTime() + ASCOLTA;
+		if (who != null) {
+			getNavigation().stop();
+			face(who, ASCOLTA);
+		}
+	}
+
+	/** Whether it is listening to somebody now. */
+	public boolean ascolta() {
+		return parlaCon != null && level().getGameTime() < parlaFino && !parlaCon.isRemoved() && distanceToSqr(parlaCon) < A_PORTATA * A_PORTATA;
+	}
+
 	/** Turns to somebody, for a while. */
 	public void face(net.minecraft.world.entity.Entity other, int ticks) {
 		facing = other;

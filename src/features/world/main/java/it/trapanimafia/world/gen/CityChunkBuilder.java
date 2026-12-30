@@ -110,6 +110,8 @@ public final class CityChunkBuilder {
 	private final int[] lot = new int[W * W];
 	private final int[] road = new int[W * W];
 	private final float[] roadDist = new float[W * W];
+	/** How much the street of a column comes before the others there ({@link StreetLevels#precedence}). */
+	private final byte[] roadRank = new byte[W * W];
 	private final float[] carEdge = new float[W * W];
 	/** How far beyond the paving of the nearest street of those on foot a column is (the Corso is wider than OSM says), and which of them paves it, if one does. */
 	private final float[] footEdge = new float[W * W];
@@ -660,10 +662,6 @@ public final class CityChunkBuilder {
 		}
 	}
 
-	private static int rank(RoadKind k) {
-		return StreetLevels.rank(k); // the same precedence sets the level of the street (StreetLevels)
-	}
-
 	/**
 	 * For every column of the window, the road it lies on or the carriageway of its pavement, weighed with the same
 	 * rules as {@link StreetLevels#pick}, so the generator and the features find the same street level. Null where
@@ -711,9 +709,8 @@ public final class CityChunkBuilder {
 		boolean foot = rd.kind() == RoadKind.PEDESTRIAN && rd.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE);
 		double reach = car ? hw + 80.0 : foot ? hw + 50.0 : hw;
 		Polyline2 l = rd.line();
-		int myRank = rank(rd.kind());
 		for (int s = 1; s < l.size(); s++) {
-			double ax = l.x(s - 1), az = l.z(s - 1), bx = l.x(s), bz = l.z(s);
+			double ax = l.x(s - 1), az = l.z(s - 1), bx = l.x(s), bz = l.z(s), len2 = (bx - ax) * (bx - ax) + (bz - az) * (bz - az);
 			int fx = Math.max(gx, (int) Math.floor((Math.min(ax, bx) - reach) / 10.0) - 1);
 			int tx = Math.min(gx + W - 1, (int) Math.ceil((Math.max(ax, bx) + reach) / 10.0) + 1);
 			int fz = Math.max(gz, (int) Math.floor((Math.min(az, bz) - reach) / 10.0) - 1);
@@ -736,10 +733,11 @@ public final class CityChunkBuilder {
 						footEdge[i] = (float) Math.min(footEdge[i], Math.max(0, d - hw) / 10.0);
 					}
 					if (d <= hw) {
-						int cur = road[i];
-						if (cur < 0 || myRank > rank(data.roads().get(cur).kind())
-								|| (myRank == rank(data.roads().get(cur).kind()) && d / 10.0 < roadDist[i])) {
+						double t = len2 == 0 ? 0 : Math.clamp(((x * 10.0 + 5 - ax) * (bx - ax) + (z * 10.0 + 5 - az) * (bz - az)) / len2, 0, 1);
+						int cur = road[i], myRank = StreetLevels.precedence(data, r, ax + t * (bx - ax), az + t * (bz - az)); // the same as for the level of the street
+						if (cur < 0 || myRank > roadRank[i] || myRank == roadRank[i] && d / 10.0 < roadDist[i]) {
 							road[i] = r;
+							roadRank[i] = (byte) myRank;
 							roadDist[i] = (float) (d / 10.0);
 						}
 					} else if (car && d <= reach) {
@@ -4911,6 +4909,9 @@ public final class CityChunkBuilder {
 			TreeKind kind = TreeKind.of(data.string(tree.species()), (tree.flags() & CityFeatures.Tree.ROW) != 0, inPark(tx, tz));
 			if (kind == TreeKind.FICUS && it.trapanimafia.world.Viali.of(data).at(tx, tz) == null) {
 				kind = TreeKind.FICUS_TONDO; // only those of the avenues are pruned flat
+			}
+			if (villa != null && data.string(tree.species()) == null && villa.palm(tx, tz)) {
+				kind = CityHash.at(tx, tz, 83) % 3 == 0 ? TreeKind.WASHINGTONIA : TreeKind.PHOENIX_CANARIENSIS; // the Viale delle Palme, where the map only says that there is a tree
 			}
 			int height = Trees.height(kind, tree.heightDm(), CityHash.at(tx, tz, 31));
 			Trees.build(kind, tx, ground, tz, height, CityIndex.TREE_MARGIN, treePlacer);

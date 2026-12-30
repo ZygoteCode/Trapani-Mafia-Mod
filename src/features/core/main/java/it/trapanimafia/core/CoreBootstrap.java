@@ -20,6 +20,7 @@ public final class CoreBootstrap {
 		TrapaniItems.init();
 		TrapaniCommands.init();
 		Scelte.register();
+		Incolumi.register();
 		// the names of real bosses are kept out of the chat (docs/studi/MAFIA_E_ANTIMAFIA.md, 5.6)
 		net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, sender, params) -> {
 			if (NomiBloccati.contains(message.signedContent())) {

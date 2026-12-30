@@ -102,6 +102,13 @@ class FileDelGiocoTest {
 		assertEquals(List.of(), wrong);
 	}
 
+	/** Some words of Minecraft no file may change, those that say who has written a window: the game leaves them out and complains. */
+	@Test
+	void theWordsOfTheGameThatNobodyMayChange() throws IOException {
+		String sicilian = Files.readString(Path.of("src/features/core/client/resources/assets/minecraft/lang/scn_it.json"));
+		assertTrue(!sicilian.contains("\"menu.custom_"), "menu.custom_…");
+	}
+
 	private static int[] size(Path png) {
 		try (DataInputStream in = new DataInputStream(Files.newInputStream(png))) {
 			in.skipNBytes(16);

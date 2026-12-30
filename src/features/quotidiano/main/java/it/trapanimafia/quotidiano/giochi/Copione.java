@@ -75,6 +75,7 @@ final class Copione {
 				battuta(who, m, k + 1, right + (good ? 1 : 0), trial);
 			}));
 		}
+		options.add(Scelte.Opzione.basta(who -> fine(who, m, right, trial)));
 		Scelte.chiedi(p, Component.translatable(m.chiave("nome")), Component.translatable(key + (trial ? "attacco_prova" : "attacco"), Component.translatable(key + k), k + 1, BATTUTE), options);
 	}
 

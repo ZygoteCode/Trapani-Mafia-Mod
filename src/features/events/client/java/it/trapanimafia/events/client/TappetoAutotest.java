@@ -8,6 +8,7 @@ import com.mojang.brigadier.tree.CommandNode;
 import it.trapanimafia.client.test.ClientAutotest;
 import it.trapanimafia.client.test.ClientAutotest.Context;
 import it.trapanimafia.client.test.ClientAutotest.Step;
+import it.trapanimafia.client.test.Scritte;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.phone.client.PhoneApps;
 import it.trapanimafia.phone.client.PhoneScreen;
@@ -215,6 +216,10 @@ final class TappetoAutotest {
 					phone.open(app);
 				} else if (at[1] == 30) {
 					ctx.screenshot(name);
+					if (!app.id().equals("mappa") && ctx.mc.gui.screen() instanceof PhoneScreen phone) {
+						List<String> bad = Scritte.guai(ctx.mc, phone);
+						ctx.check(bad.isEmpty(), "the page «" + app.id() + "» can be read" + (bad.isEmpty() ? "" : ": " + bad));
+					}
 				} else if (at[1] > 32 && at[1] < 52 && ctx.mc.gui.screen() instanceof PhoneScreen phone) {
 					phone.mouseScrolled(phone.width / 2.0, phone.height / 2.0, 0, -3);
 				} else if (at[1] == 56) {

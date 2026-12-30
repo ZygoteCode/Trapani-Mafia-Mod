@@ -194,7 +194,8 @@ final class JusticeAutotest {
 				JusticeData d = data(p);
 				ctx.check(d.detained(), "detained: " + d.detentionLeft() + " s left");
 				ctx.check(p.gameMode() == GameType.ADVENTURE, "adventure mode in the cell");
-				ctx.check(p.getX() > 13_000, "inside the detention block");
+				// first the last stretch on foot between two officers, then the registration office: the cell comes after
+				ctx.log("on the way to the prison: " + p.blockPosition().toShortString());
 			});
 			ctx.screenshot("24-cella");
 			return true;
@@ -205,7 +206,7 @@ final class JusticeAutotest {
 				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "trapani giustizia libera");
 				ctx.check(!data(p).detained(), "released");
 				ctx.check(p.gameMode() == GameType.CREATIVE, "game mode restored: " + p.gameMode());
-				ctx.check(p.getX() < 13_000, "back in the city, in front of the prison");
+				ctx.check(p.getY() > it.trapanimafia.world.CityTerrain.groundY(p.getBlockX(), p.getBlockZ()) - 2, "back in the street, in front of the prison");
 			});
 			return true;
 		});

@@ -49,6 +49,8 @@ public final class Programma implements DialogueOptions.Provider {
 	private static final String[] NAMES = {"Ferrara", "Lombardo", "Marino", "Bruno", "Gallo", "Conti", "Costa", "Rizzo", "Fontana", "Caruso", "Leone", "Serra"};
 	/** Seconds spent in the old streets, by player (not saved: a restart forgives a little). */
 	private static final Map<UUID, Integer> NEAR = new HashMap<>();
+	/** The day on which somebody has been asked about their family. */
+	private static final Map<UUID, Long> CHIESTO = new HashMap<>();
 
 	static void register() {
 		DialogueOptions.register(new Programma());
@@ -133,6 +135,7 @@ public final class Programma implements DialogueOptions.Provider {
 
 	/** The family follows into the protected place: the mother writes from there, and no longer waits for Sunday lunch in Trapani. */
 	private static void follows(ServerPlayer p) {
+		CHIESTO.remove(p.getUUID());
 		Profile profile = FactionsFeature.profile(p);
 		if (profile.has(FOLLOWS) || profile.has(STAYS)) {
 			return;
@@ -143,6 +146,7 @@ public final class Programma implements DialogueOptions.Provider {
 
 	/** The family stays in Trapani: it is their choice, and the town knows them. */
 	private static void stays(ServerPlayer p) {
+		CHIESTO.remove(p.getUUID());
 		Profile profile = FactionsFeature.profile(p);
 		if (profile.has(FOLLOWS) || profile.has(STAYS)) {
 			return;
@@ -191,6 +195,9 @@ public final class Programma implements DialogueOptions.Provider {
 				FactionsFeature.setProfile(p, profile = profile.withFlag(DECIDED));
 				PhoneService.notify(p, Component.translatable("trapani_mafia.programma.commissione"), "commissione",
 						Component.translatable("trapani_mafia.programma.approvato", value(profile, COVER)));
+			}
+			// whoever does not answer at once is asked again the day after
+			if (profile.has(DECIDED) && !profile.has(FOLLOWS) && !profile.has(STAYS) && !Long.valueOf(day).equals(CHIESTO.put(p.getUUID(), day))) {
 				it.trapanimafia.core.Scelte.chiedi(p, Component.translatable("trapani_mafia.programma.famiglia.titolo"), Component.translatable("trapani_mafia.programma.famiglia.domanda"),
 						List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.programma.famiglia.segue"), Programma::follows),
 								new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.programma.famiglia.resta"), Programma::stays)));

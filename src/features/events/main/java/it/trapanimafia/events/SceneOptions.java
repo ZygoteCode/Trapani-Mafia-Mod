@@ -49,7 +49,7 @@ import java.util.UUID;
  * and say why, with the source in the chat; the first right answer of the day earns a small thing. They have something to swap, too,
  * once a day.
  */
-final class SceneOptions implements DialogueOptions.Provider {
+public final class SceneOptions implements DialogueOptions.Provider {
 	/** What a player has done at a place: the day of the last prize and of the last swap, the questions seen, the right answers. */
 	record Visit(long prized, long swapped, int seen, int right) {
 		static final Visit NONE = new Visit(-1, -1, 0, 0);
@@ -117,6 +117,16 @@ final class SceneOptions implements DialogueOptions.Provider {
 			int[] spot = Scene.spot(l);
 			if (spot != null && spot[0] == x && spot[1] == z) {
 				return new Premises.Place(0, List.of(new Premises.Spot(x, CityTerrain.streetY(x, z) + 1, z, (int) Math.floorMod(CityHash.mix(x * 31L + z), 4L), false)), List.of());
+			}
+		}
+		return null;
+	}
+
+	/** Who tells at a place today, whether they are there or not; null when there is nobody of the right trades. For the tests in the game. */
+	public static Resident narra(String meta) {
+		for (Map.Entry<UUID, Luogo> e : TELLING.entrySet()) {
+			if (e.getValue().id().equals(meta) || e.getValue() == Scene.at(meta)) {
+				return ResidentsFeature.resident(e.getKey());
 			}
 		}
 		return null;

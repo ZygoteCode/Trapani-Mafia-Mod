@@ -1000,7 +1000,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			consuma(driver, moved);
 			double pace = passo(); // by what the player says: a word late is not a sudden stop, two together are not twice as fast
 			boolean told = andatura.viva(level().getGameTime());
-			if (pace > 0.2 && moved > 0) {
+			if (pace > 0.2 && moved > 0 && moved < 4) { // farther in one tick is not driving: somebody has been taken elsewhere with their vehicle
 				hitPedestrians(driver, pace);
 			}
 			// a knock with another vehicle: the minor crash (phase 19 [UL-24])

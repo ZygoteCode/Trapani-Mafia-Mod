@@ -311,7 +311,7 @@ public final class Banco implements DialogueOptions.Provider {
 	/** Who keeps the shop has seen everything: one puts it back, or walks out with the gate ringing and nothing in the pocket. */
 	private static void tasca(ServerPlayer p, Chi c) {
 		p.level().playSound(null, p.blockPosition(), VARCO, SoundSource.BLOCKS, 0.7f, 1);
-		Scelte.chiedi(p, Component.literal(nome(c)), t("tasca.visto." + p.getRandom().nextInt(3)), List.of(new Scelte.Opzione(t("tasca.scusa"), q -> {
+		Scelte.chiedi(p, Component.literal(nome(c)), t("tasca.visto." + p.getRandom().nextInt(3)), List.of(Scelte.Opzione.esce(t("tasca.scusa"), q -> {
 			dice(q, ChatFormatting.YELLOW, "tasca.scusato");
 			fuori(q, c, 2);
 		}), new Scelte.Opzione(t("tasca.scappa"), q -> {

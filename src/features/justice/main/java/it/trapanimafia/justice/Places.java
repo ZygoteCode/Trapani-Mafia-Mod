@@ -30,6 +30,39 @@ final class Places {
 		return near != null && (city == null || Math.hypot(near.blockX() - x, near.blockZ() - z) < Math.hypot(city.blockX() - x, city.blockZ() - z)) ? near : city;
 	}
 
+	/** How much farther than another the station of the right corps may be, and how much farther those that take nobody in, in metres. */
+	private static final double DI_CORPO = 2_500, SENZA_CAMERE = 200_000;
+
+	/**
+	 * Where whoever has been stopped is taken: to the station of the corps that has stopped them, the Carabinieri or the Questura, when it is not much farther than another. The Finanza,
+	 * the forest guards, the municipal police and the Capitaneria take nobody in: they bring people to one of the two.
+	 */
+	static Poi custodia(double x, double z, it.trapanimafia.residents.model.Profession corps) {
+		boolean carabinieri = corps == it.trapanimafia.residents.model.Profession.CARABINIERE;
+		CityRepository.Loaded near = CityRepository.at((int) x, (int) z), city = CityRepository.get();
+		Poi best = null;
+		double bestD = Double.MAX_VALUE;
+		for (CityRepository.Loaded data : near == null || near == city ? java.util.Arrays.asList(city) : java.util.Arrays.asList(near, city)) {
+			for (Poi poi : data == null ? java.util.List.<Poi>of() : data.data().pois()) {
+				if (poi.kind() != PoiKind.POLICE) {
+					continue;
+				}
+				String name = data.data().string(poi.name());
+				String n = name == null ? "" : name.toLowerCase(java.util.Locale.ROOT);
+				boolean cc = n.contains("carabinieri") && !n.contains("forestal"), ps = n.contains("questura") || n.contains("commissariato") || n.contains("polizia di stato");
+				double d = Math.hypot(poi.blockX() - x, poi.blockZ() - z) + (!cc && !ps ? SENZA_CAMERE : cc == carabinieri ? 0 : DI_CORPO);
+				if (d < bestD) {
+					bestD = d;
+					best = poi;
+					if (data != city) {
+						ALTROVE.put(poi, data);
+					}
+				}
+			}
+		}
+		return best;
+	}
+
 	private static Poi in(CityRepository.Loaded data, PoiKind kind, double x, double z) {
 		if (data == null) {
 			return null;

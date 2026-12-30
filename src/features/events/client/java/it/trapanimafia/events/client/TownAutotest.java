@@ -72,6 +72,10 @@ final class TownAutotest {
 	}
 
 	static void go(MinecraftServer s, double x, double z, float yaw, float pitch) {
+		if (player(s).getAbilities().flying) {
+			player(s).getAbilities().flying = false;
+			player(s).onUpdateAbilities();
+		}
 		player(s).teleportTo(TrapaniWorld.level(s), x, CityTerrain.standY(x, z), z, Set.of(), yaw, pitch, true);
 	}
 
@@ -277,7 +281,13 @@ final class TownAutotest {
 		steps.add(ctx -> {
 			ctx.onServer(s -> {
 				int[] spot = Scene.spot(Scene.at("mercato_pesce"));
-				CittadinoEntity who = about(s, 50, r -> r.onDuty && r.targetX == spot[0] && r.targetZ == spot[1]).stream().findFirst().orElse(null);
+				CittadinoEntity who = about(s, 50, r -> r.onDuty && r.profession() != Profession.TURISTA && r.targetX == spot[0] && r.targetZ == spot[1]).stream().findFirst().orElse(null);
+				if (who == null) {
+					Resident r = it.trapanimafia.events.SceneOptions.narra("mercato_pesce");
+					var place = it.trapanimafia.world.signals.Premises.gathering(spot[0], spot[1]);
+					ctx.log("the teller " + (r == null ? "is nobody" : r.fullName() + ", " + r.profession() + " does " + r.activity + " at " + r.targetX + " " + r.targetZ + (r.onDuty ? " on duty" : "") + ", body " + ResidentsFeature.director().entityOf(r.id()) + ", way " + (r.journey != null))
+							+ "; the spot " + spot[0] + " " + spot[1] + " is of " + (place == null || place.posts().isEmpty() ? "none" : it.trapanimafia.residents.sim.Seating.chi(place.posts().getFirst())));
+				}
 				ctx.check(who != null, "somebody tells about the old fish market");
 				npc = who == null ? -1 : who.getId();
 				if (who != null) {

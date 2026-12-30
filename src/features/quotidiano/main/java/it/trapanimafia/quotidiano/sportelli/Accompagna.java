@@ -225,7 +225,7 @@ final class Accompagna implements DialogueOptions.Provider {
 		sconosciuto(city, p, e);
 		int which = (int) Math.floorMod(g.chi.getLeastSignificantBits() + g.giorno, 3L);
 		Scelte.chiedi(p, Component.translatable(T + "gentile"), Component.translatable(T + "gentile." + which), List.of(
-				new Scelte.Opzione(Component.translatable(T + "gentile.no"), q -> via(q, g, "no")),
+				Scelte.Opzione.esce(Component.translatable(T + "gentile.no"), q -> via(q, g, "no")),
 				new Scelte.Opzione(Component.translatable(T + "gentile.112"), q -> via(q, g, "112")),
 				new Scelte.Opzione(Component.translatable(T + "gentile.si"), q -> via(q, g, "si"))));
 	}

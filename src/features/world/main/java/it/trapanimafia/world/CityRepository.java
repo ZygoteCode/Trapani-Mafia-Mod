@@ -159,6 +159,21 @@ public final class CityRepository {
 		return known;
 	}
 
+	/** The pieces of the map within some blocks of a place that are in memory already: the city, and the squares of the province somebody has asked for. It reads none. */
+	public static java.util.List<Loaded> vicini(double x, double z, double reach) {
+		java.util.List<Loaded> out = new java.util.ArrayList<>();
+		if (loaded != null) {
+			out.add(loaded);
+		}
+		for (Square s : SQUARES.values()) {
+			Loaded l = s.known == null ? null : s.known.get();
+			if (l != null && l.data().regionMinX() < x + reach && l.data().regionMaxX() > x - reach && l.data().regionMinZ() < z + reach && l.data().regionMaxZ() > z - reach) {
+				out.add(l);
+			}
+		}
+		return out;
+	}
+
 	private static final java.util.Set<Long> READING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
 	/** Whether the square of a place is being read aside just now: {@link #ready} will know it in a moment. */

@@ -544,6 +544,7 @@ public final class Serate implements DialogueOptions.Provider {
 				cono(q, shop, n + 1, right + (ok ? 1 : 0));
 			}));
 		}
+		options.add(Scelte.Opzione.basta(q -> cono(q, shop, CLIENTI, right)));
 		Scelte.chiedi(p, t("gelateria.cliente", n + 1, CLIENTI), asks, options);
 	}
 

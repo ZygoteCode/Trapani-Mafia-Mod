@@ -188,5 +188,10 @@ Differenze rispetto alle versioni precedenti che hanno già fatto perdere tempo,
 
 ## Scelte rapide con i dialoghi di Minecraft (v0.11.0, fase 16)
 
-`core/Scelte.chiedi(giocatore, titolo, testo, opzioni)` apre la finestra dei dialoghi vanilla (`MultiActionDialog`, aperta con `ServerPlayer.openDialog`) con un pulsante per opzione. Ogni pulsante lancia `/trapani scelta <gettone> <n>`: il gettone, dieci lettere a caso da `SecureRandom`, vale per quel giocatore soltanto, una volta, per cinque minuti (`Scelte.Registro`, puro, provato da `ScelteTest`); il tentativo di un altro giocatore non lo consuma. L'ultimo pulsante chiude anche con Esc. La usano la vendita tra giocatori (`Vendita`), lo scambio dei numeri (`Scambio`) e il prestito del Fondo antiusura; la riga in chat con il comando resta, per chi la preferisce.
+`core/Scelte.chiedi(giocatore, titolo, testo, opzioni)` apre la finestra dei dialoghi vanilla (`MultiActionDialog`, aperta con `ServerPlayer.openDialog`) con un pulsante per opzione. Ogni pulsante lancia `/trapani scelta <gettone> <n>`: il gettone, dieci lettere a caso da `SecureRandom`, vale per quel giocatore soltanto, una volta, per cinque minuti (`Scelte.Registro`, puro, provato da `ScelteTest`); il tentativo di un altro giocatore non lo consuma. La usano la vendita tra giocatori (`Vendita`), lo scambio dei numeri (`Scambio`) e il prestito del Fondo antiusura; la riga in chat con il comando resta, per chi la preferisce.
 
+Dal 30 dicembre 2026 ogni risposta compare una volta sola. Quella di chi non vuole rispondere si scrive con `Opzione.esce(...)`: sta da sola in fondo e la dà anche il tasto Esc, quindi **non deve mai fare danni** (mai un debito, un furto, un acquisto). Senza, in fondo c'è «Non ora», che chiude e basta; nei lavori fatti di tante domande `Opzione.basta(...)` conta quello che si è fatto fin lì. Chi guida viene interrogato quando si ferma.
+
+## Salire su quello che non si salva (fase 33)
+
+Il gioco non lascia salire nessuno su un'entità di un tipo `noSave()`. Quasi tutti i nostri mezzi lo sono, perché appartengono all'ora e non al mondo. `core/mixin/EntityMixin` apre la porta per i tipi della mod: si sale, e chi chiude il gioco a bordo si ritrova a piedi dov'era.

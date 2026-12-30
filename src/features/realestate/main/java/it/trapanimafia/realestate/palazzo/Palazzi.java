@@ -311,6 +311,7 @@ public final class Palazzi implements DialogueOptions.Provider {
 				caso(q, key, all, n + 1, right + (good ? 1 : 0));
 			}));
 		}
+		options.add(Scelte.Opzione.basta(q -> caso(q, key, all, all.size(), right)));
 		Scelte.chiedi(p, Component.translatable(k + "titolo", n + 1, all.size()), Component.translatable(k + c.key()), options);
 	}
 

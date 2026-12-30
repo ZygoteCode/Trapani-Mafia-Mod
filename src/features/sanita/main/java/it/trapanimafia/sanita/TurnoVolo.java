@@ -116,7 +116,7 @@ final class TurnoVolo {
 				Carriere.dice(q, ChatFormatting.YELLOW, "volo.no_vento");
 				chiude(q, t, 30);
 			}
-		}), new Scelte.Opzione(Carriere.t("volo.no"), q -> {
+		}), Scelte.Opzione.esce(Carriere.t("volo.no"), q -> {
 			if (TURNI.get(q.getUUID()) != t || t.passo != Passo.DECIDE) {
 				return;
 			}

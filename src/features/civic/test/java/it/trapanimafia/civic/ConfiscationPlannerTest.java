@@ -133,7 +133,11 @@ class ConfiscationPlannerTest {
 		assertNotEquals(ConfiscationPlanner.use(0), ConfiscationPlanner.use(1));
 		assertEquals(ConfiscationPlanner.use(0), ConfiscationPlanner.use(ConfiscationPlanner.USES.length));
 		for (int n = 0; n < 12; n++) {
-			assertFalse(ConfiscationPlanner.association(n).isBlank());
+			for (String use : java.util.List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto", "rifugio")) {
+				assertTrue(ConfiscationPlanner.nostra(ConfiscationPlanner.association(n, use)), use);
+			}
+			assertTrue(ConfiscationPlanner.association(n, "biblioteca").contains("Biblioteca") && ConfiscationPlanner.association(n, "doposcuola").contains("Doposcuola"));
+			assertFalse(ConfiscationPlanner.association(n, "centro_anziani").contains("Doposcuola"));
 		}
 	}
 }

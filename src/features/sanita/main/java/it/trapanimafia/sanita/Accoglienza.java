@@ -338,7 +338,7 @@ public final class Accoglienza {
 				r.aspetta = false;
 				passa(q, r, r.k);
 			}
-		}), new Scelte.Opzione(t("avviso.salto"), q -> {
+		}), Scelte.Opzione.esce(t("avviso.salto"), q -> {
 			Permanenza r = DENTRO.get(id);
 			if (r != null && r.aspetta) {
 				r.aspetta = false;
@@ -615,7 +615,7 @@ public final class Accoglienza {
 		if (!o.chiesto) {
 			o.chiesto = true;
 			UUID id = p.getUUID();
-			Scelte.chiedi(p, t("firma.titolo"), t(step.fase() == Fase.RICOVERO ? "firma.ricovero" : "firma.osservazione"), List.of(new Scelte.Opzione(t("firma.resto"), q -> {
+			Scelte.chiedi(p, t("firma.titolo"), t(step.fase() == Fase.RICOVERO ? "firma.ricovero" : "firma.osservazione"), List.of(Scelte.Opzione.esce(t("firma.resto"), q -> {
 				Permanenza r = DENTRO.get(id);
 				if (r != null) {
 					r.chiesto = false;

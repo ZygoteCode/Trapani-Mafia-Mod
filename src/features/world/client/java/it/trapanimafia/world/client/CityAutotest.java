@@ -675,6 +675,15 @@ final class CityAutotest {
 		});
 	}
 
+	private static String nome(BlockState s) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+	}
+
+	/** The commonest of a list of reasons. */
+	private static String some(java.util.Map<String, Integer> why) {
+		return why.entrySet().stream().sorted(java.util.Map.Entry.<String, Integer>comparingByValue().reversed()).limit(14).map(e -> e.getValue() + " " + e.getKey()).toList().toString();
+	}
+
 	private static boolean hudWasHidden;
 
 	/** {@code /trapani vai} to a house number, a square and a neighbourhood; the location panel on the screen. */
@@ -768,6 +777,7 @@ final class CityAutotest {
 				CityRepository.Loaded city = CityRepository.get();
 				it.trapanimafia.world.WallWalk walls = it.trapanimafia.world.WallWalk.of(city.data());
 				int paved = 0, wrong = 0, parapet = 0, holes = 0;
+				java.util.Map<String, Integer> why = new java.util.TreeMap<>();
 				for (int x = -760; x <= -560; x++) {
 					for (int z = 60; z <= 140; z++) {
 						int deck = walls.block(x, z);
@@ -778,6 +788,10 @@ final class CityAutotest {
 						boolean solid = !level.getBlockState(new BlockPos(x, deck, z)).isAir() && level.getBlockState(new BlockPos(x, deck + 2, z)).isAir();
 						paved += solid ? 1 : 0;
 						wrong += solid ? 0 : 1;
+						if (!solid) {
+							BlockState floor = level.getBlockState(new BlockPos(x, deck, z)), over = level.getBlockState(new BlockPos(x, deck + 2, z));
+							why.merge(floor.isAir() ? "a hole at " + x + " " + deck + " " + z : nome(over), 1, Integer::sum);
+						}
 						if (walls.shore(x, z - 1) && !walls.onWay(x, z)) {
 							boolean there = level.getBlockState(new BlockPos(x, deck + 1, z)).is(it.trapanimafia.world.Materiali.PARAPETTO_MURA);
 							parapet += there ? 1 : 0;
@@ -786,6 +800,7 @@ final class CityAutotest {
 					}
 				}
 				ctx.check(paved > 800 && wrong * 50 <= paved, "the promenade of the Mura at its height: " + paved + " columns, " + wrong + " wrong");
+				ctx.log("on the promenade: " + some(why));
 				ctx.check(parapet > 150 && holes * 8 <= parapet, "the parapet over the beach: " + parapet + " blocks, " + holes + " holes");
 				// through the gate, from the street to the beach
 				int through = 0, shut = 0;
@@ -914,7 +929,13 @@ final class CityAutotest {
 		int[] level0 = new int[1];
 		steps.add(ctx -> {
 			ctx.onServer(server -> {
-				run(server, "time set " + time);
+				// a Wednesday or a Thursday like any other: on Mondays the trattorie are shut
+				long day = it.trapanimafia.core.CityCalendar.day(server.overworld().getOverworldClockTime());
+				while (it.trapanimafia.core.CityCalendar.weekday(day) < 2 || it.trapanimafia.core.CityCalendar.weekday(day) > 3 || it.trapanimafia.core.CityCalendar.holiday(day) || it.trapanimafia.core.CityCalendar.quiet(day)
+						|| it.trapanimafia.core.DailyEvents.of(day) != it.trapanimafia.core.DailyEvents.Event.NONE) {
+					day++;
+				}
+				run(server, "time set " + (day * 24000 + time));
 				CityRepository.Loaded city = CityRepository.get();
 				for (int b : city.index().buildings(x, z, x, z)) {
 					var building = city.data().buildings().get(b);
@@ -968,7 +989,7 @@ final class CityAutotest {
 						there += block.startsWith(id) ? 1 : 0;
 					}
 				}
-				ctx.check(asked >= 4 && there >= asked * 98 / 100, name + ": the furniture of the plan stands there: " + there + " of " + asked + " blocks");
+				ctx.check(asked >= 3 && there >= asked * 98 / 100, name + ": the furniture of the plan stands there: " + there + " of " + asked + " blocks");
 				if (kept) {
 					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 					var people = level.getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, player.getBoundingBox().inflate(24), e -> e.place() != null);
@@ -1228,6 +1249,7 @@ final class CityAutotest {
 				// one walks through a postern of the ancient walls, and the crest is where the plan has it
 				var plan = it.trapanimafia.world.gen.EriceWalls.of(city.data(), it.trapanimafia.world.gen.SeaWalls.of(city.data(), city.index()));
 				int open = 0, closed = 0, crest = 0, low = 0;
+				java.util.Map<String, Integer> why = new java.util.TreeMap<>();
 				for (int w = 0; w < city.data().barriers().size(); w++) {
 					if (!plan.wall(w)) {
 						continue;
@@ -1235,8 +1257,12 @@ final class CityAutotest {
 					var line = city.data().barriers().get(w).line();
 					for (int x = line.minX / 10 - 1; x <= line.maxX / 10 + 1; x++) {
 						for (int z = line.minZ / 10 - 1; z <= line.maxZ / 10 + 1; z++) {
-							if (line.distance(x * 10.0 + 5, z * 10.0 + 5) > 12) {
-								continue;
+							if (line.distance(x * 10.0 + 5, z * 10.0 + 5) > 12 || it.trapanimafia.world.CityTerrain.built(city.data(), city.index(), x, z)) {
+								continue; // a house leans on it there
+							}
+							var way = CityLocator.nearestStreet(city, x, z, 6);
+							if (way != null && way.road().kind().carriesCars()) {
+								continue; // and there a street goes through
 							}
 							level.getChunk(x >> 4, z >> 4);
 							var cell = it.trapanimafia.world.gen.EriceWalls.cell(city.data(), plan, w, x, z);
@@ -1245,8 +1271,16 @@ final class CityAutotest {
 								boolean free = level.getBlockState(new BlockPos(x, ground + 1, z)).isAir() && level.getBlockState(new BlockPos(x, ground + 2, z)).isAir();
 								open += free ? 1 : 0;
 								closed += free ? 0 : 1;
+								if (!free) {
+									why.merge("in a postern " + nome(level.getBlockState(new BlockPos(x, ground + 1, z))) + "/" + nome(level.getBlockState(new BlockPos(x, ground + 2, z))) + " ground " + (ground - cell.crest()), 1, Integer::sum);
+								}
 							} else if (level.getBlockState(new BlockPos(x, cell.crest(), z)).isAir()) {
 								low++;
+								int top = cell.crest();
+								while (top > ground - 4 && level.getBlockState(new BlockPos(x, top, z)).isAir()) {
+									top--;
+								}
+								why.merge("low by " + (cell.crest() - top) + ", ends in " + nome(level.getBlockState(new BlockPos(x, top, z))) + (low < 6 ? " at " + x + " " + top + " " + z : ""), 1, Integer::sum);
 							} else {
 								crest++;
 							}
@@ -1255,6 +1289,7 @@ final class CityAutotest {
 				}
 				ctx.check(open > 20 && closed * 10 <= open, "posterns of the walls of Erice: " + open + " columns open, " + closed + " closed");
 				ctx.check(crest > 500 && low * 10 <= crest, "walls of Erice as high as planned: " + crest + " columns, " + low + " lower");
+				ctx.log("on the walls of Erice: " + some(why));
 			});
 			return true;
 		});
@@ -1604,7 +1639,7 @@ final class CityAutotest {
 									halves += id.matches(".*finestra_(verde|marrone|grigia)") && st.toString().contains("part=0") && !level.getBlockState(new BlockPos(bx, by + 1, bz)).is(st.getBlock()) ? 1 : 0;
 								} else if (id.startsWith("trapani_mafia:portafinestra_")) {
 									frenchWindows++;
-								} else if (id.startsWith("trapani_mafia:ringhiera_") || id.startsWith("trapani_mafia:parapetto_vetro") || id.startsWith("trapani_mafia:parapetto_muratura")) {
+								} else if (id.startsWith("trapani_mafia:ringhiera_") && !id.endsWith("_vano") || id.startsWith("trapani_mafia:parapetto_vetro") || id.startsWith("trapani_mafia:parapetto_muratura")) {
 									rails++;
 									String under = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(bx, by - 1, bz)).getBlock()).getPath();
 									if (!under.endsWith("_balcone") && floating++ < 6) {

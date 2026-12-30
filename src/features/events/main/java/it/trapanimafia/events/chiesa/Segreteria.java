@@ -196,7 +196,7 @@ public final class Segreteria implements DialogueOptions.Provider {
 			case "ufficio_chiedi" -> {
 				Chiesa own = Clero.chiese(r).getFirst();
 				Scelte.chiedi(p, t("titolo"), t("perche"), List.of(new Scelte.Opzione(t("uso.padrino"), q -> dove(q, "padrino", own)), new Scelte.Opzione(t("uso.lontano"), q -> dove(q, "lontano", own)),
-						new Scelte.Opzione(t("uso.niente"), q -> {
+						Scelte.Opzione.esce(t("uso.niente"), q -> {
 						})));
 				return new DialogueOptions.Reply(Dialogue.say(npc, r, p, "parroco_certificato", null).orElse(null), true);
 			}
@@ -215,7 +215,7 @@ public final class Segreteria implements DialogueOptions.Provider {
 				p.level().playSound(null, p.blockPosition(), SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.PLAYERS, 0.5f, 1.3f); // the stamp
 				List<Scelte.Opzione> offers = new ArrayList<>();
 				for (long cents : Pratica.OFFERTE) {
-					offers.add(new Scelte.Opzione(cents == 0 ? t("offerta.niente") : Component.literal(Money.format(cents)), x -> offre(x, q.chiesa(), q.nome(), cents)));
+					offers.add(new Scelte.Opzione(cents == 0 ? t("offerta.niente") : Component.literal(Money.format(cents)), x -> offre(x, q.chiesa(), q.nome(), cents), cents == 0));
 				}
 				Scelte.chiedi(p, t("titolo"), t("offerta"), offers);
 				return new DialogueOptions.Reply(Dialogue.say(npc, r, p, "parroco_certificato_pronto", null).orElse(null), true);

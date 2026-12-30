@@ -7,6 +7,7 @@ import it.trapanimafia.client.test.ClientAutotest.Step;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.guide.Viste;
+import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -202,6 +203,29 @@ final class Regia {
 				all.stream().sorted(Comparator.comparingDouble(e -> e.distanceToSqr(mc.player))).limit(w.length > 2 ? Integer.parseInt(w[2]) : 40).forEach(e -> say(ctx, String.format(Locale.ROOT, "  %s «%s» %.1f %.1f %.1f",
 						BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()), e.getName().getString(), e.getX(), e.getY(), e.getZ())));
 			}
+			case "presso" -> { // presso regex [far] [high]: before the nearest creature whose kind or name answers, from a place with nothing in between
+				java.util.regex.Pattern who = java.util.regex.Pattern.compile(w[1]);
+				Entity it = mc.level.getEntities(mc.player, mc.player.getBoundingBox().inflate(260)).stream()
+						.filter(e -> who.matcher(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath() + " " + e.getName().getString()).find())
+						.min(Comparator.comparingDouble(e -> e.distanceToSqr(mc.player))).orElse(null);
+				if (it == null) {
+					say(ctx, "ERRORE: presso, nessuno come " + w[1]);
+				} else {
+					say(ctx, String.format(Locale.ROOT, "presso %s «%s» %.1f %.1f %.1f", BuiltInRegistries.ENTITY_TYPE.getKey(it.getType()).getPath(), it.getName().getString(), it.getX(), it.getY(), it.getZ()));
+					davanti(ctx, it.getX(), it.getY() + it.getBbHeight() * 0.55, it.getZ(), it.getYRot(), w.length > 2 ? Double.parseDouble(w[2]) : 6, w.length > 3 ? Double.parseDouble(w[3]) : 1.2);
+				}
+			}
+			case "cosa" -> { // cosa regex [far] [high]: the same for what is put up in the streets
+				java.util.regex.Pattern which = java.util.regex.Pattern.compile(w[1]);
+				String id = SetUps.nomi().stream().filter(n -> which.matcher(n).find() && SetUps.dove(n) != null).min(Comparator.comparingDouble(n -> SetUps.dove(n).distToCenterSqr(mc.player.position()))).orElse(null);
+				if (id == null) {
+					say(ctx, "ERRORE: cosa, niente come " + w[1]);
+				} else {
+					BlockPos p = SetUps.dove(id);
+					say(ctx, "cosa " + id + " " + p.toShortString());
+					davanti(ctx, p.getX() + 0.5, p.getY() + 0.7, p.getZ() + 0.5, 0, w.length > 2 ? Double.parseDouble(w[2]) : 6, w.length > 3 ? Double.parseDouble(w[3]) : 1.4);
+				}
+			}
 			case "dove" -> {
 				var hit = mc.hitResult;
 				BlockPos at = mc.player.blockPosition();
@@ -271,6 +295,24 @@ final class Regia {
 			p.onUpdateAbilities();
 			p.teleportTo(TrapaniWorld.level(s), x, at, z, Set.of(), yaw, pitch, true);
 		});
+	}
+
+	/** The eyes at some blocks from a point, where they see it: first from the front of it, then all round; from above when everything is in the way. */
+	private static void davanti(Context ctx, double x, double y, double z, float front, double far, double high) {
+		Minecraft mc = ctx.mc;
+		net.minecraft.world.phys.Vec3 at = new net.minecraft.world.phys.Vec3(x, y, z), eye = at.add(0, far, 0.1);
+		for (int k = 0; k < 24; k++) {
+			double a = Math.toRadians(front + 90 + 25 + (k % 2 == 0 ? k / 2 : -k / 2 - 1) * 15);
+			net.minecraft.world.phys.Vec3 from = at.add(Math.cos(a) * far, high, Math.sin(a) * far);
+			BlockPos head = BlockPos.containing(from);
+			var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(from, at, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+			if (mc.level.getBlockState(head).isAir() && mc.level.getBlockState(head.below()).getCollisionShape(mc.level, head.below()).isEmpty() && hit.getLocation().distanceTo(at) < 1.6) {
+				eye = from;
+				break;
+			}
+		}
+		double dx = x - eye.x, dy = y - eye.y, dz = z - eye.z;
+		vai(ctx, eye.x, Double.toString(eye.y - 1.62), eye.z, (float) Math.toDegrees(Math.atan2(-dx, dz)), (float) -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))));
 	}
 
 	/** The frames of the time that was counted: how many a second, and how long the slowest one in a hundred takes. */

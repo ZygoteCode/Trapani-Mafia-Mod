@@ -191,6 +191,9 @@ public final class Fauna {
 		}
 		int flamingos = 0, gulls = 0;
 		for (Flock f : FLOCKS) {
+			if (f.way == null && f.birds.size() < f.of.birds()) {
+				join(city, f, hour, now);
+			}
 			flamingos += f.birds.size();
 		}
 		List<Stormo> close = new ArrayList<>();
@@ -251,12 +254,26 @@ public final class Fauna {
 
 	private static int raise(ServerLevel city, Stormo s, long day, double x, double z, double hour, int now) {
 		Flock f = new Flock(s, day, x, z);
+		join(city, f, hour, now);
+		if (!f.birds.isEmpty()) {
+			FLOCKS.add(f);
+		}
+		return f.birds.size();
+	}
+
+	/** Puts in their places those of a flock who are not there yet: the pond may come up before one's eyes a piece at a time. */
+	private static void join(ServerLevel city, Flock f, double hour, int now) {
+		Stormo s = f.of;
 		for (int n = 0; n < s.birds(); n++) {
+			int number = n;
+			if (f.birds.stream().anyMatch(b -> b.number == number)) {
+				continue;
+			}
 			long spell = Stormi.spell(s, n, now);
 			double[] at = Stormi.spot(s, n, spell);
-			double bx = x + at[0], bz = z + at[1], by = Stormi.bottom(bx, bz);
+			double bx = f.x + at[0], bz = f.z + at[1], by = Stormi.bottom(bx, bz);
 			float yaw = it.trapanimafia.world.gen.CityHash.at(n, s.number(), 0x3A) % 360;
-			UccelloEntity seen = put(city, PersonaggiFeature.uccello(s.specie()), bx, by, bz, yaw, Stormi.act(s, n, spell, hour), s.specie() == Specie.FENICOTTERO && Stormi.young(s, n, day));
+			UccelloEntity seen = put(city, PersonaggiFeature.uccello(s.specie()), bx, by, bz, yaw, Stormi.act(s, n, spell, hour), s.specie() == Specie.FENICOTTERO && Stormi.young(s, n, f.day));
 			if (seen != null) {
 				Bird b = new Bird(n, seen);
 				b.x = bx;
@@ -266,10 +283,6 @@ public final class Fauna {
 				f.birds.add(b);
 			}
 		}
-		if (!f.birds.isEmpty()) {
-			FLOCKS.add(f);
-		}
-		return f.birds.size();
 	}
 
 	// ------------------------------------------------------------------ the flamingos

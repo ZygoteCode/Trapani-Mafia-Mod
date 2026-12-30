@@ -87,10 +87,19 @@ public final class Premises {
 		OPEN.add(gathering);
 	}
 
+	/** An answer that takes longer than this is worth a line in the log, one every ten seconds. */
+	private static final long SLOW = 8_000_000;
+	private static volatile long said;
+
 	/** The gathering in the open whose point is the column (x, z), or null: one sees it from afar, and walks through it. */
 	public static Place gathering(int x, int z) {
 		for (Gathering g : OPEN) {
+			long t = System.nanoTime();
 			Place p = g.at(x, z);
+			if (System.nanoTime() - t > SLOW && t - said > 10_000_000_000L) {
+				said = t;
+				it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Ritrovi: {} ms per sapere chi c'e' a {} {} da {}", (System.nanoTime() - t) / 1_000_000, x, z, g.getClass().getName());
+			}
 			if (p != null) {
 				return p;
 			}

@@ -80,7 +80,7 @@ final class Referti {
 		}), new Scelte.Opzione(Component.translatable(K + "ascolto"), q -> {
 			q.sendSystemMessage(Component.translatable(K + "ascoltato").withStyle(ChatFormatting.AQUA));
 			PaginaSalute.apri(q, "cura/aiuto");
-		}), new Scelte.Opzione(Component.translatable(K + "no"), q -> q.sendSystemMessage(Component.translatable(K + "va_bene").withStyle(ChatFormatting.GRAY)))));
+		}), Scelte.Opzione.esce(Component.translatable(K + "no"), q -> q.sendSystemMessage(Component.translatable(K + "va_bene").withStyle(ChatFormatting.GRAY)))));
 	}
 
 	/** An officer by the waiting room of the emergency room, by day and in the evening. */

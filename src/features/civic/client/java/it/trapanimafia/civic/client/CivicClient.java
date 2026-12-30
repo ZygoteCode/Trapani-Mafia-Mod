@@ -186,7 +186,7 @@ public final class CivicClient implements ClientModInitializer {
 							g.centeredText(font, net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.short." + use), bx + bw / 2, by + 2, 0xFFFFFFFF);
 							buttons.add(new Button(bx - x, by - start, bx - x + bw, by - start + 12, c.id(), use));
 						}
-						y += 44;
+						y += (CivicFeature.CALL_USES.size() + 1) / 2 * 14 + 2;
 					}
 				} else {
 					String key = "trapani_mafia.civic.app.phase." + c.phase();

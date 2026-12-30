@@ -142,9 +142,7 @@ public final class RealEstateClient implements ClientModInitializer {
 			}
 			for (Entry e : l.offers()) {
 				y = wrap(g, font, Component.literal(e.label()).withStyle(ChatFormatting.BOLD), x, y, w, 0xFF20242B);
-				it.trapanimafia.client.Talianu.text(g, font, Component.translatable("trapani_mafia.home.app.offer", e.areaM2(), Money.format(e.dailyCents()),
-						Money.format(e.priceCents())), x, y, 0xFF4A5260, false);
-				y += 11;
+				y = wrap(g, font, Component.translatable("trapani_mafia.home.app.offer", e.areaM2(), Money.format(e.dailyCents()), Money.format(e.priceCents())), x, y, w, 0xFF4A5260) + 1;
 				button(g, font, x, y, 50, Component.translatable("trapani_mafia.home.app.rent"), "affitta", e.key(), start);
 				y = button(g, font, x + 54, y, 104, Component.translatable("trapani_mafia.home.app.scheda"), "scheda", e.key(), start);
 				g.fill(x, y + 2, x + w, y + 3, 0xFFDDD6C8);

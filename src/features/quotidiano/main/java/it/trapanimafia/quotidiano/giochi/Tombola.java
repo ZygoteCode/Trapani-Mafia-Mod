@@ -62,6 +62,7 @@ final class Tombola {
 				giro(who, m, bag, k + 1, right + (good ? 1 : 0));
 			}));
 		}
+		options.add(Scelte.Opzione.basta(who -> giro(who, m, bag, GIRI, right)));
 		Scelte.chiedi(p, Component.translatable(m.chiave("nome")), Component.translatable("trapani_mafia.giochi.tombola.esce", number, k + 1, GIRI), options);
 	}
 

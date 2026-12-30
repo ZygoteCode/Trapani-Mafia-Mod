@@ -24,9 +24,11 @@ import java.util.Set;
  * which happens in front of the real Casa Circondariale of Trapani. Time counts only while the player is online.
  */
 final class Custody {
-	/** South-east of the imported region (x up to ~11,700, z up to ~7,000): open land, never part of the city. */
+	/** Where the cells are when the map has no prison. */
 	static final int ORIGIN_X = 14_000;
 	static final int ORIGIN_Z = 9_000;
+	/** How far under the street the cells of the real prison are: there they are in nobody's way. Until 30 December 2026 they stood at {@link #ORIGIN_X}, which was empty land and has become the country of the province. */
+	private static final int DEEP = 26;
 	static final int CELLS = 8;
 	private static final int SPACING = 9;
 
@@ -38,8 +40,14 @@ final class Custody {
 	static final int MATRICOLA_TICKS = 200;
 
 	static BlockPos center(int cell) {
-		int x = ORIGIN_X + Math.floorMod(cell, CELLS) * SPACING;
-		return new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, ORIGIN_Z), ORIGIN_Z);
+		Poi prison = Places.nearest(PoiKind.PRISON, 0, 0);
+		if (prison == null) {
+			int x = ORIGIN_X + Math.floorMod(cell, CELLS) * SPACING;
+			return new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, ORIGIN_Z), ORIGIN_Z);
+		}
+		// four and four, below the building
+		int n = Math.floorMod(cell, CELLS), x = prison.blockX() + (n % 4 * 2 - 3) * SPACING / 2, z = prison.blockZ() + (n / 4 * 2 - 1) * SPACING / 2;
+		return new BlockPos(x, Math.max(-50, it.trapanimafia.world.CityTerrain.terrainY(prison.blockX(), prison.blockZ()) - DEEP), z);
 	}
 
 	static void detain(ServerPlayer p, int seconds) {
@@ -176,7 +184,7 @@ final class Custody {
 					} else if (y == 4) {
 						s = dx == 0 && dz == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : wall;
 					} else if (border) {
-						boolean window = dz == -3 && dx == 0 && (y == 1 || y == 2);
+						boolean window = dz == -3 && dx == 0 && (y == 1 || y == 2); // on the shaft that brings the air down
 						boolean gate = dz == 3 && dx == 0 && (y == 0 || y == 1);
 						s = window || gate ? Blocks.IRON_BARS.defaultBlockState() : wall;
 					} else {

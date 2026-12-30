@@ -46,6 +46,7 @@ public final class Conversation {
 			ResidentsFeature.markDirty();
 		}
 		String topic = rel.affinity <= -25 ? "greeting_cold" : rel.knowsName && rel.affinity >= 20 ? "greeting_friend" : "greeting";
+		npc.ascolta(player);
 		Spoken line = say(npc, r, player, topic, null).orElse(new Spoken("Salutamu.", "Salve.", "Hello.", "comune"));
 		send(player, npc, r, line);
 		return true;
@@ -62,7 +63,7 @@ public final class Conversation {
 			ServerPlayNetworking.send(player, new DialoguePayloads.Close(entityId));
 			return;
 		}
-		npc.getNavigation().stop();
+		npc.ascolta(player);
 		npc.getLookControl().setLookAt(player, 30f, 30f);
 		// only options currently offered can be chosen (never trust the client)
 		boolean offered = options(player, npc, r).stream().anyMatch(o -> o.id().equals(optionId));
@@ -77,6 +78,7 @@ public final class Conversation {
 					npc.say(reply.line().main(), reply.line().it(), reply.line().en(), 100);
 				}
 				if (reply.close()) {
+					npc.ascolta(null);
 					ServerPlayNetworking.send(player, new DialoguePayloads.Close(entityId));
 				} else {
 					send(player, npc, r, reply.line());

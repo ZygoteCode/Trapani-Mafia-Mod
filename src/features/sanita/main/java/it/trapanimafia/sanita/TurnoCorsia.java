@@ -357,15 +357,16 @@ final class TurnoCorsia {
 		List<Stanza> names = new ArrayList<>(List.of(DOMANDE[q]));
 		java.util.Collections.rotate(names, (int) Math.floorMod(t.da + n, 3L));
 		List<Scelte.Opzione> out = new ArrayList<>();
+		names.add(null); // who does not know says so, and asks a colleague: nobody is sent about the hospital at random
 		for (Stanza s : names) {
-			out.add(new Scelte.Opzione(Component.translatable("trapani_mafia.ospedale.luogo." + s.name().toLowerCase(Locale.ROOT)), w -> {
+			out.add(new Scelte.Opzione(s == null ? Carriere.t("accoglienza.non_so") : Component.translatable("trapani_mafia.ospedale.luogo." + s.name().toLowerCase(Locale.ROOT)), w -> {
 				Turno now = TURNI.get(w.getUUID());
 				if (now != t || !t.chiede || t.domande != n) {
 					return;
 				}
 				boolean right = s == DOMANDE[q][0];
 				t.sbagli += right ? 0 : 1;
-				Carriere.dice(w, right ? ChatFormatting.GREEN : ChatFormatting.YELLOW, right ? "accoglienza.giusto." + n % 3 : "accoglienza.sbagliato");
+				Carriere.dice(w, right ? ChatFormatting.GREEN : ChatFormatting.YELLOW, right ? "accoglienza.giusto." + n % 3 : s == null ? "accoglienza.non_so.dopo" : "accoglienza.sbagliato");
 				t.domande++;
 				if (t.domande < 3) {
 					domanda(w, t);
@@ -373,7 +374,7 @@ final class TurnoCorsia {
 					t.chiede = false;
 					fatto(w, t);
 				}
-			}));
+			}, s == null));
 		}
 		Scelte.chiedi(p, Carriere.t("accoglienza.titolo"), Carriere.t("accoglienza." + q), out);
 	}

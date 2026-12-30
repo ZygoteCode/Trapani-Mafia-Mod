@@ -97,7 +97,7 @@ public final class ConsegnaIsola {
 			return;
 		}
 		Scelte.chiedi(p, Component.translatable("trapani_mafia.isola.titolo"), Component.translatable("trapani_mafia.isola.chiede", isola), List.of(
-				new Scelte.Opzione(Component.translatable("trapani_mafia.isola.sale"), q -> parte(q, isola, carico)), new Scelte.Opzione(Component.translatable("trapani_mafia.isola.resta"), q -> {
+				new Scelte.Opzione(Component.translatable("trapani_mafia.isola.sale"), q -> parte(q, isola, carico)), Scelte.Opzione.esce(Component.translatable("trapani_mafia.isola.resta"), q -> {
 				})));
 	}
 

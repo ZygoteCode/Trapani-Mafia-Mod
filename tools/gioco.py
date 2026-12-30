@@ -14,6 +14,7 @@ scenario runs, then the game waits for lines; with --parti "" it only waits. --f
     fps <seconds>             frames, ticks, memory          chi <blocks> [how many]    who is near          dove     blocco x y z
     schermo                   the screen that is open and its buttons      premi <words>      clic x y [button]      scrivi <words>      batti <key>      chiudi
     tasto <key.name> [ticks]  distanza <chunks>              parte <Name>               the steps of a part of the scenario                fine
+    presso <regex> [far] [high]   before the nearest creature of that kind or name, with nothing in between      cosa <regex> [far] [high]   the same for what is put up in the streets
 """
 import argparse
 import ctypes

@@ -84,6 +84,9 @@ public final class Concert {
 		return p;
 	}
 
+	/** The places of who listens: the square does not change, they are looked for once. */
+	private static volatile Premises.Place crowd;
+
 	/** The musicians, known by the middle of the stage, and who listens, known by the middle of the square. */
 	private static Premises.Place at(int x, int z) {
 		if (x == X && z == Z) {
@@ -94,14 +97,18 @@ public final class Concert {
 			return new Premises.Place(0, List.of(new Spot(X, y, Z - 2, 2, false), new Spot(X - 3, y, Z - 2, 2, false), new Spot(X + 3, y, Z - 2, 2, false), new Spot(X, y, Z - DEEP + 1, 2, false)), List.of());
 		}
 		if (x == CROWD_X && z == CROWD_Z) {
-			List<Spot> crowd = new ArrayList<>();
-			for (int row = 0; row < 7; row++) {
-				for (int k = -9; k <= 9; k += 2) {
-					int cx = X + k + row % 2, cz = Z + 6 + row * 2;
-					crowd.add(new Spot(cx, CityTerrain.streetY(cx, cz) + 1, cz, 0, false));
+			Premises.Place known = crowd;
+			if (known == null) {
+				List<Spot> spots = new ArrayList<>();
+				for (int row = 0; row < 7; row++) {
+					for (int k = -9; k <= 9; k += 2) {
+						int cx = X + k + row % 2, cz = Z + 6 + row * 2;
+						spots.add(new Spot(cx, CityTerrain.streetY(cx, cz) + 1, cz, 0, false));
+					}
 				}
+				crowd = known = new Premises.Place(0, List.of(), spots);
 			}
-			return new Premises.Place(0, List.of(), crowd);
+			return known;
 		}
 		return null;
 	}

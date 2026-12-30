@@ -86,6 +86,27 @@ public final class ClientAutotest {
 			TrapaniMafiaMod.LOGGER.info(TAG + message);
 		}
 
+		/** Presses the button of the open screen that says the words of a key; false when there is none. */
+		public boolean premi(String key) {
+			String words = net.minecraft.network.chat.Component.translatable(key).getString();
+			return mc.gui.screen() != null && premi(mc.gui.screen(), words);
+		}
+
+		private static boolean premi(net.minecraft.client.gui.components.events.ContainerEventHandler in, String words) {
+			for (var l : List.copyOf(in.children())) {
+				if (l instanceof net.minecraft.client.gui.components.AbstractWidget w && w.getMessage().getString().equals(words)) {
+					var e = new net.minecraft.client.input.MouseButtonEvent(w.getX() + w.getWidth() / 2.0, w.getY() + w.getHeight() / 2.0, new net.minecraft.client.input.MouseButtonInfo(0, 0));
+					w.mouseClicked(e, false);
+					w.mouseReleased(e);
+					return true;
+				}
+				if (l instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && premi(c, words)) {
+					return true;
+				}
+			}
+			return false;
+		}
+
 		public void screenshot(String name) {
 			Screenshot.grab(mc.gameDirectory, "autotest-" + name + ".png", mc.gameRenderer.mainRenderTarget(), 1,
 					msg -> log("screenshot " + name + ": " + msg.getString()));
@@ -172,6 +193,11 @@ public final class ClientAutotest {
 			from[0] = System.nanoTime();
 			from[1] = ctx.failures.size();
 			ctx.log("PART " + part + ": " + steps.size() + " steps");
+			ctx.onServer(s -> { // a sky that does not change by itself in the middle of a picture
+				for (String line : List.of("gamerule advance_weather false", "weather clear")) {
+					s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), line);
+				}
+			});
 			return true;
 		});
 		STEPS.addAll(steps);
@@ -244,6 +270,7 @@ public final class ClientAutotest {
 		if (mc.level.getGameTime() % 10 == 0) {
 			ParoleMancanti.guarda().forEach(k -> context.fail("no words for " + k));
 		}
+		letta(mc);
 		List<String> broken = Riparo.guasti();
 		for (; guasti < broken.size(); guasti++) {
 			context.fail("GUASTO " + broken.get(guasti));
@@ -264,6 +291,40 @@ public final class ClientAutotest {
 			context.fail("step " + stepIndex + " timed out");
 			stepIndex++;
 			context.stepTicks = 0;
+		}
+	}
+
+	/** The screens already read, and for how long the one that is open has been. */
+	private static final java.util.Set<String> READ = new java.util.HashSet<>();
+	private static net.minecraft.client.gui.screens.Screen open;
+	private static int openFor;
+
+	/** Every screen of the mod, once it has been open for a moment, is read: whether its words can be. */
+	private static void letta(Minecraft mc) {
+		var s = mc.gui.screen();
+		openFor = s == open ? openFor + 1 : 0;
+		open = s;
+		boolean question = s instanceof net.minecraft.client.gui.screens.dialog.DialogScreen<?>;
+		if (question && openFor == 30) {
+			// a question of the game that nobody has asked for: it is read like the others, and put away, or it would be in every picture from here on
+			context.log("a window by itself: " + s.getTitle().getString());
+			mc.gui.setScreen(null);
+			return;
+		}
+		if (s == null && !mc.gui.hud.isHidden() && mc.level.getGameTime() % 50 == 0) {
+			for (String w : Scritte.schermo(mc)) {
+				if (READ.add(w.replaceAll("[\\d,.:]+", "#"))) {
+					context.fail("sullo schermo " + w);
+				}
+			}
+		}
+		if (s == null || openFor != 12 || !question && !s.getClass().getName().startsWith("it.trapanimafia.") || s.getClass().getSimpleName().equals("PhoneScreen")) { // the phone is read page by page
+			return;
+		}
+		for (String w : Scritte.guai(mc, s)) {
+			if (READ.add(w)) {
+				context.fail(s.getClass().getSimpleName() + " " + w);
+			}
 		}
 	}
 

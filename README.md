@@ -10,7 +10,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 ## Stato del progetto (v0.10.0; v0.11.0 in corso)
 
-**Adesso: il collaudo dentro il gioco** (fase 33, [docs/COLLAUDO.md](docs/COLLAUDO.md)), l'ultima. Il gioco è acceso, si guarda e si corregge.
+**Adesso: il collaudo dentro il gioco** (fase 33, [docs/COLLAUDO.md](docs/COLLAUDO.md)), l'ultima. Il gioco è acceso, si guarda e si corregge. Finora: si sale di nuovo su funivia, aliscafo e treno, i Misteri hanno i loro portatori, le piazze si riempiono quando ci arrivi, il telefono ha le sue icone, e **la città si vede da lontano**, casa per casa, da Erice alle saline.
 
 **Ultima fase chiusa nel codice**: strade vere (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)); prima ancora la vita di tutti i giorni (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)), la notte di San Silvestro (fase 31, [docs/SILVESTRO.md](docs/SILVESTRO.md)), le droghe e le dipendenze (fase 30, [docs/OMBRE.md](docs/OMBRE.md)), le armi civili (fase 29, [docs/ARMI.md](docs/ARMI.md)) e le forze armate (fase 28, [docs/FORZE.md](docs/FORZE.md)). ([roadmap](docs/ROADMAP.md))
 
@@ -277,7 +277,7 @@ I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua:
                   "spawnPerSecond": 6, "spawnRadius": 56, "despawnRadius": 88, "minSpawnDistance": 14, "simulationSlice": 150 },
   "economy": { "startingCashCents": 5000, "startingBankCents": 20000, "priceMultiplierPercent": 100 },
   "dialogue": { "language": "scn", "subtitles": true, "ambientCooldownSeconds": 45 },
-  "performance": { "tickBudgetWarnMillis": 8, "telemetry": false },
+  "performance": { "tickBudgetWarnMillis": 8, "telemetry": false, "farHouses": true },
   "justice": { "enabled": true, "heatDecaySeconds": 90, "witnessRadius": 20, "detentionSecondsPerPoint": 40,
                "fineCentsPerPoint": 10000, "lawyerFeeCents": 15000, "patrols": true },
   "vehicles": { "parkedCars": true, "parkedCarsPerPlayer": 48 },

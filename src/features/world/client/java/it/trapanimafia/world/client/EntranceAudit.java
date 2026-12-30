@@ -85,6 +85,9 @@ final class EntranceAudit {
 				String problem = null;
 				if (lotY != streetY) {
 					problem = "threshold " + (lotY - streetY) + " from the street";
+				} else if (murata(level, new BlockPos(l.doorX(), lotY + 1, l.doorZ()), out, streetY)) {
+					lots--; // nobody lives there: the door is walled up, or has boards nailed across it
+					continue;
 				} else if (!through(level, new BlockPos(l.doorX(), lotY + 1, l.doorZ()))) {
 					problem = "doorway closed by " + name(level, new BlockPos(l.doorX(), lotY + 1, l.doorZ()));
 				} else if (!walkable(level, out[0], streetY, out[1])) {
@@ -196,6 +199,13 @@ final class EntranceAudit {
 	}
 
 	/** A doorway one walks through: open air or a door, at the feet and at the head. */
+	/** The door of a house that has been left: stone in its place, or boards before it. */
+	private static boolean murata(ServerLevel level, BlockPos door, int[] out, int street) {
+		String front = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(out[0], street + 1, out[1])).getBlock()).getPath();
+		BlockState in = level.getBlockState(door), over = level.getBlockState(door.above());
+		return front.contains("assi") || in.isCollisionShapeFullBlock(level, door) && over.isCollisionShapeFullBlock(level, door.above());
+	}
+
 	private static boolean through(ServerLevel level, BlockPos feet) {
 		return passable(level, feet) && passable(level, feet.above());
 	}
@@ -215,9 +225,19 @@ final class EntranceAudit {
 			return level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()
 					&& level.getBlockState(feet.above(2)).getCollisionShape(level, feet.above(2)).isEmpty();
 		}
-		return !level.getBlockState(feet.below()).getCollisionShape(level, feet.below()).isEmpty()
-				&& at.getCollisionShape(level, feet).isEmpty()
-				&& level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty();
+		return !level.getBlockState(feet.below()).getCollisionShape(level, feet.below()).isEmpty() && room(level, feet);
+	}
+
+	/** Whether a body fits somewhere in a column: the facing of a wall is a hand thick and one stands beside it. */
+	private static boolean room(ServerLevel level, BlockPos feet) {
+		for (double ox = 0.3; ox < 0.71; ox += 0.1) {
+			for (double oz = 0.3; oz < 0.71; oz += 0.1) {
+				if (level.noCollision(new net.minecraft.world.phys.AABB(feet.getX() + ox - 0.3, feet.getY() + 0.01, feet.getZ() + oz - 0.3, feet.getX() + ox + 0.3, feet.getY() + 1.8, feet.getZ() + oz + 0.3))) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private static String name(ServerLevel level, BlockPos pos) {

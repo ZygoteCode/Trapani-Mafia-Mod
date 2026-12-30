@@ -536,8 +536,8 @@ public final class CivicFeature implements ModInitializer {
 			}
 		});
 		NewsDesk.addSpecial(day -> day == lastAssignedDay ? "trapani_mafia.news.special.bene_confiscato"
-				: day == lastCallDay ? "trapani_mafia.news.special.bando"
 				: day == lastAbandonedDay ? "trapani_mafia.news.special.abbandono"
+				: day == lastCallDay ? "trapani_mafia.news.special.bando"
 				: day == lastSeizedDay ? "trapani_mafia.news.special.sequestro" : null);
 		DialogueOptions.register(new VolunteerOptions());
 		Campo.register();
@@ -768,7 +768,7 @@ public final class CivicFeature implements ModInitializer {
 		int n = d.nextId();
 		String use = neighbourhoodUse(city, pick.doorX(), pick.doorZ(), n);
 		CivicData.Confiscation c = new CivicData.Confiscation(n, pick.key(), pick.doorX(), pick.doorZ(), pick.label(),
-				use, ConfiscationPlanner.association(n), faction, day, assignNow, false, -1);
+				use, ConfiscationPlanner.association(n, use), faction, day, assignNow, false, -1);
 		save(server, d.with(c));
 		lastSeizedDay = day;
 		PhoneService.notify(officer, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
@@ -827,7 +827,8 @@ public final class CivicFeature implements ModInitializer {
 		lastAssignedDay = day;
 		Component use = Component.translatable("trapani_mafia.civic.use." + c.use());
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-			p.sendSystemMessage((riservato(c.use()) ? Component.translatable("trapani_mafia.civic.assigned_riservato") : Component.translatable("trapani_mafia.civic.assigned", c.label(), use, c.association())).withStyle(ChatFormatting.GOLD));
+			p.sendSystemMessage((riservato(c.use()) ? Component.translatable("trapani_mafia.civic.assigned_riservato")
+					: c.use().equals(ConfiscationPlanner.PRESIDIO) ? Component.translatable("trapani_mafia.civic.assigned_presidio", c.label(), use) : Component.translatable("trapani_mafia.civic.assigned", c.label(), use, c.association())).withStyle(ChatFormatting.GOLD));
 		}
 	}
 

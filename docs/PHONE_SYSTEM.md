@@ -27,7 +27,7 @@
 Le altre feature aggiungono app con `PhoneApps.register` e marcatori con `PhoneApps.registerMarkers` (lato client).
 
 ### Le app fatte di pagine (`Pagine.app`, `PaginaApp`)
-Un'app può essere scritta tutta dal server: un libro di `Pagine` registrato con `app(nome, libro)` e, nel client, una `PaginaApp` con nome, colore e sigla. Il client manda `Tocca` quando l'app si apre o si preme un tasto; il server risponde con `Schermo` (la pagina) e `Numero` (il numeretto sull'icona). Un'azione che finisce con `*` porta con sé quello che è scritto nel campo in alto; una pagina con la barra nel nome (`agenda/compleanno`) sta dentro un'altra e la freccia torna indietro.
+Un'app può essere scritta tutta dal server: un libro di `Pagine` registrato con `app(nome, libro)` e, nel client, una `PaginaApp` con nome, colore e sigla. L'icona è un disegno: si aggiunge in `tools/gen_icone_telefono.py` con lo stesso id dell'app; la sigla resta solo per chi non ce l'ha. Il client manda `Tocca` quando l'app si apre o si preme un tasto; il server risponde con `Schermo` (la pagina) e `Numero` (il numeretto sull'icona). Un'azione che finisce con `*` porta con sé quello che è scritto nel campo in alto; una pagina con la barra nel nome (`agenda/compleanno`) sta dentro un'altra e la freccia torna indietro.
 
 **I pulsanti** si ascoltano solo se stanno sull'ultima pagina mandata a quel giocatore (`Pagina.offre`), nell'app e sui fogli (`Pagine.mostra`). L'azione può portare davanti il nome del libro («dama:basta») o no («basta»): al libro arriva uguale. Se finisce con `*`, prende quello che è stato scritto nel campo.
 

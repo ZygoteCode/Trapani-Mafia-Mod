@@ -251,7 +251,7 @@ public final class JusticeService {
 				continue; // they are still talking
 			}
 			if (officer != null) {
-				arrest(p, title(officer), false);
+				arrest(p, title(officer), false, officer.profession());
 				continue;
 			}
 			if (city.getGameTime() - Pursuit.lastSeen(p) > cfg.heatDecaySeconds * 20L) {
@@ -272,6 +272,11 @@ public final class JusticeService {
 
 	/** Takes the player to the nearest police station and opens the procedure. */
 	public static void arrest(ServerPlayer p, Component officerName, boolean surrendered) {
+		arrest(p, officerName, surrendered, Profession.POLIZIOTTO);
+	}
+
+	/** @param corps of whom the one who makes the arrest is: one is taken to their station */
+	public static void arrest(ServerPlayer p, Component officerName, boolean surrendered, Profession corps) {
 		ServerLevel city = TrapaniWorld.level(p.level().getServer());
 		if (city == null || inProcedure(p) || JusticeFeature.data(p).detained()) {
 			return;
@@ -284,7 +289,7 @@ public final class JusticeService {
 		Session s = new Session();
 		s.officer = officerName;
 		s.surrendered = surrendered;
-		Poi station = Places.nearest(PoiKind.POLICE, p.getX(), p.getZ());
+		Poi station = Places.custodia(p.getX(), p.getZ(), corps);
 		if (station != null) {
 			s.station = Places.name(station);
 			BlockPos at = Places.arrival(city, station.blockX(), station.blockZ());

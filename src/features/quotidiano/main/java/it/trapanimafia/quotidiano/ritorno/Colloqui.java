@@ -228,7 +228,7 @@ public final class Colloqui implements InIstituto.Visite, DialogueOptions.Provid
 			now.amico = friend.getUUID();
 			now.battute = 0;
 			parla(friend, inside);
-		}), new Scelte.Opzione(Component.translatable(K + "invito.no"), friend -> {
+		}), Scelte.Opzione.esce(Component.translatable(K + "invito.no"), friend -> {
 			if (friend.level().getServer().getPlayerList().getPlayer(me) instanceof ServerPlayer inside) {
 				Vita.scrive(inside, ChatFormatting.GRAY, "colloquio.non_puo", friend.getGameProfile().name());
 			}
@@ -260,6 +260,13 @@ public final class Colloqui implements InIstituto.Visite, DialogueOptions.Provid
 				}
 			}));
 		}
+		UUID there = hears.getUUID();
+		out.add(Scelte.Opzione.basta(who -> {
+			a.battute = BATTUTE * 2;
+			if (who.level().getServer().getPlayerList().getPlayer(there) instanceof ServerPlayer other) {
+				parla(who, other);
+			}
+		}));
 		Scelte.chiedi(speaks, Component.translatable(K + "titolo"), Component.translatable(K + "davanti", hears.getGameProfile().name()), out);
 	}
 

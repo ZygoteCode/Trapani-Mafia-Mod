@@ -465,6 +465,7 @@ public final class Quartiere implements DialogueOptions.Provider {
 				lista(q, n, k + 1, right + (one == good ? 1 : 0));
 			}));
 		}
+		options.add(Scelte.Opzione.basta(q -> lista(q, n, Scolastica.CLIENTI, right)));
 		// said as a pupil says it: not in the order of the pile
 		Scelte.chiedi(p, t("rientro.cliente", k + 1, Scolastica.CLIENTI), t("rientro.chiede." + r.nextInt(3), good.classe(), t("libro." + Scolastica.LIBRI.get(good.secondo())), t("libro." + Scolastica.LIBRI.get(good.primo())),
 				t("altro." + Scolastica.ALTRO.get(good.altro())), t("quaderno." + Scolastica.QUADERNI.get(good.quaderno()))), options);
@@ -604,7 +605,7 @@ public final class Quartiere implements DialogueOptions.Provider {
 				suona(q, SoundEvents.EXPERIENCE_ORB_PICKUP);
 				dice(q, ChatFormatting.GREEN, "rivendi.fatto", what);
 			}
-		}), new Scelte.Opzione(t("rivendi.tengo"), q -> {
+		}), Scelte.Opzione.esce(t("rivendi.tengo"), q -> {
 		})));
 	}
 

@@ -242,7 +242,7 @@ public final class Gioielli implements DialogueOptions.Provider {
 							di(q).prende(who.fullName(), what, giorno(q));
 							salva(q.level().getServer());
 							q.sendSystemMessage(t("msg.preso", who.fullName()).withStyle(ChatFormatting.GREEN));
-						}), new Scelte.Opzione(t("offerta_no"), q -> {
+						}), Scelte.Opzione.esce(t("offerta_no"), q -> {
 							di(q).rifiuta(giorno(q));
 							salva(q.level().getServer());
 						})));

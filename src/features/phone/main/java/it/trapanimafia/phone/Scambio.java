@@ -65,7 +65,7 @@ public final class Scambio {
 		String who = from.getGameProfile().name();
 		it.trapanimafia.core.Scelte.chiedi(to, Component.translatable("trapani_mafia.phone.scambio.finestra"), Component.translatable("trapani_mafia.phone.scambio.chiede", from.getName()),
 				java.util.List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.phone.scambio.accetta"), me -> accept(me, who)),
-						new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.scelta.non_ora"), me -> ASKED.remove(me.getUUID()))));
+						it.trapanimafia.core.Scelte.Opzione.esce(Component.translatable("trapani_mafia.scelta.non_ora"), me -> ASKED.remove(me.getUUID()))));
 	}
 
 	static void accept(ServerPlayer me, String who) {
