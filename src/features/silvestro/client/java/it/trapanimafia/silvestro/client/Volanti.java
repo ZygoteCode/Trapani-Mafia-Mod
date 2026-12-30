@@ -22,6 +22,8 @@ import java.util.function.Consumer;
 final class Volanti {
 	/** So many alive at most: as the game comes, and with few effects. */
 	static final int MOLTE = 6_000, POCHE = 1_200;
+	/** Half the side of what one sees as some points of a screen, at a distance of one block: the light is only the middle of the picture. */
+	private static final double PUNTO = 0.004;
 	private static SpriteSet scintille, bagliori, fumi, coriandoli;
 	private static int vive;
 
@@ -90,6 +92,8 @@ final class Volanti {
 	/** Something small that burns: it falls, slows down in the air, turns to another colour, leaves others behind it, or winks. */
 	static final class Scintilla extends SimpleAnimatedParticle {
 		private boolean scia, occhio, contata = true;
+		/** How large it must be at least to be seen from where one looks: a spark a quarter of a kilometre away is a point of light, not nothing. */
+		private float visibile;
 
 		Scintilla(ClientLevel level, double x, double y, double z, double dx, double dy, double dz, int rgb, SpriteSet sprites) {
 			super(level, x, y, z, sprites, 0.1f);
@@ -153,7 +157,13 @@ final class Volanti {
 		}
 
 		@Override
+		public float getQuadSize(float partial) {
+			return Math.max(super.getQuadSize(partial), visibile);
+		}
+
+		@Override
 		public void extract(QuadParticleRenderState out, Camera camera, float partial) {
+			visibile = (float) (camera.position().distanceTo(new net.minecraft.world.phys.Vec3(x, y, z)) * PUNTO);
 			if (!occhio || age < lifetime / 3 || (age + lifetime) / 3 % 2 == 0) {
 				super.extract(out, camera, partial);
 			}

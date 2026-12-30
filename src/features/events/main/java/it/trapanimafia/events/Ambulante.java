@@ -173,7 +173,7 @@ public final class Ambulante {
 
 	private static void begin(ServerLevel city, List<double[]> path, long day) {
 		double[] a = path.getFirst(), b = path.get(1);
-		if (!city.isLoaded(net.minecraft.core.BlockPos.containing(a[0], CityTerrain.standY(a[0], a[1]), a[1])) || (who = choose(day)) == null) {
+		if (!it.trapanimafia.world.Arrivo.ce(city, (int) Math.floor(a[0]), (int) Math.floor(a[1])) || (who = choose(day)) == null) {
 			return;
 		}
 		cart = VehiclesFeature.type(VehicleType.MOTOCARRO).create(city, EntitySpawnReason.EVENT);

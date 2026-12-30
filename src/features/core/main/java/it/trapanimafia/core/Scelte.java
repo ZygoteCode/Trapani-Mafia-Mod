@@ -7,6 +7,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.dialog.ActionButton;
 import net.minecraft.server.dialog.CommonButtonData;
 import net.minecraft.server.dialog.CommonDialogData;
@@ -97,6 +98,8 @@ public final class Scelte {
 
 	/** How long a question waits for its answer: five minutes. */
 	static final long LASTS = 6000;
+	/** How long one that comes by itself does. */
+	static final long GIORNO = 24_000;
 	private static final Registro REGISTRO = new Registro(new SecureRandom());
 	private static final Map<String, List<Opzione>> ACTIONS = new HashMap<>();
 
@@ -124,6 +127,25 @@ public final class Scelte {
 		} else {
 			fermo(p, p.position(), 0, () -> apre(p, title, body, options));
 		}
+	}
+
+	/**
+	 * A question that nobody was waiting for (a vote of the town, a paper to be signed): it does not open a window before the eyes of who is doing
+	 * something else, it leaves a line with a button to press when one has the time. It waits for a day of the game.
+	 */
+	public static void quandoVuole(ServerPlayer p, Component title, Component body, List<Opzione> options) {
+		p.sendSystemMessage(Component.translatable("trapani_mafia.scelta.quando_vuoi", title, pulsante(p, Component.translatable("trapani_mafia.scelta.rispondi"), body, q -> chiedi(q, title, body, options)))
+				.withStyle(ChatFormatting.GOLD));
+	}
+
+	/** Words to press in a line of chat, that do something once, within a day of the game. */
+	public static Component pulsante(ServerPlayer p, Component words, Component tip, Consumer<ServerPlayer> then) {
+		String token;
+		synchronized (Scelte.class) {
+			token = REGISTRO.put(p.getUUID(), 1, p.level().getGameTime(), GIORNO);
+			ACTIONS.put(token, List.of(new Opzione(words, then)));
+		}
+		return words.copy().withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent.RunCommand("/trapani scelta " + token + " 0")).withHoverEvent(new HoverEvent.ShowText(tip)));
 	}
 
 	/** At the wheel no window comes before one's eyes: it waits half a second at a time that the vehicle stands still, up to its five minutes. */

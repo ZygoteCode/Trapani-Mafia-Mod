@@ -445,7 +445,13 @@ public final class CittadinoEntity extends PathfinderMob {
 
 	@Override
 	public void remove(net.minecraft.world.entity.Entity.RemovalReason reason) {
-		leavePlace();
+		// it does not get up first: the game would look for the ground beside the chair, in a piece of world that may not be there any more, and wait for it
+		if (place != null) {
+			place = null;
+			if (residentId != null) {
+				it.trapanimafia.residents.sim.Seating.leave(residentId);
+			}
+		}
 		super.remove(reason);
 	}
 

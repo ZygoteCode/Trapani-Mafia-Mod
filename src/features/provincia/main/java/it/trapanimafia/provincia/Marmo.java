@@ -169,7 +169,7 @@ public final class Marmo implements DialogueOptions.Provider {
 		List<BlockPos> out = new ArrayList<>();
 		int y = CityTerrain.streetY(o.x(), o.z());
 		for (BlockPos at : BlockPos.betweenClosed(o.x() - 2, y, o.z() - 2, o.x() + o.largo() + 2, y + 3, o.z() + o.lungo() + 2)) {
-			if (city.isLoaded(at) && nome(city.getBlockState(at)).startsWith("cavalletto_")) {
+			if (it.trapanimafia.world.Arrivo.ce(city, at) && nome(city.getBlockState(at)).startsWith("cavalletto_")) {
 				out.add(at.immutable());
 			}
 		}

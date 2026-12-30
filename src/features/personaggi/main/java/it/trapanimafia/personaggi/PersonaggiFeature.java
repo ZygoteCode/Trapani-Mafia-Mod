@@ -142,6 +142,7 @@ public final class PersonaggiFeature implements ModInitializer {
 	public void onInitialize() {
 		CAPI.values().forEach(type -> FabricDefaultAttributeRegistry.register(type, CapoEntity.attributes()));
 		FabricDefaultAttributeRegistry.register(PESCIVENDOLO, PescivendoloEntity.attributes());
+		it.trapanimafia.personaggi.capi.GiroDeiCapi.register();
 		Riparo.server(PescivendoloKeeper::tick);
 		Riparo.server(Fauna::tick);
 		it.trapanimafia.personaggi.fauna.Greggi.register();

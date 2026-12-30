@@ -240,8 +240,8 @@ public final class Cucina {
 
 	static void tick(MinecraftServer server) {
 		for (Pentola f : List.copyOf(FIRES.values())) {
-			if (f.left <= 0 || !f.level.isLoaded(f.pos)) {
-				if (f.left <= 0 && server.getTickCount() % 40 == 7 && f.level.isLoaded(f.pos)) {
+			if (f.left <= 0 || !it.trapanimafia.world.Arrivo.ce(f.level, f.pos)) {
+				if (f.left <= 0 && server.getTickCount() % 40 == 7 && it.trapanimafia.world.Arrivo.ce(f.level, f.pos)) {
 					f.level.sendParticles(ParticleTypes.WHITE_SMOKE, f.pos.getX() + 0.5, f.pos.getY() + 1.1, f.pos.getZ() + 0.5, 1, 0.1, 0.02, 0.1, 0.004);
 				}
 				continue;

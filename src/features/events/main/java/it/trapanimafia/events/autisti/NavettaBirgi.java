@@ -18,6 +18,7 @@ import it.trapanimafia.vehicles.Autoscuola;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.VehicleType;
 import it.trapanimafia.vehicles.VehiclesFeature;
+import it.trapanimafia.world.Arrivo;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.cielo.Voli;
@@ -154,6 +155,7 @@ public final class NavettaBirgi implements DialogueOptions.Provider {
 		// a coach has fifty seats: who does not find one takes the next
 		Corsa c = new Corsa(coach.getUUID(), leaves, Math.min(50, d.shuttle()), Math.min(50, d.shuttle() * 4 / 5), city.getGameTime());
 		CORSE.put(p.getUUID(), c);
+		Arrivo.prepara(city, INGRESSO[0], INGRESSO[1]); // the airport, while one drives through the town
 		pin(p, c);
 		return DialogueOptions.Reply.of(say("trapani_mafia.navetta.guida.dice", hhmm(leaves), Integer.toString(c.going)));
 	}
@@ -220,6 +222,7 @@ public final class NavettaBirgi implements DialogueOptions.Provider {
 						city.playSound(null, x, v.getY() + 1, z, Autisti.PORTE, SoundSource.NEUTRAL, 1f, 1f);
 						p.sendSystemMessage(Component.translatable("trapani_mafia.navetta.guida.scendono", c.going).withStyle(ChatFormatting.YELLOW));
 						c.tappa = Tappa.SBARCO;
+						Arrivo.prepara(city, RIENTRO[0], RIENTRO[1]);
 						c.seen = now;
 						UUID who = p.getUUID();
 						TrapaniScheduler.later(160, s -> {

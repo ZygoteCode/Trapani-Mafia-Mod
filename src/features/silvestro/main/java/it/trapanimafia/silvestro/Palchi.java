@@ -85,6 +85,9 @@ final class Palchi {
 			return null;
 		}
 		int[] at = p.scelta() != null ? middle : Allestimenti.piazza(Comuni.of(p.comune()), middle);
+		if (at == null) {
+			return null;
+		}
 		LUOGHI.put(p.comune(), at);
 		return at;
 	}
@@ -272,7 +275,7 @@ final class Palchi {
 	/** The words on the screen of a square. */
 	static void scrive(ServerLevel city, Piazza p, long clock, double h) {
 		BlockPos stage = SetUps.posto(palco(p.comune()));
-		if (stage == null || !city.isLoaded(stage)) {
+		if (stage == null || !it.trapanimafia.world.Arrivo.ce(city, stage)) {
 			return;
 		}
 		int way = verso(p.comune());

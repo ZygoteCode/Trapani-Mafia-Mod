@@ -46,7 +46,7 @@ public final class Presidio implements DialogueOptions.Provider {
 	private static final String K = PaginaPrevenzione.K + "presidio.";
 	private static final Oggi FATTO = new Oggi("vvf_vigilanza");
 
-	private static final Map<String, Vigilanza.Sul> POSTI = new HashMap<>();
+	private static final Map<String, java.util.Optional<Vigilanza.Sul>> POSTI = new java.util.concurrent.ConcurrentHashMap<>();
 	private static long giorno = Long.MIN_VALUE;
 	/** Who does the round: which they have looked over, by the service. */
 	private static final Map<UUID, Set<Integer>> RONDE = new HashMap<>();
@@ -75,6 +75,11 @@ public final class Presidio implements DialogueOptions.Provider {
 		giorno = Long.MIN_VALUE;
 	}
 
+	/** Those that have found their place. */
+	private static List<Vigilanza.Sul> posti() {
+		return POSTI.values().stream().flatMap(java.util.Optional::stream).toList();
+	}
+
 	/** Those of a day whose square is on the maps by now. */
 	private static List<Vigilanza.Sul> di(long day) {
 		if (day != giorno) {
@@ -83,16 +88,12 @@ public final class Presidio implements DialogueOptions.Provider {
 		}
 		List<Vigilanza.Sul> out = new ArrayList<>();
 		for (Vigilanza.Servizio s : Vigilanza.del(day)) {
-			Vigilanza.Sul known = POSTI.get(s.id());
-			CityRepository.Loaded data = known != null ? null : CityRepository.ready(s.x(), s.z());
-			if (data != null) {
-				known = Vigilanza.posto(data, s);
-				if (known != null) {
-					POSTI.put(s.id(), known);
-				}
-			}
+			java.util.Optional<Vigilanza.Sul> known = it.trapanimafia.world.Preparativi.aparte(POSTI, s.id(), k -> {
+				CityRepository.Loaded data = CityRepository.at(s.x(), s.z());
+				return java.util.Optional.ofNullable(data == null ? null : Vigilanza.posto(data, s));
+			});
 			if (known != null) {
-				out.add(known);
+				known.ifPresent(out::add);
 			}
 		}
 		return out;
@@ -134,7 +135,7 @@ public final class Presidio implements DialogueOptions.Provider {
 	/** A click on an extinguisher that is not of a call. @return whether it is one of a round */
 	public static boolean clic(ServerPlayer p, ServerLevel city, BlockPos pos) {
 		String where = DOVE.get(p.getUUID());
-		for (Vigilanza.Sul s : POSTI.values()) {
+		for (Vigilanza.Sul s : posti()) {
 			for (int k = 0; k < s.estintori().size(); k++) {
 				int[] at = s.estintori().get(k);
 				if (Math.abs(at[0] - pos.getX()) > 2 || Math.abs(at[1] - pos.getZ()) > 2) {
@@ -179,7 +180,7 @@ public final class Presidio implements DialogueOptions.Provider {
 			return null;
 		}
 		long day = CityCalendar.day(npc.level().getOverworldClockTime());
-		Vigilanza.Sul here = POSTI.values().stream().filter(s -> Math.hypot(s.mezzo()[0] - npc.getX(), s.mezzo()[1] - npc.getZ()) < 24).findFirst().orElse(null);
+		Vigilanza.Sul here = posti().stream().filter(s -> Math.hypot(s.mezzo()[0] - npc.getX(), s.mezzo()[1] - npc.getZ()) < 24).findFirst().orElse(null);
 		String key = K + (here == null || here.estintori().isEmpty() ? "niente" : !Pompieri.volontario(p) ? "corso" : FATTO.getOrDefault(p.getUUID(), Long.MIN_VALUE) == day ? "basta" : "vai");
 		if (key.endsWith(".vai")) {
 			FATTO.put(p.getUUID(), day);

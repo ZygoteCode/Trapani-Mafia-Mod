@@ -174,7 +174,7 @@ final class Venti implements DialogueOptions.Provider {
 			if (at != null) {
 				Pagine.portami(p, t("agenda." + f.passo().id(), f.nome()), at[0], at[1]);
 			} else {
-				Pagine.mostra(p, "fortuna:");
+				Pagine.quandoVuole(p, "fortuna:");
 			}
 		}
 	}

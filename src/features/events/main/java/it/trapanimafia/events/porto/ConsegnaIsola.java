@@ -96,6 +96,11 @@ public final class ConsegnaIsola {
 		if (negozio(isola, carico) == null) {
 			return;
 		}
+		Fermate.Fermata quay = Fermate.of(isola.toLowerCase(Locale.ROOT), Fermate.Mezzo.NAVE);
+		ServerLevel level = TrapaniWorld.level(p.level().getServer());
+		if (quay != null && level != null) {
+			it.trapanimafia.world.Arrivo.prepara(level, quay.x(), quay.z()); // while one thinks about it
+		}
 		Scelte.chiedi(p, Component.translatable("trapani_mafia.isola.titolo"), Component.translatable("trapani_mafia.isola.chiede", isola), List.of(
 				new Scelte.Opzione(Component.translatable("trapani_mafia.isola.sale"), q -> parte(q, isola, carico)), Scelte.Opzione.esce(Component.translatable("trapani_mafia.isola.resta"), q -> {
 				})));

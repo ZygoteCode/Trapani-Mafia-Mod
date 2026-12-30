@@ -45,7 +45,13 @@ public final class ConsorzioAgrario {
 			List<SetUps.SetUp> out = new ArrayList<>();
 			for (Comuni.Profilo c : Comuni.all()) {
 				List<int[]> plots = Lotti.di(c); // the map is looked at only near them
-				SetUps.SetUp shop = plots.stream().noneMatch(p -> p[0] >= x0 - VICINO && p[0] < x0 + side + VICINO && p[1] >= z0 - VICINO && p[1] < z0 + side + VICINO) ? null : di(c.id());
+				if (plots.stream().noneMatch(p -> p[0] >= x0 - VICINO && p[0] < x0 + side + VICINO && p[1] >= z0 - VICINO && p[1] < z0 + side + VICINO)) {
+					continue;
+				}
+				if (!Laboratorio.noti(c.id())) {
+					return null; // one is still looking for the room
+				}
+				SetUps.SetUp shop = di(c.id());
 				if (shop != null && shop.x() >= x0 && shop.x() < x0 + side && shop.z() >= z0 && shop.z() < z0 + side) {
 					out.add(shop);
 				}

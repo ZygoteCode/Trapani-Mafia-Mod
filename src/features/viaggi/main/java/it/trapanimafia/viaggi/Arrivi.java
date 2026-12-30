@@ -2,6 +2,7 @@ package it.trapanimafia.viaggi;
 
 import it.trapanimafia.core.provincia.Fermate;
 import it.trapanimafia.core.provincia.Fermate.Mezzo;
+import it.trapanimafia.world.Arrivo;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.mare.Navigazione;
@@ -28,16 +29,33 @@ final class Arrivi {
 				case TRENO -> Gite.station();
 				case NAVE -> Gite.quay(Navigazione.HYDROFOIL_A);
 			};
-			p.teleportTo(level, at.x, at.y, at.z, Set.of(), 90f, 0f, true);
+			Arrivo.quando(p, level, at.x, at.z, q -> q.teleportTo(level, at.x, at.y, at.z, Set.of(), 90f, 0f, true));
 			return switch (mezzo) {
 				case CORRIERA -> "Terminal";
 				case TRENO -> "Stazione";
 				case NAVE -> "Porto";
 			};
 		}
-		Vec3 at = spot(level, f.x(), f.z());
-		p.teleportTo(level, at.x, at.y, at.z, Set.of(), f.yaw(), 0f, true);
+		Arrivo.quando(p, level, f.x(), f.z(), q -> {
+			Vec3 at = spot(level, f.x(), f.z());
+			q.teleportTo(level, at.x, at.y, at.z, Set.of(), f.yaw(), 0f, true);
+		});
 		return f.nome();
+	}
+
+	/** The stops one is at, there. */
+	static java.util.List<Rotte.Luogo> qui(String place, Mezzo mezzo) {
+		Fermate.Fermata f = Fermate.of(place, mezzo);
+		return f == null ? java.util.List.of() : Rotte.qui(f.x() + 0.5, f.z() + 0.5);
+	}
+
+	/** Somebody is on the way there: the place begins to be made. */
+	static void prepara(ServerPlayer p, String place, Mezzo mezzo) {
+		Fermate.Fermata f = place.equals(Rotte.TRAPANI) ? null : Fermate.of(place, mezzo);
+		ServerLevel level = TrapaniWorld.level(p.level().getServer());
+		if (f != null && level != null) {
+			Arrivo.prepara(level, f.x(), f.z());
+		}
 	}
 
 	/** The nearest free spot under the open sky, on something dry: loads the ground there. */

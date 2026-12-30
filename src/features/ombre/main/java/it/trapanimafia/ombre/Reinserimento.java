@@ -98,7 +98,7 @@ final class Reinserimento {
 		long day = Ombre.giorno(p);
 		if (b.aspetta() && b.offerta() == day - 1 && Taccuino.ora(p) >= 9 && MOSTRATA.getOrDefault(p.getUUID(), -1L) != day) {
 			MOSTRATA.put(p.getUUID(), day);
-			Pagine.mostra(p, "borsa:");
+			Pagine.quandoVuole(p, "borsa:");
 		}
 		Borsa next = b.passa(day, CityHash.mix(p.getUUID().getLeastSignificantBits() ^ b.da() * 0x51ED27L));
 		if (next == b) {
@@ -110,6 +110,6 @@ final class Reinserimento {
 			Taccuino.salva(p, Richiami.NESSUNO); // with their letter whoever had let one go opens the door again
 		}
 		sms(p, next.esito() == 1 ? "sms.assunto" : "sms.non_ancora");
-		Pagine.mostra(p, "borsa:");
+		Pagine.quandoVuole(p, "borsa:");
 	}
 }

@@ -117,7 +117,7 @@ public final class Uffici {
 	/** The name on the plate, as soon as it hangs. */
 	private static void targa(ServerLevel city, Ufficio u, String name) {
 		BlockPos at = SetUps.posto(u.nome() + "/targa");
-		if (at != null && city.isLoaded(at) && city.getBlockEntity(at) instanceof ScrittaEntity words) {
+		if (at != null && it.trapanimafia.world.Arrivo.ce(city, at) && city.getBlockEntity(at) instanceof ScrittaEntity words) {
 			List<String> lines = SignWords.fit(name, 7, 4.4, 0.68);
 			if (!words.lines().equals(lines)) {
 				words.write(lines, 0, "");

@@ -22,6 +22,16 @@ public final class CityRepository {
 	private static final int CITTA_X = 500, CITTA_Z = -100, CITTA = 2_400;
 
 	public record Loaded(CityData data, CityIndex index) {
+		@Override
+		public boolean equals(Object o) {
+			return this == o;
+		}
+
+		@Override
+		public int hashCode() {
+			return data.hashCode();
+		}
+
 		/** Midpoint of the named street, or null. The map of the city holds the towns next to it too, each with its Via Torrearsa: the one of Trapani comes first. */
 		public int[] streetMidpoint(String name) {
 			int[] own = data.city() ? streetMidpointNear(name, CITTA_X, CITTA_Z, CITTA) : null;
@@ -174,6 +184,24 @@ public final class CityRepository {
 		return out;
 	}
 
+	/** How far ahead of who travels the map is read, in blocks: half a minute by car. */
+	private static final int AVANTI = 900;
+
+	/** The squares for which what will be asked of them has been worked out, or is being. */
+	private static final java.util.Set<CityData> PREPARATI = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+
+	/** Whoever is at a place will soon ask for what is next to it: the squares about them are read aside, and what is asked of a square is worked out, before they get there. */
+	public static void intorno(int x, int z) {
+		for (int dx = -AVANTI; dx <= AVANTI; dx += 2 * AVANTI) {
+			for (int dz = -AVANTI; dz <= AVANTI; dz += 2 * AVANTI) {
+				Loaded l = ready(x + dx, z + dz);
+				if (l != null && !l.data().city() && PREPARATI.add(l.data())) {
+					Thread.ofVirtual().name("trapani-preparativi").start(() -> Derivato.prepara(l.data(), l.index()));
+				}
+			}
+		}
+	}
+
 	private static final java.util.Set<Long> READING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
 	/** Whether the square of a place is being read aside just now: {@link #ready} will know it in a moment. */
@@ -200,6 +228,9 @@ public final class CityRepository {
 			synchronized (s) {
 				l = s.known == null ? null : s.known.get();
 				if (l == null && !s.none) {
+					if (Preparativi.gioco()) {
+						TrapaniMafiaMod.LOGGER.info("Riquadro {} {} letto mentre il gioco aspetta, per {}", c, r, Preparativi.chi());
+					}
 					l = read(c, r);
 					s.none = l == null;
 					s.known = new java.lang.ref.SoftReference<>(l);

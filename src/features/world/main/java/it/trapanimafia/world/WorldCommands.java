@@ -249,7 +249,8 @@ final class WorldCommands {
 			c.getSource().sendFailure(Component.translatable(v == null ? "trapani_mafia.vista.quale" : "trapani_mafia.world.go.disabled"));
 			return 0;
 		}
-		p.teleportTo(TrapaniWorld.level(p.level().getServer()), v.x(), v.y() - 1.6, v.z(), java.util.Set.of(), v.yaw(), v.pitch(), true);
+		net.minecraft.server.level.ServerLevel level = TrapaniWorld.level(p.level().getServer());
+		Arrivo.quando(p, level, v.x(), v.z(), q -> q.teleportTo(level, v.x(), v.y() - 1.6, v.z(), java.util.Set.of(), v.yaw(), v.pitch(), true));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.vista.qui", v.nome()).append(" ").append(Component.translatable("trapani_mafia.vista.foto")
 				.withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent.OpenUrl(v.link())))));
 		return 1;
@@ -328,9 +329,6 @@ final class WorldCommands {
 		}
 		String language = player.clientInformation().language();
 		Guida.Found f = Guida.byId(city, kind + ":" + query, language);
-		if (f != null && kind.equals("paese")) {
-			city = CityRepository.at(f.x(), f.z());
-		}
 		if (f == null) {
 			java.util.List<Guida.Found> answers = found(city, query, player.getX(), player.getZ(), 1);
 			f = answers.isEmpty() ? null : answers.getFirst();
@@ -339,14 +337,19 @@ final class WorldCommands {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.go.not_found", query));
 			return 0;
 		}
-		// looking at it, when it is a door
-		float yaw = player.getYRot();
-		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-			if (CityLocator.buildingAt(city, f.x() + d.getStepX(), f.z() + d.getStepZ()) >= 0) {
-				yaw = d.toYRot();
+		// looking at it, when it is a door: the map of a town far away is there when one gets there
+		int x = f.x(), z = f.z();
+		float before = player.getYRot();
+		if (!TrapaniWorld.enter(player, x, z, () -> {
+			CityRepository.Loaded there = CityRepository.at(x, z);
+			float yaw = before;
+			for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+				if (there != null && CityLocator.buildingAt(there, x + d.getStepX(), z + d.getStepZ()) >= 0) {
+					yaw = d.toYRot();
+				}
 			}
-		}
-		if (!TrapaniWorld.enter(player, f.x(), f.z(), yaw)) {
+			return yaw;
+		})) {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.enter_failed"));
 			return 0;
 		}

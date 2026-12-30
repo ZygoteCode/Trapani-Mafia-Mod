@@ -169,7 +169,7 @@ final class Capodanno {
 		} else if (SanSilvestro.vigilia(day) && hour >= 20 && hour < 23.5 && !Carte.di(p).armi().isEmpty() && IDEA.getOrDefault(p.getUUID(), -1L) != day) {
 			IDEA.put(p.getUUID(), day);
 			PhoneService.notify(p, Component.literal(amico(p)), "amici", Component.translatable(T + "sms.idea"));
-			Pagine.mostra(p, "capodanno:idea");
+			Pagine.quandoVuole(p, "capodanno:idea");
 		} else if (SanSilvestro.primeOre(day) && hour >= 9 && hour < 14 && NO.getOrDefault(p.getUUID(), -1L) == day - 1 && GRAZIE.getOrDefault(p.getUUID(), -1L) != day) {
 			GRAZIE.put(p.getUUID(), day);
 			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 2));

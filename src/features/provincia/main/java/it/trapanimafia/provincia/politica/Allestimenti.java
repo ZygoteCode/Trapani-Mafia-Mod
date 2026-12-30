@@ -72,9 +72,9 @@ public final class Allestimenti {
 
 	private static final Map<String, int[]> PIAZZE = new ConcurrentHashMap<>(), SEGGI = new ConcurrentHashMap<>();
 
-	/** The most open ground there is within some minutes of the town hall: where a town stops to listen. */
+	/** The most open ground there is within some minutes of the town hall: where a town stops to listen. It takes half a second to find: on the thread of the game it is null until it is known. */
 	public static int[] piazza(Comuni.Profilo c, int[] hall) {
-		return PIAZZE.computeIfAbsent(c.id(), k -> {
+		return it.trapanimafia.world.Preparativi.aparte(PIAZZE, c.id(), k -> {
 			CityRepository.Loaded data = CityRepository.at(hall[0], hall[1]);
 			int[] best = hall;
 			double most = data == null ? 0 : aperto(data, hall[0], hall[1]) * 1.15;
@@ -114,6 +114,9 @@ public final class Allestimenti {
 		}
 		List<SetUps.SetUp> out = new ArrayList<>();
 		int[] square = piazza(c, hall);
+		if (square == null) {
+			return null;
+		}
 		double[] door = {hall[0] + 0.5, hall[1] + 0.5}, open = {square[0] + 0.5, square[1] + 0.5};
 		out.add(FestaPaese.vicino(nome(c, "albo"), "albo_pretorio", door, 3, 34, 0));
 		StatoProvincia.Paese p = s.paesi.get(c.id());

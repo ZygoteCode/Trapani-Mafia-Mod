@@ -21,7 +21,7 @@ final class Motorino {
 
 	static void mette(ServerLevel city, int x, int y, int z, String key) {
 		Map<BlockPos, BlockState> piece = new Pieces().add("motorino_a_terra", x, y, z, Math.floorMod(x * 31 + z, 4)).blocks();
-		if (piece.isEmpty() || !piece.keySet().stream().allMatch(p -> city.isLoaded(p) && city.getBlockState(p).isAir() && city.getBlockState(p.below()).isFaceSturdy(city, p.below(), net.minecraft.core.Direction.UP))) {
+		if (piece.isEmpty() || !piece.keySet().stream().allMatch(p -> it.trapanimafia.world.Arrivo.ce(city, p) && city.getBlockState(p).isAir() && city.getBlockState(p.below()).isFaceSturdy(city, p.below(), net.minecraft.core.Direction.UP))) {
 			return;
 		}
 		piece.forEach((p, s) -> city.setBlock(p, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));

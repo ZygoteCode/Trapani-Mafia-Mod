@@ -187,7 +187,7 @@ public final class Galateo {
 		for (int b : data.index().buildings(c.x(), c.z(), c.x(), c.z())) {
 			var building = data.data().buildings().get(b);
 			var lot = building.shape().containsBlock(c.x(), c.z()) ? Houses.nearestDoor(building, c.x(), c.z()) : null;
-			if (lot == null || !city.isLoaded(new BlockPos(lot.doorX(), 64, lot.doorZ()))) {
+			if (lot == null || !it.trapanimafia.world.Arrivo.ce(city, lot.doorX(), lot.doorZ())) {
 				continue;
 			}
 			int floor = it.trapanimafia.world.CityTerrain.lotY(data.data(), data.index(), b, building.lots().indexOf(lot));

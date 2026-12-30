@@ -468,7 +468,7 @@ public final class Fauna {
 		int top = city.getSeaLevel();
 		for (int dz = -32; dz <= 32; dz += 4) {
 			for (int dx = -32; dx <= 32; dx += 4) {
-				if (city.isLoaded(new BlockPos(p.x() + dx, 80, p.z() + dz))) {
+				if (it.trapanimafia.world.Arrivo.ce(city, p.x() + dx, p.z() + dz)) {
 					top = Math.max(top, city.getHeight(Heightmap.Types.MOTION_BLOCKING, p.x() + dx, p.z() + dz));
 				}
 			}
@@ -500,7 +500,7 @@ public final class Fauna {
 		for (int k = 0; k < 24; k++) {
 			double a = rng.nextDouble() * Math.PI * 2, r = 6 + 28 * rng.nextDouble();
 			int x = Mth.floor(c.of.x() + r * Math.cos(a)), z = Mth.floor(c.of.z() + r * Math.sin(a));
-			if (!city.isLoaded(new BlockPos(x, 80, z)) || nearest(people, x + 0.5, z + 0.5) < 7) {
+			if (!it.trapanimafia.world.Arrivo.ce(city, x, z) || nearest(people, x + 0.5, z + 0.5) < 7) {
 				continue;
 			}
 			int h = city.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);

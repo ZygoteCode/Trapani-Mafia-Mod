@@ -18,7 +18,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -45,9 +44,14 @@ final class Costa {
 	private static final ModelLayerLocation VUOTO = new ModelLayerLocation(TrapaniIds.id("costa_vuoto"), "main");
 	private static final SoundEvent HORN = SoundEvent.createVariableRangeEvent(TrapaniIds.id("tromba_barca"));
 	static Stato stato = Stato.NIENTE;
-	private static Corpo<Lampi> boat;
-	private static final Map<Caso, Corpo<Lampi>> CASI = new EnumMap<>(Caso.class);
-	private static EntityModelSet baked;
+	private static final it.trapanimafia.client.mesh.Aparte<Corpo<Lampi>> BARCA = new it.trapanimafia.client.mesh.Aparte<>(mc -> corpo(mc, "motovedetta"));
+	private static final it.trapanimafia.client.mesh.Aparte<Map<Caso, Corpo<Lampi>>> CASI = new it.trapanimafia.client.mesh.Aparte<>(mc -> {
+		Map<Caso, Corpo<Lampi>> out = new EnumMap<>(Caso.class);
+		for (Caso c : Caso.values()) {
+			out.put(c, corpo(mc, c.mesh));
+		}
+		return out;
+	});
 	private static double last = Double.NaN;
 	private static int drawn;
 
@@ -97,12 +101,10 @@ final class Costa {
 		if (level == null || level.dimension() != TrapaniWorld.LEVEL) {
 			return;
 		}
-		if (mc.getEntityModels() != baked) {
-			baked = mc.getEntityModels();
-			boat = corpo(mc, "motovedetta");
-			for (Caso c : Caso.values()) {
-				CASI.put(c, corpo(mc, c.mesh));
-			}
+		Corpo<Lampi> boat = BARCA.pronto(mc);
+		Map<Caso, Corpo<Lampi>> casi = CASI.pronto(mc);
+		if (boat == null || casi == null) {
+			return;
 		}
 		double clock = level.getOverworldClockTime() + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), near = mc.options.getEffectiveRenderDistance() * 16 * 0.7, hour = CityCalendar.hour((long) clock);
 		Vec3 eye = context.levelState().cameraRenderState.pos;
@@ -111,7 +113,7 @@ final class Costa {
 		disegna(context.poseStack(), context.submitNodeCollector(), boat, new Lampi(out, clock % 100_000), eye, near, b.x(), b.z(), b.yaw(), 0, clock, 0.55f, (float) Math.clamp(b.speed() / 1.2, 0, 1), b, out || dark);
 		double[] who = GuardiaCostiera.chi(stato, clock);
 		if (who != null) {
-			disegna(context.poseStack(), context.submitNodeCollector(), CASI.get(stato.quale()), new Lampi(false, clock % 100_000), eye, near, who[0], who[1], (float) who[2], who[3], clock + 37, who[3] > 0 ? 0.2f : 1.3f, 0, null, false);
+			disegna(context.poseStack(), context.submitNodeCollector(), casi.get(stato.quale()), new Lampi(false, clock % 100_000), eye, near, who[0], who[1], (float) who[2], who[3], clock + 37, who[3] > 0 ? 0.2f : 1.3f, 0, null, false);
 		}
 	}
 

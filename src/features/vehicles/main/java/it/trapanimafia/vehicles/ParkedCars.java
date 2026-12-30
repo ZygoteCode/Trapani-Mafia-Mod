@@ -1,6 +1,7 @@
 package it.trapanimafia.vehicles;
 
 import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.world.Arrivo;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityFeatures.Road;
 import it.trapanimafia.world.gen.Abitato;
@@ -150,8 +151,8 @@ public final class ParkedCars {
 					continue;
 				}
 				int bx = (int) Math.floor(s.x()), bz = (int) Math.floor(s.z());
-				if (city.getChunkSource().getChunkNow(bx >> 4, bz >> 4) == null) {
-					continue;
+				if (!Arrivo.ce(city, bx - 3, bz - 3, bx + 3, bz + 3)) {
+					continue; // a car may stand across two pieces of world: the one that is not there yet is not to be waited for
 				}
 				int ri = (int) (s.key() >>> 20);
 				if (!ParkingSpots.lot(s.key()) && !ParkingSpots.clear(s, loaded.data(), loaded.index(), ri) || !roomFor(city, s)) {

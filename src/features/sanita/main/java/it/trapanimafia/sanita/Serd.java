@@ -142,6 +142,9 @@ public final class Serd {
 			if (!open && !s.grande) {
 				continue; // the afternoon of those at home is only in the first
 			}
+			if (!it.trapanimafia.world.Arrivo.qualcuno(city, s.x, s.z, 300)) {
+				continue; // the ground of a town far away is not to be read for nobody
+			}
 			double y = CityTerrain.standY(s.x, s.z);
 			int[] who = s.ascolta(), desk = s.sportello();
 			if (occupata.test(s.id)) {

@@ -92,6 +92,15 @@ public final class Processioni {
 	// ------------------------------------------------------------------ out and back
 
 	/** Sends one out now, whatever the day is. */
+	/** The ways of the city, worked out before anybody walks them. */
+	public static void register() {
+		it.trapanimafia.world.Preparativi.aggiungi("processioni", city -> {
+			for (Rito r : Rito.values()) {
+				Percorso.of(city, r.itinerary());
+			}
+		});
+	}
+
 	public static boolean start(ServerLevel city, Rito rito) {
 		return begin(city, rito, it.trapanimafia.core.CityCalendar.day(city.getOverworldClockTime()), city.getOverworldClockTime());
 	}

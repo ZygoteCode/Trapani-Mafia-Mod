@@ -134,7 +134,7 @@ final class Casa implements DialogueOptions.Provider {
 			switch (t.passo()) {
 				case Pensieri.CHIEDE -> {
 					sms(p, mother, "sms.chiede");
-					Pagine.mostra(p, "casa_ombre:");
+					Pagine.quandoVuole(p, "casa_ombre:");
 				}
 				case Pensieri.A_TAVOLA -> {
 					sms(p, mother, "sms.cena");

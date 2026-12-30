@@ -21,6 +21,7 @@ public final class Beaches {
 	private static final int MARGIN = 48;
 	/** The side of the pieces a beach is worked out in, and how far round each of them one looks: farther than any distance that counts. */
 	private static final int TILE = 256, ROUND = 66;
+	private static final byte[][] NOTHING = {};
 
 	/** One beach: its outline, and for every cell of a rectangle round it what it is. */
 	public static final class Beach {
@@ -29,13 +30,16 @@ public final class Beaches {
 		public final int number;
 		final int x0, z0, w, h;
 		private final int across;
-		/** By pieces, null where there is nothing of the beach: 0 nothing, 1 dry sand, 2 wet sand, 10 and more water so many blocks deep. */
-		private final byte[][] cells;
-		/** How far from the water a cell of sand is, in halves of a block, at most 127. */
-		private final byte[][] inland;
+		/**
+		 * The pieces, each worked out when somebody asks for a cell of it (a lagoon is a hundred of them, and one stands on two). First what there is: 0 nothing, 1 dry sand, 2 wet sand, 10 and
+		 * more water so many blocks deep; then how far from the water a cell of sand is, in halves of a block, at most 127. {@link #NOTHING} where there is nothing of the beach.
+		 */
+		private final java.util.concurrent.atomic.AtomicReferenceArray<byte[][]> pieces;
+		private final CityData data;
 
 		private Beach(CityData data, int number) {
 			this.number = number;
+			this.data = data;
 			area = data.areas().get(number);
 			Polygon2 p = area.shape();
 			x0 = Math.floorDiv(p.minX, 10) - MARGIN;
@@ -44,17 +48,27 @@ public final class Beaches {
 			h = Math.floorDiv(p.maxZ, 10) + MARGIN - z0 + 1;
 			across = (w + TILE - 1) / TILE;
 			int down = (h + TILE - 1) / TILE;
-			cells = new byte[across * down][];
-			inland = new byte[across * down][];
-			for (int tz = 0; tz < down; tz++) {
-				for (int tx = 0; tx < across; tx++) {
-					piece(data, p, tx, tz);
+			pieces = new java.util.concurrent.atomic.AtomicReferenceArray<>(across * down);
+		}
+
+		/** The piece a cell of the rectangle is in. */
+		private byte[][] piece(int dx, int dz) {
+			int tx = dx / TILE, tz = dz / TILE, k = tz * across + tx;
+			byte[][] found = pieces.get(k);
+			if (found == null) {
+				synchronized (pieces) {
+					found = pieces.get(k);
+					if (found == null) {
+						found = work(area.shape(), tx, tz);
+						pieces.set(k, found);
+					}
 				}
 			}
+			return found;
 		}
 
 		/** A piece of the beach, from what is in it and round it: a beach may be five kilometres long and slanting, and its rectangle nearly all sea and fields. */
-		private void piece(CityData data, Polygon2 p, int tx, int tz) {
+		private byte[][] work(Polygon2 p, int tx, int tz) {
 			int side = TILE + 2 * ROUND, bx = x0 + tx * TILE - ROUND, bz = z0 + tz * TILE - ROUND;
 			boolean[] in = new boolean[side * side];
 			boolean any = false;
@@ -69,7 +83,7 @@ public final class Beaches {
 				}
 			}
 			if (!any) {
-				return;
+				return NOTHING;
 			}
 			boolean[] land = new boolean[side * side], water = new boolean[side * side], sand = new boolean[side * side];
 			for (int i = 0; i < land.length; i++) {
@@ -104,22 +118,19 @@ public final class Beaches {
 					}
 				}
 			}
-			if (some) {
-				cells[tz * across + tx] = mine;
-				inland[tz * across + tx] = far;
-			}
+			return some ? new byte[][] {mine, far} : NOTHING;
 		}
 
 		private int cell(int x, int z) {
 			int dx = x - x0, dz = z - z0;
-			byte[] piece = dx < 0 || dz < 0 || dx >= w || dz >= h ? null : cells[dz / TILE * across + dx / TILE];
-			return piece == null ? 0 : piece[dz % TILE * TILE + dx % TILE];
+			byte[][] piece = dx < 0 || dz < 0 || dx >= w || dz >= h ? NOTHING : piece(dx, dz);
+			return piece == NOTHING ? 0 : piece[0][dz % TILE * TILE + dx % TILE];
 		}
 
 		/** How far a cell of its sand is from the water, in blocks (63 for far away); -1 where it has no sand. */
 		public double inland(int x, int z) {
 			int c = cell(x, z);
-			return c == 1 || c == 2 ? inland[(z - z0) / TILE * across + (x - x0) / TILE][(z - z0) % TILE * TILE + (x - x0) % TILE] / 2.0 : -1;
+			return c == 1 || c == 2 ? piece(x - x0, z - z0)[1][(z - z0) % TILE * TILE + (x - x0) % TILE] / 2.0 : -1;
 		}
 	}
 

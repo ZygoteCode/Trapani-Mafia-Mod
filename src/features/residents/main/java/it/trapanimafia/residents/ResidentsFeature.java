@@ -63,7 +63,7 @@ public final class ResidentsFeature implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		FabricDefaultAttributeRegistry.register(CITTADINO, CittadinoEntity.attributes());
-		ServerLifecycleEvents.SERVER_STARTED.register(ResidentsFeature::loadOrGenerate);
+		ServerLifecycleEvents.SERVER_STARTED.register(ResidentsFeature::prepara);
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
 			DIRECTOR.clear();
 			markDirty();
@@ -82,6 +82,16 @@ public final class ResidentsFeature implements ModInitializer {
 		it.trapanimafia.world.live.TownLife.tenants(it.trapanimafia.residents.sim.Households::awake);
 		it.trapanimafia.residents.sim.Programme.register();
 		it.trapanimafia.residents.sim.Paesani.register();
+	}
+
+	/** The citizens, and what is known of them written aside before the first saving. */
+	private static void prepara(MinecraftServer s) {
+		loadOrGenerate(s);
+		Census c = census;
+		if (c != null) {
+			java.util.List<Resident> all = java.util.List.copyOf(c.residents());
+			net.minecraft.util.Util.backgroundExecutor().execute(() -> it.trapanimafia.residents.model.Compatto.prepara(all));
+		}
 	}
 
 	private static void loadOrGenerate(MinecraftServer s) {

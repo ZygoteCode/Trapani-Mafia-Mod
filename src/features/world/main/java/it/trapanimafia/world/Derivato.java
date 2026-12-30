@@ -15,12 +15,37 @@ public final class Derivato<T> {
 	private static final AtomicInteger NEXT = new AtomicInteger();
 	private static final Object NONE = new Object();
 
+	private static final java.util.List<Derivato<?>> TUTTI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	private final int slot = NEXT.getAndIncrement();
+	/** Whether somebody has asked for it since the game began: who gets to the next square will ask for it too; and whether it is so large, or so seldom needed, that one waits to be asked. */
+	private volatile boolean chiesto;
+	private boolean pigro;
 	private final BiFunction<CityData, CityIndex, T> make;
 
 	/** @param make how it is worked out; it may be null, and stays so */
 	public Derivato(BiFunction<CityData, CityIndex, T> make) {
 		this.make = make;
+		TUTTI.add(this);
+	}
+
+	/** It is worked out only for who asks for it, never ahead. */
+	public Derivato<T> pigro() {
+		pigro = true;
+		return this;
+	}
+
+	/** For a dataset that has just been read, aside: all that has been asked of the others, before somebody has to wait for it in the middle of the game (phase 33). */
+	static void prepara(CityData data, CityIndex index) {
+		for (Derivato<?> d : TUTTI) {
+			if (d.chiesto && !d.pigro && data.kept().get(d.slot) == null) {
+				try {
+					d.work(data, index);
+				} catch (RuntimeException e) {
+					it.trapanimafia.TrapaniMafiaMod.LOGGER.error("Preparazione di un riquadro della mappa", e);
+				}
+			}
+		}
 	}
 
 	/** For what does not need the index of the dataset. */
@@ -39,6 +64,7 @@ public final class Derivato<T> {
 	public T of(CityData data, CityIndex index) {
 		Object v = data.kept().get(slot);
 		if (v == null) {
+			chiesto = true;
 			v = work(data, index);
 		}
 		return v == NONE ? null : (T) v;

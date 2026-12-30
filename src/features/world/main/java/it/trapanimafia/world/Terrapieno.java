@@ -22,7 +22,7 @@ final class Terrapieno {
 	}
 
 	private final Terra terra;
-	private final Map<Long, int[]> kept = new ConcurrentHashMap<>();
+	private final Map<Long, int[]> kept = new ConcurrentHashMap<>(), raw = new ConcurrentHashMap<>();
 
 	Terrapieno(Terra terra) {
 		this.terra = terra;
@@ -42,7 +42,8 @@ final class Terrapieno {
 		int[] ground = new int[SIDE * SIDE];
 		for (int j = 0; j < SIDE; j++) {
 			for (int i = 0; i < SIDE; i++) {
-				ground[j * SIDE + i] = terra.y(x0 - from + i, z0 - from + j);
+				int x = x0 - from + i, z = z0 - from + j;
+				ground[j * SIDE + i] = raw(x >> 4, z >> 4)[(z & 15) * 16 + (x & 15)];
 			}
 		}
 		int[] high = sweep(sweep(ground, true, true), false, true), low = sweep(sweep(high, true, false), false, false);
@@ -54,6 +55,19 @@ final class Terrapieno {
 			}
 		}
 		return out;
+	}
+
+	/** The ground as it is, sixteen by sixteen columns at a time: seven pieces around ask for the same. */
+	private int[] raw(int cx, int cz) {
+		return raw.computeIfAbsent(((long) cx << 32) | (cz & 0xFFFFFFFFL), k -> {
+			int[] out = new int[256];
+			for (int j = 0; j < 16; j++) {
+				for (int i = 0; i < 16; i++) {
+					out[j * 16 + i] = terra.y((cx << 4) + i, (cz << 4) + j);
+				}
+			}
+			return out;
+		});
 	}
 
 	/** Along the rows or along the columns, the highest or the lowest of what is within reach. */

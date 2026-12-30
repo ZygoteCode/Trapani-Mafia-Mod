@@ -121,6 +121,9 @@ public final class SindacoInGiro implements DialogueOptions.Provider {
 				continue;
 			}
 			int[] at = where == Dove.NASTRO ? new int[] {ribbon.getX(), ribbon.getZ()} : where == Dove.PIAZZA ? Allestimenti.piazza(c, hall) : hall;
+			if (at == null) {
+				continue; // which square it is will be known in a moment
+			}
 			at = Oratorio.accanto(at[0], at[1], CityHash.mix(c.istat().hashCode() + day), where == Dove.NASTRO ? 2 : 3);
 			Elezioni.Candidato mayor = Elezioni.sindaco(c, s.paesi.get(c.id()));
 			CittadinoEntity e = InServizio.tiene(city, "sindaco/" + c.id(), at[0], at[1], where == Dove.NASTRO ? Abito.SINDACO : Abito.ABITO_SCURO, null,

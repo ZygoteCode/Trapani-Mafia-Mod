@@ -209,7 +209,7 @@ public final class Panaru {
 	/** The balcony is there as the plan says, and the way down is free to the street. */
 	private static boolean clear(ServerLevel city, Spot s) {
 		BlockPos feet = new BlockPos(s.x(), s.y(), s.z());
-		if (!city.isLoaded(feet) || city.getBlockState(feet.below()).isAir() || !city.getBlockState(feet.above()).getCollisionShape(city, feet.above()).isEmpty()) {
+		if (!it.trapanimafia.world.Arrivo.ce(city, feet) || city.getBlockState(feet.below()).isAir() || !city.getBlockState(feet.above()).getCollisionShape(city, feet.above()).isEmpty()) {
 			return false;
 		}
 		double[] at = giu(s);

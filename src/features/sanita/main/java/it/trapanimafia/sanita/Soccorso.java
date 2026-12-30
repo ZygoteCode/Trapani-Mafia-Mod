@@ -474,6 +474,7 @@ final class Soccorso {
 
 	private void parte(ServerLevel city, long now) {
 		viaggio = Trasporto.di(Math.max(1, strada.metri()), !strada.partenza().isEmpty(), mezzo.codice().sirena());
+		it.trapanimafia.world.Arrivo.prepara(city, dove.verso().ps()[0], dove.verso().ps()[1]); // the hospital, before one gets there
 		corsa.riparte(city, strada.partenza().isEmpty() ? diritto() : strada.partenza(), strada.corsia(), mezzo.codice().sirena());
 		if (auto != null) {
 			auto.via(city, strada.partenza().isEmpty() ? diritto() : strada.partenza(), strada.corsia());

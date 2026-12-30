@@ -65,6 +65,7 @@ public final class NaviRenderer {
 	private static final Map<Nave, Corpo<Viaggio.Stato>> HULLS = new EnumMap<>(Nave.class);
 	private static Hull wake;
 	private static EntityModelSet baked;
+	private static final it.trapanimafia.client.mesh.Aparte<Map<Nave, Corpo<Viaggio.Stato>>> COSTRUITI = new it.trapanimafia.client.mesh.Aparte<>(NaviRenderer::costruisce);
 	private static double lastClock = Double.NaN;
 	private static int drawn;
 
@@ -93,16 +94,27 @@ public final class NaviRenderer {
 		RiparoClient.ogni(NaviRenderer::tick);
 	}
 
-	/** The models, baked again when the game has loaded its resources again. */
-	private static void bake(Minecraft mc) {
+	/** The models, when they are there. @return whether they are */
+	private static boolean bake(Minecraft mc) {
 		EntityModelSet models = mc.getEntityModels();
 		if (models != baked) {
 			baked = models;
-			for (Nave n : Nave.values()) {
-				HULLS.put(n, new Corpo<>(mc, layer(n.id), n.id, NaviRenderer::moto, TrapaniIds.id("textures/entity/nave/" + n.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + n.id + ".png")));
-			}
 			wake = new Hull(models.bakeLayer(WAKE));
 		}
+		Map<Nave, Corpo<Viaggio.Stato>> built = COSTRUITI.pronto(mc);
+		if (built == null) {
+			return false;
+		}
+		HULLS.putAll(built);
+		return true;
+	}
+
+	private static Map<Nave, Corpo<Viaggio.Stato>> costruisce(Minecraft mc) {
+		Map<Nave, Corpo<Viaggio.Stato>> out = new EnumMap<>(Nave.class);
+		for (Nave n : Nave.values()) {
+			out.put(n, new Corpo<>(mc, layer(n.id), n.id, NaviRenderer::moto, TrapaniIds.id("textures/entity/nave/" + n.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + n.id + ".png")));
+		}
+		return out;
 	}
 
 	/** What of a ship is there only while she lies at the quay (her gangway, her flags), and what turns by itself. */
@@ -135,7 +147,9 @@ public final class NaviRenderer {
 		if (level == null || level.dimension() != TrapaniWorld.LEVEL) {
 			return;
 		}
-		bake(mc);
+		if (!bake(mc)) {
+			return;
+		}
 		float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		long now = level.getOverworldClockTime();
 		double clock = now + partial;

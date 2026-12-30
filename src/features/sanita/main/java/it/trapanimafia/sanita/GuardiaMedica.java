@@ -94,6 +94,9 @@ final class GuardiaMedica {
 				}
 			} else {
 				Postazione at = Postazione.di(p.cabina());
+				if (!it.trapanimafia.world.Arrivo.qualcuno(city, at.x(), at.z(), 300)) {
+					continue;
+				}
 				int[] seat = Cabina118.punto(at.x(), at.z(), at.way(), 3, 2);
 				medico(city, p, seat[0], CityTerrain.standY(at.x(), at.z()), seat[1], at.way() + 1 & 3, habit);
 			}

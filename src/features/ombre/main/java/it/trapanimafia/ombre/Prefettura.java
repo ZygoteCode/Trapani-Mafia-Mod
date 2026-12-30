@@ -191,7 +191,7 @@ final class Prefettura implements DialogueOptions.Provider {
 		String key = next.fase() == Fase.CONVOCATO ? "sms.lettera" : next.fase() == Fase.SOSPESO ? q.fase() == Fase.PROGRAMMA ? "sms.interrotto" : "sms.assente" : "sms.finita";
 		PhoneService.notify(p, t("mittente"), "prefettura", next.fase() == Fase.CONVOCATO ? t(key, Agenda.data(next.giorno())) : t(key));
 		if (next.fase() == Fase.CONVOCATO) {
-			Pagine.mostra(p, "prefettura:lettera");
+			Pagine.quandoVuole(p, "prefettura:lettera");
 		}
 	}
 

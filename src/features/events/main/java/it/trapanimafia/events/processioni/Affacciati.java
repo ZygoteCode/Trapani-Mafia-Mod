@@ -102,7 +102,7 @@ final class Affacciati {
 			}
 			for (Spot s : spots) {
 				BlockPos feet = new BlockPos(s.x(), s.y(), s.z());
-				if (taken.contains(s) || nearest(vare, s.x(), s.z()) > NEAR || !level.isLoaded(feet) || level.getBlockState(feet.below()).isAir() || !level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()) {
+				if (taken.contains(s) || nearest(vare, s.x(), s.z()) > NEAR || !it.trapanimafia.world.Arrivo.ce(level, feet) || level.getBlockState(feet.below()).isAir() || !level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()) {
 					continue;
 				}
 				CittadinoEntity e = ResidentsFeature.director().placeAt(level, r, s, 400);

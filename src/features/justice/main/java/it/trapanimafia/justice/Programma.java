@@ -198,7 +198,7 @@ public final class Programma implements DialogueOptions.Provider {
 			}
 			// whoever does not answer at once is asked again the day after
 			if (profile.has(DECIDED) && !profile.has(FOLLOWS) && !profile.has(STAYS) && !Long.valueOf(day).equals(CHIESTO.put(p.getUUID(), day))) {
-				it.trapanimafia.core.Scelte.chiedi(p, Component.translatable("trapani_mafia.programma.famiglia.titolo"), Component.translatable("trapani_mafia.programma.famiglia.domanda"),
+				it.trapanimafia.core.Scelte.quandoVuole(p, Component.translatable("trapani_mafia.programma.famiglia.titolo"), Component.translatable("trapani_mafia.programma.famiglia.domanda"),
 						List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.programma.famiglia.segue"), Programma::follows),
 								new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.programma.famiglia.resta"), Programma::stays)));
 			}

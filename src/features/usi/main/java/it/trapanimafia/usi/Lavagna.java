@@ -68,7 +68,7 @@ public final class Lavagna {
 
 	private static void scrive(ServerPlayer p, Gesso g) {
 		ServerLevel level = p.level();
-		if (!level.isLoaded(g.pos) || p.distanceToSqr(g.pos.getX() + 0.5, g.pos.getY() + 0.5, g.pos.getZ() + 0.5) > VICINO * VICINO || !level.getBlockState(g.pos).is(Pieces.block("lavagna_scuola"))
+		if (!it.trapanimafia.world.Arrivo.ce(level, g.pos) || p.distanceToSqr(g.pos.getX() + 0.5, g.pos.getY() + 0.5, g.pos.getZ() + 0.5) > VICINO * VICINO || !level.getBlockState(g.pos).is(Pieces.block("lavagna_scuola"))
 				|| !(level.getBlockEntity(g.pos) instanceof ScrittaEntity words)) {
 			return;
 		}

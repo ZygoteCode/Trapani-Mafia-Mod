@@ -49,6 +49,11 @@ public final class FoglioScreen extends Screen {
 		}
 	}
 
+	/** Whether it is longer than the screen. */
+	boolean lungo() {
+		return content + 34 > tall;
+	}
+
 	private void manda(String action) {
 		if (!action.endsWith("*")) {
 			ClientPlayNetworking.send(new Pagine.Preme(action));

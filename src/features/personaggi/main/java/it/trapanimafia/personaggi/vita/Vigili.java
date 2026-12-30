@@ -49,6 +49,7 @@ public final class Vigili {
 	static void register() {
 		Programme.register(Vigili::duty);
 		Premises.open(Vigili::place);
+		it.trapanimafia.world.Preparativi.aggiungi("incroci", city -> Incroci.of(city.data(), city.index()));
 	}
 
 	/** Whether the officers are at the crossings. */

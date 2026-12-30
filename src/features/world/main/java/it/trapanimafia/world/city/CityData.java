@@ -48,6 +48,17 @@ public record CityData(
 				barriers, busLines, trees, fixtures, new Kept());
 	}
 
+	/** A dataset is itself and no other: as a key of a table it is not gone through house by house. */
+	@Override
+	public boolean equals(Object o) {
+		return this == o;
+	}
+
+	@Override
+	public int hashCode() {
+		return kept.number;
+	}
+
 	/** What has been worked out from the dataset, each thing in the place of its {@link it.trapanimafia.world.Derivato}. */
 	public static final class Kept {
 		private static final int MOST = 96;

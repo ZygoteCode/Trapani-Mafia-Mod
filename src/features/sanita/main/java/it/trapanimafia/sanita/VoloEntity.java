@@ -127,9 +127,14 @@ public final class VoloEntity extends Entity {
 		entityData.set(APERTA, open);
 	}
 
-	/** Whoever sent it still wants it. */
+	/** Whoever sent it still wants it. Far from everybody the game does not move it: then it is put where its way says, or it would never arrive. */
 	public void resta() {
 		kept = tickCount;
+		if (level() instanceof ServerLevel city && !pilotata() && rotta() != null && !city.isPositionEntityTicking(blockPosition())) {
+			Rotta.Punto p = rotta.at(city.getGameTime() - rotta.parte());
+			setPos(p.x(), p.y(), p.z());
+			setYRot(p.yaw());
+		}
 	}
 
 	/** How many ticks of its way are left; 0 when it is there. */

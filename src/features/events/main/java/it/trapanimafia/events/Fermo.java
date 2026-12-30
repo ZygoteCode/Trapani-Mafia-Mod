@@ -49,6 +49,7 @@ final class Fermo implements DialogueOptions.Provider {
 
 	static void register() {
 		Premises.open(Fermo::place);
+		it.trapanimafia.world.Preparativi.aggiungi("piazza dei pescatori", city -> square());
 		Programme.register(Fermo::duty);
 		SetUps.register(Fermo::banner);
 		DialogueOptions.register(new Fermo());

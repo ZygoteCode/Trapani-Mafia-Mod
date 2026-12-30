@@ -196,7 +196,7 @@ public final class CasaAccoglienza implements DialogueOptions.Provider {
 				}
 			}));
 		}
-		Scelte.chiedi(p, t("titolo"), t("domanda"), options);
+		Scelte.quandoVuole(p, t("titolo"), t("domanda"), options);
 	}
 
 	/** One box of the pile goes up. */

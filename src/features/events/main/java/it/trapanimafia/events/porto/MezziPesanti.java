@@ -103,6 +103,7 @@ public final class MezziPesanti {
 				back.add(b);
 			}
 		}
+		cartelli = null;
 		to = List.copyOf(there);
 		from = List.copyOf(back);
 	}
@@ -191,6 +192,17 @@ public final class MezziPesanti {
 	/** The signs of the way to the port: on the right of who drives, at the edge of the pavement, a step on where there is a tree or a pole. */
 	private static List<SetUps.SetUp> signs(long day) {
 		ways();
+		List<SetUps.SetUp> known = cartelli;
+		if (known == null) {
+			cartelli = known = signs();
+		}
+		return known;
+	}
+
+	/** They are the same every day, as long as the ways are. */
+	private static volatile List<SetUps.SetUp> cartelli;
+
+	private static List<SetUps.SetUp> signs() {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (List<double[]> way : to) {
 			List<Pesanti.Cartello> signs = new ArrayList<>(Pesanti.signs(way));
@@ -202,7 +214,7 @@ public final class MezziPesanti {
 				}
 			}
 		}
-		return out;
+		return List.copyOf(out);
 	}
 
 	private static List<Supplier<Map<BlockPos, BlockState>>> places(Pesanti.Cartello c) {

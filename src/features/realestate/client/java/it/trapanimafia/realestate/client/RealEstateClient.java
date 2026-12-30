@@ -39,6 +39,7 @@ public final class RealEstateClient implements ClientModInitializer {
 		PaginaApp.register();
 		PhoneApps.register(new HomesApp());
 		registerAutotest();
+		FogliAutotest.register();
 	}
 
 	static void request(String action, String key) {

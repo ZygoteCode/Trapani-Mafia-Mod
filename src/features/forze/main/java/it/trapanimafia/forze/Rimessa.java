@@ -90,6 +90,9 @@ final class Rimessa {
 			tiene(city, Terrequiete.ZONA + "/" + m.baia(), m.tipo(), m.livrea(), ParcoMezzi.posto(m), on && !away);
 		}
 		for (Zona z : ParcoMezzi.cortili()) {
+			if (!it.trapanimafia.world.Arrivo.qualcuno(city, z.varco()[0], z.varco()[1], 600)) {
+				continue;
+			}
 			for (Fermo f : ParcoMezzi.cortile(z.id())) {
 				boolean away = Colonna.lontano(z.id(), f.baia(), day, hour) || CasermeAperte.aperto(day, hour) && z.id().equals(CasermeAperte.ZONA);
 				tiene(city, z.id() + "/" + f.baia(), f.tipo(), f.livrea(), ParcoMezzi.posto(z, f), on && !away);

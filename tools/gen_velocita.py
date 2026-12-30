@@ -30,28 +30,41 @@ DIGITS = {
     "4": "00010 00110 01010 10010 11111 00010 00010", "5": "11111 10000 11110 00001 00001 10001 01110", "6": "00110 01000 10000 11110 10001 10001 01110", "7": "11111 00001 00010 00100 01000 01000 01000",
     "8": "01110 10001 10001 01110 10001 10001 01110", "9": "01110 10001 10001 01111 00001 00010 01100",
 }
+LETTERS = {
+    "A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 10001 10001 11110 10001 10001 11110", "C": "01110 10001 10000 10000 10000 10001 01110", "D": "11110 10001 10001 10001 10001 10001 11110",
+    "E": "11111 10000 10000 11110 10000 10000 11111", "F": "11111 10000 10000 11110 10000 10000 10000", "G": "01110 10001 10000 10111 10001 10001 01110", "H": "10001 10001 10001 11111 10001 10001 10001",
+    "I": "11100 01000 01000 01000 01000 01000 11100", "J": "00111 00010 00010 00010 00010 10010 01100", "K": "10001 10010 10100 11000 10100 10010 10001", "L": "10000 10000 10000 10000 10000 10000 11111",
+    "M": "10001 11011 10101 10101 10001 10001 10001", "N": "10001 11001 10101 10011 10001 10001 10001", "O": "01110 10001 10001 10001 10001 10001 01110", "P": "11110 10001 10001 11110 10000 10000 10000",
+    "Q": "01110 10001 10001 10001 10101 10010 01101", "R": "11110 10001 10001 11110 10100 10010 10001", "S": "01111 10000 10000 01110 00001 00001 11110", "T": "11111 00100 00100 00100 00100 00100 00100",
+    "U": "10001 10001 10001 10001 10001 10001 01110", "V": "10001 10001 10001 10001 10001 01010 00100", "W": "10001 10001 10001 10101 10101 11011 10001", "X": "10001 10001 01010 00100 01010 10001 10001",
+    "Y": "10001 10001 01010 00100 00100 00100 00100", "Z": "11111 00001 00010 00100 01000 10000 11111", ":": "00000 00000 10000 00000 10000 00000 00000", ",": "00000 00000 00000 00000 11000 01000 10000",
+    ".": "00000 00000 00000 00000 00000 11000 11000", "-": "00000 00000 00000 11110 00000 00000 00000", "/": "00001 00010 00010 00100 01000 01000 10000", "€": "00111 01000 11110 01000 11110 01000 00111",
+}
 FACES = {"☺": "0011111100 0100000010 1010000101 1010000101 1000000001 1010000101 1001111001 0100000010 0011111100", "☹": "0011111100 0100000010 1010000101 1010000101 1000000001 1001111001 1010000101 0100000010 0011111100"}
 
 
 def font():
     """Every lamp is a round dot of its own, as on the real ones: three pixels, one of dark between them."""
-    chars, dot, gap = "".join(DIGITS) + "".join(FACES), 3, 1
+    chars, dot, gap, row_of = "".join(DIGITS) + "".join(FACES) + "".join(LETTERS), 3, 1, 12
+    chars += " " * (-len(chars) % row_of)  # rows of the same length: the empty ones are nobody's
     step, wide, high = dot + gap, 10 * (dot + gap), 9 * (dot + gap)
-    sheet = Image.new("RGBA", (wide * len(chars), high))
+    sheet = Image.new("RGBA", (wide * row_of, high * (len(chars) // row_of)))
     for k, c in enumerate(chars):
-        rows = (DIGITS.get(c) or FACES[c]).split()
+        if c == " ":
+            continue
+        rows = (DIGITS.get(c) or LETTERS.get(c) or FACES[c]).split()
         for j, row in enumerate(rows):
             for i, on in enumerate(row):
                 if on == "1":
                     for y in range(dot):
                         for x in range(dot):
                             corner = (x in (0, dot - 1)) and (y in (0, dot - 1))
-                            sheet.putpixel((k * wide + i * step + x, (len(rows) == 7) * step * 2 + j * step + y), (255, 255, 255, 120 if corner else 255))
+                            sheet.putpixel((k % row_of * wide + i * step + x, k // row_of * high + (len(rows) == 7) * step * 2 + j * step + y), (255, 255, 255, 120 if corner else 255))
     path = os.path.join(ASSETS, "textures", "font", "led.png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     sheet.save(path)
     with open(os.path.join(ASSETS, "font", "led.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"providers": [{"type": "space", "advances": {" ": 5}}, {"type": "bitmap", "file": "trapani_mafia:font/led.png", "height": 14, "ascent": 14, "chars": [chars]}]}, f, ensure_ascii=False, indent=2)
+        json.dump({"providers": [{"type": "space", "advances": {" ": 5}}, {"type": "bitmap", "file": "trapani_mafia:font/led.png", "height": 14, "ascent": 14, "chars": [chars[k:k + row_of].replace(" ", "\0") for k in range(0, len(chars), row_of)]}]}, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
 

@@ -102,14 +102,14 @@ public final class ArrediFeature implements ModInitializer {
 		// the galvanised steel pole of the new city, eight metres, its arm and lamp reaching out over the street in
 		// front (north, for the pole facing north)
 		VoxelShape pole = Block.box(6.9, 0, 6.9, 9.1, 16, 9.1);
-		LAMPIONE_MODERNO = multi("lampione_moderno", new int[][] {{0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}},
-				BlockSoundSets.METAL, 3.0f, 15, Shapes.or(Block.box(5.5, 0, 5.5, 10.5, 4, 10.5), pole), pole, pole, pole, pole, pole, pole,
+		LAMPIONE_MODERNO = multiLit("lampione_moderno", new int[][] {{0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}},
+				BlockSoundSets.METAL, 3.0f, aTerra(partsLight(15, 7), 3), Shapes.or(Block.box(5.5, 0, 5.5, 10.5, 4, 10.5), pole), pole, pole, pole, pole, pole, pole,
 				Shapes.or(Block.box(7.1, 0, 7.1, 8.9, 11, 8.9), Block.box(5.6, 7.4, 0, 10.4, 10.2, 8.9)));
 		// the great lamp standard of the harbour quays (E-03), ten metres of green cast iron: moulded base, fluted shaft
 		// with rings, four arms with hanging lanterns and a lantern on top; the lanterns light the quay (parts 7 and 8)
 		VoxelShape wide = Block.box(5.6, 0, 5.6, 10.4, 16, 10.4), slim = Block.box(6, 0, 6, 10, 16, 10);
 		LAMPIONE_GRANDE = multiLit("lampione_grande", new int[][] {{0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}, {0, 8}, {0, 9}},
-				BlockSoundSets.METAL, 3.5f, partsLight(15, 7, 8),
+				BlockSoundSets.METAL, 3.5f, aTerra(partsLight(15, 7, 8), 4),
 				Shapes.or(Block.box(2, 0, 2, 14, 11.5, 14), Block.box(4, 11.5, 4, 12, 16, 12)),
 				Shapes.or(Block.box(3.5, 0, 3.5, 12.5, 5.5, 12.5), Block.box(5, 5.5, 5, 11, 8, 11), Block.box(5.6, 8, 5.6, 10.4, 16, 10.4)),
 				wide, wide, slim, slim, slim, Shapes.or(Block.box(6.3, 0, 6.3, 9.7, 14, 9.7), Block.box(5.5, 14, 5.5, 10.5, 16, 10.5)),
@@ -392,6 +392,12 @@ public final class ArrediFeature implements ModInitializer {
 			}
 			return light;
 		};
+	}
+
+	/** A tall lamp lights the street, not only the air about it: in the game light fades by one at every block, so part of it comes from lower down, where the cone of the lamp has opened. */
+	private static ToIntFunction<BlockState> aTerra(ToIntFunction<BlockState> lamp, int part) {
+		ToIntFunction<BlockState> below = partsLight(13, part);
+		return state -> Math.max(lamp.applyAsInt(state), below.applyAsInt(state));
 	}
 
 	/**

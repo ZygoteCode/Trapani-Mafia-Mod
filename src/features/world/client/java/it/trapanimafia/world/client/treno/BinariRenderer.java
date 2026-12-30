@@ -60,6 +60,8 @@ public final class BinariRenderer {
 		return (long) cx << 32 | cz & 0xFFFFFFFFL;
 	}
 
+	private static java.util.concurrent.CompletableFuture<Map<Long, List<Pezzo>>> coming;
+
 	/** Lays both lines, once. */
 	private static Map<Long, List<Pezzo>> posa() {
 		Map<Long, List<Pezzo>> out = new HashMap<>();
@@ -103,8 +105,14 @@ public final class BinariRenderer {
 		if (level == null || level.dimension() != TrapaniWorld.LEVEL) {
 			return;
 		}
-		if (pieces == null) {
-			pieces = posa();
+		if (pieces == null) { // laid aside: eighteen thousand of them, over half the province
+			if (coming == null) {
+				coming = java.util.concurrent.CompletableFuture.supplyAsync(BinariRenderer::posa, net.minecraft.util.Util.backgroundExecutor());
+			}
+			if (!coming.isDone()) {
+				return;
+			}
+			pieces = coming.join();
 		}
 		CameraRenderState camera = context.levelState().cameraRenderState;
 		int far = (int) Math.ceil(Math.min(VISTA, mc.options.getEffectiveRenderDistance() * 16) / CELLA), cx = Math.floorDiv((int) Math.floor(camera.pos.x), CELLA), cz = Math.floorDiv((int) Math.floor(camera.pos.z), CELLA);

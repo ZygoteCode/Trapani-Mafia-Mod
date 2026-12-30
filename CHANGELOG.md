@@ -18,6 +18,12 @@
 - **Piove meglio**: a mezzogiorno un temporale è grigio, non è notte.
 - **Nessuno resta più chiuso in un muro.**
 - **Il viale delle Palme ha le palme.** E dietro le Mura non c'è più il buco nell'asfalto.
+- **Niente scatti.** Si va in un paese mai visto senza che il gioco si blocchi, e a mezzanotte, o quando il mondo si salva, non te ne accorgi più.
+- **Più gente per strada**: sessanta persone intorno a te invece di quaranta. (Se hai già il file di configurazione, il numero resta il tuo.)
+- **San Silvestro in piazza**: la folla sotto il palco, il conto alla rovescia che si legge, i fuochi sul mare che si vedono da tutta la città.
+- **Di notte i lampioni fanno luce per terra.**
+- **L'elicottero del 118 arriva davvero** sulla piazzola del Sant'Antonio Abate.
+- **Nessuna finestra ti si apre più in faccia.** Il Comune che ti chiede un parere, una lettera, un cane smarrito: una riga in chat, e apri quando vuoi.
 
 ### Strade vere (fase 32-bis)
 - **I muri storti corrono dritti.** Sul Corso, tra la Cattedrale e il mare, niente più scalini nelle facciate: finestre, balconi e cornici stanno in fila come nella via vera. Il tuo mondo non cambia di un blocco, cambia come si disegna. È una prova: se ti piace, si allarga a tutta la città.

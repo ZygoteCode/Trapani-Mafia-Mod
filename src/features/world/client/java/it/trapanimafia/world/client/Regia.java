@@ -153,6 +153,23 @@ final class Regia {
 				vai(ctx, v.x(), Double.toString(v.y() - 1.62), v.z(), v.yaw(), v.pitch());
 			}
 			case "cmd" -> ctx.onServer(s -> s.getCommands().performPrefixedCommand(s.getPlayerList().getPlayers().getFirst().createCommandSourceStack(), rest));
+			case "profilo" -> { // profilo 10: where the time goes for so many seconds
+				int secs = Integer.parseInt(w[1]);
+				it.trapanimafia.client.test.Inceppi.profilo(secs);
+				return c -> ticks > secs * 20 + 20;
+			}
+			case "viaggio" -> { // a command that carries one elsewhere, as soon as the place is there: how long it took
+				net.minecraft.world.phys.Vec3 from = mc.player.position();
+				long began = System.nanoTime();
+				ctx.onServer(s -> s.getCommands().performPrefixedCommand(s.getPlayerList().getPlayers().getFirst().createCommandSourceStack(), rest));
+				return c -> {
+					boolean there = c.mc.player.position().distanceTo(from) > 40;
+					if (there || ticks > 1200) {
+						say(c, "viaggio " + (there ? "arrivato" : "NO") + " in " + (System.nanoTime() - began) / 1_000_000 + " ms: " + rest);
+					}
+					return there || ticks > 1200;
+				};
+			}
 			case "pronto" -> { // the pieces of world around have come and are drawn
 				int most = w.length > 1 ? Integer.parseInt(w[1]) * 20 : 900, r = Math.min(8, mc.options.renderDistance().get() - 1);
 				return c -> {

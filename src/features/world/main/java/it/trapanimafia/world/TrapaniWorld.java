@@ -50,6 +50,7 @@ public final class TrapaniWorld implements ModInitializer {
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, TrapaniIds.id("trapani"), it.trapanimafia.world.gen.TrapaniBiomeSource.CODEC);
 		TrapaniCommands.contribute(WorldCommands::register);
 		CityServer.register();
+		Preparativi.register();
 		it.trapanimafia.world.live.TownLife.register();
 		it.trapanimafia.world.live.CalendarSync.register();
 		it.trapanimafia.world.live.MuriVeri.register();
@@ -100,6 +101,19 @@ public final class TrapaniWorld implements ModInitializer {
 			it.trapanimafia.world.live.RoadWorks.middle();
 			it.trapanimafia.world.live.Opening.place();
 			it.trapanimafia.world.route.StreetGraph.of(city.data(), city.index());
+			for (String language : new String[] {it.trapanimafia.core.ModLang.ITALIAN, it.trapanimafia.core.ModLang.ENGLISH, it.trapanimafia.core.ModLang.SICILIAN}) {
+				it.trapanimafia.core.ModLang.table(language);
+			}
+			Beaches.of(city.data());
+			Livellamento.of(city.data());
+			it.trapanimafia.world.gen.Abitato.of(city.data());
+			it.trapanimafia.world.gen.Camposanto.of(city.data(), city.index());
+			it.trapanimafia.world.live.treno.Ferrovia.railY(0);
+			WallWalk walls = WallWalk.of(city.data());
+			if (walls != null) {
+				walls.prepara();
+			}
+			Preparativi.prepara(city);
 		} catch (RuntimeException e) {
 			TrapaniMafiaMod.LOGGER.error("Preparazione della città non riuscita", e);
 		}
@@ -113,8 +127,13 @@ public final class TrapaniWorld implements ModInitializer {
 		return player.level().dimension() == LEVEL;
 	}
 
-	/** Teleports a player into the city at the given block column, remembering where they came from. */
+	/** Teleports a player into the city at the given block column, remembering where they came from: as soon as the place is there ({@link Arrivo}). */
 	public static boolean enter(ServerPlayer player, int x, int z, float yaw) {
+		return enter(player, x, z, () -> yaw);
+	}
+
+	/** The same, when which way one will look is known only once the place is there. */
+	public static boolean enter(ServerPlayer player, int x, int z, java.util.function.Supplier<Float> yaw) {
 		ServerLevel city = level(player.level().getServer());
 		if (city == null) {
 			return false;
@@ -122,6 +141,11 @@ public final class TrapaniWorld implements ModInitializer {
 		if (!isInCity(player)) {
 			player.setAttached(RETURN_POSITION, GlobalPos.of(player.level().dimension(), player.blockPosition()));
 		}
+		Arrivo.quando(player, city, x + 0.5, z + 0.5, p -> scende(p, city, x, z, yaw.get()));
+		return true;
+	}
+
+	private static void scende(ServerPlayer player, ServerLevel city, int x, int z, float yaw) {
 		double y = it.trapanimafia.world.CityTerrain.standY(x, z), px = x + 0.5, pz = z + 0.5;
 		city.getChunk(x >> 4, z >> 4);
 		BlockPos feet = BlockPos.containing(px, y + 0.01, pz);
@@ -133,11 +157,9 @@ public final class TrapaniWorld implements ModInitializer {
 				pz = near.getZ() + 0.5;
 			}
 		}
-		boolean entered = player.teleportTo(city, px, y, pz, Set.of(), yaw, 0f, true);
-		if (entered) {
+		if (player.teleportTo(city, px, y, pz, Set.of(), yaw, 0f, true)) {
 			TerrainEra.warn(player);
 		}
-		return entered;
 	}
 
 	/** Sends the player back to where they entered from (or the world spawn). */

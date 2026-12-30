@@ -204,10 +204,10 @@ public final class TrapaniConfig {
 		/** Virtual residents in the census (persistent identities). */
 		public int virtualResidents = 3600;
 		/** Maximum NPC entities alive at the same time in the city. */
-		public int maxActive = 80;
-		public int maxActivePerPlayer = 40;
+		public int maxActive = 120;
+		public int maxActivePerPlayer = 60;
 		/** Residents spawned at most per second (spawn budget). */
-		public int spawnPerSecond = 6;
+		public int spawnPerSecond = 8;
 		public int spawnRadius = 56;
 		public int despawnRadius = 88;
 		/** Minimum distance from players for a spawn (they appear out of sight). */

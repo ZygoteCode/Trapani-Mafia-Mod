@@ -209,6 +209,7 @@ public final class EventsFeature implements ModInitializer {
 		});
 		Folla.register();
 		FestaPaese.register();
+		Processioni.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new it.trapanimafia.events.processioni.Cetu());
 		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL) {

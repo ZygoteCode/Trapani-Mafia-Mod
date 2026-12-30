@@ -60,8 +60,8 @@ public final class StreetGraph {
 	}
 
 	private static final Derivato<StreetGraph> WALKING = new Derivato<>((data, index) -> new StreetGraph(data, index, false, false)),
-			DRIVING = new Derivato<>((data, index) -> new StreetGraph(data, index, true, false)), STEP_FREE = new Derivato<>((data, index) -> new StreetGraph(data, index, false, true)),
-			HEAVY = new Derivato<>((data, index) -> new StreetGraph(data, index, true, false, true));
+			DRIVING = new Derivato<>((data, index) -> new StreetGraph(data, index, true, false)), STEP_FREE = new Derivato<>((data, index) -> new StreetGraph(data, index, false, true)).pigro(),
+			HEAVY = new Derivato<>((data, index) -> new StreetGraph(data, index, true, false, true)).pigro();
 
 	private final CityData data;
 	private final CityIndex index;

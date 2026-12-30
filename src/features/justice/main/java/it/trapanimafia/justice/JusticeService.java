@@ -295,6 +295,12 @@ public final class JusticeService {
 			BlockPos at = Places.arrival(city, station.blockX(), station.blockZ());
 			p.teleportTo(city, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), p.getYRot(), 0f, true);
 		}
+		Poi court = Places.nearest(PoiKind.COURTHOUSE, p.getX(), p.getZ()), prison = Places.nearest(PoiKind.PRISON, 0, 0);
+		for (Poi next : new Poi[] {court, prison}) { // where one may have to go next
+			if (next != null) {
+				it.trapanimafia.world.Arrivo.prepara(city, next.blockX(), next.blockZ());
+			}
+		}
 		if (d.pending().isEmpty()) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.justice.nothing_to_charge").withStyle(ChatFormatting.GRAY));
 			return;

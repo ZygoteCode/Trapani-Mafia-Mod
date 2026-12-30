@@ -312,7 +312,7 @@ public final class TownLife {
 
 	/** Puts a thing as it should be. @return whether a block of the world has changed */
 	private boolean put(ServerLevel city, Piece p, boolean wanted, long day) {
-		if (city.getChunkSource().getChunkNow(p.x >> 4, p.z >> 4) == null) {
+		if (!it.trapanimafia.world.Arrivo.ce(city, p.x - 3, p.z - 3, p.x + 3, p.z + 3)) { // a big piece may stand across two
 			return false;
 		}
 		BlockPos pos = new BlockPos(p.x, p.y, p.z);

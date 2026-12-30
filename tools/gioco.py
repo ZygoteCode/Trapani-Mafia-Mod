@@ -64,7 +64,7 @@ def command(a):
     args = ROOT / "build" / "loom-cache" / "argFiles" / "runAutotestCity"
     cache = str(ROOT / ".gradle" / "loom-cache" / "launch.cfg").replace(" ", "@@0020")
     line = [java(), f"-Xmx{a.memoria}G", f"-XX:ActiveProcessorCount={a.processori}", f"-Dfabric.dli.config={cache}", "-Dfabric.dli.env=client",
-            "-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient", "-Dtrapani.autotest=city", f"-Dtrapani.autotest.regia={LINES}"]
+            "-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient", "-Dtrapani.autotest=city", f"-Dtrapani.autotest.regia={LINES}", "-Xlog:gc:file=logs/gc.txt:time,uptime"]
     if a.parti is not None:
         line.append(f"-Dtrapani.autotest.parti={a.parti}")
     if a.mondo:

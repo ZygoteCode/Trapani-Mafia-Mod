@@ -137,6 +137,16 @@ public final class Pagine {
 		}
 	}
 
+	/**
+	 * A page nobody has asked for (a letter, somebody who writes, a notice about a lost dog): it does not come before the eyes of who is walking, driving, talking. It leaves a line with a button to
+	 * press when one has the time.
+	 */
+	public static void quandoVuole(ServerPlayer p, String name) {
+		net.minecraft.network.chat.Component open = it.trapanimafia.core.Scelte.pulsante(p, net.minecraft.network.chat.Component.translatable("trapani_mafia.scelta.apri"),
+				net.minecraft.network.chat.Component.translatable("trapani_mafia.scelta.apri.nota"), q -> mostra(q, name));
+		p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.scelta.da_leggere", open).withStyle(net.minecraft.ChatFormatting.GOLD));
+	}
+
 	static void register() {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Foglio.TYPE, Foglio.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(Preme.TYPE, Preme.CODEC);
@@ -203,6 +213,11 @@ public final class Pagine {
 	/** What is said to a book: the action without the name of the book. One that was written without it is said as it is (until phase 32 nobody listened to those: the builder's firm, the exam for the licence, the civil service). Pure. */
 	static String comando(String book, String action) {
 		return action.startsWith(book + ":") ? action.substring(book.length() + 1) : action;
+	}
+
+	/** The names of all the books there are: for the test in the game that opens them one after the other. */
+	public static java.util.List<String> libri() {
+		return LIBRI.keySet().stream().sorted().toList();
 	}
 
 	static Pagina di(ServerPlayer p) {

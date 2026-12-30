@@ -268,6 +268,15 @@ public final class WallWalk {
 		return walk.nearest(px, pz)[0] < BEHIND || bank != null && bank.nearest(px, pz)[0] < BEHIND ? earth.y(x, z) : Integer.MIN_VALUE;
 	}
 
+	/** The ground behind the walls from one end to the other, worked out before anybody walks there. */
+	void prepara() {
+		for (int z = z0; z <= z1; z += 8) {
+			for (int x = x0; x <= x1; x += 8) {
+				behind(x, z);
+			}
+		}
+	}
+
 	/**
 	 * The way under the promenade at column (x, z): how far from its axis the column is, in blocks, or -1 outside it and its
 	 * arch. Its floor is the terrain there.

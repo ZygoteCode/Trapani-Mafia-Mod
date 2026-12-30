@@ -255,8 +255,18 @@ public final class Posti {
 
 	// ------------------------------------------------------------------ what they put in the street
 
+	private record Cerca(CityRepository.Loaded city, int x, int z, int wide, int deep, int reach, int most) {
+	}
+
+	/** The paving does not change from one day to the next. */
+	private static final java.util.Map<Cerca, List<int[]>> LIBERI = new java.util.concurrent.ConcurrentHashMap<>();
+
 	/** The free rectangles of level paving about a point, the nearest first: {x0, z0, y}. */
 	static List<int[]> liberi(CityRepository.Loaded city, int x, int z, int wide, int deep, int reach, int most) {
+		return LIBERI.computeIfAbsent(new Cerca(city, x, z, wide, deep, reach, most), k -> List.copyOf(cerca(city, x, z, wide, deep, reach, most)));
+	}
+
+	private static List<int[]> cerca(CityRepository.Loaded city, int x, int z, int wide, int deep, int reach, int most) {
 		List<int[]> out = new ArrayList<>();
 		for (int r = 1; r <= reach && out.size() < most; r++) {
 			for (int k = 0; k < 8 * r && out.size() < most; k++) {

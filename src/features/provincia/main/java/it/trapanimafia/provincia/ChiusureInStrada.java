@@ -462,7 +462,7 @@ public final class ChiusureInStrada {
 					for (double step : new double[] {0, 1.5, -1.5, 3}) {
 						int[] c = p.cell(-way * (lontano(p.causa) + LINE) + step, way * (p.half + off));
 						BlockPos at = new BlockPos(c[0], CityTerrain.streetY(c[0], c[1]) + 1, c[1]);
-						if (city.isLoaded(at)) {
+						if (it.trapanimafia.world.Arrivo.ce(city, at)) {
 							SemaforoBlock.show(city, at, light);
 						}
 					}

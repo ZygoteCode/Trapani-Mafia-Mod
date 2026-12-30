@@ -204,7 +204,7 @@ final class Percorsi implements DialogueOptions.Provider {
 		}
 		if (hour >= 9.5 && hour < 20 && Ombre.di(p).ricaduto(day) && CADUTO.getOrDefault(p.getUUID(), -1L) != day && !Malore.sta(p)) {
 			CADUTO.put(p.getUUID(), day);
-			Pagine.mostra(p, "percorso:ricaduta");
+			Pagine.quandoVuole(p, "percorso:ricaduta");
 		}
 	}
 

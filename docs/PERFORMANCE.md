@@ -8,7 +8,7 @@ Obiettivo: 20 TPS stabili anche con la città generata e la popolazione attiva. 
 |---|---|
 | Generazione città | funzione pura per chunk sul thread di generazione di Minecraft; dataset immutabile caricato una volta (≈ 85 ms, in parallelo all'avvio); indice spaziale a celle di 64 blocchi; nessuna scrittura dopo la generazione |
 | Dati città | file binario compresso (642 KB) invece di JSON; stringhe deduplicate; coordinate in decimetri con varint delta |
-| Popolazione | 2.000 residenti virtuali (fino a 20.000 configurabili) ma solo `maxActive` entità reali (80; 40 per giocatore); materializzazione con budget (`spawnPerSecond` = 6) |
+| Popolazione | 2.000 residenti virtuali (fino a 20.000 configurabili) ma solo `maxActive` entità reali (120; 60 per giocatore); materializzazione con budget (`spawnPerSecond` = 6) |
 | Simulazione | un'esecuzione al secondo, non a ogni tick; ripianificazione a fette (`simulationSlice` = 80 residenti al secondo); griglia delle attività all'aperto ricostruita in O(n) senza scansioni delle entità |
 | Navigazione | tragitti lunghi spezzati in tappe di ~24 blocchi, ricalcolo solo quando l'NPC è fermo; NPC bloccati e fuori vista rimossi |
 | Entità | cittadini mai salvati nei chunk (niente crescita dei file del mondo); UUID = residente (niente duplicati) |
@@ -18,6 +18,17 @@ Obiettivo: 20 TPS stabili anche con la città generata e la popolazione attiva. 
 | Semafori e strisce | piani calcolati una volta per mondo; le lanterne si aggiornano solo quando cambia la fase e solo vicino ai giocatori |
 | Processione | la vara (25 entità di visualizzazione) e la sua gente esistono solo vicino ai giocatori; lontano la processione avanza senza entità |
 | Generatore | insegne, pali dei semafori e strisce pedonali posati durante la generazione del chunk (nessun lavoro a runtime) |
+
+## Il gioco non aspetta (fase 33)
+
+Quello che dura più di qualche millesimo non si fa mai mentre si gioca. Quattro strumenti, tutti nel pacchetto `world`:
+
+- **`Arrivo.ce(level, x, z)`** dice se un pezzo di mondo c'è. Mai `level.isLoaded`: risponde sì anche a quello che sta ancora arrivando, e il primo `getBlockState` ferma tutti finché non arriva.
+- **`Arrivo.quando(p, level, x, z, fa)`** porta qualcuno lontano quando il posto è pronto; `Arrivo.prepara` lo chiede in anticipo, quando il viaggio comincia (treno, ambulanza, navetta, arresto).
+- **`Preparativi.aggiungi(nome, fa)`** per quello che si sa fin dall'inizio (percorsi, incroci), calcolato da parte appena letta la mappa; **`Preparativi.aparte(tabella, chiave, calcola)`** per quello che dipende da un posto: sul filo del gioco risponde `null` finché non si sa, altrove calcola subito. Chi monta cose in strada (`SetUps.Around`) risponde `null`, che vuol dire «non lo so ancora».
+- **`Derivato`**: quello che è stato chiesto una volta di un riquadro della mappa viene preparato da parte per i prossimi, novecento blocchi prima di arrivarci (`CityRepository.intorno`). `.pigro()` per quello che è grosso e serve di rado.
+
+E nel client **`Aparte`**, per i modelli di quello che si disegna senza un'entità. Per vedere chi non rispetta la regola: `[INCEPPO]` nel registro del collaudo, e «letto mentre il gioco aspetta» quando un riquadro viene letto sul filo del server.
 
 ## Un chunk della città (v0.11.0, dopo gli interni)
 

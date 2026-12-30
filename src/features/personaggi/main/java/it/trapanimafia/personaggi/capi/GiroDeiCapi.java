@@ -34,6 +34,17 @@ public final class GiroDeiCapi {
 	private GiroDeiCapi() {
 	}
 
+	/** The streets they walk in, looked for before anybody meets them. */
+	public static void register() {
+		it.trapanimafia.world.Preparativi.aggiungi("giro dei capi", city -> {
+			for (Capo who : Capo.values()) {
+				if (!who.province()) {
+					places(city, who);
+				}
+			}
+		});
+	}
+
 	/** Whether the bosses keep to their homes on a day: what is remembered and prayed for is not theirs. */
 	public static boolean quiet(long day) {
 		return CityCalendar.quiet(day) || CityCalendar.holiday(day) || CityCalendar.cycleDay(day) == CityCalendar.MISTERI_DAY || DailyEvents.feast(day);

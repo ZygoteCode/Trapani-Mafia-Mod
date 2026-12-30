@@ -39,7 +39,8 @@ public final class StatuaRenderer implements BlockEntityRenderer<StatuaEntity, S
 		org.joml.Matrix4f moved;
 	}
 
-	private final Map<String, Figura> known = new HashMap<>();
+	/** Read aside the first time one is looked at: a statue has thousands of faces. */
+	private final Map<String, java.util.concurrent.CompletableFuture<Figura>> known = new HashMap<>();
 
 	public StatuaRenderer(BlockEntityRendererProvider.Context context) {
 	}
@@ -54,9 +55,10 @@ public final class StatuaRenderer implements BlockEntityRenderer<StatuaEntity, S
 		BlockEntityRenderer.super.extractRenderState(entity, state, partial, camera, crumbling);
 		String name = BuiltInRegistries.BLOCK.getKey(entity.getBlockState().getBlock()).getPath();
 		state.figure = known.computeIfAbsent(name, n -> {
-			ModelPart root = MeshParts.carica(Minecraft.getInstance().getResourceManager(), TrapaniIds.id(n));
-			return new Figura(root, RenderTypes.entityCutout(TrapaniIds.id("textures/entity/statue/" + n + ".png")));
-		});
+			var resources = Minecraft.getInstance().getResourceManager();
+			return java.util.concurrent.CompletableFuture.supplyAsync(() -> new Figura(MeshParts.carica(resources, TrapaniIds.id(n)), RenderTypes.entityCutout(TrapaniIds.id("textures/entity/statue/" + n + ".png"))),
+					net.minecraft.util.Util.backgroundExecutor());
+		}).getNow(null);
 		state.moved = Spostati.di(entity.getLevel(), entity.getBlockPos(), entity.getBlockState());
 		state.facing = entity.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
 		state.degrees = Float.isNaN(entity.gradi()) ? 180 - state.facing.toYRot() : entity.gradi();

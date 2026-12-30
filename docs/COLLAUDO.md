@@ -6,7 +6,7 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 
 `python tools/gioco.py avvia` accende il gioco **su uno schermo tutto suo, che nessuno vede**: niente finestre sul computer di chi lavora, sei processori, quattro giga, trenta fotogrammi. Resta acceso e fa quello che gli si scrive, una riga alla volta (`python tools/gioco.py fai "vai -529 ~ 199; pronto; foto corso"`): così una sola accensione basta per cento prove. Con `--ferma-se` si spegne da solo quando il computer serve ad altro.
 
-- **Le parti dello scenario** (`parte City`, `parte Viste`, `parte Monumenti`, `parte Town`, …): i controlli scritti fase per fase. `runAutotestCity` le fa tutte di fila.
+- **Le parti dello scenario** (`parte City`, `parte Viste`, `parte Monumenti`, `parte Events`, …): i controlli scritti fase per fase. `runAutotestCity` le fa tutte di fila.
 - **Le prove a tappeto**: `parte Comandi` (ogni comando con ogni parola che suggerisce), `parte Telefono` (ogni app, da cima a fondo), `parte Mestieri` (uno per mestiere, nei suoi vestiti), `parte Chiacchiere` (a chiunque s'incontra si chiede tutto quello che offre).
 - **La rassegna**: `cose 0 28` (tutto quello che si monta in strada nei ventotto giorni, un genere per volta), `blocchi`, `creature`.
 - **Sempre accese**: ogni parola della mod senza traduzione e ogni pezzo che si guasta contano come errori.
@@ -29,22 +29,44 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | `/trapani vai comune trapani` non trovava la strada | tutti e venticinque i comuni, per nome | `parte Comandi` |
 | In città nessuno era infermiere o macellaio; in un mondo su tre nemmeno giornalista, in altri nessun magistrato o salinaro | c'è sempre qualcuno, anche nei mondi già cominciati | `RuoliTest` |
 | Nel telefono nomi e numeri accavallati, righe tagliate, «per per la pioggia» | vanno a capo | `parte Telefono` |
-
 | **Nessuno poteva salire** su quello che non si salva col mondo: niente portatori sotto i Misteri, niente funivia, aliscafo, treno, barella, elicottero, gommone. Era così da quando esistono | un aggancio solo, per i mezzi di oggi e di domani (`EntityMixin`) | `MixinTest`, `parte Events`, `parte Funivia`, `parte Treno` |
 | Nelle finestre a scelta l'ultimo pulsante compariva due volte e il tasto Esc lo premeva da solo: con l'usuraio voleva dire accettare | 72 domande rilette una per una: Esc chiude senza danno, chi guida viene interrogato quando si ferma | lo scenario legge ogni finestra |
 | Due abitanti morti soffocati in un muro montato dove stavano | la gente e gli animali della mod non si fanno male con la città: ne escono (`Incolumi`) | lo scenario conta i morti |
-| Il posto di chi se ne andava restava preso per sempre: banconi vuoti, panchine «occupate» | si libera quando se ne va | `parte Town` |
-| Ci si arrivava, e la piazza era vuota: nessuno compare mai davanti agli occhi | nei primi cinque secondi la città si prepara: al concerto adesso c'è il pubblico | `parte Town` |
+| Il posto di chi se ne andava restava preso per sempre: banconi vuoti, panchine «occupate» | si libera quando se ne va | `parte Events` |
+| Ci si arrivava, e la piazza era vuota: nessuno compare mai davanti agli occhi | nei primi cinque secondi la città si prepara: al concerto adesso c'è il pubblico | `parte Events` |
 | Il barista tornava al bancone a metà dell'ordine | chi parla con te sta fermo e ascolta | `parte Gameplay` |
 | Un temporale a mezzogiorno era buio come la notte, con la pioggia a strisce blu | cielo di piombo e pioggia sottile (`Atmosphere`, `tools/gen_pioggia.py`) | a occhio |
 | Una buca di quattro metri nell'asfalto dietro le Mura di Tramontana: il laser aveva visto muro e spiaggia come una discesa sola | riempita (`Terrapieno`) | `WallWalkTest` |
 | Il viale delle Palme della Villa aveva tre palme su ventuno, e gli arredi finivano nelle siepi | palme al loro posto, siepi con il varco | `VillaMargheritaTest` |
 | Si finiva in stato di fermo alla Guardia di Finanza o alla Forestale | Carabinieri o Questura, secondo chi ti ferma | a occhio |
 | Una biblioteca di quartiere affidata a un doposcuola | a ogni uso la sua associazione | `ConfiscationPlannerTest` |
-| Uno stormo di fenicotteri nato a metà restava a metà | si completa mentre lo stagno compare | `parte Outdoors` |
+| Uno stormo di fenicotteri nato a metà restava a metà | si completa mentre lo stagno compare | `parte Events` |
 | Scritte che uscivano dai pulsanti e dalle pagine, una sull'altra | si stringono o vanno a capo | ogni pagina aperta viene letta da `Scritte` |
+| L'elicottero del 118 non arrivava mai: nasceva a 190 blocchi, dove il gioco non muove più niente, e restava lì | avanza anche da lontano | giro dell'ospedale |
+| Finestre e pagine che si aprivano da sole davanti a chi cammina: il voto del Comune, la lettera della prefettura, il cane smarrito | una riga in chat con «[Rispondi]» o «[Apri]», buona per un giorno (`Scelte.quandoVuole`, `Pagine.quandoVuole`) | a occhio |
+| Lo schermo del conto alla rovescia scriveva sette quadratini: il carattere delle lampadine aveva solo le cifre. Senza virgola anche i prezzi del benzinaio | le lettere, i due punti, la virgola | `LuminoseTest` |
+| La piazza di San Silvestro mezza vuota, i fuochi piccoli come polvere | sessanta persone intorno a chi gioca invece di quaranta; una scintilla lontana resta un punto di luce | giro di San Silvestro |
+| I lampioni alti facevano luce per aria e non per terra | una parte della luce scende (`aTerra`) | a occhio |
 
 **I soldi due volte** [NC3-350]: 122 punti in cui la mod dà denaro, letti uno per uno. Quindici modi per farsi pagare due volte la stessa cosa (il raccolto pesato due volte, la stessa casa venduta all'infinito, l'assicurazione per un incendio più vecchio della polizza, la paga di oggi incassata di nuovo uscendo e rientrando…), chiusi. Le caparre degli inquilini si restituiscono anche quando sono già state spese: il resto è un debito, e si prende appena c'è (`Debiti`).
+
+## Dove il gioco si fermava
+
+Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che un passo dura più di sessanta millesimi, e dice in quale metodo erano (`Inceppi`, nel registro `[INCEPPO]`; `profilo 10` conta dove va il tempo per dieci secondi). Quello che si è trovato, sullo stesso computer:
+
+| Quando | Prima | Adesso |
+|---|---|---|
+| Andare in un paese mai visto (`/trapani vai`, treno, aliscafo) | tutti fermi per 4 secondi | si arriva in 0,5–0,7 s, quando il posto è pronto, e il gioco non si ferma (`Arrivo`) |
+| Leggere un riquadro della provincia | 551 ms, spesso mentre si gioca | 60–110 ms, letto prima di arrivarci (`CityRepository.intorno`) |
+| Mezzanotte, il giorno che cambia | quattro scatti da 65 a 105 ms | nessuno: chi monta le cose del giorno risponde un po' alla volta (`SetUps.raccogli`) |
+| Una persona seduta che resta indietro | fino a 456 ms: il gioco ricaricava il pezzo di mondo per farla alzare | niente |
+| La piazza più larga di un paese, il posto per il consorzio, il percorso delle processioni, i vigili agli incroci | da 40 a 450 ms al primo che chiedeva | si cercano da parte (`Preparativi`) |
+| Il salvataggio, ogni cinque minuti | 190 ms per scrivere 3.600 cittadini | 12 ms: chi sono si scrive una volta (`Compatto`); i mondi di prima si leggono ancora |
+| Il primo sguardo a una nave, a un aereo, a una statua | un fotogramma da 70 a 280 ms | il modello si costruisce da parte (`Aparte`) |
+
+**La batteria intera dei test**, il 30 dicembre alle 18: 1.988 prove, tutte verdi (una sola rossa, un elenco da riscrivere, subito rifatta).
+
+A regime il server lavora tre millesimi e mezzo per passo su cinquanta, con quaranta persone in strada.
 
 ## Che cosa c'è di nuovo, a guardarla
 
@@ -59,4 +81,4 @@ Muri dritti, salite, luce di sera sul Corso, gente al bar di notte; i primi 10 m
 
 ## Che cosa resta
 
-Gli altri monumenti; i giri delle fasi 19–32 (pompieri, ospedale, forze armate, San Silvestro, una giornata intera); un mondo vecchio riaperto; i 25 comuni con i tempi; la batteria intera dei test; le foto a confronto; il server dedicato e i GameTest, che aspettano il sì del proprietario.
+Gli altri monumenti; i giri delle fasi 29 e 30, delle case e delle botteghe; un mondo vecchio riaperto; i 25 comuni con i tempi; la batteria intera dei test; le foto a confronto; il server dedicato e i GameTest, che aspettano il sì del proprietario.

@@ -256,7 +256,7 @@ final class Storia implements DialogueOptions.Provider {
 			if (at != null) {
 				Pagine.portami(p, t("agenda." + a.passo().id(), a.nome()), at[0], at[2]);
 			} else {
-				Pagine.mostra(p, "amico:");
+				Pagine.quandoVuole(p, "amico:");
 			}
 		}
 	}

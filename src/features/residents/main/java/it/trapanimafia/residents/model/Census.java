@@ -23,7 +23,7 @@ public final class Census {
 			Codec.INT.fieldOf("version").forGetter(c -> c.version),
 			Codec.LONG.fieldOf("seed").forGetter(c -> c.seed),
 			Codec.STRING.optionalFieldOf("city_data", "").forGetter(c -> c.cityDataStamp),
-			Resident.CODEC.listOf().fieldOf("residents").forGetter(c -> c.residents),
+			Compatto.CODEC.fieldOf("residents").forGetter(c -> c.residents),
 			Codec.unboundedMap(Codec.STRING, UUIDUtil.CODEC).optionalFieldOf("roles", Map.of()).forGetter(c -> c.roles)
 	).apply(i, Census::new));
 

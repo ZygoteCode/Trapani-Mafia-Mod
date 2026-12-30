@@ -184,7 +184,7 @@ public final class CityTerrain {
 	public static double surfaceY(Level level, double x, double z) {
 		int y = streetStandY(x, z);
 		BlockPos pos = BlockPos.containing(x, y, z);
-		if (!level.isLoaded(pos)) {
+		if (!Arrivo.ce(level, pos)) {
 			return y; // never loads a chunk to find out
 		}
 		BlockState at = level.getBlockState(pos);
@@ -195,7 +195,7 @@ public final class CityTerrain {
 	public static boolean intorno(Level level, int x, int z, int far) {
 		int u = x & 15, v = z & 15;
 		return u >= far && u < 16 - far && v >= far && v < 16 - far
-				|| level.hasChunk(x - far >> 4, z - far >> 4) && level.hasChunk(x + far >> 4, z - far >> 4) && level.hasChunk(x - far >> 4, z + far >> 4) && level.hasChunk(x + far >> 4, z + far >> 4);
+				|| Arrivo.ce(level, x - far, z - far, x + far, z + far);
 	}
 
 	/**

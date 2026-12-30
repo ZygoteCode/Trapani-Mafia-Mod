@@ -138,8 +138,9 @@ final class Atterraggi {
 		float yaw = u.pad.way() * 90f - 180f;
 		switch (u.passo) {
 			case 0 -> {
-				if (city.getChunkSource().getChunkNow((int) Math.floor(from[0]) >> 4, (int) Math.floor(from[1]) >> 4) == null) {
-					from = Trasferta.via(at, from, 190); // as far as the world is there
+				double[] far = from;
+				for (double d = LONTANO; d > 90 && city.getChunkSource().getChunkNow((int) Math.floor(from[0]) >> 4, (int) Math.floor(from[1]) >> 4) == null; ) {
+					from = Trasferta.via(at, far, d -= 30); // as far as the world is there
 				}
 				u.volo = VoloEntity.ELICOTTERO.create(city, EntitySpawnReason.EVENT);
 				if (u.volo == null) {

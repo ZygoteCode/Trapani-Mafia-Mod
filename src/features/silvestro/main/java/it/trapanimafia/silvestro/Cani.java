@@ -319,9 +319,7 @@ final class Cani {
 			DETTO.put(key, day);
 			PhoneService.notify(p, Component.literal(who.fullName()), f.padrone(), Component.translatable(T + "sms", nome(f)));
 			Agenda.segna(p, day, Math.min(23, hour + 0.5), T + "agenda", who.identity().firstName());
-			if (p.containerMenu == p.inventoryMenu && !p.isPassenger()) {
-				Pagine.mostra(p, KIND + ":" + f.numero());
-			}
+			Pagine.quandoVuole(p, KIND + ":" + f.numero());
 		}
 	}
 

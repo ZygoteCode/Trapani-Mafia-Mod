@@ -16,7 +16,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -34,8 +33,13 @@ public final class AereiRenderer {
 	private static final double HAZE = 5000, GONE = 14000, HEARD = 7000;
 	private static final SoundEvent LINER = SoundEvent.createVariableRangeEvent(TrapaniIds.id("aereo_lontano")), FIGHTER = SoundEvent.createVariableRangeEvent(TrapaniIds.id("caccia_lontano"));
 
-	private static final Map<Aereo, Corpo<Unit>> BODIES = new EnumMap<>(Aereo.class);
-	private static EntityModelSet baked;
+	private static final it.trapanimafia.client.mesh.Aparte<Map<Aereo, Corpo<Unit>>> BODIES = new it.trapanimafia.client.mesh.Aparte<>(mc -> {
+		Map<Aereo, Corpo<Unit>> out = new EnumMap<>(Aereo.class);
+		for (Aereo a : Aereo.values()) {
+			out.put(a, corpo(mc, a));
+		}
+		return out;
+	});
 	private static double lastClock = Double.NaN;
 	private static int drawn;
 
@@ -78,11 +82,9 @@ public final class AereiRenderer {
 		if (level == null || level.dimension() != TrapaniWorld.LEVEL) {
 			return;
 		}
-		if (mc.getEntityModels() != baked) {
-			baked = mc.getEntityModels();
-			for (Aereo a : Aereo.values()) {
-				BODIES.put(a, corpo(mc, a));
-			}
+		Map<Aereo, Corpo<Unit>> bodies = BODIES.pronto(mc);
+		if (bodies == null) {
+			return;
 		}
 		long now = level.getOverworldClockTime();
 		double clock = now + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), hour = CityCalendar.hour(now);
@@ -107,7 +109,7 @@ public final class AereiRenderer {
 			float scale = (float) (v.kind.scale * small * large);
 			pose.scale(-scale, -scale, scale);
 			pose.translate(0, -1.5, 0);
-			Corpo<Unit> body = BODIES.get(v.kind);
+			Corpo<Unit> body = bodies.get(v.kind);
 			body.disegna(Unit.INSTANCE, v.livrea, pose, context.submitNodeCollector(), LightCoordsUtil.pack(0, 15), (float) seen);
 			if (hour < 6.8 || hour > 18.2 || v.kind == Aereo.CACCIA) {
 				body.luci(Unit.INSTANCE, pose, context.submitNodeCollector(), (float) Math.min(1, seen * 1.4));

@@ -156,6 +156,7 @@ public final class ClientAutotest {
 		if (!armed) {
 			armed = true;
 			ClientTickEvents.END_CLIENT_TICK.register(ClientAutotest::tick);
+			Inceppi.accendi();
 		}
 		TrapaniMafiaMod.LOGGER.info(TAG + "scenario '{}', part {}: {} steps (total {})", name, part, steps.size(), STEPS.size());
 	}

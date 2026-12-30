@@ -14,7 +14,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -38,8 +37,8 @@ public final class TreniRenderer {
 	private static final double SEEN = 1800;
 	private static final SoundEvent HORN = SoundEvent.createVariableRangeEvent(TrapaniIds.id("treno_tromba")), PASSING = SoundEvent.createVariableRangeEvent(TrapaniIds.id("treno_passa"));
 
-	private static Corpo<Unit> car;
-	private static EntityModelSet baked;
+	private static final it.trapanimafia.client.mesh.Aparte<Corpo<Unit>> CARROZZA = new it.trapanimafia.client.mesh.Aparte<>(mc ->
+			new Corpo<>(mc, CAR, "carrozza", Corpo.fermo(), TrapaniIds.id("textures/entity/treno/carrozza_luci.png"), TrapaniIds.id("textures/entity/treno/carrozza.png")));
 	/** Each train as it was at the last tick: still or running, and how far from the player. */
 	private static final Map<Long, double[]> LAST = new HashMap<>();
 	private static int drawn;
@@ -65,10 +64,9 @@ public final class TreniRenderer {
 		if (level == null || level.dimension() != TrapaniWorld.LEVEL || Double.isNaN(clock)) {
 			return;
 		}
-		EntityModelSet models = mc.getEntityModels();
-		if (models != baked) {
-			baked = models;
-			car = new Corpo<>(mc, CAR, "carrozza", Corpo.fermo(), TrapaniIds.id("textures/entity/treno/carrozza_luci.png"), TrapaniIds.id("textures/entity/treno/carrozza.png"));
+		Corpo<Unit> car = CARROZZA.pronto(mc);
+		if (car == null) {
+			return;
 		}
 		clock += mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		CameraRenderState camera = context.levelState().cameraRenderState;

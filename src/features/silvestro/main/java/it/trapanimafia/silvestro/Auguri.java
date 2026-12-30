@@ -110,9 +110,7 @@ final class Auguri {
 			all.add(c);
 			if (CODA.stream().noneMatch(x -> x.player.equals(c.player))) { // the last of them: now one can answer
 				p.sendSystemMessage(Component.translatable(T + "tutti_arrivati", all.size()).withStyle(ChatFormatting.AQUA));
-				if (p.containerMenu == p.inventoryMenu && !p.isPassenger()) {
-					Pagine.mostra(p, KIND + ":");
-				}
+				Pagine.quandoVuole(p, KIND + ":");
 			}
 		}
 	}

@@ -387,7 +387,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 	/** The table with goods on it or without: only where the table stands already. */
 	private static void mostra(ServerLevel city, Mercati.Mercato m, boolean full) {
 		pezzo(m.mio(), full).blocks().forEach((at, state) -> {
-			if (city.isLoaded(at) && BuiltInRegistries.BLOCK.getKey(city.getBlockState(at).getBlock()).getPath().startsWith("banco_mio")) {
+			if (it.trapanimafia.world.Arrivo.ce(city, at) && BuiltInRegistries.BLOCK.getKey(city.getBlockState(at).getBlock()).getPath().startsWith("banco_mio")) {
 				SetUps.cambia(city, at, state);
 			}
 		});

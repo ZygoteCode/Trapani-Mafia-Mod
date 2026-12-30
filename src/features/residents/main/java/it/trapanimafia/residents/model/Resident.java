@@ -163,6 +163,30 @@ public final class Resident {
 			Codec.BOOL.optionalFieldOf("alive", true).forGetter(r -> r.alive)
 	).apply(i, Resident::new));
 
+	/** Who somebody is, where they live, what they do, whom they are related to, as they are saved: written once, until one of these is another. */
+	private record Scritto(Identity identity, Home home, Work work, Habits habits, Family family, byte[] bytes) {
+	}
+
+	private volatile Scritto scritto;
+
+	/** For {@link Compatto}: what does not change from one saving to the next. */
+	byte[] scritto() throws java.io.IOException {
+		Scritto w = scritto;
+		if (w == null || w.identity != identity || w.home != home || w.work != work || w.habits != habits || w.family != family) {
+			Scritto now = new Scritto(identity, home, work, habits, family, null);
+			net.minecraft.nbt.CompoundTag all = new net.minecraft.nbt.CompoundTag();
+			all.put("identity", Identity.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, now.identity).getOrThrow());
+			all.put("home", Home.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, now.home).getOrThrow());
+			all.put("work", Work.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, now.work).getOrThrow());
+			all.put("habits", Habits.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, now.habits).getOrThrow());
+			all.put("family", Family.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, now.family).getOrThrow());
+			java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(700);
+			net.minecraft.nbt.NbtIo.write(all, new java.io.DataOutputStream(out));
+			scritto = w = new Scritto(now.identity, now.home, now.work, now.habits, now.family, out.toByteArray());
+		}
+		return w.bytes;
+	}
+
 	private Identity identity;
 	private Home home;
 	private Work work;

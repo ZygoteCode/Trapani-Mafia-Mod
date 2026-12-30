@@ -243,7 +243,7 @@ public final class SetUps {
 			standing = null;
 			today = Map.of();
 			found.clear();
-			day = Long.MIN_VALUE;
+			day = raccolta = Long.MIN_VALUE;
 			refused.clear();
 			raised = removed = 0;
 		});
@@ -272,6 +272,9 @@ public final class SetUps {
 
 	/** Something more for today, that nobody had foreseen this morning: it goes up as soon as a player is near. */
 	public static void add(SetUp s) {
+		if (raccolta != Long.MIN_VALUE) {
+			raccolte.add(s);
+		}
 		if (today instanceof HashMap<Long, List<SetUp>> some && names.add(s.id())) {
 			some.computeIfAbsent(cell(Math.floorDiv(s.x(), CELL), Math.floorDiv(s.z(), CELL)), k -> new ArrayList<>()).add(s);
 		}
@@ -290,7 +293,38 @@ public final class SetUps {
 
 	/** Everything of today is asked for again: an event has been forced. */
 	public static void again() {
-		day = Long.MIN_VALUE;
+		day = raccolta = Long.MIN_VALUE;
+	}
+
+	/** The day whose things are being gathered; who has still to be asked; what the others have said. */
+	private static long raccolta = Long.MIN_VALUE;
+	private static int prossimo;
+	private static List<SetUp> raccolte = new ArrayList<>();
+	/** How long one goes on asking in a tick, and beyond how long an answer is worth a line in the log: nobody is to feel that it is midnight. */
+	private static final long AL_PASSO = 3_000_000L, LENTO = 20_000_000L;
+
+	/** Asks some more of those who put things up for those of a day. @return whether everybody has answered */
+	private static boolean raccogli(long now) {
+		if (raccolta != now) {
+			raccolta = now;
+			prossimo = 0;
+			raccolte = new ArrayList<>();
+		}
+		long began = System.nanoTime();
+		while (prossimo < PROVIDERS.size() && System.nanoTime() - began < AL_PASSO) {
+			Provider p = PROVIDERS.get(prossimo++);
+			long t = System.nanoTime();
+			String who = p.getClass().getName().replaceAll("^.*\\.|\\$\\$Lambda.*$", "");
+			try {
+				raccolte.addAll(p.of(now));
+			} catch (RuntimeException e) {
+				TrapaniMafiaMod.LOGGER.error("Allestimenti del giorno {}: {}", now, who, e);
+			}
+			if (System.nanoTime() - t > LENTO) {
+				TrapaniMafiaMod.LOGGER.warn("Allestimenti del giorno {}: {} ms per {}", now, (System.nanoTime() - t) / 1_000_000, who);
+			}
+		}
+		return prossimo >= PROVIDERS.size();
 	}
 
 	/** The things of a day, whoever puts them up. */
@@ -323,14 +357,13 @@ public final class SetUps {
 		long clock = city.getOverworldClockTime(), now = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		if (now != day) {
-			day = now;
-			refused.clear();
-			List<SetUp> all = List.of();
-			try {
-				all = of(day);
-			} catch (RuntimeException e) {
-				TrapaniMafiaMod.LOGGER.error("Allestimenti del giorno {} non riusciti", day, e);
+			if (!raccogli(now)) {
+				return; // for a second what is there stays as it is
 			}
+			day = now;
+			raccolta = Long.MIN_VALUE;
+			refused.clear();
+			List<SetUp> all = raccolte;
 			names = new HashSet<>();
 			for (SetUp s : all) {
 				names.add(s.id());

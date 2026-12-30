@@ -176,7 +176,7 @@ public final class OrtiCasa {
 			for (int k = 0; k < o.dove.size(); k++) {
 				Orto.Cella c = o.orto.celle.get(k);
 				BlockPos at = BlockPos.of(o.dove.get(k));
-				if (city != null && city.isLoaded(at) && OrtoCasa.cassone(nome(city.getBlockState(at))) && !nome(city.getBlockState(at)).equals(OrtoCasa.pezzo(c))) {
+				if (city != null && it.trapanimafia.world.Arrivo.ce(city, at) && OrtoCasa.cassone(nome(city.getBlockState(at))) && !nome(city.getBlockState(at)).equals(OrtoCasa.pezzo(c))) {
 					cambia(city, at, c); // it has grown in the night
 				}
 				if (p != null && c.stadio() == 4 && DETTI.add(e.getKey() + "/" + c.che + "/" + (day - c.matura))) {

@@ -273,7 +273,7 @@ I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua:
 
 ```json
 {
-  "population": { "virtualResidents": 3600, "maxActive": 80, "maxActivePerPlayer": 40,
+  "population": { "virtualResidents": 3600, "maxActive": 120, "maxActivePerPlayer": 60,
                   "spawnPerSecond": 6, "spawnRadius": 56, "despawnRadius": 88, "minSpawnDistance": 14, "simulationSlice": 150 },
   "economy": { "startingCashCents": 5000, "startingBankCents": 20000, "priceMultiplierPercent": 100 },
   "dialogue": { "language": "scn", "subtitles": true, "ambientCooldownSeconds": 45 },

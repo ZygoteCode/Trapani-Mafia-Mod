@@ -124,7 +124,7 @@ public final class Salina implements DialogueOptions.Provider {
 		}
 		for (Map.Entry<BlockPos, BlockState> plate : SaltYear.crust(c).entrySet()) {
 			BlockPos at = plate.getKey();
-			if (!level.isLoaded(at)) {
+			if (!it.trapanimafia.world.Arrivo.ce(level, at)) {
 				return;
 			}
 			BlockState is = level.getBlockState(at);

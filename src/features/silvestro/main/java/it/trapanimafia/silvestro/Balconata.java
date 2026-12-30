@@ -106,7 +106,7 @@ final class Balconata {
 			}
 			for (Spot s : spots) {
 				BlockPos feet = new BlockPos(s.x(), s.y(), s.z());
-				if (taken.contains(s) || lontano(city, s.x(), s.z()) > NEAR || !city.isLoaded(feet) || city.getBlockState(feet.below()).isAir() || !city.getBlockState(feet.above()).getCollisionShape(city, feet.above()).isEmpty()) {
+				if (taken.contains(s) || lontano(city, s.x(), s.z()) > NEAR || !it.trapanimafia.world.Arrivo.ce(city, feet) || city.getBlockState(feet.below()).isAir() || !city.getBlockState(feet.above()).getCollisionShape(city, feet.above()).isEmpty()) {
 					continue;
 				}
 				CittadinoEntity e = ResidentsFeature.director().placeAt(city, r, s, 400);

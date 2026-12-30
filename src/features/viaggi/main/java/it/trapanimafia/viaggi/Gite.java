@@ -97,6 +97,7 @@ public final class Gite {
 	static void parte(ServerPlayer p, Rotte.Corsa c, int late) {
 		p.stopRiding();
 		ON_THE_WAY.put(p.getUUID(), new InViaggio(c, late));
+		Arrivi.prepara(p, c.a(), c.mezzo());
 		ServerPlayNetworking.send(p, new Gita(Rotte.pagina(c.a().equals(Rotte.TRAPANI) ? c.da() : c.a()), c.a()));
 	}
 
@@ -136,7 +137,7 @@ public final class Gite {
 			return;
 		}
 		long clock = p.level().getOverworldClockTime(), day = CityCalendar.day(clock);
-		Rotte.Prossima home = Rotte.prossima(Rotte.qui(p.getX(), p.getZ()), Rotte.TRAPANI, day, CityCalendar.hour(clock));
+		Rotte.Prossima home = Rotte.prossima(Arrivi.qui(place, mezzo), Rotte.TRAPANI, day, CityCalendar.hour(clock));
 		if (home != null) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.per_tornare." + (home.day() == day ? "oggi" : "poi"), Provincia.mezzo(home.corsa()), it.trapanimafia.core.provincia.Corriere.ora(home.corsa().parte()))
 					.withStyle(ChatFormatting.GRAY));
