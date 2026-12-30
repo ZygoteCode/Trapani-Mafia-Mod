@@ -54,6 +54,13 @@ public final class ClientAutotest {
 			return mc.getSingleplayerServer();
 		}
 
+		/** What the server says, asked on its own thread: what it keeps changes under who looks at it from here. */
+		public <T> T sul(java.util.function.Function<MinecraftServer, T> ask) {
+			java.util.concurrent.atomic.AtomicReference<T> said = new java.util.concurrent.atomic.AtomicReference<>();
+			onServer(s -> said.set(ask.apply(s)));
+			return said.get();
+		}
+
 		/** Runs work on the integrated server thread and blocks until done. */
 		public void onServer(Consumer<MinecraftServer> work) {
 			MinecraftServer server = server();
@@ -198,7 +205,8 @@ public final class ClientAutotest {
 				if (WORLD == null && s.getWorldData().worldGenSettingsLifecycle() != com.mojang.serialization.Lifecycle.stable()) {
 					ctx.fail("the game calls our world experimental: it would ask about it each time one opens it");
 				}
-				for (String line : List.of("gamerule advance_weather false", "weather clear")) {
+				// and a clock that goes on: one part stops it for itself, and after it no ship arrived and no night passed
+				for (String line : List.of("gamerule advance_time true", "gamerule advance_weather false", "weather clear")) {
 					s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), line);
 				}
 			});
@@ -311,7 +319,7 @@ public final class ClientAutotest {
 			stepIndex++;
 			context.stepTicks = 0;
 		}
-		if (context.stepTicks > 20 * 120) {
+		if (context.stepTicks > 20 * 240) { // the train to Paceco takes three minutes
 			context.fail("step " + stepIndex + " timed out");
 			stepIndex++;
 			context.stepTicks = 0;

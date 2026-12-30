@@ -228,7 +228,7 @@ final class OutdoorsAutotest {
 		});
 		steps.add(ClientAutotest.waitTicks(400));
 		steps.add(ctx -> {
-			ctx.check(SetUps.count("mastello") > 0, "the bins before the doors: " + SetUps.count("mastello"));
+			ctx.check(ctx.sul(s -> SetUps.count("mastello")) > 0, "the bins before the doors: " + ctx.sul(s -> SetUps.count("mastello")));
 			ctx.screenshot("103-mastelli-la-sera");
 			return true;
 		});
@@ -249,10 +249,10 @@ final class OutdoorsAutotest {
 			});
 			return true;
 		});
-		steps.add(ctx -> ctx.stepTicks > 1000 || SetUps.count("spiaggia/") >= 40);
+		steps.add(ctx -> ctx.stepTicks > 1000 || ctx.sul(s -> SetUps.count("spiaggia/")) >= 40);
 		steps.add(ClientAutotest.waitTicks(700));
 		steps.add(ctx -> {
-			ctx.check(SetUps.count("spiaggia/") >= 40, "umbrellas, huts and walkways on the sand: " + SetUps.count("spiaggia/"));
+			ctx.check(ctx.sul(s -> SetUps.count("spiaggia/")) >= 40, "umbrellas, huts and walkways on the sand: " + ctx.sul(s -> SetUps.count("spiaggia/")));
 			ctx.onServer(s -> {
 				int bathers = about(s, 90, r -> r.onDuty && r.activity == Activity.MARE).size();
 				ctx.check(bathers >= 6, "people on the beach: " + bathers);

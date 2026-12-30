@@ -6,9 +6,10 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 
 `python tools/gioco.py avvia` accende il gioco **su uno schermo tutto suo, che nessuno vede**: niente finestre sul computer di chi lavora, sei processori, quattro giga, trenta fotogrammi. Resta acceso e fa quello che gli si scrive, una riga alla volta (`python tools/gioco.py fai "vai -529 ~ 199; pronto; foto corso"`): così una sola accensione basta per cento prove. Con `--ferma-se` si spegne da solo quando il computer serve ad altro.
 
-- **Le parti dello scenario** (`parte City`, `parte Viste`, `parte Monumenti`, `parte Events`, …): i controlli scritti fase per fase. `runAutotestCity` le fa tutte di fila.
+- **Le parti dello scenario** (`parte City`, `parte Viste`, `parte Monumenti`, `parte Events`, …): i controlli scritti fase per fase. `runAutotestCity` le fa tutte di fila. Ognuna si regge da sola, in qualunque ordine: rimette in moto l'orologio, sceglie il suo giorno e la sua ora, parte da dove le serve.
 - **Le prove a tappeto**: `parte Comandi` (ogni comando con ogni parola che suggerisce), `parte Telefono` (ogni app, da cima a fondo), `parte Mestieri` (uno per mestiere, nei suoi vestiti), `parte Chiacchiere` (a chiunque s'incontra si chiede tutto quello che offre).
-- **La rassegna**: `cose 0 28` (tutto quello che si monta in strada nei ventotto giorni, un genere per volta), `blocchi`, `creature`.
+- **La rassegna**: `cose 0 28` (tutto quello che si monta in strada nei ventotto giorni, un genere per volta), `blocchi`, `creature` (le piccole da vicino, i mezzi da lontano).
+- **I giri**: i venticinque comuni con i tempi, le piazze di pomeriggio, la pioggia, la notte, due giorni di gioco a tutta velocità.
 - **Sempre accese**: ogni parola della mod senza traduzione e ogni pezzo che si guasta contano come errori.
 
 ## Che cosa si è trovato, il 30 dicembre 2026
@@ -59,6 +60,9 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | Due targhe di Marsala restavano scritte nei dati anche dove il blocco non c'era più | chi copre un blocco ne porta via anche i dati (`CityChunkBuilder.leftovers`) | il registro del gioco |
 | Il mondo di prova chiedeva «parametri sperimentali» a ogni apertura | era il mondo piatto dei test del gioco, non la mod: adesso il collaudo ne fa uno come quelli di chi gioca, e controlla che la domanda non ci sia | ogni avvio |
 | Due postierle su cinque nelle mura di Erice non si attraversavano: sotto l'architrave passava un sentiero in salita, e chi andava a piedi non ci stava | dove il sentiero sale l'architrave è un blocco più in alto (`CityChunkBuilder.architrave`) | `PostierleTest`, `parte City` |
+| In tribunale i giudici stavano in piedi tra i banchi del pubblico: il gioco li mandava a due passi dal punto della sede, dove nessuno ha un posto | siedono al banco, sotto «La legge è uguale per tutti» (`Sedi.duty`) | `parte City` |
+| Alla Posta e dal tabaccaio la bolletta si chiamava con una sigla, e così `/trapani famiglia` dopo un finale | le parole giuste | `parte Fogli`, `parte Comandi`, `NomiSenzaParoleTest` |
+| Nella giornata alle Egadi il racconto finiva sotto i pulsanti | la pagina si allunga con il testo | `parte Egadi` |
 | Attorno a Garibaldi c'erano spezzoni di ringhiera, di traverso sui gradini | il monumento ha la sua, aperta dove si sale | `parte Monumenti` |
 | Erbacce dentro i container, un marcapiano sopra l'arco del Vescovado, un pluviale nella fontana di Saturno, pali della luce davanti ai portoni | ognuno sta dove c'è posto | `parte Monumenti` |
 
@@ -91,6 +95,36 @@ Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che 
 | Aprire un mondo già cominciato | 1,8 s fermi nei primi passi, per disporre i posti di tutti i parcheggi | si fa dietro la schermata del caricamento, più parcheggi insieme |
 | Arrivare vicino a un tavolo da gioco, a una palestra, a un viale da potare | da 90 a 725 ms, ad aspettare il pezzo di mondo accanto | si guarda solo quello che c'è già (`Arrivo.intorno`) |
 
+**I venticinque comuni** [NC3-322]. Un mondo appena nato, un viaggio dopo l'altro con `/trapani vai comune`, quindici secondi in ogni piazza, il 30 dicembre alle 21:49. Quello che si aspetta è il paese che si costruisce, e intanto si continua a giocare: tornandoci bastano da 70 a 320 millesimi. Le fermate sono pause di Java, del salvataggio o del gioco che scrive i pezzi di mondo lasciati; una sola era un conto nostro, quella di Buseto, ed è stata tolta dopo la misura (la Villa Margherita, cercata la prima volta che qualcuno la chiedeva). Scheda RTX 2060, con un altro programma che la usava.
+
+| Comune | Si arriva in | La fermata più lunga | Fotogrammi al secondo | Il server, per passo |
+|---|---|---|---|---|
+| Alcamo | 3,4 s | 135 ms | 327 | 3,8 ms |
+| Buseto Palizzolo | 1,1 s | 202 ms | 696 | 3,1 ms |
+| Calatafimi Segesta | 1,9 s | 64 ms | 534 | 3,2 ms |
+| Campobello di Mazara | 3,7 s | nessuna | 921 | 2,5 ms |
+| Castellammare del Golfo | 1,5 s | nessuna | 847 | 2,9 ms |
+| Castelvetrano | 1,3 s | nessuna | 816 | 2,4 ms |
+| Custonaci | 0,9 s | nessuna | 543 | 2,4 ms |
+| Erice | 0,9 s | nessuna | 264 | 2,7 ms |
+| Favignana | 0,8 s | nessuna | 230 | 3,7 ms |
+| Gibellina | 1,3 s | 80 ms | 587 | 2,4 ms |
+| Marsala | 1,8 s | nessuna | 652 | 2,3 ms |
+| Mazara del Vallo | 1,7 s | 62 ms | 550 | 3,0 ms |
+| Misiliscemi | 0,5 s | 65 ms | 293 | 3,1 ms |
+| Paceco | 0,7 s | 80 ms | 190 | 2,7 ms |
+| Pantelleria | 0,8 s | 119 ms | 458 | 3,3 ms |
+| Partanna | 0,6 s | 119 ms | 587 | 2,7 ms |
+| Petrosino | 0,5 s | nessuna | 820 | 2,2 ms |
+| Poggioreale | 0,7 s | nessuna | 849 | 2,1 ms |
+| Salaparuta | 0,5 s | 63 ms | 905 | 2,6 ms |
+| Salemi | 1,0 s | nessuna | 535 | 2,3 ms |
+| San Vito Lo Capo | 1,0 s | 91 ms | 870 | 1,9 ms |
+| Santa Ninfa | 0,4 s | 68 ms | 1093 | 1,9 ms |
+| Trapani | 0,8 s | 106 ms | 139 | 4,7 ms |
+| Valderice | 0,4 s | 106 ms | 373 | 2,0 ms |
+| Vita | 1,2 s | nessuna | 781 | 2,5 ms |
+
 **La batteria intera dei test**, il 30 dicembre alle 18: 1.988 prove, tutte verdi (una sola rossa, un elenco da riscrivere, subito rifatta).
 
 A regime il server lavora tre millesimi e mezzo per passo su cinquanta, con quaranta persone in strada.
@@ -102,10 +136,22 @@ A regime il server lavora tre millesimi e mezzo per passo su cinquanta, con quar
 - **Facce che nessuno vede** [NC2-30]: su 174.940 facce dei modelli, 1.127 coperte da altri pezzi sono state tolte e 4.068 sul bordo hanno il loro lato, così dietro un muro il gioco non le disegna (`tools/facce_nascoste.py`, `FacceNascosteTest`).
 - **In cima a Erice le nuvole stanno sopra la testa**, e non stese sulla piana.
 
+## Un mondo vecchio riaperto
+
+- **Un mondo della v0.10.0** si apre: i soldi, la gente e le strade sono quelli di prima; i pezzi di città mai visti nascono come sono oggi. (Il gioco ha chiesto dei «parametri sperimentali» perché era un mondo di prova, con il Nether piatto dei test: in quelli di chi gioca non succede.)
+- **Un mondo di oggi**, chiuso e riaperto più volte: niente domande, niente scatti, nei paesi già visti si arriva subito.
+
 ## Che cosa si è visto
 
-Muri dritti, salite, luce di sera sul Corso, gente al bar di notte; i primi 10 monumenti su 88 come da progetto (gli altri 78 sono da rifare: la prova si era fermata lì); 1.707 blocchi posati a mano senza un errore; cento creature e mezzi che nascono senza un errore, i grandi guardati uno per uno, i piccoli no; 310 comandi e 111 domande diverse senza un errore. Sul Corso, con una RTX 2060, 288 fotogrammi al secondo prima della città lontana e 211 dopo, con un altro programma che usava la scheda.
+- I **venticinque comuni**, ognuno dalla sua piazza; gli **ottantotto monumenti**, uno per uno, di fronte; i ventotto punti di vista accanto alle loro fotografie.
+- Muri dritti, salite, luce di sera sul Corso, gente al bar di notte, pioggia.
+- 93 fogli da leggere, 310 comandi, 111 domande diverse, ogni app del telefono, un cittadino per mestiere.
+- 1.707 blocchi posati a mano e cento creature e mezzi, senza un errore.
+
+## Il giro completo, la sera del 30 dicembre
+
+Trentadue parti di fila in un mondo nuovo, dalle 22:49 alle 23:43. **Ventisette senza un errore**: City (194 passi), Viste, Dialogue, NameDay, Guide, Messaging, Province, Gameplay, Justice, Investigation, NetworkCase, Vehicle, Bus, Taxi, Racket, ProvinceLetter, RealEstate, Memoria, Events (249 passi), Personaggi, Civic, Arredi, Usi, Telefono, Mestieri, Chiacchiere, TrapaniMafia. Monumenti (500 passi) era a zero alle 21:38. **Cinque da rifare**: Egadi, Funivia e Treno (la prova aveva un limite troppo corto, o sceglieva il lunedì mattina, quando la funivia è chiusa), Fogli e Comandi (le parole mancanti). Tutto corretto e compilato, non ancora riprovato nel gioco.
 
 ## Che cosa resta
 
-Gli altri monumenti; i giri delle fasi 29 e 30, delle case e delle botteghe; un mondo vecchio riaperto; i 25 comuni con i tempi; la batteria intera dei test; le foto a confronto; il server dedicato e i GameTest, che aspettano il sì del proprietario.
+Rifare quelle cinque parti e Viste, dove cinque punti di vista si sono spostati; guardare il banco dei giudici; la rassegna dei ventotto giorni e delle creature piccole; pioggia e notte; due giorni di gioco a tutta velocità; la batteria intera dei test sull'ultima versione, e da lì il rapporto della v0.11.0 (`tools/rapporto.py`: in `reports` c'è ancora quello della v0.10.0). Poi il server dedicato e i GameTest, che aspettano il sì del proprietario.

@@ -50,7 +50,10 @@ final class GameplayAutotest {
 		List<Step> steps = new ArrayList<>();
 		steps.add(ctx -> {
 			ctx.mc.gui.setScreen(null);
-			ctx.onServer(s -> s.getCommands().performPrefixedCommand(player(s).createCommandSourceStack(), "trapani entra"));
+			ctx.onServer(s -> {
+				FactionsFeature.setProfile(player(s), Profile.NONE); // somebody who has only just arrived, whatever the parts before have made of them
+				s.getCommands().performPrefixedCommand(player(s).createCommandSourceStack(), "trapani entra");
+			});
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(30));

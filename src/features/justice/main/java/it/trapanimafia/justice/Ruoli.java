@@ -44,6 +44,7 @@ final class Ruoli {
 			return r == null ? null : "trapani_mafia.ruolo." + r;
 		};
 		Programme.register(Ruoli::duty);
+		it.trapanimafia.residents.sim.Seating.desk(Ruoli::banco);
 	}
 
 	/** Assigns roles in order to the people of a job, sorted by their hash. */
@@ -121,6 +122,32 @@ final class Ruoli {
 			roles = of(census);
 		}
 		return roles;
+	}
+
+	/** How many of those with a role at the same seat come before somebody: the magistrates first, then in a fixed order. */
+	static int prima(UUID who, String role, Sedi.Sede seat) {
+		boolean judge = MAGISTRATI.contains(role);
+		int n = 0;
+		for (Map.Entry<UUID, String> e : roles().entrySet()) {
+			Sedi.Sede s = Sedi.ofRole(e.getValue());
+			boolean other = MAGISTRATI.contains(e.getValue());
+			n += s != null && s.osm() == seat.osm() && (other && !judge || other == judge && e.getKey().compareTo(who) < 0) ? 1 : 0;
+		}
+		return n;
+	}
+
+	/** The middle of the bench of the courtroom is of the first of the magistrates, the others sit beside. */
+	private static it.trapanimafia.residents.sim.Seating.Desk banco(it.trapanimafia.world.signals.Premises.Place place) {
+		Sedi.Sede court = Sedi.of("tribunale");
+		if (court == null || place.ref() != court.osm() || place.posts().isEmpty()) {
+			return null;
+		}
+		UUID first = null;
+		for (Map.Entry<UUID, String> e : roles().entrySet()) {
+			Sedi.Sede s = MAGISTRATI.contains(e.getValue()) ? Sedi.ofRole(e.getValue()) : null;
+			first = s != null && s.osm() == court.osm() && (first == null || e.getKey().compareTo(first) < 0) ? e.getKey() : first;
+		}
+		return first == null ? null : new it.trapanimafia.residents.sim.Seating.Desk(first, place.posts().get(Math.min(1, place.posts().size() - 1)));
 	}
 
 	/** The residents who hold a role (e.g. "cancelliere"), in a fixed order. */

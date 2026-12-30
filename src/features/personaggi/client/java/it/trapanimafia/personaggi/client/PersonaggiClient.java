@@ -203,6 +203,12 @@ public final class PersonaggiClient implements ClientModInitializer {
 		steps.add(ctx -> {
 			ctx.onServer(s -> {
 				ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
+				// noon of a working day, whatever has been done before: those are the hours of the market
+				long day = it.trapanimafia.core.CityCalendar.day(s.overworld().getOverworldClockTime()) + 1;
+				while (it.trapanimafia.core.CityCalendar.weekday(day) > 4 || it.trapanimafia.core.CityCalendar.holiday(day) || it.trapanimafia.core.CityCalendar.quiet(day)) {
+					day++;
+				}
+				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "time set " + (day * 24000 + 6000));
 				BlockPos market = PescivendoloKeeper.place();
 				ctx.check(market != null, "the fish market of the map gives the fishmonger his place");
 				if (market != null) {
@@ -212,8 +218,8 @@ public final class PersonaggiClient implements ClientModInitializer {
 			});
 			return true;
 		});
-		// the keeper looks every two seconds, once the chunk's entities are loaded; then he cries within a second
-		steps.add(ClientAutotest.waitTicks(120));
+		// the keeper looks every two seconds, once the chunk's entities are loaded; then he cries within a second; the others get there on foot
+		steps.add(ClientAutotest.waitTicks(300));
 		steps.add(ctx -> {
 			ctx.onServer(s -> {
 				ServerPlayer p = s.getPlayerList().getPlayers().getFirst();

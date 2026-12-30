@@ -172,6 +172,10 @@ public final class TaxiClient {
 				destinationId = dest == null ? null : dest.id();
 				destinationAt = dest == null ? null : new int[]{dest.x(), dest.z()};
 			});
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(200)); // the streets round about have to be there, for a taxi to come along them
+		steps.add(ctx -> {
 			ctx.mc.gui.setScreen(new PhoneScreen());
 			return true;
 		});

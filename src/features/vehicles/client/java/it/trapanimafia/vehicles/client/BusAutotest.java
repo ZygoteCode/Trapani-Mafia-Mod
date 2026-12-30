@@ -117,8 +117,9 @@ final class BusAutotest {
 					d++;
 				}
 				long day = d;
-				// the middle of the longest line
-				LineBuses.get().lines().stream().max(Comparator.comparingInt(l -> l.route().size())).ifPresent(l -> {
+				// the middle of the line, among the ten longest, that has a bus there soonest
+				LineBuses.get().lines().stream().sorted(Comparator.comparingInt(l -> -l.route().size())).limit(10).filter(l -> l.linea().next(day, 8, l.scheduled(l.along()[l.route().size() / 2])) >= 0)
+						.min(Comparator.comparingInt(l -> l.linea().next(day, 8, l.scheduled(l.along()[l.route().size() / 2])))).ifPresent(l -> {
 					double[] mid = l.route().get(l.route().size() / 2);
 					int wait = l.linea().next(day, 8, l.scheduled(l.along()[l.route().size() / 2]));
 					ctx.log("line " + l.label() + ": due in " + wait + " minutes, seen " + LineBuses.LEAD + " before");

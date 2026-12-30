@@ -85,7 +85,7 @@ public final class RacketFeature implements ModInitializer {
 					RacketData d = RacketService.data(p);
 					p.sendSystemMessage(Component.translatable("trapani_mafia.racket.status", d.envelopes(), d.refused(),
 							d.ending().isEmpty() ? Component.translatable("trapani_mafia.racket.status.ongoing")
-									: Component.translatable("trapani_mafia.racket.ending." + d.ending() + ".short")).withStyle(ChatFormatting.GOLD));
+									: Component.translatable(RacketService.words(d.ending()) + ".short")).withStyle(ChatFormatting.GOLD));
 					return 1;
 				})
 				.then(Commands.literal("incarico").requires(TrapaniCommands.ADMIN)

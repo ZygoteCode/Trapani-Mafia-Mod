@@ -434,22 +434,28 @@ public final class RacketService {
 		MissionsFeature.finish(p, m, choice, false);
 	}
 
+	/** Where the words of an ending begin: its name in the saves is the choice that led to it. */
+	static String words(String ending) {
+		return "trapani_mafia.racket.ending." + switch (ending) {
+			case "comando" -> "boss";
+			case "collabora" -> "witness";
+			default -> "new_life";
+		};
+	}
+
 	/** The crossroads: take command, collaborate with justice, or leave everything. Three endings. */
 	static void crossroads(ServerPlayer p, Mission m, String choice) {
 		Profile profile = FactionsFeature.profile(p);
-		String titleKey;
+		String titleKey = words(choice);
 		switch (choice) {
 			case "comando" -> {
 				profile = profile.withRank(5).withReputation(m.faction(), 30).withReputation(Profile.CITY, -20).withReputation(Profile.JUSTICE, -20);
-				titleKey = "trapani_mafia.racket.ending.boss";
 			}
 			case "collabora" -> {
 				profile = profile.withFaction("", 0).withReputation(m.faction(), -100).withReputation(Profile.JUSTICE, 40).withFlag("collaboratore_giustizia");
-				titleKey = "trapani_mafia.racket.ending.witness";
 			}
 			default -> {
 				profile = profile.withFaction("", 0).withReputation(m.faction(), -30).withReputation(Profile.CITY, 10);
-				titleKey = "trapani_mafia.racket.ending.new_life";
 			}
 		}
 		Faction left = Faction.byId(m.faction());

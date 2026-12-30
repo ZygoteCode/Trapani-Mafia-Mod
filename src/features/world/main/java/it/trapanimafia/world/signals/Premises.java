@@ -226,7 +226,11 @@ public final class Premises {
 				if (in.trade == Trade.OSPEDALE) {
 					ospedale(in, y, posts, guests);
 				} else if (in.trade != null) {
-					add(posts, in.posts, y, false);
+					// in a courthouse the bench of the courtroom comes before the desks of the offices
+					add(posts, in.trade != Trade.COURT ? in.posts : in.posts.stream().sorted(java.util.Comparator.comparingInt(p -> {
+						var room = in.at(p[0], p[1], 0);
+						return room != null && room.use == it.trapanimafia.world.gen.interior.Use.SHOP ? 0 : 1;
+					})).toList(), y, false);
 					add(guests, in.customers, y, true);
 				}
 			}

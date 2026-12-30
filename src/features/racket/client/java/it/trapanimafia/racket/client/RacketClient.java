@@ -104,6 +104,7 @@ public final class RacketClient implements ClientModInitializer {
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
 				setRank(p, 1);
+				it.trapanimafia.economy.EconomyService.earn(p, 200_000, false, "trapani_mafia.ledger.reward", ""); // who pays it for the shopkeeper needs the money
 				Mission other = RacketService.active(p); // the organisation may have asked for something by itself, that same day
 				if (other != null) {
 					it.trapanimafia.missions.MissionsFeature.finish(p, other, "fail", false);

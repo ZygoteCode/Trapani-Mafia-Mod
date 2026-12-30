@@ -15,6 +15,7 @@ Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra:
 | `Polygon2Test` | poligoni con cortili (fori), intersezioni di scansione, distanza dai bordi, area, baricentro |
 | `CityDataIOTest` | andata e ritorno del formato binario (edifici, lotti, strade, aree, POI, mura, maschera terra/mare); rifiuto di file estranei |
 | `BundledCityDataTest` | dati inclusi nel jar: confine comunale, terra/mare, monumenti principali, vie reali (Corso Vittorio Emanuele, Via Garibaldi, Via Torrearsa, Via Fardella, Lungomare Dante Alighieri, Via Trenta Gennaio), edifici del centro storico, lotti con porta sul perimetro, indice spaziale, le vie che passano sotto le case (almeno cinque, mai segnate come gallerie) |
+| `NomiSenzaParoleTest` | dove il codice compone un nome pezzo per pezzo («trapani_mafia.abitare.voce.» e poi il tipo di bolletta) esistono parole che cominciano così |
 | `PostierleTest` | nella città costruita si passa a piedi da tutte le postierle delle mura di Erice, anche dove il sentiero sale |
 | `InPiazzaTest` | chi va in un paese arriva all'aperto in tutti i ventiquattro, nella piazza che ha un nome quando c'è (la Repubblica a Marsala e a Mazara, Cavour a Pantelleria, Alicia a Salemi), e guarda dove si vede più lontano |
 | `RitocchiTest` | quello che le fotografie correggono nella mappa: la strada della Torre di Ligny lastricata tra due parapetti, il grande ficus della Villa al suo posto e senza altri alberi addosso |

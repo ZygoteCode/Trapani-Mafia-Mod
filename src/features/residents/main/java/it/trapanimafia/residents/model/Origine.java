@@ -85,11 +85,6 @@ public enum Origine {
 		return PREFIX + code();
 	}
 
-	/** The name of the origin in the texts: «di Trapani», «tornato dalla Germania»... */
-	public String key() {
-		return "trapani_mafia.origine." + code();
-	}
-
 	/** Which shades of the skin: 0 those of the Mediterranean, 1 olive and brown, 2 dark, 3 fair (see Aspetto). */
 	public int skin() {
 		return skin;

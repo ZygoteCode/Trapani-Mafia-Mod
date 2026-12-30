@@ -297,6 +297,14 @@ public final class Navigator {
 		};
 	}
 
+	private static final int LARGO = 196;
+
+	/** Where its panel begins, for who writes on the left of it; the end of the screen when there is none. */
+	static int sinistra(int screen) {
+		Walk w = walk;
+		return (w != null ? w.goal : goal()) == null ? screen : (screen - LARGO) / 2;
+	}
+
 	private static void draw(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null || mc.gui.screen() != null || mc.level.dimension() != TrapaniWorld.LEVEL) {
@@ -333,7 +341,7 @@ public final class Navigator {
 				how = Component.literal("");
 			}
 		}
-		int width = 196, textWidth = width - 46;
+		int width = LARGO, textWidth = width - 46;
 		List<FormattedCharSequence> lines = font.split(what, textWidth);
 		if (lines.size() > 2) {
 			lines = lines.subList(0, 2);

@@ -56,6 +56,8 @@ public final class PopulationDirector {
 
 	// telemetry
 	public long spawned, despawned, lastRunNanos, maxRunNanos, runs, totalRunNanos;
+	/** How many of them have taken as long as a step of the game. */
+	public long longRuns;
 
 	public int activeCount() {
 		return active.size();
@@ -153,6 +155,7 @@ public final class PopulationDirector {
 		}
 		long dt = System.nanoTime() - t0;
 		lastRunNanos = dt;
+		longRuns += runs >= 3 && dt > 50_000_000L ? 1 : 0;
 		maxRunNanos = runs < 3 ? maxRunNanos : Math.max(maxRunNanos, dt); // the first runs load the classes and the tables, while the world opens
 		totalRunNanos += dt;
 		runs++;

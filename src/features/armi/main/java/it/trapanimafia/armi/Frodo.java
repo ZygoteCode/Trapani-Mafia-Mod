@@ -50,7 +50,7 @@ final class Frodo {
 
 	private static final Notte NESSUNA = new Notte(0, 0, 0);
 	/** Those of the night that is on, by square; those that have been switched off, those who have run; when the wardens come, for whom. */
-	private static final Map<Long, Notte> TROVATE = new HashMap<>();
+	private static volatile Map<Long, Notte> TROVATE = new java.util.concurrent.ConcurrentHashMap<>();
 	private static final Set<Long> SPENTE = new HashSet<>(), SCAPPATI = new HashSet<>();
 	private static final Map<Long, Long> CHIAMATE = new HashMap<>();
 	private static final Map<Long, UUID> DA = new HashMap<>();
@@ -62,7 +62,7 @@ final class Frodo {
 	}
 
 	static void clear() {
-		TROVATE.clear();
+		TROVATE = new java.util.concurrent.ConcurrentHashMap<>(); // another one: what is still being looked for belongs to the night before
 		SPENTE.clear();
 		SCAPPATI.clear();
 		CHIAMATE.clear();
@@ -222,8 +222,11 @@ final class Frodo {
 				for (int dz = -1; dz <= 1; dz++) {
 					long key = chiave(px + dx, pz + dz);
 					if (!TROVATE.containsKey(key) && Altri.letta((px + dx) * CELLA, (pz + dz) * CELLA, CELLA) && asked++ == 0) {
-						Notte n = posto(px + dx, pz + dz, night, Frodo::aperta);
-						TROVATE.put(key, n == null ? NESSUNA : n);
+						int cx = px + dx, cz = pz + dz;
+						it.trapanimafia.world.Preparativi.aparte(TROVATE, key, k -> {
+							Notte n = posto(cx, cz, night, Frodo::aperta);
+							return n == null ? NESSUNA : n;
+						});
 					}
 				}
 			}

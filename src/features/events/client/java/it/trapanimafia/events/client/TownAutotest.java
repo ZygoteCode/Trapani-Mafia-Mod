@@ -145,7 +145,7 @@ final class TownAutotest {
 		});
 		steps.add(ClientAutotest.waitTicks(500));
 		steps.add(ctx -> {
-			ctx.check(SetUps.count("mercato/") >= 55, "the stalls are up: " + SetUps.count("mercato/") + " of " + Fairs.MARKET.stalls().size());
+			ctx.check(ctx.sul(s -> SetUps.count("mercato/")) >= 55, "the stalls are up: " + ctx.sul(s -> SetUps.count("mercato/")) + " of " + Fairs.MARKET.stalls().size());
 			ctx.screenshot("97-mercato-del-giovedi");
 			ctx.onServer(s -> {
 				List<CittadinoEntity> selling = about(s, 60, r -> r.onDuty && r.activity == Activity.WORK && Fair.stall(r.targetX, r.targetZ) != null);
@@ -187,9 +187,9 @@ final class TownAutotest {
 			});
 			return true;
 		});
-		steps.add(ctx -> ctx.stepTicks > 400 || SetUps.count("mercato/") == 0);
+		steps.add(ctx -> ctx.stepTicks > 400 || ctx.sul(s -> SetUps.count("mercato/")) == 0);
 		steps.add(ctx -> {
-			ctx.check(SetUps.count("mercato/") == 0, "in the afternoon the car park is empty again: " + SetUps.count("mercato/"));
+			ctx.check(ctx.sul(s -> SetUps.count("mercato/")) == 0, "in the afternoon the car park is empty again: " + ctx.sul(s -> SetUps.count("mercato/")));
 			ctx.screenshot("97c-piazzale-dopo-il-mercato");
 			return true;
 		});
@@ -212,7 +212,7 @@ final class TownAutotest {
 		});
 		steps.add(ClientAutotest.waitTicks(500));
 		steps.add(ctx -> {
-			ctx.check(SetUps.count("fresco/") > 0, "chairs before the doors: " + SetUps.count("fresco/"));
+			ctx.check(ctx.sul(s -> SetUps.count("fresco/")) > 0, "chairs before the doors: " + ctx.sul(s -> SetUps.count("fresco/")));
 			ctx.onServer(s -> ctx.log("sitting out: " + about(s, 50, r -> r.activity == Activity.FRESCO).stream().filter(CittadinoEntity::seated).count()));
 			ctx.screenshot("98-sedie-davanti-alle-porte");
 			return true;
@@ -230,10 +230,10 @@ final class TownAutotest {
 			});
 			return true;
 		});
-		steps.add(ctx -> ctx.stepTicks > 400 || SetUps.up("concerto/palco"));
+		steps.add(ctx -> ctx.stepTicks > 400 || ctx.sul(s -> SetUps.up("concerto/palco")));
 		steps.add(ClientAutotest.waitTicks(700));
 		steps.add(ctx -> {
-			ctx.check(SetUps.up("concerto/palco"), "the stage is up");
+			ctx.check(ctx.sul(s -> SetUps.up("concerto/palco")), "the stage is up");
 			ctx.onServer(s -> {
 				int listening = about(s, 40, r -> r.onDuty && r.activity == Activity.PASSEGGIATA).size(), playing = about(s, 40, r -> r.onDuty && r.activity == Activity.WORK).size();
 				ctx.check(listening >= 10, "the town listens: " + listening);
@@ -256,11 +256,11 @@ final class TownAutotest {
 			});
 			return true;
 		});
-		steps.add(ctx -> ctx.stepTicks > 400 || SetUps.count("lavori/") >= 25);
+		steps.add(ctx -> ctx.stepTicks > 400 || ctx.sul(s -> SetUps.count("lavori/")) >= 25);
 		steps.add(ClientAutotest.waitTicks(300));
 		steps.add(ctx -> {
 			int[] middle = RoadWorks.middle();
-			ctx.check(SetUps.count("lavori/") >= 22, "barriers, cones and heaps: " + SetUps.count("lavori/"));
+			ctx.check(ctx.sul(s -> SetUps.count("lavori/")) >= 22, "barriers, cones and heaps: " + ctx.sul(s -> SetUps.count("lavori/")));
 			ctx.check(Closures.now() != null, "the street is closed to the traffic");
 			ctx.onServer(s -> {
 				int men = about(s, 70, r -> r.onDuty && r.activity == Activity.WORK && r.targetX == middle[0] && r.targetZ == middle[1]).size();

@@ -19,6 +19,8 @@ import java.util.Set;
 /** The hydrofoils for the Egadi in the game: one lying at its berth, the player on its stern deck, out of the harbour the day on the islands, back on the quay with a postcard. */
 final class EgadiAutotest {
 	private static AliscafoEntity deck;
+	/** How long one has been at sea. */
+	private static int sea;
 
 	private EgadiAutotest() {
 	}
@@ -33,8 +35,10 @@ final class EgadiAutotest {
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
 				p.stopRiding();
-				CityWeather.force(CityCalendar.day(s.overworld().getOverworldClockTime()), CityWeather.Wind.CALMO);
-				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set 2750"); // 8:45, the hydrofoil of nine o'clock is in
+				long day = CityCalendar.day(s.overworld().getOverworldClockTime()) + 1;
+				CityWeather.force(day, CityWeather.Wind.CALMO);
+				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set " + (day * 24_000 + 2750)); // 8:45, the hydrofoil of nine o'clock is in
+				sea = 0;
 				p.teleportTo(TrapaniWorld.level(s), -127.5, CityTerrain.standY(-127.5, 488), 488, Set.of(), -90f, 10f, true);
 			});
 			return true;
@@ -61,15 +65,18 @@ final class EgadiAutotest {
 		});
 		steps.add(ctx -> {
 			boolean away = ctx.mc.gui.screen() instanceof GitaScreen;
-			if (!away && ctx.stepTicks < 2600) {
-				if (ctx.stepTicks == 600) {
+			ctx.stepTicks = 0; // out of the harbour it takes more than the two minutes of a step
+			if (!away && ++sea < 3600) {
+				if (sea == 600) {
 					ctx.screenshot("164-aliscafo-in-mare");
 				}
 				return false;
 			}
 			ctx.check(away, "out of the harbour, the day on the Egadi begins");
 			ctx.screenshot("165-una-giornata-alle-egadi");
-			ctx.mc.gui.screen().onClose();
+			if (away) {
+				ctx.mc.gui.screen().onClose();
+			}
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(200));

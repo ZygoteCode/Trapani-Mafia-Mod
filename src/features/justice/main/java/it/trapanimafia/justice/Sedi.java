@@ -11,6 +11,8 @@ import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.guide.Orari;
+import it.trapanimafia.world.signals.Premises;
+import net.minecraft.util.Util;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -145,7 +147,7 @@ final class Sedi {
 		return place == null || place.isEmpty() ? s.address() : place + ", " + street;
 	}
 
-	/** Who holds a role goes to its seat while it is at work, each to a corner of their own a few blocks from its point. */
+	/** Who holds a role goes to its seat while it is at work: the first ones to the places there are inside, the bench of the courtroom, the desks; the others each to a corner of their own a few blocks from its point. */
 	static Programme.Duty duty(Resident r, String role, long day, double hour) {
 		Sede s = ofRole(role);
 		if (s == null || !s.mapped() || !open(s, day, hour) || s.branch() != 0 && r.work().poiRef() == s.branch()) {
@@ -154,6 +156,10 @@ final class Sedi {
 		int[] at = where(CityRepository.get(), s);
 		if (at == null) {
 			return null;
+		}
+		Premises.Place inside = Premises.at(at[0], at[1], Util.backgroundExecutor());
+		if (inside == null || Ruoli.prima(r.id(), role, s) < inside.posts().size()) {
+			return new Programme.Duty(Activity.WORK, at[0], at[1]); // the people of a place are known by its point (phase 33): beside it the judges stood among the benches of the public
 		}
 		long h = r.id().getLeastSignificantBits();
 		return new Programme.Duty(Activity.WORK, at[0] + (int) Math.floorMod(h, 5L) - 2, at[1] + (int) Math.floorMod(h >>> 8, 3L) + 1);

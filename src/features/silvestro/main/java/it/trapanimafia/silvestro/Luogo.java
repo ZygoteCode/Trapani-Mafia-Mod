@@ -8,7 +8,6 @@ import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 
 import java.util.EnumSet;
-import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -17,11 +16,7 @@ import java.util.Set;
  */
 final class Luogo {
 	enum Che {
-		LIBERO, CHIESA, OSPEDALE, SCUOLA, CAMPOSANTO, SECCO, CARBURANTE, ACQUA;
-
-		String key() {
-			return "trapani_mafia.silvestro.dove." + name().toLowerCase(Locale.ROOT);
-		}
+		LIBERO, CHIESA, OSPEDALE, SCUOLA, CAMPOSANTO, SECCO, CARBURANTE, ACQUA
 	}
 
 	/** How far one keeps from each, in blocks: what bangs, and what only gives light. */

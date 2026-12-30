@@ -15,6 +15,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
@@ -31,6 +32,8 @@ public final class LocationHud {
 	static volatile boolean visible = true;
 	private static volatile List<Component> lines = List.of();
 	private static int ticks;
+	/** How many lines were written the last time. */
+	private static int righe;
 
 	private LocationHud() {
 	}
@@ -98,7 +101,7 @@ public final class LocationHud {
 
 	/** Where the panel ends, for who writes under it on the same side of the screen; the top of the screen when it is not there. */
 	public static int sotto() {
-		return visible && !lines.isEmpty() ? 6 + lines.size() * 11 + 6 + 3 : 4;
+		return visible && !lines.isEmpty() ? 6 + Math.max(righe, lines.size()) * 11 + 6 + 3 : 4;
 	}
 
 	private static void draw(GuiGraphicsExtractor g) {
@@ -108,17 +111,25 @@ public final class LocationHud {
 			return;
 		}
 		Font font = mc.font;
-		int w = 0;
-		for (Component c : l) {
-			w = Math.max(w, font.width(c));
+		// never under the panel of the navigator, nor beyond the middle of the screen: what is longer goes on a second line
+		int most = Math.max(90, Math.min(Navigator.sinistra(g.guiWidth()) - 6, g.guiWidth() / 2) - 18), w = 0;
+		List<FormattedCharSequence> rows = new ArrayList<>();
+		List<Integer> which = new ArrayList<>();
+		for (int i = 0; i < l.size(); i++) {
+			for (FormattedCharSequence row : font.split(l.get(i), most)) {
+				rows.add(row);
+				which.add(i);
+				w = Math.max(w, font.width(row));
+			}
 		}
-		int x = 6, y = 6, h = l.size() * 11 + 6;
+		righe = rows.size();
+		int x = 6, y = 6, h = rows.size() * 11 + 6;
 		g.fill(x, y, x + w + 12, y + h, 0x90141A22);
 		g.fill(x, y, x + 2, y + h, 0xFFC9A45C);
 		int ty = y + 4;
 		int[] colors = {0xFFF2E8D5, 0xFFB8C0CC, 0xFFFFE08A};
-		for (int i = 0; i < l.size(); i++) {
-			g.text(font, l.get(i), x + 8, ty, colors[Math.min(i, colors.length - 1)], false);
+		for (int i = 0; i < rows.size(); i++) {
+			g.text(font, rows.get(i), x + 8, ty, colors[Math.min(which.get(i), colors.length - 1)], false);
 			ty += 11;
 		}
 	}

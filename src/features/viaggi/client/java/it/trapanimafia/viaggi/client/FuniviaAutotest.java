@@ -36,7 +36,8 @@ final class FuniviaAutotest {
 				ServerPlayer p = player(s);
 				p.stopRiding();
 				long day = CityCalendar.day(s.overworld().getOverworldClockTime());
-				while (it.trapanimafia.world.live.funivia.Funivia.shut(day) != null) { // the day of the maintenance, and those of the north-west wind
+				// not the day of the maintenance, nor those of the north-west wind, nor a Monday: then it opens after lunch
+				while (it.trapanimafia.world.live.funivia.Funivia.shut(day) != null || it.trapanimafia.world.live.funivia.Funivia.hours(day)[0] > 10) {
 					day++;
 				}
 				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set " + (day * 24 + 5) * 1000); // eleven in the morning

@@ -352,17 +352,23 @@ public final class Percorso {
 		if (kinds.isEmpty()) {
 			return out;
 		}
+		int n = Math.max(0, (int) Math.ceil((length() - 40) / 2.5)); // the way itself, looked at once and not once a shop
+		double[] xs = new double[n], zs = new double[n];
+		for (int k = 0; k < n; k++) {
+			double[] c = point(20 + k * 2.5, 0);
+			xs[k] = c[0];
+			zs[k] = c[1];
+		}
 		for (Poi p : city.data().pois()) {
 			if (!kinds.contains(p.kind())) {
 				continue;
 			}
 			double best = 15, where = -1;
-			for (double w = 20; w < length() - 20; w += 2.5) {
-				double[] c = point(w, 0);
-				double d = Math.hypot(c[0] - p.blockX(), c[1] - p.blockZ());
+			for (int k = 0; k < n; k++) {
+				double d = Math.abs(xs[k] - p.blockX()) > 15 ? 15 : Math.hypot(xs[k] - p.blockX(), zs[k] - p.blockZ());
 				if (d < best) {
 					best = d;
-					where = w;
+					where = 20 + k * 2.5;
 				}
 			}
 			if (where >= 0) {

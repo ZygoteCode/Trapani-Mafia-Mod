@@ -46,6 +46,15 @@ final class NameDayAutotest {
 
 	static void register() {
 		List<Step> steps = new ArrayList<>();
+		steps.add(ctx -> { // on the Corso in the morning, where there is somebody whatever has been done before
+			ctx.onServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				run(server, "time set " + ((RoutinePlanner.day(server.overworld().getOverworldClockTime()) + 1) * 24000L + 4000L));
+				player.teleportTo(it.trapanimafia.world.TrapaniWorld.level(server), -529.5, it.trapanimafia.world.CityTerrain.standY(-529.5, 199.5), 199.5, Set.of(), 90f, 0f, true);
+			});
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(400));
 		steps.add(ctx -> {
 			ctx.onServer(server -> {
 				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();

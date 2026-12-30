@@ -207,7 +207,7 @@ public final class Sportelli implements DialogueOptions.Provider {
 		}
 		for (int k = 0; k < bills.size() && k < 12; k++) {
 			Abitare.DaPagare b = bills.get(k);
-			w.tasto(t("bolletta", Component.translatable("trapani_mafia.casa.voce." + b.voce()), Money.format(b.cents() + COMMISSIONE)), "tabacchi:paga:" + k).piccolo(Component.literal(b.dove()));
+			w.tasto(t("bolletta", Component.translatable("trapani_mafia.abitare.voce." + b.voce()), Money.format(b.cents() + COMMISSIONE)), "tabacchi:paga:" + k).piccolo(Component.literal(b.dove()));
 		}
 		w.riga().titolo(t("posta")).tasto(t("cartolina", Money.format(FRANCOBOLLO)), "tabacchi:cartolina").piccolo(t("niente_lotto"));
 		return w.pagina("tabacchi");

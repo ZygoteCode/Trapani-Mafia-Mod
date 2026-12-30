@@ -6,7 +6,6 @@ import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.silvestro.Catalogo.Prodotto;
 
 import java.util.List;
-import java.util.Locale;
 
 /**
  * What is said at the counter (phase 31 [CB-3, CB-6]): to whom each thing is sold, where and when. What stands in a shop follows from what the shop is: who has a licence for it has everything, a stationer's, a supermarket and a tobacconist
@@ -27,11 +26,7 @@ public final class Vendita {
 		/** Out of its days. */
 		STAGIONE,
 		/** The school mode and the quiet night have only what sparkles. */
-		SOLO_LUCI;
-
-		public String key() {
-			return "trapani_mafia.silvestro.banco." + name().toLowerCase(Locale.ROOT);
-		}
+		SOLO_LUCI
 	}
 
 	private Vendita() {

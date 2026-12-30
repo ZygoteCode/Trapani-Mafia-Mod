@@ -13,11 +13,7 @@ import java.util.List;
  */
 public final class Posti {
 	public enum Cosa {
-		SCHIERATO, COMANDO, UFFICIO, CATTEDRA, LEZIONE, OFFICINA, CUCINA, PALESTRA, PERCORSO, MARCIA, MENSA, PAUSA;
-
-		public String key() {
-			return "trapani_mafia.forze.cosa." + name().toLowerCase(java.util.Locale.ROOT);
-		}
+		SCHIERATO, COMANDO, UFFICIO, CATTEDRA, LEZIONE, OFFICINA, CUCINA, PALESTRA, PERCORSO, MARCIA, MENSA, PAUSA
 	}
 
 	/**

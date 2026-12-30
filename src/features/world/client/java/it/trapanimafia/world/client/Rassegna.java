@@ -202,7 +202,10 @@ final class Rassegna {
 		};
 	}
 
-	/** Every block of the mod put down by hand on the flat world, twenty to a picture: whether the hand can put it, and how it looks. */
+	/** The floor the reviews stand on, in the sky over the first world, whatever there is under it. */
+	private static final int PIANO = 280;
+
+	/** Every block of the mod put down by hand on a floor, twenty to a picture: whether the hand can put it, and how it looks. */
 	static Step blocchi(Context ctx, int from, int to) {
 		List<Block> all = new ArrayList<>();
 		BuiltInRegistries.BLOCK.stream().filter(b -> BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals("trapani_mafia")).sorted(Comparator.comparing(b -> BuiltInRegistries.BLOCK.getKey(b).getPath())).forEach(all::add);
@@ -220,20 +223,20 @@ final class Rassegna {
 					ServerPlayer p = player(s);
 					run(s, "time set 6000");
 					int gx = 1000, gz = 1000;
-					for (BlockPos b : BlockPos.betweenClosed(gx - 4, 4, gz - 4, gx + across * step + 4, 14, gz + 4 * step + 4)) {
+					for (BlockPos b : BlockPos.betweenClosed(gx - 4, PIANO, gz - 4, gx + across * step + 4, PIANO + 10, gz + 4 * step + 4)) {
 						flat.setBlock(b, Blocks.AIR.defaultBlockState(), 2 | 16);
 					}
-					for (BlockPos b : BlockPos.betweenClosed(gx - 4, 3, gz - 4, gx + across * step + 4, 3, gz + 4 * step + 4)) {
+					for (BlockPos b : BlockPos.betweenClosed(gx - 4, PIANO - 1, gz - 4, gx + across * step + 4, PIANO - 1, gz + 4 * step + 4)) {
 						flat.setBlock(b, Blocks.SMOOTH_STONE.defaultBlockState(), 2 | 16);
 					}
-					p.teleportTo(flat, gx + across * step / 2.0 - 2, 12, gz - 9, Set.of(), 0f, 38f, true);
+					p.teleportTo(flat, gx + across * step / 2.0 - 2, PIANO + 8, gz - 9, Set.of(), 0f, 38f, true);
 					fly(p);
 					List<String> names = new ArrayList<>();
 					for (int k = 0; k < across * 4 && at[0] + k < n; k++) {
 						Block b = all.get(at[0] + k);
 						String name = BuiltInRegistries.BLOCK.getKey(b).getPath();
 						names.add(name);
-						BlockPos to2 = new BlockPos(gx + k % across * step, 4, gz + k / across * step);
+						BlockPos to2 = new BlockPos(gx + k % across * step, PIANO, gz + k / across * step);
 						if (b.asItem() instanceof BlockItem item) {
 							BlockHitResult hit = new BlockHitResult(Vec3.atBottomCenterOf(to2), Direction.UP, to2.below(), false);
 							try {
@@ -258,10 +261,26 @@ final class Rassegna {
 		};
 	}
 
-	/** Every kind of creature and vehicle of the mod, eight to a picture. */
+	/** 0 what one holds in a hand or strokes, 1 what is as large as a person, 2 the vehicles. */
+	private static int taglia(EntityType<?> t) {
+		float most = Math.max(t.getWidth(), t.getHeight());
+		return most <= 1.05f ? 0 : most <= 2.3f ? 1 : 2;
+	}
+
+	/** How many go in the same picture: six at most, all of a size. */
+	private static int insieme(List<EntityType<?>> all, int from) {
+		int n = 1;
+		while (n < 6 && from + n < all.size() && taglia(all.get(from + n)) == taglia(all.get(from))) {
+			n++;
+		}
+		return n;
+	}
+
+	/** Every kind of creature and vehicle of the mod, six to a picture: the small ones first and from near, then the large. */
 	static Step creature(Context ctx) {
 		List<EntityType<?>> all = new ArrayList<>();
 		BuiltInRegistries.ENTITY_TYPE.stream().filter(t -> BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals("trapani_mafia")).sorted(Comparator.comparing(t -> BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath())).forEach(all::add);
+		all.sort(Comparator.comparingInt(Rassegna::taglia)); // the order of the names within each size
 		int[] at = {0, 0};
 		List<Entity> now = new ArrayList<>();
 		return c -> {
@@ -274,11 +293,16 @@ final class Rassegna {
 					ServerLevel flat = s.overworld();
 					ServerPlayer p = player(s);
 					run(s, "time set 6000");
-					p.teleportTo(flat, 2000.5, 9, 2000.5, Set.of(), 0f, 22f, true);
+					int size = taglia(all.get(at[0]));
+					double step = new double[] {1.1, 2.2, 6}[size], far = new double[] {3.2, 6.5, 13}[size];
+					for (BlockPos b : BlockPos.betweenClosed(1976, PIANO - 1, 1998, 2024, PIANO - 1, 2030)) {
+						flat.setBlock(b, Blocks.SMOOTH_STONE.defaultBlockState(), 2 | 16);
+					}
+					p.teleportTo(flat, 2000.5, PIANO + new double[] {0, 0.6, 5}[size], 2000.5, Set.of(), 0f, new float[] {24, 12, 22}[size], true);
 					fly(p);
 					List<String> names = new ArrayList<>();
-					double x = 2000.5 + 15;
-					for (int k = 0; k < 6 && at[0] + k < all.size(); k++) {
+					double x = 2000.5 + step * 2.5;
+					for (int k = 0; k < insieme(all, at[0]); k++) {
 						EntityType<?> t = all.get(at[0] + k);
 						String name = BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath();
 						names.add(name);
@@ -292,7 +316,7 @@ final class Rassegna {
 								m.setNoAi(true);
 							}
 							e.setNoGravity(true);
-							e.snapTo(x - k * 6, 4, 2000.5 + 13, 150, 0);
+							e.snapTo(x - k * step, PIANO, 2000.5 + far, 150, 0);
 							flat.addFreshEntity(e);
 							now.add(e);
 						} catch (RuntimeException e) {
@@ -306,7 +330,7 @@ final class Rassegna {
 			} else if (at[1] == 43) {
 				c.onServer(s -> now.forEach(Entity::discard));
 				now.clear();
-				at[0] += 6;
+				at[0] += insieme(all, at[0]);
 				at[1] = 0;
 			}
 			return false;

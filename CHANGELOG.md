@@ -30,6 +30,8 @@
 - **Dormi, ti svegli, e la città è già in piedi.** Prima le strade restavano vuote per quasi un minuto.
 - **Le mura di Erice si attraversano**: due passaggi su cinque erano troppo bassi per starci in piedi.
 - **Aprire il mondo e fare il primo viaggio non dà più lo scatto** di quasi due secondi.
+- **In tribunale i giudici siedono al loro banco**, non più tra il pubblico.
+- **Alla Posta e dal tabaccaio la bolletta ha il suo nome**, non una sigla. E l'indirizzo in alto non finisce più sotto il navigatore.
 - **Sul palco c'è chi suona**, anche se eri lì ad aspettare dal pomeriggio.
 
 ### Strade vere (fase 32-bis)

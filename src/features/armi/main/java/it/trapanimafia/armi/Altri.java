@@ -8,12 +8,12 @@ import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.sanita.Custodi;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.Preparativi;
 import it.trapanimafia.world.gen.CityHash;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.function.Predicate;
@@ -37,7 +37,11 @@ final class Altri {
 	}
 
 	private static final Posta NESSUNO = new Posta(0, 0, 0, 0, 0);
-	private static final Map<Long, Posta> TROVATE = new HashMap<>();
+	/** A square of the country on a day. */
+	private record Cella(int x, int z, long day) {
+	}
+
+	private static final Map<Cella, Posta> TROVATE = new java.util.concurrent.ConcurrentHashMap<>();
 	private static long giorno = Long.MIN_VALUE;
 
 	private Altri() {
@@ -117,7 +121,8 @@ final class Altri {
 					if (!seen.add(key)) {
 						continue;
 					}
-					Posta o = TROVATE.get(key);
+					Cella cell = new Cella(cx, cz, day);
+					Posta o = TROVATE.get(cell);
 					if (o == null && !letta(cx * CELLA, cz * CELLA, CELLA)) {
 						continue; // the map of that square is not in memory: nobody waits for it
 					}
@@ -125,10 +130,12 @@ final class Altri {
 						if (asked++ > 0) {
 							continue; // one a second: the map is slow to say
 						}
-						Posta found = posta(cx, cz, day, Altri::libera);
-						TROVATE.put(key, o = found == null ? NESSUNO : found);
+						o = Preparativi.aparte(TROVATE, cell, k -> {
+							Posta found = posta(k.x, k.z, k.day, Altri::libera);
+							return found == null ? NESSUNO : found;
+						});
 					}
-					if (o.quanti > 0) {
+					if (o != null && o.quanti > 0) {
 						vive(city, o, cx, cz, second, day, hour);
 					}
 				}

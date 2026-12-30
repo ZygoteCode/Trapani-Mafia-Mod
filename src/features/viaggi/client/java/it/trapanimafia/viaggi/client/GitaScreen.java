@@ -18,12 +18,14 @@ import net.minecraft.sounds.SoundEvents;
 
 /** The day on the Egadi: the postcard of the island one chooses, what there is to know of it, and the way back to the quay of Trapani. */
 public final class GitaScreen extends Screen {
-	private static final int W = 356, H = 214, PAPER = 0xFFF6F3EA, INK = 0xFF263040, SEA = 0xFF1E5AA0, DIM = 0xFF6A7480;
+	private static final int W = 356, PAPER = 0xFFF6F3EA, INK = 0xFF263040, SEA = 0xFF1E5AA0, DIM = 0xFF6A7480;
 
 	private String island;
 	/** Where one gets off when the page is closed; empty for the feasts, from which one comes home. */
 	private final String verso;
 	private int left, top;
+	/** Where the story of the day begins and where the buttons are, from the top of the page: lower when there is more to read. */
+	private int story = 126, foot = 170;
 	private boolean sent;
 
 	public GitaScreen(String island, String verso) {
@@ -34,22 +36,43 @@ public final class GitaScreen extends Screen {
 
 	@Override
 	protected void init() {
+		lay();
+	}
+
+	/** What there is to know of the place, and what one does there. */
+	private Component[] words() {
+		// a comune of the province: its page tells the day (phase 12)
+		var comune = it.trapanimafia.memoria.client.PagineProvincia.of(island);
+		boolean english = Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en");
+		return comune != null ? new Component[] {Component.literal(comune.name()), Component.literal(comune.text("lo_sapevi", english)), Component.literal(comune.text("paesaggio", english))}
+				: new Component[] {Component.translatable("trapani_mafia.egadi.isola." + island), Component.translatable("trapani_mafia.egadi.testo." + island), Component.translatable("trapani_mafia.egadi.giornata." + island)};
+	}
+
+	/** Makes room for the words: the buttons never lie on them. */
+	private void lay() {
+		Component[] w = words();
+		story = Math.max(126, 26 + font.split(w[1], W - 222).size() * 10 + 6);
+		foot = Math.max(170, story + font.split(w[2], W - 20).size() * 10 + 6);
 		left = (width - W) / 2;
-		top = Math.max(2, (height - H) / 2);
+		top = Math.max(2, (height - high()) / 2);
+	}
+
+	private int high() {
+		return foot + 44;
 	}
 
 	/** The tabs of the three islands (0-2) and the way back (3). */
 	private int button(double mx, double my) {
 		for (int k = 0; k < 3; k++) {
-			int x = left + 10 + k * 68, y = top + 170;
+			int x = left + 10 + k * 68, y = top + foot;
 			if (mx >= x && mx < x + 64 && my >= y && my < y + 18) {
 				return k;
 			}
 		}
-		if (island.equals("cous_cous") && mx >= left + 10 && mx < left + 160 && my >= top + 170 && my < top + 202) {
+		if (island.equals("cous_cous") && mx >= left + 10 && mx < left + 160 && my >= top + foot && my < top + foot + 32) {
 			return 4; // the contest
 		}
-		return mx >= left + W - 120 && mx < left + W - 10 && my >= top + 170 && my < top + 202 ? 3 : -1;
+		return mx >= left + W - 120 && mx < left + W - 10 && my >= top + foot && my < top + foot + 32 ? 3 : -1;
 	}
 
 	@Override
@@ -96,42 +119,39 @@ public final class GitaScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
-		g.fill(left - 2, top - 2, left + W + 2, top + H + 2, 0xFF0E2A4C);
-		g.fill(left, top, left + W, top + H, PAPER);
+		lay();
+		g.fill(left - 2, top - 2, left + W + 2, top + high() + 2, 0xFF0E2A4C);
+		g.fill(left, top, left + W, top + high(), PAPER);
 		g.blit(GuiPipeline.TEXTURED, TrapaniIds.id("textures/gui/cartoline/" + island + ".png"), left + 10, top + 10, 0f, 0f, 192, 108, 256, 144, 256, 144, 0xFFFFFFFF);
-		// a comune of the province: its page tells the day (phase 12)
-		var comune = it.trapanimafia.memoria.client.PagineProvincia.of(island);
-		boolean english = Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en");
-		Component name = comune != null ? Component.literal(comune.name()) : Component.translatable("trapani_mafia.egadi.isola." + island);
-		Component about = comune != null ? Component.literal(comune.text("lo_sapevi", english)) : Component.translatable("trapani_mafia.egadi.testo." + island);
-		Component day = comune != null ? Component.literal(comune.text("paesaggio", english)) : Component.translatable("trapani_mafia.egadi.giornata." + island);
-		g.text(font, name.copy().withStyle(ChatFormatting.BOLD), left + 212, top + 12, SEA, false);
+		Component[] w = words();
+		Component about = w[1], day = w[2];
+		g.text(font, w[0].copy().withStyle(ChatFormatting.BOLD), left + 212, top + 12, SEA, false);
 		int y = top + 26;
 		for (var line : font.split(about, W - 222)) {
 			g.text(font, line, left + 212, y, INK, false);
 			y += 10;
 		}
-		y = top + 126;
+		y = top + story;
 		for (var line : font.split(day, W - 20)) {
 			g.text(font, line, left + 10, y, DIM, false);
 			y += 10;
 		}
 		int over = button(g.mouseX(), g.mouseY());
 		if (island.equals("cous_cous")) {
-			g.fill(left + 10, top + 170, left + 160, top + 202, over == 4 ? 0xFFD07A2C : 0xFFB8601E);
-			g.centeredText(font, Component.translatable("trapani_mafia.feste.iscriviti"), left + 85, top + 182, 0xFFFFFFFF);
+			g.fill(left + 10, top + foot, left + 160, top + foot + 32, over == 4 ? 0xFFD07A2C : 0xFFB8601E);
+			g.centeredText(font, Component.translatable("trapani_mafia.feste.iscriviti"), left + 85, top + foot + 12, 0xFFFFFFFF);
 		}
 		for (int k = 0; k < (choice() ? 3 : 0); k++) {
-			int x = left + 10 + k * 68, yy = top + 170;
+			int x = left + 10 + k * 68, yy = top + foot;
 			boolean on = Gite.ISLANDS.get(k).equals(island);
 			g.fill(x, yy, x + 64, yy + 18, on ? SEA : k == over ? 0xFFB8C8DC : 0xFFDCE2EA);
 			g.centeredText(font, Component.translatable("trapani_mafia.egadi.isola." + Gite.ISLANDS.get(k)), x + 32, yy + 5, on ? 0xFFFFFFFF : INK);
 		}
-		g.fill(left + W - 120, top + 170, left + W - 10, top + 202, over == 3 ? 0xFF2C70BC : SEA);
-		g.centeredText(font, Component.translatable(verso.isEmpty() ? "trapani_mafia.egadi.torna" : "trapani_mafia.provincia.scendi"), left + W - 65, verso.isEmpty() ? top + 182 : top + 177, 0xFFFFFFFF);
+		g.fill(left + W - 120, top + foot, left + W - 10, top + foot + 32, over == 3 ? 0xFF2C70BC : SEA);
+		g.centeredText(font, Component.translatable(verso.isEmpty() ? "trapani_mafia.egadi.torna" : "trapani_mafia.provincia.scendi"), left + W - 65, top + foot + (verso.isEmpty() ? 12 : 7), 0xFFFFFFFF);
 		if (!verso.isEmpty()) {
 			String where = it.trapanimafia.viaggi.Rotte.nome(choice() ? island : verso);
-			g.centeredText(font, where.length() > 18 ? where.substring(0, 17) + "." : where, left + W - 65, top + 188, 0xFFCFE0F4);
+			g.centeredText(font, where.length() > 18 ? where.substring(0, 17) + "." : where, left + W - 65, top + foot + 18, 0xFFCFE0F4);
 		}
 		super.extractRenderState(g);
 	}

@@ -60,7 +60,7 @@ final class AllaPosta {
 		}
 		for (int k = 0; k < bills.size() && k < 12; k++) {
 			Abitare.DaPagare b = bills.get(k);
-			w.tasto(t("bollettino", Component.translatable("trapani_mafia.casa.voce." + b.voce()), Money.format(b.cents() + SportelloPosta.COMMISSIONE)), KIND + ":paga/" + k).piccolo(Component.literal(b.dove()));
+			w.tasto(t("bollettino", Component.translatable("trapani_mafia.abitare.voce." + b.voce()), Money.format(b.cents() + SportelloPosta.COMMISSIONE)), KIND + ":paga/" + k).piccolo(Component.literal(b.dove()));
 		}
 		w.riga().tasto(t("contanti"), KIND + ":contanti");
 		if (MieCarte.di(p).ha(Carte.GIACENZA, day)) {

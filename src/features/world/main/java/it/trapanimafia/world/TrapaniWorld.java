@@ -126,6 +126,8 @@ public final class TrapaniWorld implements ModInitializer {
 			it.trapanimafia.world.gen.Cave.at(city.data(), 0, 0);
 			it.trapanimafia.world.gen.FishMarket.of(city.data());
 			CityExits.cached(city.data());
+			it.trapanimafia.world.gen.VillaMargherita.of(city.data());
+			it.trapanimafia.world.gen.VillaMargherita.pepoli(city.data());
 			it.trapanimafia.world.signals.StreetThings.of(city.data(), city.index());
 			it.trapanimafia.world.gen.Camposanto.of(city.data(), city.index());
 			it.trapanimafia.world.live.treno.Ferrovia.railY(0);
