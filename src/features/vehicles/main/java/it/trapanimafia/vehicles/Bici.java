@@ -3,6 +3,7 @@ package it.trapanimafia.vehicles;
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
@@ -12,7 +13,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
@@ -91,7 +91,7 @@ public final class Bici {
 	}
 
 	static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				ride(level);
 				if (level.getGameTime() % 20 == 11) {

@@ -1,11 +1,11 @@
 package it.trapanimafia.events.traslochi;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.EventsFeature;
 import it.trapanimafia.justice.Traduzione;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 
@@ -38,7 +38,7 @@ public final class Cellulare implements Traduzione.Furgone {
 	public static void register() {
 		Traduzione.furgone = new Cellulare();
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> VANS.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			for (Iterator<Uno> i = VANS.values().iterator(); i.hasNext(); ) {
 				Uno u = i.next();
 				if (u.van.isRemoved()) {

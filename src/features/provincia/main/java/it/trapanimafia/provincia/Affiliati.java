@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.Dialogue;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -69,7 +69,7 @@ public final class Affiliati {
 			return f == null ? "" : f.id();
 		};
 		Paesani.register(Affiliati::giro);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			ServerLevel city = server.getLevel(TrapaniWorld.LEVEL);
 			if (city != null && server.getTickCount() % 20 == 11) {
 				tick(city);

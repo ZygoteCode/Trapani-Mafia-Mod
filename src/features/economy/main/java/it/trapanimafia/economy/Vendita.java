@@ -1,7 +1,7 @@
 package it.trapanimafia.economy;
 
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.TrapaniCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -36,12 +36,12 @@ final class Vendita {
 
 	static void register() {
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("vendi")
-				.then(Commands.argument("giocatore", EntityArgument.player()).then(Commands.argument("euro", DoubleArgumentType.doubleArg(0.01, 1_000_000)).executes(c -> {
-					offer(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "giocatore"), Math.round(DoubleArgumentType.getDouble(c, "euro") * 100));
+				.then(Commands.argument("giocatore", EntityArgument.player()).then(Commands.argument("euro", DoubleArgument.doubleArg(0.01, 1_000_000)).executes(c -> {
+					offer(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "giocatore"), Math.round(DoubleArgument.getDouble(c, "euro") * 100));
 					return 1;
 				})))
-				.then(Commands.literal("accetta").then(Commands.argument("chi", StringArgumentType.word()).executes(c -> {
-					accept(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chi"));
+				.then(Commands.literal("accetta").then(Commands.argument("chi", StringArgument.word()).executes(c -> {
+					accept(c.getSource().getPlayerOrException(), StringArgument.getString(c, "chi"));
 					return 1;
 				})))));
 	}

@@ -1,9 +1,9 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.vehicles.VehicleEntity;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -31,7 +31,7 @@ public final class RadioFicodindia {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 != 11 || server.getPlayerList().getPlayers().isEmpty()) {
 				return;
 			}

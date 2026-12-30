@@ -76,6 +76,14 @@ public final class Avvio {
 					System.out.println("ERRORE " + id + ": nessuno lo disegna");
 				}
 			}
+			// a sound with no entry in sounds.json is never heard
+			var sounds = JsonParser.parseReader(new InputStreamReader(Avvio.class.getResourceAsStream("/assets/trapani_mafia/sounds.json"), StandardCharsets.UTF_8)).getAsJsonObject();
+			for (var sound : BuiltInRegistries.SOUND_EVENT.keySet()) {
+				if (sound.getNamespace().equals("trapani_mafia") && !sounds.has(sound.getPath())) {
+					wrong++;
+					System.out.println("ERRORE suono " + sound + ": non è in sounds.json");
+				}
+			}
 			System.out.println("AVVIO creature e mezzi " + BuiltInRegistries.ENTITY_TYPE.stream().filter(t -> BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals("trapani_mafia")).count());
 		}
 		for (Registry<?> r : all) { // as the game does: what was made and never registered stops it

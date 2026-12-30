@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
@@ -31,7 +32,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.Mercati;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -161,7 +161,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		});
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL
 				? tocca(city, p, hit.getBlockPos()) : InteractionResult.PASS);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 100 == 37) {
 				tick(level);
 			}

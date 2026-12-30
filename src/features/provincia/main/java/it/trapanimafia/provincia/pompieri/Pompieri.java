@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.pompieri;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Coda;
@@ -43,7 +44,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -190,7 +190,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		InScuola.register();
 		Capannoni.register();
 		DialogueOptions.register(new Pompieri());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}
@@ -338,15 +338,15 @@ public final class Pompieri implements DialogueOptions.Provider {
 				}
 			}
 		});
-		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("pompieri").requires(TrapaniCommands.ADMIN).then(Commands.argument("caso", StringArgumentType.word())
-				.suggests((c, b) -> {
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("pompieri").requires(TrapaniCommands.ADMIN).then(Commands.argument("caso", StringArgument.word())
+				.suggests(TrapaniCommands.suggerisce((c, b) -> {
 					for (Caso one : Caso.values()) {
 						b.suggest(one.id());
 					}
 					return b.buildFuture();
-				}).executes(c -> {
+				})).executes(c -> {
 					ServerPlayer p = c.getSource().getPlayerOrException();
-					Caso what = Caso.di(StringArgumentType.getString(c, "caso"));
+					Caso what = Caso.di(StringArgument.getString(c, "caso"));
 					boolean ok = what != null && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && cerca(city, p, what, "");
 					c.getSource().sendSuccess(() -> Component.translatable(K + (ok ? "prova" : "prova_no")), false);
 					return ok ? 1 : 0;

@@ -1,10 +1,10 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.arredi.ArrediInterni;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,7 +25,7 @@ final class Guadi {
 	}
 
 	static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 4 == 2) {
 				tick(level);
 			}

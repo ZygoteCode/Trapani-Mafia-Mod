@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.cielo;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.client.mare.NaviMesh;
 import it.trapanimafia.world.live.cielo.Voli;
 import it.trapanimafia.world.live.cielo.Volo;
 import it.trapanimafia.world.live.cielo.Volo.Aereo;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -54,7 +54,7 @@ public final class AereiRenderer {
 		ModelLayerRegistry.registerModelLayer(layer(Aereo.LINEA), NaviMesh::aereo);
 		ModelLayerRegistry.registerModelLayer(layer(Aereo.CACCIA), NaviMesh::caccia);
 		LevelRenderEvents.COLLECT_SUBMITS.register(AereiRenderer::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(AereiRenderer::tick);
+		RiparoClient.ogni(AereiRenderer::tick);
 	}
 
 	/** The model of one of them, with its wheels up: also for who draws some of their own. */

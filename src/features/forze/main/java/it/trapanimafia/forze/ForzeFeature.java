@@ -1,7 +1,8 @@
 package it.trapanimafia.forze;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
@@ -10,7 +11,6 @@ import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Registry;
@@ -104,7 +104,7 @@ public final class ForzeFeature implements ModInitializer {
 		Esercitazione.register();
 		Corsi.register();
 		it.trapanimafia.world.live.SetUps.register((long day) -> Cancelli.cose(day));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
 				InPiazza.tick(level, now);
@@ -156,7 +156,7 @@ public final class ForzeFeature implements ModInitializer {
 				}
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 63) {
 				Ferme.giornata(server);
 				Civili.giornata(server);
@@ -199,14 +199,14 @@ public final class ForzeFeature implements ModInitializer {
 				c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.forze.stato." + (on ? "acceso" : written ? "scuola" : "spento"), Component.translatable(s.key())).withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GRAY), false);
 			}
 			return 1;
-		}).then(Commands.argument("sistema", StringArgumentType.word()).suggests((c, b) -> {
+		}).then(Commands.argument("sistema", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 			for (Sistema s : Sistema.values()) {
 				b.suggest(s.id());
 			}
 			return b.suggest("scuola").buildFuture();
-		}).then(Commands.argument("acceso", BoolArgumentType.bool()).executes(c -> {
-			String id = StringArgumentType.getString(c, "sistema");
-			boolean on = BoolArgumentType.getBool(c, "acceso");
+		})).then(Commands.argument("acceso", BooleanArgument.bool()).executes(c -> {
+			String id = StringArgument.getString(c, "sistema");
+			boolean on = BooleanArgument.getBool(c, "acceso");
 			Sistema s = Sistema.di(id);
 			if (s == null && !id.equals("scuola")) {
 				c.getSource().sendFailure(Component.translatable("trapani_mafia.forze.stato.nessuno", id));

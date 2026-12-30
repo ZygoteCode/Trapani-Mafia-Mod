@@ -5,6 +5,7 @@ import com.google.gson.reflect.TypeToken;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -14,7 +15,6 @@ import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -86,7 +86,7 @@ public final class Ditte {
 			tutte = List.of();
 			turno = Long.MIN_VALUE;
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 131 && !tutte.isEmpty()) {
 				vive(server);
 			}

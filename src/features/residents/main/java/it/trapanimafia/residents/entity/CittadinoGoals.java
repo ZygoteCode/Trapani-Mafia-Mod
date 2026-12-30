@@ -168,6 +168,10 @@ final class CittadinoGoals {
 		@Override
 		public void tick() {
 			var place = npc.place();
+			if (place == null) { // given up since the last look: whether to go on is asked only every other tick
+				npc.getNavigation().stop();
+				return;
+			}
 			if (npc.inPlace()) {
 				npc.stuckTicks = 0;
 				if (!npc.seated()) {

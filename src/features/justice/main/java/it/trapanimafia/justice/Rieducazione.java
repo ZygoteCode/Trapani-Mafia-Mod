@@ -28,6 +28,8 @@ final class Rieducazione {
 	}
 
 	private static final Map<UUID, Done> DONE = new HashMap<>();
+	/** The same, for when one closes the game in a cell and comes back: how many sessions, and a hundred more if they have been to the library. */
+	private static final it.trapanimafia.core.Oggi FATTO = new it.trapanimafia.core.Oggi("carcere_lavoro");
 
 	private Rieducazione() {
 	}
@@ -66,7 +68,13 @@ final class Rieducazione {
 	}
 
 	private static Done done(ServerPlayer p) {
-		return DONE.getOrDefault(p.getUUID(), new Done(false, 0, Long.MIN_VALUE));
+		long kept = FATTO.getOrDefault(p.getUUID(), 0);
+		return DONE.getOrDefault(p.getUUID(), new Done(kept >= 100, (int) (kept % 100), Long.MIN_VALUE));
+	}
+
+	private static void segna(ServerPlayer p, Done d) {
+		DONE.put(p.getUUID(), d);
+		FATTO.put(p.getUUID(), d.worked() + (d.read() ? 100 : 0));
 	}
 
 	private static void read(ServerPlayer p) {
@@ -78,7 +86,7 @@ final class Rieducazione {
 		}
 		int off = early(j.detentionLeft());
 		JusticeFeature.save(p, j.withDetentionLeft(Math.max(1, j.detentionLeft() - off)));
-		DONE.put(p.getUUID(), new Done(true, d.worked(), d.lastWork()));
+		segna(p, new Done(true, d.worked(), d.lastWork()));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.carcere.biblioteca", off).withStyle(ChatFormatting.GREEN));
 	}
 
@@ -94,8 +102,8 @@ final class Rieducazione {
 		}
 		JusticeData j = JusticeFeature.data(p);
 		JusticeFeature.save(p, j.withDetentionLeft(Math.max(1, j.detentionLeft() - WORK_SECONDS)));
+		segna(p, new Done(d.read(), d.worked() + 1, now));
 		EconomyService.earn(p, WORK_CENTS, true, "trapani_mafia.ledger.lavoro_carcere", "trapani_mafia.controparte.carcere");
-		DONE.put(p.getUUID(), new Done(d.read(), d.worked() + 1, now));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.carcere.lavoro", d.worked() + 1, WORK_SESSIONS).withStyle(ChatFormatting.GREEN));
 	}
 
@@ -113,5 +121,6 @@ final class Rieducazione {
 
 	static void released(ServerPlayer p) {
 		DONE.remove(p.getUUID());
+		FATTO.put(p.getUUID(), 0);
 	}
 }

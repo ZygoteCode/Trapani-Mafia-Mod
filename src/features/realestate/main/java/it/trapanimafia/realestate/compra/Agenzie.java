@@ -5,6 +5,7 @@ import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.realestate.InServizio;
@@ -18,7 +19,6 @@ import it.trapanimafia.world.guide.Facciate;
 import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -121,7 +121,7 @@ public final class Agenzie {
 				}
 			}
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 13) {
 				long clock = level.getOverworldClockTime();
 				List<Fronte> at = Elenco.aperta(CityCalendar.day(clock), CityCalendar.hour(clock)) ? sedi() : List.of();

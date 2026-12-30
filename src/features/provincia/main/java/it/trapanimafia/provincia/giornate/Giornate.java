@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -32,7 +33,6 @@ import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
@@ -204,7 +204,7 @@ public final class Giornate implements DialogueOptions.Provider {
 		DialogueOptions.register(new Giornate());
 		NewsDesk.addSpecial(Giornate::titolo);
 		PaginaGiornate.register();
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 7) {
 				secondo(level);
 			}

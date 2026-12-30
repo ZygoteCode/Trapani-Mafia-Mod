@@ -23,7 +23,8 @@ final class PiattelloRenderer extends EntityRenderer<PiattelloEntity, PiattelloR
 	}
 
 	private final ItemModelResolver models;
-	private final ItemStack clay = new ItemStack(ArmiFeature.PIATTELLO_COSA);
+	/** Made the first time it is drawn: when the renderers are born the game does not know yet what an object is made of. */
+	private ItemStack clay;
 
 	PiattelloRenderer(EntityRendererProvider.Context context) {
 		super(context);
@@ -39,6 +40,9 @@ final class PiattelloRenderer extends EntityRenderer<PiattelloEntity, PiattelloR
 	@Override
 	public void extractRenderState(PiattelloEntity e, Stato s, float partial) {
 		super.extractRenderState(e, s, partial);
+		if (clay == null) {
+			clay = new ItemStack(ArmiFeature.PIATTELLO_COSA);
+		}
 		models.updateForNonLiving(s.item, clay, ItemDisplayContext.NONE, e);
 		s.gira = (e.tickCount + partial) * 47 % 360;
 	}

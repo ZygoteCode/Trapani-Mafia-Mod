@@ -3,9 +3,9 @@ package it.trapanimafia.investigation;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.phone.PhoneService;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -48,7 +48,7 @@ final class Archivio {
 
 	static void register() {
 		NewsDesk.addSpecial(day -> day == reopenedDay ? "trapani_mafia.news.special.caso_riaperto" : null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 133) {
 				tick(server);
 			}

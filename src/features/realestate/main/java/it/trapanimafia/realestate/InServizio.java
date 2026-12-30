@@ -1,5 +1,6 @@
 package it.trapanimafia.realestate;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.personaggi.CitizenAccessories;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -10,7 +11,6 @@ import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.world.CityTerrain;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
@@ -37,7 +37,7 @@ public final class InServizio {
 
 	static void register() {
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> POSTI.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 != 31) {
 				return;
 			}

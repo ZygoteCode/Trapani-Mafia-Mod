@@ -1,6 +1,7 @@
 package it.trapanimafia.viaggi;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Corriere;
 import it.trapanimafia.core.provincia.Fermate;
 import it.trapanimafia.core.provincia.Fermate.Mezzo;
@@ -16,7 +17,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.signals.Linee;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -75,7 +75,7 @@ public final class CorriereInPaese {
 	}
 
 	static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}

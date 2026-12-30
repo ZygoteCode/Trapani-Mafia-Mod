@@ -1,5 +1,6 @@
 package it.trapanimafia.events;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.food.FoodFeature;
 import it.trapanimafia.phone.PhoneData;
 import it.trapanimafia.phone.PhoneService;
@@ -7,7 +8,6 @@ import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.VehicleType;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -53,7 +53,7 @@ public final class PrimiPassi {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 23) {
 				tick(server);
 			}

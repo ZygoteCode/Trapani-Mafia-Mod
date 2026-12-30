@@ -3,6 +3,7 @@ package it.trapanimafia.investigation;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -15,7 +16,6 @@ import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -123,7 +123,7 @@ final class Inchiesta implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Inchiesta());
 		NewsDesk.addSpecial(day -> day == printedDay ? printedKey : null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 77) {
 				tick(server);
 			}
@@ -267,6 +267,7 @@ final class Inchiesta implements DialogueOptions.Provider {
 		Subject s = SUBJECTS.get(d.subject());
 		int n = d.out() + 1;
 		Data next = d.printed(day);
+		save(p, next);
 		EconomyService.earn(p, d.adsGone() ? PAY_CENTS / 2 : PAY_CENTS, false, "trapani_mafia.ledger.inchiesta", "Gazzetta della Falce");
 		Profile profile = FactionsFeature.profile(p).withReputation(Profile.CITY, 3).withReputation(s.behind().id(), -10);
 		FactionsFeature.setProfile(p, profile);

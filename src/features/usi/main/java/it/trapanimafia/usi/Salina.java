@@ -70,6 +70,8 @@ public final class Salina implements DialogueOptions.Provider {
 	}
 
 	private static final Map<UUID, Turno> SHIFTS = new HashMap<>();
+	/** Who has had their day's pay: written with the world, so that going out and coming in again is not another day. */
+	private static final it.trapanimafia.core.Oggi PAGATI = new it.trapanimafia.core.Oggi("salina");
 	/** When each plate was broken. */
 	private static final Map<BlockPos, Long> BLOWS = new HashMap<>();
 	/** The day for which the crust has been laid again, or none. */
@@ -189,7 +191,7 @@ public final class Salina implements DialogueOptions.Provider {
 			if (!t.paid) {
 				out.add(new DialogueOptions.Option(PAY, Component.translatable("trapani_mafia.salina.option.pay"), 1));
 			}
-		} else if (Raccolta.hours(day, CityCalendar.hour(clock)) && CityRepository.get() != null && SaltYear.casella(CityRepository.get()) != null) {
+		} else if (PAGATI.getOrDefault(p.getUUID(), -1) != day && Raccolta.hours(day, CityCalendar.hour(clock)) && CityRepository.get() != null && SaltYear.casella(CityRepository.get()) != null) {
 			out.add(new DialogueOptions.Option(WORK, Component.translatable("trapani_mafia.salina.option.work"), 1));
 		}
 		out.add(new DialogueOptions.Option(ASK, Component.translatable("trapani_mafia.salina.option.ask"), 4));
@@ -204,7 +206,7 @@ public final class Salina implements DialogueOptions.Provider {
 		SaltYear.Casella c = CityRepository.get() == null ? null : SaltYear.casella(CityRepository.get());
 		Turno t = SHIFTS.get(p.getUUID());
 		String topic = "salina_" + SaltYear.of(day).name().toLowerCase(Locale.ROOT);
-		if (id.equals(WORK) && c != null) {
+		if (id.equals(WORK) && c != null && PAGATI.getOrDefault(p.getUUID(), -1) != day) {
 			SHIFTS.put(p.getUUID(), new Turno(day));
 			give(p, new ItemStack(PersonaggiFeature.item(Accessorio.PALA_SALINARO)));
 			p.sendSystemMessage(Component.translatable("trapani_mafia.salina.where", c.x() + c.wide() / 2, c.z() + c.deep() / 2, Math.round(Math.hypot(p.getX() - c.x(), p.getZ() - c.z()))));
@@ -218,6 +220,7 @@ public final class Salina implements DialogueOptions.Provider {
 	/** Pays the day, takes the shovel back; and one does not go home from the salt pans without salt. */
 	private static String settle(ServerPlayer p, Resident r, Turno t, int crust) {
 		t.paid = true;
+		PAGATI.put(p.getUUID(), t.day);
 		EconomyService.earn(p, t.due(crust), false, "trapani_mafia.ledger.salina", r.displayName());
 		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
 			if (p.getInventory().getItem(i).is(PersonaggiFeature.item(Accessorio.PALA_SALINARO))) {

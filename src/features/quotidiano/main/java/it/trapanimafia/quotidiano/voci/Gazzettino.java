@@ -1,6 +1,6 @@
 package it.trapanimafia.quotidiano.voci;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Granata;
 import it.trapanimafia.core.TrapaniCommands;
@@ -48,8 +48,8 @@ public final class Gazzettino {
 		NewsDesk.pagina(Foglio.SPORT, (p, day) -> sport(day));
 		NewsDesk.pagina(Foglio.SPORT, (p, day) -> primati(p.level().getServer()));
 		NewsDesk.pagina(Foglio.TEMPO, (p, day) -> tempo(day));
-		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("gazzetta").then(Commands.literal("nome").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
-			boolean yes = BoolArgumentType.getBool(c, "si");
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("gazzetta").then(Commands.literal("nome").then(Commands.argument("si", BooleanArgument.bool()).executes(c -> {
+			boolean yes = BooleanArgument.getBool(c, "si");
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			Fatti.scrivi(p, yes);
 			Vita.scrive(p, ChatFormatting.GRAY, yes ? "gazzetta.nome.da_oggi" : "gazzetta.nome.non_piu");

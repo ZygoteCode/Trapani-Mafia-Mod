@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
@@ -22,7 +23,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.Polyline2;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -93,7 +93,8 @@ final class SquadraStrade implements DialogueOptions.Provider {
 	private static UUID shiftOf;
 	private static Turno shift;
 	/** The jobs a player has done on a day. */
-	private static final Map<UUID, long[]> DONE = new HashMap<>();
+	/** The last day somebody has worked, ten times over, and how many jobs that day in the last figure: written with the world. */
+	private static final it.trapanimafia.core.Oggi DONE = new it.trapanimafia.core.Oggi("squadra_strade");
 	private static List<UUID> men = List.of();
 	private static Object menOf;
 
@@ -104,7 +105,7 @@ final class SquadraStrade implements DialogueOptions.Provider {
 		DialogueOptions.register(new SquadraStrade());
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city
 				&& city.dimension() == TrapaniWorld.LEVEL ? gesture(city, p, hit.getBlockPos()) : InteractionResult.PASS);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 31) {
 				tick(level);
 			}
@@ -222,8 +223,8 @@ final class SquadraStrade implements DialogueOptions.Provider {
 	}
 
 	private static int doneToday(ServerPlayer p, long day) {
-		long[] d = DONE.get(p.getUUID());
-		return d == null || d[0] != day ? 0 : (int) d[1];
+		long d = DONE.getOrDefault(p.getUUID(), -10);
+		return Math.floorDiv(d, 10L) != day ? 0 : (int) Math.floorMod(d, 10L);
 	}
 
 	@Override
@@ -451,7 +452,7 @@ final class SquadraStrade implements DialogueOptions.Provider {
 		endShift();
 		clear(city);
 		crew = null;
-		DONE.put(p.getUUID(), new long[] {day, doneToday(p, day) + 1});
+		DONE.put(p.getUUID(), day * 10 + Math.min(9, doneToday(p, day) + 1));
 		EconomyService.earn(p, pay, false, "trapani_mafia.ledger.turno_squadra", "trapani_mafia.squadra.mestiere");
 		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 1));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.squadra.pagato." + job.name().toLowerCase(java.util.Locale.ROOT), Money.format(pay)).withStyle(ChatFormatting.GREEN));

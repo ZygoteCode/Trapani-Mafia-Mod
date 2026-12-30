@@ -1,10 +1,10 @@
 package it.trapanimafia.world.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.world.Stagioni;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.block.Block;
@@ -39,7 +39,7 @@ public final class StagioniClient {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(StagioniClient::tick);
+		RiparoClient.ogni(StagioniClient::tick);
 	}
 
 	/** Other blocks drawn in the place of some, by whoever has something to show that changes with the hour: the televisions (phase 16 [NC3-130]). */

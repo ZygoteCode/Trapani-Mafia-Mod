@@ -89,6 +89,11 @@ public enum Parte {
 		}
 	}
 
+	/** Whether a command may do it: harm to people is only written by hand, in the file; a command can only take it away. */
+	boolean daComando(boolean on) {
+		return this != PERSONE || !on;
+	}
+
 	public String id() {
 		return name().toLowerCase(Locale.ROOT);
 	}

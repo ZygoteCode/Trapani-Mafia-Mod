@@ -66,21 +66,6 @@ final class CityAutotest {
 			ctx.screenshot("01-corso-vittorio-emanuele");
 			return true;
 		});
-		// from where the photographs were taken (TF-1): to be put beside them, and beside those of the version before
-		for (it.trapanimafia.world.guide.Viste.Vista v : it.trapanimafia.world.guide.Viste.tutte()) {
-			steps.add(ctx -> {
-				ctx.onServer(server -> {
-					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-					player.teleportTo(TrapaniWorld.level(server), v.x(), v.y() - 1.6, v.z(), Set.of(), v.yaw(), v.pitch(), true);
-				});
-				return true;
-			});
-			steps.add(ClientAutotest.waitTicks(140));
-			steps.add(ctx -> {
-				ctx.screenshot("vista-" + v.id());
-				return true;
-			});
-		}
 		addViewpoint(steps, "02-centro-storico-dall-alto", Landmark.CATTEDRALE_SAN_LORENZO, 60, 55, 70, 135f, 30f);
 		addViewpoint(steps, "03-torre-di-ligny", Landmark.TORRE_DI_LIGNY, 40, 20, 35, 130f, 15f);
 		addViewpoint(steps, "04-colombaia-e-porto", Landmark.COLOMBAIA, 70, 30, 60, 130f, 15f);
@@ -169,7 +154,6 @@ final class CityAutotest {
 		addHarbourBoats(steps);
 		addPort(steps);
 		addBench(steps);
-		addMonuments(steps);
 		addVilla(steps);
 		addErice(steps);
 		addHorizon(steps);
@@ -179,6 +163,26 @@ final class CityAutotest {
 		addTerrain(steps);
 		addTrees(steps);
 		ClientAutotest.scenario("city", steps);
+		List<Step> views = new ArrayList<>();
+		// from where the photographs were taken (TF-1): to be put beside them, and beside those of the version before
+		for (it.trapanimafia.world.guide.Viste.Vista v : it.trapanimafia.world.guide.Viste.tutte()) {
+			views.add(ctx -> {
+				ctx.onServer(server -> {
+					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+					player.teleportTo(TrapaniWorld.level(server), v.x(), v.y() - 1.6, v.z(), Set.of(), v.yaw(), v.pitch(), true);
+				});
+				return true;
+			});
+			views.add(ClientAutotest.waitTicks(140));
+			views.add(ctx -> {
+				ctx.screenshot("vista-" + v.id());
+				return true;
+			});
+		}
+		ClientAutotest.parte("city", "Viste", views);
+		List<Step> monuments = new ArrayList<>();
+		addMonuments(monuments);
+		ClientAutotest.parte("city", "Monumenti", monuments);
 	}
 
 	/**
@@ -978,7 +982,7 @@ final class CityAutotest {
 
 	/** The monument being looked at, and how many the steps can show. */
 	private static it.trapanimafia.world.gen.monument.Monument monument;
-	private static final int MONUMENTS = 66;
+	private static final int MONUMENTS = 100;
 
 	/** Every monument, and of the small ones that are many of a kind only the first. */
 	private static List<it.trapanimafia.world.gen.monument.Monument> monumentsToSee(CityRepository.Loaded city) {
@@ -1603,7 +1607,9 @@ final class CityAutotest {
 								} else if (id.startsWith("trapani_mafia:ringhiera_") || id.startsWith("trapani_mafia:parapetto_vetro") || id.startsWith("trapani_mafia:parapetto_muratura")) {
 									rails++;
 									String under = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(bx, by - 1, bz)).getBlock()).getPath();
-									floating += under.endsWith("_balcone") ? 0 : 1;
+									if (!under.endsWith("_balcone") && floating++ < 6) {
+										ctx.log("railing " + id + " at " + bx + " " + by + " " + bz + " stands on " + under);
+									}
 								} else if (id.equals("trapani_mafia:lesena")) {
 									pilasters++;
 								}

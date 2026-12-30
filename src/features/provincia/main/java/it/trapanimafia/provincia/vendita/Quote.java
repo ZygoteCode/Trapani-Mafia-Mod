@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.shop.ShopStock;
@@ -15,7 +16,6 @@ import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +38,7 @@ public final class Quote implements DialogueOptions.Provider {
 			mercato = saved.isEmpty() ? new MercatoLocale() : GSON.fromJson(saved, MercatoLocale.class);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> mercato = new MercatoLocale());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 133) {
 				vive(server);
 			}

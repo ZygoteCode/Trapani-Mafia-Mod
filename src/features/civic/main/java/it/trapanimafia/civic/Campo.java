@@ -1,6 +1,7 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.factions.FactionsFeature;
@@ -19,7 +20,6 @@ import it.trapanimafia.world.city.CityFeatures.Area;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -54,7 +54,7 @@ final class Campo implements DialogueOptions.Provider {
 		DialogueOptions.register(new Campo());
 		Programme.register(Campo::duty);
 		SetUps.register(Campo::setUps);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 20 == 7) {
 				tick(level);
 			}

@@ -3,6 +3,7 @@ package it.trapanimafia.events;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -12,7 +13,6 @@ import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -55,7 +55,7 @@ public final class Nascite implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Nascite());
 		NewsDesk.addSpecial(day -> now.day() == day && !now.child().isEmpty() ? "trapani_mafia.news.special.nascita" : null);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 100 == 61) {
 				tick(level);
 			}

@@ -1,5 +1,6 @@
 package it.trapanimafia.silvestro.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.forze.Aeroplanino;
@@ -21,7 +22,6 @@ import it.trapanimafia.silvestro.Regia.Evento;
 import it.trapanimafia.silvestro.SilvestroSuoni;
 import it.trapanimafia.silvestro.Udito;
 import it.trapanimafia.world.client.EffettiClient;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -109,7 +109,7 @@ public final class Fuochi {
 		});
 		ClientPlayNetworking.registerGlobalReceiver(Messaggi.Parte.TYPE, (m, context) -> m.lanci().forEach(l -> lancia(Catalogo.tutti().get(Math.floorMod(l.cosa(), Catalogo.tutti().size())), l.seme(), l.x(), l.y(), l.z(), l.tra())));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> vuota(mc.level));
-		ClientTickEvents.END_CLIENT_TICK.register(Fuochi::tick);
+		RiparoClient.ogni(Fuochi::tick);
 	}
 
 	private static void vuota(ClientLevel level) {

@@ -2,6 +2,7 @@ package it.trapanimafia.events.storia;
 
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -52,7 +52,7 @@ public final class PercorsoLiberty {
 			start(c.getSource().getPlayerOrException());
 			return 1;
 		})));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 10 == 3) {
 				tick(server);
 			}

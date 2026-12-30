@@ -2,6 +2,7 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.civic.Autobotte;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.economy.EconomyService;
@@ -20,7 +21,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -70,6 +70,8 @@ public final class GiroAutobotte {
 
 	private static final Map<UUID, Viaggio> VIAGGI = new HashMap<>();
 	private static final Map<String, Arrivo> ARRIVI = new HashMap<>();
+	/** When somebody last brought the water to a town: written with the world, the lorry in the square is not. */
+	private static final it.trapanimafia.core.Oggi PORTATA = new it.trapanimafia.core.Oggi("giro_autobotte");
 
 	private GiroAutobotte() {
 	}
@@ -77,7 +79,7 @@ public final class GiroAutobotte {
 	static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(Prendi.TYPE, Prendi.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Prendi.TYPE, (c, context) -> prendi(context.player(), c.comune()));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 14) {
 				tick(level);
 			}
@@ -92,7 +94,7 @@ public final class GiroAutobotte {
 	/** Whether a player has brought the tanker to a town today. */
 	static boolean arrivata(String comune, long day) {
 		Arrivo a = ARRIVI.get(comune);
-		return a != null && a.day() == day;
+		return a != null && a.day() == day || PORTATA.getOrDefault(comune, -1) == day;
 	}
 
 	/** Whether a town waits for somebody to drive the tanker there: a dry day of the turns with no tanker of its own. Both sides. */
@@ -186,6 +188,7 @@ public final class GiroAutobotte {
 		truck.setOwner(null);
 		truck.setParked(true);
 		ARRIVI.put(comune, new Arrivo(truck.getUUID(), day));
+		PORTATA.put(comune, day);
 		meta(p, 0, 0, "");
 		StatoProvincia s = ProvinciaServer.today(city.getServer());
 		s.fatto(day, comune, "acqua_volontario");

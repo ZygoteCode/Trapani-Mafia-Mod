@@ -1,11 +1,11 @@
 package it.trapanimafia.ombre.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.ombre.Messaggi.ComeStai;
 import it.trapanimafia.ombre.OmbreSuoni;
 import it.trapanimafia.provincia.client.Tela;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -39,7 +39,7 @@ final class Velo {
 			detto = ComeStai.BENE;
 			freddo = 0;
 		}));
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (!mc.isPaused()) {
 				gone++;
 				freddo += (Math.clamp((detto.bisogno() - 55) / 45.0, 0, 1) - freddo) * 0.02;

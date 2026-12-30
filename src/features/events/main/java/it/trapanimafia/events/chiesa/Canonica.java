@@ -3,6 +3,7 @@ package it.trapanimafia.events.chiesa;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -19,7 +20,6 @@ import it.trapanimafia.world.guide.Messe;
 import it.trapanimafia.world.guide.Messe.Comunita;
 import it.trapanimafia.world.guide.Orari;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,7 +63,7 @@ public final class Canonica implements DialogueOptions.Provider {
 		});
 		SetUps.register(Banco::foglie);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> Rione.offerti(FESTE.di(s)));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 43) {
 				long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 				double hour = CityCalendar.hour(clock);

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -35,7 +36,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -137,7 +137,7 @@ public final class Mimma {
 			battuta = 0;
 			saluto = avvicinato = false;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 9 && !TrapaniConfig.get().gameplay.schoolMode) {
 				tick(level);
 			}

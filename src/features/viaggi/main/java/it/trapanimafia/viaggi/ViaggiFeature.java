@@ -1,5 +1,6 @@
 package it.trapanimafia.viaggi;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.world.TrapaniWorld;
@@ -7,7 +8,6 @@ import it.trapanimafia.world.live.funivia.Funivia;
 import it.trapanimafia.world.live.funivia.Linea;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -78,7 +78,7 @@ public final class ViaggiFeature implements ModInitializer {
 			return shut == Funivia.Stato.VENTO ? "trapani_mafia.news.special.funivia_vento" : shut == Funivia.Stato.MANUTENZIONE ? "trapani_mafia.news.special.funivia_lavori"
 					: Funivia.shut(day - 1) == Funivia.Stato.MANUTENZIONE ? "trapani_mafia.news.special.funivia_riapre" : null;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 5 == 2) {
 				cabins(level);
 				hydrofoils(level);

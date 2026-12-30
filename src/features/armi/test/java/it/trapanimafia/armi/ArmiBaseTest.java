@@ -59,6 +59,10 @@ class ArmiBaseTest {
 		assertFalse(old.weapons.harmToPeople);
 		assertEquals(100, old.weapons.soundPercent);
 		assertFalse(new Weapons().harmToPeople, "never by itself");
+		for (Parte p : Parte.values()) {
+			assertEquals(p != Parte.PERSONE, p.daComando(true), "harm to people is never switched on by a command");
+			assertTrue(p.daComando(false));
+		}
 	}
 
 	@Test

@@ -1,6 +1,7 @@
 package it.trapanimafia.events.corrieri;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.arredi.ArrediInterni;
@@ -34,7 +35,6 @@ import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -214,11 +214,11 @@ public final class Corrieri implements DialogueOptions.Provider {
 		ServerPlayNetworking.registerGlobalReceiver(Chiedi.TYPE, (c, context) -> asked(context.player(), c.action()));
 		DialogueOptions.register(new Corrieri());
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("pacco")
-				.then(Commands.argument("cosa", StringArgumentType.word()).suggests((c, b) -> {
+				.then(Commands.argument("cosa", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 					CATALOGO.forEach(o -> b.suggest(o.item().substring(o.item().indexOf(':') + 1)));
 					return b.buildFuture();
-				}).executes(c -> {
-					order(c.getSource().getPlayerOrException(), "trapani_mafia:" + StringArgumentType.getString(c, "cosa"));
+				})).executes(c -> {
+					order(c.getSource().getPlayerOrException(), "trapani_mafia:" + StringArgument.getString(c, "cosa"));
 					return 1;
 				}))).then(Commands.literal("pacchi").executes(c -> {
 					ServerPlayer p = c.getSource().getPlayerOrException();
@@ -227,7 +227,7 @@ public final class Corrieri implements DialogueOptions.Provider {
 					}
 					return 1;
 				})));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (!ROUNDS.isEmpty()) {
 				drive(server);
 			}

@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.treno;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.client.mesh.MeshParts;
 import it.trapanimafia.core.TrapaniIds;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.treno.PassaggiALivello;
 import it.trapanimafia.world.signals.StreetThings;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
@@ -51,7 +51,7 @@ public final class SbarreRenderer {
 
 	public static void register() {
 		LevelRenderEvents.COLLECT_SUBMITS.register(SbarreRenderer::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(SbarreRenderer::tick);
+		RiparoClient.ogni(SbarreRenderer::tick);
 	}
 
 	private static void tick(Minecraft mc) {

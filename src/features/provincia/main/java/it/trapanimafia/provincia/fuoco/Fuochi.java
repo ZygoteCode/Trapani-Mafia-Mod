@@ -3,6 +3,7 @@ package it.trapanimafia.provincia.fuoco;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Numeri;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.core.provincia.Comuni;
@@ -16,7 +17,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -137,7 +137,7 @@ public final class Fuochi {
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(Vista.TYPE, Vista.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(InVolo.TYPE, InVolo.CODEC);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}

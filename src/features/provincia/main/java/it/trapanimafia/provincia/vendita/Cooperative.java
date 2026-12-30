@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -29,7 +30,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -108,7 +108,7 @@ public final class Cooperative implements DialogueOptions.Provider {
 			DATI.di(server).forEach((k, v) -> TUTTE.put(k, GSON.fromJson(v, Cooperativa.class)));
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TUTTE.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 43 && !TUTTE.isEmpty()) {
 				vive(server);
 			}

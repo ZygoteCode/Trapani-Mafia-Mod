@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.Lutto;
 import it.trapanimafia.events.chiesa.Cerimonie;
 import it.trapanimafia.factions.FactionsFeature;
@@ -15,7 +16,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.guide.Messe;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -70,7 +70,7 @@ public final class Vita {
 		Gruppi.register();
 		Cassetto.register();
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> DETTO.clear());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}

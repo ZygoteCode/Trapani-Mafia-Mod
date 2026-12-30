@@ -1,7 +1,6 @@
 package it.trapanimafia.core;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 
 import java.util.PriorityQueue;
@@ -24,7 +23,7 @@ public final class TrapaniScheduler {
 	}
 
 	static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			tick++;
 			while (!QUEUE.isEmpty() && QUEUE.peek().dueTick <= tick) {
 				Task t = QUEUE.poll();

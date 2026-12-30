@@ -71,6 +71,9 @@ final class Patrimonio implements DialogueOptions.Provider {
 		return house + car + shop;
 	}
 
+	/** On the profile of who has brought it to the end: that member's goods are taken, and nobody gives them the same file again. */
+	private static final String SEQUESTRATO = "patrimonio:";
+
 	static Data data(ServerPlayer p) {
 		Data d = p.getAttached(CivicFeature.PATRIMONIO);
 		return d == null ? Data.NONE : d;
@@ -100,7 +103,7 @@ final class Patrimonio implements DialogueOptions.Provider {
 		}
 		List<Resident> members = new ArrayList<>();
 		for (Resident r : census.residents()) {
-			if (r.alive && !r.faction.isEmpty() && nominee(r) != null) {
+			if (r.alive && !r.faction.isEmpty() && !FactionsFeature.profile(p).has(SEQUESTRATO + r.id()) && nominee(r) != null) {
 				members.add(r);
 			}
 		}
@@ -221,7 +224,7 @@ final class Patrimonio implements DialogueOptions.Provider {
 				save(p, Data.NONE);
 				long day = CityCalendar.day(p.level().getOverworldClockTime());
 				Prefettura.report(faction, day);
-				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.JUSTICE, 10));
+				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.JUSTICE, 10).withFlag(SEQUESTRATO + target.id()));
 				EconomyService.earn(p, REWARD_CENTS, false, "trapani_mafia.ledger.case_reward", target.fullName());
 				p.sendSystemMessage(Component.translatable(c == null ? "trapani_mafia.patrimonio.sequestro_senza_casa" : "trapani_mafia.patrimonio.sequestro",
 						target.fullName()).withStyle(ChatFormatting.GREEN));

@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
@@ -26,7 +27,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -106,7 +106,7 @@ public final class Navetta {
 	static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(Prendi.TYPE, Prendi.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Prendi.TYPE, (c, context) -> prendi(context.player(), c.comune()));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 10 == 3 && !CORSE.isEmpty()) {
 				tick(level);
 			}

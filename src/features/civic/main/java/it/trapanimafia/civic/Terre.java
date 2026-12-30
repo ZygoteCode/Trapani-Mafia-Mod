@@ -1,6 +1,7 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -19,7 +20,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -56,6 +56,8 @@ final class Terre implements DialogueOptions.Provider {
 	}
 
 	private static final Map<UUID, Turno> SHIFTS = new HashMap<>();
+	/** Who has had the wage of a day: written with the world. */
+	private static final it.trapanimafia.core.Oggi PAGATI = new it.trapanimafia.core.Oggi("terre");
 
 	private Terre() {
 	}
@@ -64,7 +66,7 @@ final class Terre implements DialogueOptions.Provider {
 		DialogueOptions.register(new Terre());
 		Programme.register(Terre::duty);
 		SetUps.register(Terre::setUps);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 20 == 11) {
 				tick(level);
 			}
@@ -172,7 +174,11 @@ final class Terre implements DialogueOptions.Provider {
 			}
 			Turno t = SHIFTS.get(p.getUUID());
 			if (t == null || t.day != day) {
-				t = new Turno(day, 0, false);
+				t = new Turno(day, 0, PAGATI.getOrDefault(p.getUUID(), -1) == day);
+				if (t.paid) {
+					SHIFTS.put(p.getUUID(), t);
+					continue;
+				}
 				p.sendSystemMessage(Component.translatable("trapani_mafia.terre.inizio", Component.translatable("trapani_mafia.terre.stagione." + season(day)))
 						.withStyle(ChatFormatting.GREEN));
 			}
@@ -182,6 +188,8 @@ final class Terre implements DialogueOptions.Provider {
 			t = new Turno(day, t.ticks + 20, false);
 			if (t.ticks >= SHIFT) {
 				t = new Turno(day, t.ticks, true);
+				SHIFTS.put(p.getUUID(), t);
+				PAGATI.put(p.getUUID(), day);
 				pay(level, p, profile);
 			}
 			SHIFTS.put(p.getUUID(), t);

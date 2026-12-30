@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -27,7 +28,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.SetUps;
 import it.trapanimafia.world.signals.Premises;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -95,7 +95,7 @@ public final class Agriturismi implements DialogueOptions.Provider {
 			TUTTI.clear();
 			A_TAVOLA.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (TUTTI.isEmpty()) {
 				return;
 			}

@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Lucidita;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -15,7 +16,6 @@ import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -109,7 +109,7 @@ final class Mestieri implements DialogueOptions.Provider {
 			}
 			return net.minecraft.world.InteractionResult.PASS;
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 11 && !SHIFTS.isEmpty()) {
 				tick(server);
 			}

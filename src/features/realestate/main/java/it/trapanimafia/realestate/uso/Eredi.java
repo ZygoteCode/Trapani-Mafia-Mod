@@ -3,13 +3,13 @@ package it.trapanimafia.realestate.uso;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.RealEstateService;
 import it.trapanimafia.realestate.compra.Pagina;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -40,7 +40,7 @@ public final class Eredi {
 				risponde(p, action.equals("accetta"));
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 151) {
 				server.getPlayerList().getPlayers().forEach(p -> guarda(server, p));
 			}

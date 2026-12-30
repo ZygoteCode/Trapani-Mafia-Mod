@@ -612,6 +612,7 @@ public final class RealEstateService {
 		if (reg.lastSettledDay() >= day) {
 			return;
 		}
+		save(server, reg.settled(day)); // written first: if something fails half way nobody is paid, or made to pay, twice
 		Set<UUID> online = new HashSet<>();
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			online.add(p.getUUID());

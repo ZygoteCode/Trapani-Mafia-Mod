@@ -3,6 +3,7 @@ package it.trapanimafia.events;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.factions.FactionsFeature;
@@ -18,7 +19,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,7 +71,7 @@ public final class Lutto implements DialogueOptions.Provider {
 		Programme.register(Lutto::duty);
 		it.trapanimafia.world.live.SetUps.register(Lutto::corone);
 		NewsDesk.addSpecial(day -> now.day() == day && !now.deceased().isEmpty() ? "trapani_mafia.news.special.lutto" : null);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				tick(level);
 			}

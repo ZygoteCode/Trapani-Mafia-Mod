@@ -45,6 +45,18 @@ final class BuiltinApps {
 		return Talianu.wrap(g, font, text, x, y, w, color, GREY);
 	}
 
+	/** Something on the left of a line and something short on its right; what is on the left goes on below when there is no room for both. How tall it is. */
+	static int coppia(GuiGraphicsExtractor g, Font font, Component left, int ink, Component right, int tint, int x, int y, int w) {
+		Talianu.text(g, font, right, x + w - font.width(right), y, tint, false);
+		int tall = 0;
+		for (var line : font.split(left, Math.max(40, w - font.width(right) - 5))) {
+			g.text(font, line, x, y + tall, ink, false);
+			tall += 10;
+		}
+		Talianu.hover(g, font, left, x, y, w - font.width(right) - 5, Math.max(10, tall));
+		return Math.max(10, tall);
+	}
+
 	static final class Messages implements PhoneApps.App {
 		/** Clickable areas: the "write" button and the rows of messages from players (to reply). */
 		private record Row(int y0, int y1, String key, String name) {
@@ -105,10 +117,7 @@ final class BuiltinApps {
 			for (int i = d.messages().size() - 1; i >= 0; i--) {
 				PhoneData.Message m = d.messages().get(i);
 				int rowTop = y;
-				g.text(font, Component.literal(m.sender()).withStyle(ChatFormatting.BOLD), x, y, m.read() ? INK : 0xFF1B7F45, false);
-				String when = Component.translatable("trapani_mafia.phone.when", m.day() + 1, m.hour()).getString();
-				g.text(font, when, x + w - font.width(when), y, GREY, false);
-				y += 11;
+				y += coppia(g, font, Component.literal(m.sender()).withStyle(ChatFormatting.BOLD), m.read() ? INK : 0xFF1B7F45, Component.translatable("trapani_mafia.phone.when", m.day() + 1, m.hour()), GREY, x, y, w) + 1;
 				y += wrap(g, font, Component.literal(m.text()), x, y, w, INK);
 				if (!m.subtitle().isEmpty() && !english && !m.subtitle().equals(m.text())) {
 					y += wrap(g, font, Component.literal(m.subtitle()).withStyle(ChatFormatting.ITALIC), x, y, w, GREY);
@@ -175,13 +184,15 @@ final class BuiltinApps {
 			int start = y;
 			Component callLabel = Component.translatable("trapani_mafia.phone.call.button");
 			for (PhoneData.Contact c : d.contacts()) {
-				g.text(font, c.name(), x, y, INK, false);
-				Talianu.text(g, font, callLabel, x + w - font.width(callLabel), y, 0xFF2E9E5B, false);
-				Talianu.text(g, font, Component.translatable(c.professionKey()), x, y + 10, GREY, false);
-				g.text(font, c.number(), x + w - font.width(c.number()), y + 10, GREY, false);
-				g.fill(x, y + 22, x + w, y + 23, LINE);
-				rows.add(new Row(y - start, y - start + 24, c));
-				y += 26;
+				int top = y;
+				y += coppia(g, font, Component.literal(c.name()), INK, callLabel, 0xFF2E9E5B, x, y, w);
+				// the numbers everybody knows are their own number: 112, 118, 1515
+				Component job = Component.translatable(c.professionKey());
+				String known = c.name().replaceFirst("^(\\d{3,5}) · .*$", "$1");
+				y += coppia(g, font, job.getString().equals(c.name()) ? Component.empty() : job, GREY, Component.literal(known.equals(c.name()) ? c.number() : known), GREY, x, y, w);
+				g.fill(x, y + 2, x + w, y + 3, LINE);
+				y += 6;
+				rows.add(new Row(top - start, y - 2 - start, c));
 			}
 			return y - start;
 		}
@@ -213,8 +224,7 @@ final class BuiltinApps {
 			for (int i = l.size() - 1; i >= 0 && i >= l.size() - 30; i--) {
 				Wallet.Transaction t = l.get(i);
 				String amount = (t.amount() >= 0 ? "+" : "") + Money.format(t.amount());
-				Talianu.text(g, font, Component.translatable(t.reason()), x, y, INK, false);
-				g.text(font, amount, x + w - font.width(amount), y, t.amount() >= 0 ? 0xFF2E9E5B : 0xFFD0453A, false);
+				y += coppia(g, font, Component.translatable(t.reason()), INK, Component.literal(amount), t.amount() >= 0 ? 0xFF2E9E5B : 0xFFD0453A, x, y, w) - 10;
 				if (!t.counterparty().isEmpty()) {
 					// a counterparty may be a key, translated for whoever reads (phase 17)
 					String who = t.counterparty().startsWith("trapani_mafia.") ? Component.translatable(t.counterparty()).getString() : t.counterparty();

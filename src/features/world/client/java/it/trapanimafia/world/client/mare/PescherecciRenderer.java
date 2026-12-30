@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.mare;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -10,7 +11,6 @@ import it.trapanimafia.world.gen.Porti;
 import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.live.mare.Uscite;
 import it.trapanimafia.world.live.mare.Viaggio;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -66,7 +66,7 @@ public final class PescherecciRenderer {
 		}
 		ModelLayerRegistry.registerModelLayer(LAYER, NaviMesh::peschereccio);
 		LevelRenderEvents.COLLECT_SUBMITS.register(PescherecciRenderer::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(PescherecciRenderer::tick);
+		RiparoClient.ogni(PescherecciRenderer::tick);
 	}
 
 	/** The boats of the ports one is near enough to see, or none while they are being worked out. */

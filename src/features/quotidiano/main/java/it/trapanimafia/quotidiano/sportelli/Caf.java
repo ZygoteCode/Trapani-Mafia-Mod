@@ -77,10 +77,14 @@ final class Caf {
 		return p.level().getGameTime() - 24_000L * CityCalendar.CYCLE;
 	}
 
+	/** At what tick somebody made their last return. */
+	private static final it.trapanimafia.core.Oggi DICHIARATE = new it.trapanimafia.core.Oggi("caf_dichiarazione");
+
 	/** What the return of this year would give back. */
 	private static long stima(ServerPlayer p) {
 		Wallet w = EconomyService.wallet(p);
-		return Conti.detrazione(Conti.salute(w.ledger(), unAnno(p)), Conti.rate(w.ledger(), unAnno(p)));
+		long since = Math.max(unAnno(p), DICHIARATE.getOrDefault(p.getUUID(), Long.MIN_VALUE)); // what has been in a return is not in the next one
+		return Conti.detrazione(Conti.salute(w.ledger(), since), Conti.rate(w.ledger(), since));
 	}
 
 	private static long isee(ServerPlayer p) {
@@ -109,6 +113,7 @@ final class Caf {
 			Vita.scrive(p, ChatFormatting.GREEN, "caf.msg.isee", Agenda.data(di(p).pronto()));
 		} else if (action.equals("dichiarazione") && Conti.stagione(day) && c.anno() != Conti.annoDi(day) && papers.valida(day)) {
 			long back = stima(p);
+			DICHIARATE.put(p.getUUID(), p.level().getGameTime());
 			metti(p, c.dichiara(day, back));
 			Vita.scrive(p, ChatFormatting.GREEN, back > 0 ? "caf.msg.dichiarazione" : "caf.msg.dichiarazione_zero", Money.format(back), back > 0 ? Agenda.data(di(p).quando()) : "");
 		} else {

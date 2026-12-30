@@ -3,6 +3,7 @@ package it.trapanimafia.provincia.client.fuoco;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -11,7 +12,6 @@ import it.trapanimafia.provincia.fuoco.Incendio;
 import it.trapanimafia.provincia.fuoco.Volo;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -120,7 +120,7 @@ public final class FuocoClient {
 			Bruciato.clear();
 		}));
 		LevelRenderEvents.COLLECT_SUBMITS.register(FuocoClient::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(FuocoClient::tick);
+		RiparoClient.ogni(FuocoClient::tick);
 		DroneScreen.register();
 	}
 

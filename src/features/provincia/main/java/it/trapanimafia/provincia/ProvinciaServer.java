@@ -2,6 +2,7 @@ package it.trapanimafia.provincia;
 
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Mappa;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.signals.Linee;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -89,7 +89,7 @@ public final class ProvinciaServer {
 			PescaEgadi.clear();
 			AcquaInPaese.aggiorna(server, null);
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 13) { // soon after midnight: others are waiting to know the new day
 				today(server);
 			}

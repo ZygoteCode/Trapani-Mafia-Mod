@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.politica;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.dialogue.Dialogue;
@@ -18,7 +19,6 @@ import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -80,7 +80,7 @@ public final class Scrivania implements DialogueOptions.Provider {
 			CHIESTI.clear();
 			AVVISATI.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 131 && ProvinciaServer.seen != null) {
 				posta(server);
 			}

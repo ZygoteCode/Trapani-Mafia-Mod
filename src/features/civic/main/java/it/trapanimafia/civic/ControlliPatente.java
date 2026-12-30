@@ -1,6 +1,7 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Profession;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -39,7 +39,7 @@ final class ControlliPatente {
 		Autoscuola.WITHOUT.add((p, street) -> Verbali.issue(p, "senza_patente", street, Autoscuola.fineWithout()));
 		// the tickets of the minor crashes (phase 19 [UL-24]): the safety distance, the right of way, leaving without stopping
 		it.trapanimafia.vehicles.Incidenti.TICKETS.add(Verbali::issue);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 23) {
 				tick(server);
 			}

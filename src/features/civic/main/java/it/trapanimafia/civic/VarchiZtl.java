@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -14,7 +15,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,7 +49,7 @@ final class VarchiZtl implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new VarchiZtl());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				return;
 			}

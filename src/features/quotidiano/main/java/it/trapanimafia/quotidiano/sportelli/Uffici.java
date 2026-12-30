@@ -311,9 +311,11 @@ public final class Uffici implements DialogueOptions.Provider, Usi.Numeri {
 		Set<Long> before = new HashSet<>();
 		for (Spot s : in.posts()) {
 			BlockPos glass = new BlockPos(s.x() + s.dx(), s.y(), s.z() + s.dz());
-			if (BuiltInRegistries.BLOCK.getKey(city.getBlockState(glass).getBlock()).getPath().equals("sportello") && windows.size() < 6) {
+			if (BuiltInRegistries.BLOCK.getKey(city.getBlockState(glass).getBlock()).getPath().equals("sportello")) {
 				Spot front = new Spot(s.x() + 2 * s.dx(), s.y(), s.z() + 2 * s.dz(), s.way() + 2 & 3, false);
-				windows.add(new Sportello(s, front, glass));
+				if (windows.size() < a.sede.tipo().regola().sportelli()) { // the row knows only as many windows as this kind of office opens: the others stay shut
+					windows.add(new Sportello(s, front, glass));
+				}
 				before.add(BlockPos.asLong(front.x(), 0, front.z()));
 			}
 		}

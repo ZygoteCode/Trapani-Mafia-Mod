@@ -5,6 +5,7 @@ import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -23,7 +24,6 @@ import it.trapanimafia.world.city.CityEnums.AreaKind;
 import it.trapanimafia.world.city.CityFeatures.Area;
 import it.trapanimafia.world.city.Polygon2;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,7 +63,7 @@ final class Cimitero implements DialogueOptions.Provider {
 		Programme.register(Cimitero::duty);
 		Programme.register(Cimitero::visita);
 		CuraTombe.register();
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 100 == 37) {
 				tick(level);
 			}

@@ -2,6 +2,7 @@ package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -16,7 +17,6 @@ import it.trapanimafia.residents.sim.PlaceBook;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -79,7 +79,7 @@ public final class Comitiva implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Comitiva());
 		Programme.register(Comitiva::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 13) {
 				tick(server);
 			}

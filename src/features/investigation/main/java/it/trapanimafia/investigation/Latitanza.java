@@ -3,6 +3,7 @@ package it.trapanimafia.investigation;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -22,7 +23,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
 import it.trapanimafia.world.city.CityFeatures.Area;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -113,13 +113,13 @@ final class Latitanza implements DialogueOptions.Provider {
 					}
 					return taglia(c.getSource().getPlayerOrException(), 0);
 				})
-				.then(net.minecraft.commands.Commands.argument("scheda", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, HELPERS))
-						.executes(c -> taglia(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "scheda"))))));
+				.then(net.minecraft.commands.Commands.argument("scheda", net.minecraft.commands.arguments.IntegerArgument.integer(1, HELPERS))
+						.executes(c -> taglia(c.getSource().getPlayerOrException(), net.minecraft.commands.arguments.IntegerArgument.getInteger(c, "scheda"))))));
 		Capi.gone = who -> now.capo().equals(who.name()) || now.detained().contains(who.name());
 		NewsDesk.addSpecial(day -> day == escapedDay ? "trapani_mafia.news.special.latitante"
 				: now.caught() != Long.MIN_VALUE && day == now.caught() ? "trapani_mafia.news.special.catturato"
 				: now.caught() != Long.MIN_VALUE && day == now.caught() + 1 ? "trapani_mafia.news.special.41bis" : null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 147) {
 				tick(server);
 			}

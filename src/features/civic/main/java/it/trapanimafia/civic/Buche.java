@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -18,7 +19,6 @@ import it.trapanimafia.world.Materiali;
 import it.trapanimafia.world.StradaBlock;
 import it.trapanimafia.world.city.CityFeatures.Road;
 import it.trapanimafia.world.city.Polyline2;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -74,7 +74,7 @@ final class Buche implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new Buche());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				return;
 			}

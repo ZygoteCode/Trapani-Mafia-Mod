@@ -2,11 +2,11 @@ package it.trapanimafia.civic;
 
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.ScrittaEntity;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.vehicles.Patente;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -36,7 +36,7 @@ final class Pannelli {
 			}
 		};
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> QUI.clear());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 5 == 2 && !QUI.isEmpty()) {
 				tick(level);
 			}

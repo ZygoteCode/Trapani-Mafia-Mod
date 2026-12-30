@@ -6,6 +6,7 @@ import it.trapanimafia.civic.Acqua;
 import it.trapanimafia.civic.Autobotte;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -25,7 +26,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -88,7 +88,7 @@ public final class AcquaInPaese implements DialogueOptions.Provider {
 			scoppi.forEach((town, b) -> tubo(out, town, b.dove(), riparano(town, day)));
 			return out;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL) {
 				return;
 			}

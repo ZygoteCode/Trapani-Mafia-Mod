@@ -1,6 +1,7 @@
 package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.basket.CestistaEntity;
 import it.trapanimafia.events.basket.PalloneEntity;
 import it.trapanimafia.events.basket.Partita;
@@ -15,7 +16,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerBossEvent;
@@ -55,7 +55,7 @@ final class Basket {
 	static void register() {
 		NewsDesk.addSpecial(Basket::news);
 		Programme.register(Basket::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 2 == 0) {
 				tick(server);
 			}

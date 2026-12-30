@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.orto;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.economy.Money;
@@ -15,7 +16,6 @@ import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.guide.Guida;
 import it.trapanimafia.world.guide.Luoghi;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -69,7 +69,7 @@ public final class Dispensa {
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> FUOCHI.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			for (Iterator<Map.Entry<UUID, Fuoco>> i = FUOCHI.entrySet().iterator(); i.hasNext(); ) {
 				Map.Entry<UUID, Fuoco> e = i.next();
 				ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());

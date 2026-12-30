@@ -2,6 +2,7 @@ package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.DialogueOptions.Option;
 import it.trapanimafia.dialogue.DialogueOptions.Reply;
@@ -16,7 +17,6 @@ import it.trapanimafia.residents.sim.Visitors;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.guide.Atlante;
 import it.trapanimafia.world.guide.Portami;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -65,7 +65,7 @@ public final class Cicerone implements DialogueOptions.Provider {
 
 	private static final Map<UUID, Walk> WALKS = new HashMap<>();
 	/** The parties that have had their walk today. */
-	private static final Set<Integer> SERVED = new HashSet<>();
+	private static final it.trapanimafia.core.Oggi SERVED = new it.trapanimafia.core.Oggi("cicerone");
 	private static long day = Long.MIN_VALUE;
 
 	private Cicerone() {
@@ -73,7 +73,7 @@ public final class Cicerone implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new Cicerone());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % EVERY == 11) {
 				tick(level);
 			}
@@ -83,7 +83,6 @@ public final class Cicerone implements DialogueOptions.Provider {
 
 	static void clear() {
 		WALKS.clear();
-		SERVED.clear();
 	}
 
 	/** Where a player is taking somebody, or null (for the autotest). */
@@ -148,7 +147,7 @@ public final class Cicerone implements DialogueOptions.Provider {
 			return;
 		}
 		double hour = CityCalendar.hour(npc.level().getOverworldClockTime());
-		if (w == null && visitor(r) && hour >= 8.8 && hour < 16.2 && npc.following() == null && npc.place() == null && r.activity == Activity.PASSEGGIATA && !SERVED.contains(r.home().household())) {
+		if (w == null && visitor(r) && hour >= 8.8 && hour < 16.2 && npc.following() == null && npc.place() == null && r.activity == Activity.PASSEGGIATA && SERVED.getOrDefault(r.home().household(), -1) != CityCalendar.day(npc.level().getOverworldClockTime())) {
 			out.add(new Option("cicerone", Component.translatable("trapani_mafia.cicerone.option"), 2));
 		}
 	}
@@ -184,7 +183,7 @@ public final class Cicerone implements DialogueOptions.Provider {
 				party.add(o.id());
 			}
 		}
-		SERVED.add(r.home().household());
+		SERVED.put(r.home().household(), CityCalendar.day(npc.level().getOverworldClockTime()));
 		Walk w = new Walk(r.id(), party, sight, x, z);
 		WALKS.put(player.getUUID(), w);
 		behind(player, (ServerLevel) npc.level(), w);
@@ -243,7 +242,6 @@ public final class Cicerone implements DialogueOptions.Provider {
 		long today = CityCalendar.day(level.getOverworldClockTime());
 		if (today != day) {
 			day = today;
-			SERVED.clear();
 		}
 		for (ServerPlayer p : level.players()) {
 			Walk w = WALKS.get(p.getUUID());

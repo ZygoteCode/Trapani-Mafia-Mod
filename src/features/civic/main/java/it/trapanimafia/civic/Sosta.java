@@ -2,6 +2,7 @@ package it.trapanimafia.civic;
 
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import net.minecraft.core.UUIDUtil;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.economy.EconomyService;
@@ -11,7 +12,6 @@ import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.Viali;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,7 +50,7 @@ final class Sosta {
 		tickets = new DelMondo<>("tagliandi_sosta", Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.DOUBLE), Map.of());
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city
 				&& BuiltInRegistries.BLOCK.getKey(city.getBlockState(hit.getBlockPos()).getBlock()).getPath().startsWith("parchimetro") ? meter(city, p) : InteractionResult.PASS);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 33) {
 				tick(level);
 			}

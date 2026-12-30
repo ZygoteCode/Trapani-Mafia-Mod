@@ -7,6 +7,7 @@ import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -23,7 +24,6 @@ import it.trapanimafia.world.guide.Facciate;
 import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -93,7 +93,7 @@ public final class CasaAccoglienza implements DialogueOptions.Provider {
 		NewsDesk.addSpecial(day -> Stato.CASA.noto().fase == 3 && Stato.CASA.noto().dal == day - 1 ? "trapani_mafia.news.special.casa_accoglienza" : null);
 		SetUps.register(day -> cose(porta(), Stato.CASA.noto(), day));
 		Tocco.on((p, city, pos, state) -> porta != null && Math.hypot(porta.ingresso().x() - pos.getX(), porta.ingresso().z() - pos.getZ()) < 8 && scatola(p, city), "pila_scatoloni");
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 21) {
 				passa(level);
 			}

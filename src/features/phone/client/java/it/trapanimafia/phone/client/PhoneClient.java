@@ -1,9 +1,9 @@
 package it.trapanimafia.phone.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.phone.PhoneFeature;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.KeyMapping;
@@ -88,7 +88,7 @@ public final class PhoneClient implements ClientModInitializer {
 			}
 			return false;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			while (OPEN.consumeClick()) {
 				if (mc.player != null && mc.gui.screen() == null && mc.player.getInventory().contains(new ItemStack(PhoneFeature.TELEFONO))) {
 					mc.gui.setScreen(new PhoneScreen());

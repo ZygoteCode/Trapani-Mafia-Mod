@@ -3,6 +3,7 @@ package it.trapanimafia.events.autisti;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniScheduler;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.cielo.Voli;
 import it.trapanimafia.world.signals.Linee;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -82,7 +82,7 @@ public final class NavettaBirgi implements DialogueOptions.Provider {
 	public static void register() {
 		DialogueOptions.register(new NavettaBirgi());
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> CORSE.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 10 == 8 && !CORSE.isEmpty()) {
 				tick(server);
 			}

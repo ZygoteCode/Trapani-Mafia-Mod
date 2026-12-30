@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.vendita;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.economy.shop.ShopCatalog;
@@ -15,7 +16,6 @@ import it.trapanimafia.provincia.podere.Raccolti;
 import it.trapanimafia.provincia.podere.Terreni;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,7 +46,7 @@ public final class Aziende {
 				Aziende.tasto(p, action.split(":"));
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 != 153) {
 				return;
 			}

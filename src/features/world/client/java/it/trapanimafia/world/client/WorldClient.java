@@ -12,6 +12,7 @@ public final class WorldClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		CityAutotest.register();
+		Regia.register();
 		LocationHud.register();
 		Navigator.register();
 		MiniMap.register();

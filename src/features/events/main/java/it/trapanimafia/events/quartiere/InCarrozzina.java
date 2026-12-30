@@ -2,6 +2,7 @@ package it.trapanimafia.events.quartiere;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -16,7 +17,6 @@ import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -56,7 +56,7 @@ public final class InCarrozzina implements DialogueOptions.Provider {
 			SPINTE.clear();
 			DIETRO.clear();
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL || ResidentsFeature.director() == null) {
 				return;
 			}

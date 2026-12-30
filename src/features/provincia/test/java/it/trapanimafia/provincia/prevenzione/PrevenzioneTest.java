@@ -175,4 +175,15 @@ class PrevenzioneTest {
 		PagineScritte.scrive("vvf_prevenzione", Map.of("male", PaginaPrevenzione.bottega(bad, "Bar del Faro", 101), "bene", PaginaPrevenzione.bottega(good, "Bar del Faro", 104),
 				"ufficio", PaginaPrevenzione.ufficio(List.of(new PaginaPrevenzione.Mia("shop/9", "Bar del Faro", bad), new PaginaPrevenzione.Mia("shop/11", "Merceria Lina", good)), Map.of("Vigna, Marsala", "male"), 28 + 11, 9, Vigilanza.del(28 + 11))));
 	}
+
+	/** The insurance gives back once, only what was paid, and nothing for a fire older than the policy [NC3-350]. */
+	@Test
+	void theInsuranceDoesNotPayTwice() {
+		Antincendio covered = Antincendio.NUOVO.assicura(true).bruciato(50, 60_000).chiede(50), late = Antincendio.NUOVO.bruciato(50, 60_000).assicura(true).chiede(50);
+		Antincendio.Giorno first = covered.avanza("x", 51), again = first.dopo().chiede(51).avanza("x", 52);
+		assertEquals(54_000, first.riceve());
+		assertEquals(0, again.riceve());
+		assertEquals(0, late.avanza("x", 51).riceve(), "a policy made after the fire");
+		assertEquals(0, Antincendio.NUOVO.assicura(true).bruciato(50, 0).chiede(50).avanza("x", 51).riceve(), "who has paid nothing");
+	}
 }

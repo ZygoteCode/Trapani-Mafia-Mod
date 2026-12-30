@@ -3,6 +3,7 @@ package it.trapanimafia.realestate.abitare;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.factions.FactionsFeature;
@@ -23,7 +24,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.live.LotLife;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -92,7 +92,7 @@ public final class Abitare {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> server = s);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> server = null);
 		it.trapanimafia.world.live.SetUps.register((day, x0, z0, side) -> server == null ? null : AlPortone.intorno(server, day, x0, z0, side));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 29) {
 				passa(server);
 			}
@@ -504,6 +504,7 @@ public final class Abitare {
 						a = a.conBollette(a.bollette().stream().filter(b -> b.voce().equals("condominio") || b.voce().equals("straordinaria") || b.voce().equals("multa")).toList());
 						step = new Abitazione.Passo(a, step.fatti().stream().filter(f -> !f.che().equals("bollette") && !f.che().startsWith("tari")).toList());
 					}
+					salva(server, key, a); // written before anything is paid
 					racconta(p, key, o, step.fatti(), day);
 				}
 				a = contratti(city, p, key, o, a, day, hour);

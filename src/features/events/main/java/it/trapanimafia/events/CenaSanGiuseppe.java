@@ -1,6 +1,7 @@
 package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.factions.FactionsFeature;
@@ -17,7 +18,6 @@ import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityTerrain;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,7 +60,7 @@ final class CenaSanGiuseppe implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new CenaSanGiuseppe());
 		Programme.register(CenaSanGiuseppe::saints);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 100 == 51) {
 				tick(level);
 			}

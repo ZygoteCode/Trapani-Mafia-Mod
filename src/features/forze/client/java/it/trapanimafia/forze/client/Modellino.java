@@ -2,6 +2,7 @@ package it.trapanimafia.forze.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -10,7 +11,6 @@ import it.trapanimafia.forze.ForzeSuoni;
 import it.trapanimafia.forze.Sistema;
 import it.trapanimafia.forze.Ventomuto;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -42,7 +42,7 @@ final class Modellino {
 	static void register() {
 		ModelLayerRegistry.registerModelLayer(VUOTO, () -> LayerDefinition.create(new MeshDefinition(), 16, 16));
 		LevelRenderEvents.COLLECT_SUBMITS.register(Modellino::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(Modellino::tick);
+		RiparoClient.ogni(Modellino::tick);
 	}
 
 	private static it.trapanimafia.client.mesh.Mezzo.Moto<Double> moto(ModelPart root) {

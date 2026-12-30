@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
@@ -20,7 +21,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -129,7 +129,7 @@ public final class Conferimento {
 	static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(Prendi.TYPE, Prendi.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Prendi.TYPE, (c, context) -> prendi(context.player(), c));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 5 == 2 && !VIAGGI.isEmpty()) {
 				tick(level);
 			}

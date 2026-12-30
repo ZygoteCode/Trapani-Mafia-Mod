@@ -2,6 +2,7 @@ package it.trapanimafia.events;
 
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.phone.PhoneService;
@@ -17,7 +18,6 @@ import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -61,7 +61,7 @@ public final class Torneo {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> giocate = Map.of());
 		Programme.register(Torneo::duty);
 		NewsDesk.addSpecial(day -> CityCalendar.cycleDay(day) == DAY ? "trapani_mafia.news.special.torneo" : null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 133) {
 				tick(server);
 			}

@@ -1,5 +1,6 @@
 package it.trapanimafia.events;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniIds;
@@ -18,7 +19,6 @@ import it.trapanimafia.world.city.CityEnums.Landmark;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.component.DataComponents;
@@ -210,7 +210,7 @@ public final class EventsFeature implements ModInitializer {
 		Folla.register();
 		FestaPaese.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new it.trapanimafia.events.processioni.Cetu());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL) {
 				return;
 			}
@@ -249,12 +249,12 @@ public final class EventsFeature implements ModInitializer {
 				FishingFleet.get().returnAll(city);
 			}
 		});
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(MeteoDelGiorno::tick);
+		Riparo.server(MeteoDelGiorno::tick);
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> MeteoDelGiorno.again());
 		// the rain of today by hand: the sky, the alerts and the streets under water follow (phase 20 [PV-40])
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("pioggia").requires(TrapaniCommands.ADMIN)
-				.then(Commands.argument("millimetri", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 150)).executes(c -> {
-					int mm = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "millimetri");
+				.then(Commands.argument("millimetri", net.minecraft.commands.arguments.IntegerArgument.integer(0, 150)).executes(c -> {
+					int mm = net.minecraft.commands.arguments.IntegerArgument.getInteger(c, "millimetri");
 					long day = RoutinePlanner.day(c.getSource().getServer().overworld().getOverworldClockTime());
 					it.trapanimafia.core.provincia.Tempo.forza(day, mm);
 					MeteoDelGiorno.again();

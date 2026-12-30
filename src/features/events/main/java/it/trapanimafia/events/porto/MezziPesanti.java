@@ -1,6 +1,7 @@
 package it.trapanimafia.events.porto;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.industria.Capannoni;
 import it.trapanimafia.vehicles.PathDriver;
 import it.trapanimafia.vehicles.VehicleEntity;
@@ -14,7 +15,6 @@ import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import it.trapanimafia.world.route.Pesanti;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -59,7 +59,7 @@ public final class MezziPesanti {
 
 	public static void register() {
 		SetUps.register(MezziPesanti::signs);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL) {
 				return;
 			}

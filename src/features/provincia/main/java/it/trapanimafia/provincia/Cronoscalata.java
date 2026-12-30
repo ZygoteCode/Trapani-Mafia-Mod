@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.provincia.giornate.Giornate;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.gen.NameBank;
@@ -17,7 +18,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -129,7 +129,7 @@ public final class Cronoscalata {
 		TrafficDirector.Ostacolo before = TrafficDirector.ostacoli;
 		TrafficDirector.ostacoli = (x, z, fx, fz, second) -> chiusa && sulla(x + fx * 9, z + fz * 9, ultima) ? TrafficDirector.CHIUSO : before.at(x, z, fx, fz, second);
 		SetUps.register((long day) -> CityCalendar.cycleDay(day) == GARA ? balle() : List.of());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			ServerLevel city = server.getLevel(TrapaniWorld.LEVEL);
 			if (city != null) {
 				tick(city);

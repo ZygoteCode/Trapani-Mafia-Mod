@@ -1,9 +1,9 @@
 package it.trapanimafia.ombre.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.ombre.Messaggi.Guarda;
 import it.trapanimafia.ombre.Messaggi.Posa;
 import it.trapanimafia.phone.client.PhoneScreen;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 
@@ -17,7 +17,7 @@ final class Contatore {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(Contatore::tick);
+		RiparoClient.ogni(Contatore::tick);
 		ClientPlayNetworking.registerGlobalReceiver(Posa.TYPE, (p, context) -> {
 			if (PhoneScreen.mostra(context.client().gui.screen()) != null) {
 				context.client().gui.setScreen(null);

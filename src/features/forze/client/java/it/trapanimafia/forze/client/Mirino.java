@@ -1,5 +1,6 @@
 package it.trapanimafia.forze.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.forze.ForzeFeature;
@@ -10,7 +11,6 @@ import it.trapanimafia.forze.Stazione;
 import it.trapanimafia.provincia.client.Tela;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.client.PuntaTorre;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -72,7 +72,7 @@ public final class Mirino {
 			cannone = pronto = false;
 			tenuto = Mira.Tenuto.NIENTE;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(Mirino::tick);
+		RiparoClient.ogni(Mirino::tick);
 		LevelRenderEvents.COLLECT_SUBMITS.register(context -> respira(Minecraft.getInstance()));
 		ClientPreAttackCallback.EVENT.register((mc, player, clicks) -> {
 			if (!cannone || !(player.getVehicle() instanceof VehicleEntity)) {

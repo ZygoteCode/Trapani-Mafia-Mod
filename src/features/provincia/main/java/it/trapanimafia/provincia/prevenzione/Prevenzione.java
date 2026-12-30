@@ -3,6 +3,7 @@ package it.trapanimafia.provincia.prevenzione;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.PhoneService;
@@ -20,7 +21,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -165,7 +165,7 @@ public final class Prevenzione {
 		// the boards by the woods, all the year round
 		SetUps.register((SetUps.Around) Prevenzione::cartelli);
 		Presidio.register();
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}
@@ -279,6 +279,7 @@ public final class Prevenzione {
 		for (long d = Math.max(a.ultimo() + 1, day - 14); d <= day; d++) {
 			Antincendio.Giorno g = a.avanza(key, d);
 			a = g.dopo();
+			salva(server, key, a); // the day is over before its money moves
 			if (g.paga() > 0) {
 				EconomyService.pay(p, g.paga(), "trapani_mafia.ledger.antincendio", "");
 			}
@@ -397,8 +398,12 @@ public final class Prevenzione {
 	/** What it has cost: paid at once; the insurance gives it back to who asks for the report. */
 	private static void finito(MinecraftServer server, ServerPlayer p, String key, Ownership o, Antincendio a, long day, boolean out, String how) {
 		long cost = Antincendio.costo(key, day, out);
-		EconomyService.pay(p, cost, "trapani_mafia.ledger.danni_incendio", "");
-		salva(server, key, a.bruciato(day, cost));
+		// one pays with what one has; what has really been paid is what can be asked back
+		long paid = Math.min(cost, EconomyService.wallet(p).total());
+		if (paid > 0 && !EconomyService.pay(p, paid, "trapani_mafia.ledger.danni_incendio", "")) {
+			paid = 0;
+		}
+		salva(server, key, a.bruciato(day, paid));
 		sms(p, "sms.bruciato." + how, o.label(), Money.format(cost));
 	}
 }

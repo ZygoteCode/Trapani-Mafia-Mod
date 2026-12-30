@@ -81,6 +81,9 @@ class Thing:
 
     def carry(self, mcp, folder="personaggi"):
         """Draft, project, checks, export: the path of the exported model."""
+        out = [e["name"] for e in self.elements if min(e["from"]) < -16 or max(e["to"]) > 32]
+        if out:
+            raise ValueError("%s: %s out of -16..32, the game would not load it: move it with origin" % (self.name, out))
         for kind, data in (("textures", None), ("models", None)):
             os.makedirs(os.path.join(PACK, kind, "item"), exist_ok=True)
         self.img.save(os.path.join(PACK, "textures", "item", self.name + ".png"))

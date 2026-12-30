@@ -51,6 +51,24 @@ class RuoliTest {
 		assertSame(chief, c.get(chief.id()));
 	}
 
+	/** Nobody was a nurse or a butcher, and only the game said it: every trade of the city has somebody, but for those of the country and who is passing through. */
+	@Test
+	void everyTradeHasSomebody() {
+		List<String> none = new ArrayList<>();
+		for (long seed : new long[] {42, 7, -3_141_592_653L, 1, 2, 3, 2026, 99_991}) {
+			java.util.EnumMap<Profession, Integer> many = new java.util.EnumMap<>(Profession.class);
+			census(seed).residents().forEach(r -> many.merge(r.profession(), 1, Integer::sum));
+			System.out.println("mestieri " + many);
+			for (Profession p : Profession.values()) {
+				if (p != Profession.CONTADINO && p != Profession.TURISTA && many.getOrDefault(p, 0) == 0) {
+					none.add(p + " in " + seed);
+				}
+			}
+			assertTrue(many.getOrDefault(Profession.INFERMIERE, 0) >= 8 && many.getOrDefault(Profession.MACELLAIO, 0) >= 2, many.toString());
+		}
+		assertEquals(List.of(), none, "trades with nobody");
+	}
+
 	@Test
 	void everyForceIsAtItsOwnStation() {
 		for (long seed : SEEDS) {

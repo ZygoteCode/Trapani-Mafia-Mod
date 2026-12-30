@@ -1,5 +1,6 @@
 package it.trapanimafia.realestate;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -9,7 +10,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -142,7 +142,7 @@ public final class RealEstateFeature implements ModInitializer {
 		DialogueOptions.register(new BusinessOptions());
 
 		// the morning settlement (rents, incomes, salaries), once per game day after 7:00
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 != 83) {
 				return;
 			}
@@ -245,9 +245,9 @@ public final class RealEstateFeature implements ModInitializer {
 					return done ? 1 : 0;
 				})))
 				.then(Commands.literal("insieme").then(Commands.argument("giocatore", net.minecraft.commands.arguments.EntityArgument.player())
-						.then(Commands.argument("parte", com.mojang.brigadier.arguments.IntegerArgumentType.integer(25, 50)).suggests((c, b) -> b.suggest(25).suggest(33).suggest(50).buildFuture()).executes(c -> {
+						.then(Commands.argument("parte", net.minecraft.commands.arguments.IntegerArgument.integer(25, 50)).suggests(TrapaniCommands.suggerisce((c, b) -> b.suggest(25).suggest(33).suggest(50).buildFuture())).executes(c -> {
 					ServerPlayer p = c.getSource().getPlayerOrException();
-					String wrong = it.trapanimafia.realestate.vicini.Convivenza.propone(p, net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "giocatore"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "parte"));
+					String wrong = it.trapanimafia.realestate.vicini.Convivenza.propone(p, net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "giocatore"), net.minecraft.commands.arguments.IntegerArgument.getInteger(c, "parte"));
 					p.sendSystemMessage(Component.translatable("trapani_mafia.convivenza." + (wrong == null ? "proposto" : wrong)).withStyle(wrong == null ? ChatFormatting.GREEN : ChatFormatting.GOLD));
 					return wrong == null ? 1 : 0;
 				}))))

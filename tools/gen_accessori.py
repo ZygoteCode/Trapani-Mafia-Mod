@@ -1840,7 +1840,7 @@ def flicorno_basso():
 @thing
 def fucile_scuola():
     """What one learns to aim with at the training ground (phase 28 [FA-23]): a shape of wood and plastic, orange all over as the ones for teaching are, a blue plug in its mouth, a tube to look through; nothing of a real one."""
-    t = Thing("fucile_scuola", 2814, 128)
+    t = Thing("fucile_scuola", 2814, 128, origin=(0, 0, 3.4))
     orange, dark, blue, wood = hexc("#E8762C"), hexc("#B4541A"), hexc("#2F6FB4"), hexc("#F0A054")
     body = lambda side, i, j, w, h: shade(orange, 1.08) if side == "up" else dark if side == "down" or i == 0 or i == w - 1 else orange  # noqa: E731
     t.box("calcio", (7.1, -1.4, 9.5), (1.8, 4.6, 6.5), body), t.box("impugnatura", (7.2, -2.0, 6.4), (1.6, 3.6, 2.2), body), t.box("corpo", (7.0, 1.6, -2), (2.0, 2.6, 12), body)
@@ -1892,7 +1892,7 @@ def doppietta_aperta():
 @thing
 def cartello_torna():
     """The sign a child has made (phase 28 [FA-25]): a piece of a box on a broomstick, «TORNA PRESTO» with a heart, in felt pen."""
-    t = Thing("cartello_torna", 2813, 128)
+    t = Thing("cartello_torna", 2813, 128, origin=(0, -4, 0))
     card, stick = hexc("#CFA873"), hexc("#9A7A4E")
     font = {"T": ("111", "010", "010", "010", "010"), "O": ("111", "101", "101", "101", "111"), "R": ("110", "101", "110", "101", "101"), "N": ("101", "111", "111", "111", "101"), "A": ("010", "101", "111", "101", "101"), "P": ("110", "101", "110", "100", "100"), "E": ("111", "100", "110", "100", "111"),
             "S": ("011", "100", "010", "001", "110")}
@@ -1917,7 +1917,7 @@ def cartello_torna():
 @thing
 def cartello_fave():
     """The sign of one of the co-operative (phase 28 [FA-48]): the lid of a crate on a cane, «CHI PAGA?» in red paint, a bean drawn under it."""
-    t = Thing("cartello_fave", 2815, 128)
+    t = Thing("cartello_fave", 2815, 128, origin=(0, -4, 0))
     wood, cane = hexc("#C9A46C"), hexc("#B8B07A")
     font = {"C": ("111", "100", "100", "100", "111"), "H": ("101", "101", "111", "101", "101"), "I": ("111", "010", "010", "010", "111"), "P": ("110", "101", "110", "100", "100"), "A": ("010", "101", "111", "101", "101"), "G": ("111", "100", "101", "101", "111"), "?": ("110", "001", "010", "000", "010")}
 
@@ -2128,7 +2128,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
-    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "fucile_scuola": display(((-9, -17, 0), (0.6, 1.6, -2.4), 0.9)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "cartello_torna": display(((13, 0, 0), (0, 2, 1), 0.8)), "cartello_fave": display(((13, 0, 0), (0, 2, 1), 0.8)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
+    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "fucile_scuola": display(((-9, -17, 0), (1.49, 1.14, -5.29), 0.9)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "cartello_torna": display(((13, 0, 0), (0, 5.12, 1.72), 0.8)), "cartello_fave": display(((13, 0, 0), (0, 5.12, 1.72), 0.8)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

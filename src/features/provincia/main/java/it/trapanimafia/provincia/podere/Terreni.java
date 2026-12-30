@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Tempo;
@@ -48,7 +49,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.guide.Luoghi;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -163,7 +163,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			AFFARI.di(server).forEach((k, v) -> TRATTATIVE.put(k, GSON.fromJson(v, Affare.class)));
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> pulisce());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 61 && !(PODERI.isEmpty() && TRATTATIVE.isEmpty())) {
 				vive(server);
 			}
@@ -802,6 +802,12 @@ public final class Terreni implements DialogueOptions.Provider {
 
 	/** A load of one's own on its way: it leaves the crates only when it has been weighed. */
 	private record Mio(Podere o, int chili, double qualita, boolean olio) implements Conferimento.Carico {
+		/** What is still in the crates: what has gone to the co-operative or to the mill meanwhile is not weighed again. */
+		@Override
+		public int chili() {
+			return Math.min(chili, o.cassette);
+		}
+
 		@Override
 		public double pregio() {
 			return o.dove().varieta().prezzo;
@@ -809,7 +815,12 @@ public final class Terreni implements DialogueOptions.Provider {
 
 		@Override
 		public void arriva(ServerPlayer p, Conferimento.Bolletta b) {
-			o.cassette = Math.max(0, o.cassette - chili);
+			int went = chili();
+			if (went <= 0) {
+				dice(p, ChatFormatting.GRAY, "carico_vuoto");
+				return;
+			}
+			o.cassette -= went;
 			o.consegne++;
 			if (olio) {
 				int litres = (int) Math.round(b.netto() * Coltura.numero("resa_olio_percento") / 100 * (0.7 + 0.3 * Math.clamp(b.qualita() / 15.4, 0, 1.2)));

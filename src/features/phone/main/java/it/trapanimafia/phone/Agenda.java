@@ -4,11 +4,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.NameDays;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -77,7 +77,7 @@ public final class Agenda {
 	static void register() {
 		it.trapanimafia.TrapaniMafiaMod.LOGGER.debug("Agenda salvata in {}", Salvata.DATI.identifier());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> RICORDATI.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 57) {
 				server.getPlayerList().getPlayers().forEach(Agenda::ricorda);
 			}

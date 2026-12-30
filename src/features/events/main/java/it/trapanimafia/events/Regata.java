@@ -3,6 +3,7 @@ package it.trapanimafia.events;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.regata.Corsa;
 import it.trapanimafia.events.regata.GozzoRegataEntity;
@@ -19,7 +20,6 @@ import it.trapanimafia.world.geo.TrapaniGrid;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -66,7 +66,7 @@ public final class Regata {
 		Programme.register(Regata::duty);
 		NewsDesk.addSpecial(day -> CityCalendar.cycleDay(day) == DAY
 				? (held(day) ? "trapani_mafia.news.special.regata" : "trapani_mafia.news.special.regata_rinviata") : null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 2 == 1) {
 				tick(server);
 			}

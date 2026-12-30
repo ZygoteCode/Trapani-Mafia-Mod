@@ -28,6 +28,12 @@ public final class Dialogue {
 		return r != null && Conversation.open(player, npc, r);
 	}
 
+	/** What one can say to somebody now, by its names. */
+	public static java.util.List<String> offers(ServerPlayer player, CittadinoEntity npc) {
+		Resident r = npc.resident();
+		return r == null ? java.util.List.of() : Conversation.options(player, npc, r).stream().map(DialogueOptions.Option::id).toList();
+	}
+
 	/** Goes up to somebody and asks at once for one of the things they offer: the conversation opens on the answer. False when they do not offer it now. */
 	public static boolean ask(ServerPlayer player, CittadinoEntity npc, String optionId) {
 		Resident r = npc.resident();

@@ -26,7 +26,7 @@ class StatiDiPartitaTest {
 	private static final Path ROOT = Path.of(System.getProperty("user.dir")), FEATURES = ROOT.resolve(Path.of("src", "features")),
 			LIST = FEATURES.resolve(Path.of("core", "main", "resources", "sessione", "stati.txt"));
 	/** What is not of a world: the settings, the texts, the map and what is worked out from it for the generator, that other threads read meanwhile. */
-	private static final Pattern NOT_OF_A_WORLD = Pattern.compile("it\\.trapanimafia\\.(core\\.(Sessione|Era|DelMondo|TrapaniConfig|CoreBootstrap|ModLang|provincia\\.(Comuni|Mappa|Marine|Pendolari|Fermate|Corriere))|dialogue\\.DialogueLibrary"
+	private static final Pattern NOT_OF_A_WORLD = Pattern.compile("it\\.trapanimafia\\.(core\\.(Sessione|Era|DelMondo|Riparo|TrapaniConfig|CoreBootstrap|ModLang|provincia\\.(Comuni|Mappa|Marine|Pendolari|Fermate|Corriere))|dialogue\\.DialogueLibrary"
 			+ "|world\\.(CityRepository|HorizonModel|TerrainModel|Materiali|MuroBlock|ChiomaBlock)|world\\.(gen|map|geo|city)\\..*)");
 	private static final Pattern FIELD = Pattern.compile("(?m)^\\t(?:private |public |protected )?static (final )?(?:volatile )?([A-Za-z_.]+(?:<.*?>)?(?:\\[\\])*)\\s+[A-Za-z_]\\w*(?:\\s*(=[^;]*))?");
 	private static final Pattern COLLECTION = Pattern.compile("(?:java\\.util\\.(?:concurrent\\.)?)?\\w*(Map|Set|List|Deque|Queue)\\b.*");

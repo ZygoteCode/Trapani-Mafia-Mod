@@ -1,6 +1,7 @@
 package it.trapanimafia.ombre;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
@@ -9,7 +10,6 @@ import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -78,7 +78,7 @@ public final class OmbreFeature implements ModInitializer {
 			Ombre.livello(handler.player);
 			Ombre.avvisa(handler.player);
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && ResidentsFeature.census() != null) {
 				Cinofili.tick(level);
 				Camper.musica(level);
@@ -167,12 +167,12 @@ public final class OmbreFeature implements ModInitializer {
 			}
 			return any ? 1 : 0;
 		}))).then(Commands.literal("livello")
-				.then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
+				.then(Commands.argument("quale", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 					for (Livello l : Livello.values()) {
 						b.suggest(l.id());
 					}
 					return b.buildFuture();
-				}).executes(c -> cambia(c.getSource(), StringArgumentType.getString(c, "quale"), false)).then(Commands.literal("ho_letto_e_sono_maggiorenne").executes(c -> cambia(c.getSource(), StringArgumentType.getString(c, "quale"), true)))))));
+				})).executes(c -> cambia(c.getSource(), StringArgument.getString(c, "quale"), false)).then(Commands.literal("ho_letto_e_sono_maggiorenne").executes(c -> cambia(c.getSource(), StringArgument.getString(c, "quale"), true)))))));
 	}
 
 	/** What there is now; and when it is less than what is written, why. */

@@ -2,12 +2,12 @@ package it.trapanimafia.civic;
 
 import it.trapanimafia.core.Antiusura;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -40,7 +40,7 @@ final class FondoAntiusura {
 			lend(c.getSource().getPlayerOrException());
 			return 1;
 		})));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 400 == 77) {
 				repay(server);
 			}

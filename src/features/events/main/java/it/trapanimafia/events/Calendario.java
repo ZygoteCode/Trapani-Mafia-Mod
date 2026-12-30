@@ -2,6 +2,7 @@ package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DailyEvents;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.processioni.Gruppo;
 import it.trapanimafia.events.processioni.Percorso;
 import it.trapanimafia.events.processioni.Rito;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.city.CityEnums.AreaKind;
 import it.trapanimafia.world.city.CityFeatures.Area;
 import it.trapanimafia.world.city.Polygon2;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -65,7 +65,7 @@ final class Calendario {
 			default -> CityCalendar.cycleDay(day) == CityCalendar.FESTA_DAY ? "trapani_mafia.news.special.pellegrinaggio"
 					: CityCalendar.cycleDay(day) == DailyEvents.CHRISTMAS_FROM ? "trapani_mafia.news.special.zampognari" : null;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				tick(level);
 			}

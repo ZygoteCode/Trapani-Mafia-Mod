@@ -1,5 +1,6 @@
 package it.trapanimafia.world.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
@@ -64,7 +65,7 @@ public final class MuriSbiechi {
 		});
 		it.trapanimafia.arredi.client.Spostati.come(MuriSbiechi::sposta);
 		Pendii.ruote();
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(MuriSbiechi::arrivati);
+		RiparoClient.ogni(MuriSbiechi::arrivati);
 	}
 
 	private static boolean here(ClientLevel level) {

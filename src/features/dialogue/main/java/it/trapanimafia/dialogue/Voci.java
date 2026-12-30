@@ -2,6 +2,7 @@ package it.trapanimafia.dialogue;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniEvents;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -54,7 +54,7 @@ public final class Voci implements DialogueOptions.Provider {
 						"trapani_mafia.crime." + kind, street(where.getX(), where.getZ()));
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 600 == 311) {
 				spread(server);
 			}

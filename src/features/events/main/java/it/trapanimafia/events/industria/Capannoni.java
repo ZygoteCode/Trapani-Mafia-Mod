@@ -1,6 +1,7 @@
 package it.trapanimafia.events.industria;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.MultiArredoBlock;
@@ -32,7 +33,6 @@ import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -98,16 +98,16 @@ public final class Capannoni implements DialogueOptions.Provider {
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel
 				&& BuiltInRegistries.BLOCK.getKey(level.getBlockState(hit.getBlockPos()).getBlock()).getPath().equals("cartello_affitto") ? info(p, hit.getBlockPos()) : InteractionResult.PASS);
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("capannone")
-				.then(Commands.literal("affitta").then(Commands.argument("osm", StringArgumentType.word()).then(Commands.argument("attivita", StringArgumentType.word())
+				.then(Commands.literal("affitta").then(Commands.argument("osm", StringArgument.word()).then(Commands.argument("attivita", StringArgument.word())
 						.executes(c -> {
-							rent(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "osm"), StringArgumentType.getString(c, "attivita"));
+							rent(c.getSource().getPlayerOrException(), StringArgument.getString(c, "osm"), StringArgument.getString(c, "attivita"));
 							return 1;
 						}))))
 				.then(Commands.literal("lascia").executes(c -> {
 					leave(c.getSource().getPlayerOrException());
 					return 1;
 				}))));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 131) {
 				boards(server);
 			}

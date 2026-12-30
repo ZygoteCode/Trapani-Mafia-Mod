@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.factions.FactionsFeature;
@@ -20,7 +21,6 @@ import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.MinecraftServer;
@@ -130,7 +130,7 @@ public final class Deposizione {
 				tocca(p, action);
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 31) {
 				long clock = server.overworld().getOverworldClockTime();
 				for (ServerPlayer p : server.getPlayerList().getPlayers()) {

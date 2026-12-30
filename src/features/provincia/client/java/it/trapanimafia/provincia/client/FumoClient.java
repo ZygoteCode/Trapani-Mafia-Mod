@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.client;
 
 import it.trapanimafia.client.Picture;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.personaggi.PersonaggiFeature;
@@ -8,7 +9,6 @@ import it.trapanimafia.provincia.pompieri.Fumo;
 import it.trapanimafia.provincia.pompieri.InCasa;
 import it.trapanimafia.provincia.pompieri.InCasa.Vista;
 import it.trapanimafia.world.client.Atmosphere;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -53,7 +53,7 @@ public final class FumoClient {
 	static void register() {
 		ClientPlayNetworking.registerGlobalReceiver(Vista.TYPE, (v, context) -> context.client().execute(() -> detto(v)));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(() -> vista = null));
-		ClientTickEvents.END_CLIENT_TICK.register(FumoClient::tick);
+		RiparoClient.ogni(FumoClient::tick);
 		HudElementRegistry.addFirst(TrapaniIds.id("vvf_maschera"), FumoClient::hud);
 		Atmosphere.fumo = FumoClient::denso;
 	}

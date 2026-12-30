@@ -2,12 +2,12 @@ package it.trapanimafia.world.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.Trombe;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.geo.TrapaniGrid;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
@@ -34,7 +34,7 @@ final class TrombaRenderer {
 
 	static void register() {
 		LevelRenderEvents.COLLECT_SUBMITS.register(TrombaRenderer::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(TrombaRenderer::spray);
+		RiparoClient.ogni(TrombaRenderer::spray);
 	}
 
 	private static Trombe.Tromba now(ClientLevel level) {

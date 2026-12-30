@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.core.TrapaniScheduler;
 import it.trapanimafia.core.provincia.Fermate;
@@ -16,7 +17,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -56,7 +56,7 @@ public final class ConsegnaIsola {
 
 	public static void register() {
 		consegne = new DelMondo<>("consegne_isole", Codec.unboundedMap(Codec.STRING, Consegna.CODEC), Map.of());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 3) {
 				tick(server);
 			}

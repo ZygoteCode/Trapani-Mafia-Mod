@@ -2,6 +2,7 @@ package it.trapanimafia.personaggi;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
@@ -17,7 +18,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -142,26 +142,26 @@ public final class PersonaggiFeature implements ModInitializer {
 	public void onInitialize() {
 		CAPI.values().forEach(type -> FabricDefaultAttributeRegistry.register(type, CapoEntity.attributes()));
 		FabricDefaultAttributeRegistry.register(PESCIVENDOLO, PescivendoloEntity.attributes());
-		ServerTickEvents.END_SERVER_TICK.register(PescivendoloKeeper::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Fauna::tick);
+		Riparo.server(PescivendoloKeeper::tick);
+		Riparo.server(Fauna::tick);
 		it.trapanimafia.personaggi.fauna.Greggi.register();
-		ServerTickEvents.END_LEVEL_TICK.register(it.trapanimafia.personaggi.fauna.Greggi::tick);
+		Riparo.mondo(it.trapanimafia.personaggi.fauna.Greggi::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Fauna.clear();
 			it.trapanimafia.personaggi.fauna.Greggi.clear();
 			Capi.clear();
 			Vita.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(Capi::tick);
+		Riparo.server(Capi::tick);
 		Riunione.register();
 		it.trapanimafia.personaggi.giornale.Gazzetta.register();
 		Vita.register();
-		ServerTickEvents.END_SERVER_TICK.register(Vita::tick);
+		Riparo.server(Vita::tick);
 		for (Accessorio thing : Accessorio.values()) {
 			Item.Properties one = new Item.Properties().stacksTo(thing == Accessorio.SGOMBRO || thing == Accessorio.GIORNALE ? 16 : thing == Accessorio.SECCHIO_CALCINACCI ? 3 : 1);
 			ITEMS.put(thing, TrapaniItems.register(thing.id(), Item::new, thing.worn() ? one.equippable(EquipmentSlot.HEAD) : one));
 		}
-		ServerTickEvents.END_SERVER_TICK.register(CitizenAccessories::tick);
+		Riparo.server(CitizenAccessories::tick);
 		TrapaniCommands.contribute((root, context) -> root.then(characters(Commands.literal("personaggio").requires(TrapaniCommands.ADMIN))
 				.then(Commands.literal("riunione").executes(c -> {
 					ServerPlayer p = c.getSource().getPlayerOrException();

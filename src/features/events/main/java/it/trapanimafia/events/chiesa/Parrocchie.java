@@ -1,6 +1,7 @@
 package it.trapanimafia.events.chiesa;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.ChurchBells;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -22,7 +23,6 @@ import it.trapanimafia.world.guide.Messe.Comunita;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -72,7 +72,7 @@ public final class Parrocchie {
 		Programme.register(Parrocchie::duty);
 		Paesani.register(Parrocchie::duty);
 		SetUps.register(Parrocchie::intorno);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 11) {
 				tick(level);
 			}

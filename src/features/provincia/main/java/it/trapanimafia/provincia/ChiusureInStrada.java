@@ -2,6 +2,7 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.arredi.SemaforoBlock;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Mappa;
 import it.trapanimafia.provincia.Strade.Causa;
 import it.trapanimafia.vehicles.TrafficDirector;
@@ -17,7 +18,6 @@ import it.trapanimafia.world.city.Polyline2;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -92,7 +92,7 @@ public final class ChiusureInStrada {
 		TrafficDirector.ostacoli = (x, z, fx, fz, second) -> obstacle(posti, x, z, fx, fz, second);
 		TrafficDirector.Passo before = TrafficDirector.passo; // what slows it in the city: the speed cameras
 		TrafficDirector.passo = (x, z, day, hour) -> before.at(x, z, day, hour) * AsfaltoConsumato.passo(x, z, day, hour);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 5) {
 				lights(level);
 			}

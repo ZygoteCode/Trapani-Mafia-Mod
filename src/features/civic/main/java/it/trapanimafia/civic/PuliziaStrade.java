@@ -3,6 +3,7 @@ package it.trapanimafia.civic;
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.vehicles.SpazzatriceEntity;
 import it.trapanimafia.vehicles.VehicleEntity;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -54,7 +54,7 @@ final class PuliziaStrade {
 	}
 
 	static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				return;
 			}

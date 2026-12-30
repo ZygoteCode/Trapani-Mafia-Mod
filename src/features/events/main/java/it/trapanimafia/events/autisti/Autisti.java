@@ -2,6 +2,7 @@ package it.trapanimafia.events.autisti;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -24,7 +25,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.signals.Linee;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -112,7 +112,7 @@ public final class Autisti implements DialogueOptions.Provider {
 		PayloadTypeRegistry.clientboundPlay().register(Meta.TYPE, Meta.CODEC);
 		DialogueOptions.register(new Autisti());
 		Programme.register(Autisti::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 10 == 4) {
 				tick(server);
 			}

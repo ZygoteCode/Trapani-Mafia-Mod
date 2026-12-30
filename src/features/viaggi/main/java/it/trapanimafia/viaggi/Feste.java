@@ -116,12 +116,24 @@ public final class Feste {
 		return new Programme.Duty(Activity.WORK, (int) Math.floor(at.x) + 4, (int) Math.floor(at.z) + 3);
 	}
 
+	/** Who has been before the jury today: the prize is given once, also to who comes back with another ticket. */
+	private static final it.trapanimafia.core.Oggi GARA = new it.trapanimafia.core.Oggi("cous_cous");
+
 	/** The contest: the couscous worked by hand before the jury, judged by how many portions came out. */
 	private static void contest(ServerPlayer p) {
 		if (!Gite.away(p, "cous_cous")) {
 			return;
 		}
+		long day = CityCalendar.day(p.level().getOverworldClockTime());
+		if (GARA.getOrDefault(p.getUUID(), -1) == day) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.feste.gara.gia").withStyle(ChatFormatting.GRAY));
+			return;
+		}
 		it.trapanimafia.usi.Cucina.contest(p, portions -> {
+			if (GARA.getOrDefault(p.getUUID(), -1) == day) {
+				return;
+			}
+			GARA.put(p.getUUID(), day);
 			int place = portions >= 3 ? 1 : portions == 2 ? 3 : 0;
 			if (place == 1) {
 				EconomyService.earn(p, FIRST_CENTS, false, "trapani_mafia.ledger.cous_cous", "Cous Cous Fest");

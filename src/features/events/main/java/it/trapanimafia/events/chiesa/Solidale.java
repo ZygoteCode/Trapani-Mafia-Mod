@@ -3,6 +3,7 @@ package it.trapanimafia.events.chiesa;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.shop.Vestiti;
 import it.trapanimafia.events.chiesa.Parrocchie.Chiesa;
 import it.trapanimafia.realestate.Pagine;
@@ -11,7 +12,6 @@ import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -81,7 +81,7 @@ public final class Solidale {
 			PARTITE.clear();
 			BANCHI.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			for (Iterator<Map.Entry<UUID, Tavolo>> i = PARTITE.entrySet().iterator(); i.hasNext(); ) {
 				Map.Entry<UUID, Tavolo> e = i.next();
 				ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());

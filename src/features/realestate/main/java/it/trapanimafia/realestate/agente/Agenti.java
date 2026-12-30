@@ -3,6 +3,7 @@ package it.trapanimafia.realestate.agente;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.PhoneService;
@@ -17,7 +18,6 @@ import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -54,7 +54,7 @@ public final class Agenti {
 				Agenti.tasto(p, action);
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 7) {
 				passa(server);
 			}
@@ -80,12 +80,18 @@ public final class Agenti {
 		p.sendSystemMessage(Component.translatable(K + key, args).withStyle(colour));
 	}
 
+	/** The homes an agent has sold, and when: the registry does not know who has bought them. */
+	private static final it.trapanimafia.core.Oggi VENDUTE = new it.trapanimafia.core.Oggi("casa_venduta");
+
 	/** The homes whose owners would give them to an agent, near where one is: honest ones; who is thought ill of is offered one, the others up to three. */
 	private static List<Casa> offerte(ServerPlayer p, Agente a) {
 		long day = (long) Math.floor(ora(p.level().getServer()) / 24);
 		List<Casa> out = new ArrayList<>();
 		for (RealEstateService.Offer o : RealEstateService.offers(p)) {
 			Immobile h = Immobile.di(o.key(), o.areaM2(), o.priceCents(), o.levels(), o.historic(), day);
+			if (VENDUTE.getOrDefault(o.key(), -999) + 28 > day) {
+				continue; // sold not long ago: whoever has bought it lives there
+			}
 			if (h.raggiro() == Raggiro.NESSUNO && !h.difetti().contains(Immobile.Difetto.SOPRAELEVAZIONE) && out.size() < (a.stima() < 30 ? 1 : a.stima() < 60 ? 2 : 3)) {
 				out.add(new Casa(o.key(), o.label(), o.areaM2(), o.priceCents(), o.levels(), o.historic(), day, o.x(), o.z(), o.x(), o.z()));
 			}
@@ -216,6 +222,7 @@ public final class Agenti {
 				Component name = PaginaAgente.t("cliente." + (k.clienti().get(k.cliente()).nome() + 1));
 				if (how == Incarico.Esito.COMPRA) {
 					long mine = k.provvigione();
+					VENDUTE.put(c.key(), day);
 					EconomyService.earn(p, mine, true, "trapani_mafia.ledger.provvigione", c.label());
 					int d = k.stimaCitta();
 					salva(server, e.getKey(), a.vende(mine, d));

@@ -3,6 +3,7 @@ package it.trapanimafia.civic;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.factions.FactionsFeature;
@@ -22,7 +23,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.Polyline2;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
@@ -213,7 +213,7 @@ public final class Autobotte implements DialogueOptions.Provider {
 		DialogueOptions.register(new Autobotte());
 		Programme.register(Autobotte::duty);
 		it.trapanimafia.residents.sim.Paesani.register(Autobotte::dutyInTown);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 27) {
 				tick(level);
 			}

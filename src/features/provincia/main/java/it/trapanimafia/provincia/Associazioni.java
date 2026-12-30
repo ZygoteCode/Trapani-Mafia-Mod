@@ -3,6 +3,7 @@ package it.trapanimafia.provincia;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
@@ -28,7 +29,6 @@ import it.trapanimafia.world.live.Campetti;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -89,7 +89,7 @@ public final class Associazioni implements DialogueOptions.Provider {
 		PayloadTypeRegistry.serverboundPlay().register(Iscrizione.TYPE, Iscrizione.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Iscrizione.TYPE, (c, context) -> iscrive(context.player(), c));
 		DialogueOptions.register(new Associazioni());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}

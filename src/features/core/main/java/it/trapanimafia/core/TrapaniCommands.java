@@ -1,15 +1,23 @@
 package it.trapanimafia.core;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mojang.brigadier.tree.CommandNode;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
@@ -33,6 +41,17 @@ public final class TrapaniCommands {
 
 	public static void contribute(Contribution contribution) {
 		CONTRIBUTIONS.add(contribution);
+	}
+
+	/** What a command suggests while its words are being written. */
+	@FunctionalInterface
+	public interface Suggerimenti {
+		CompletableFuture<Suggestions> per(CommandContext<? extends SuggestionContext> c, SuggestionsBuilder b) throws CommandSyntaxException;
+	}
+
+	/** Suggestions as the game wants them: 26.4 refuses any other kind, and with one of those no world opens. */
+	public static SuggestionProvider<CommandSourceStack> suggerisce(Suggerimenti what) {
+		return SuggestionProviders.serverOnly((server, c, b) -> what.per(c, b));
 	}
 
 	static void init() {

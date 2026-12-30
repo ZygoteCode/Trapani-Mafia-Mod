@@ -45,8 +45,13 @@ final class PrimiPassiApp implements PhoneApps.App {
 			boolean ok = done.contains(s.id());
 			Component label = Component.translatable("trapani_mafia.primi_passi." + s.id());
 			g.text(font, ok ? "✔" : "○", x, y, ok ? 0xFF2E9E5B : 0xFF8A8F98, false);
-			Talianu.text(g, font, ok ? label.copy().withStyle(ChatFormatting.STRIKETHROUGH) : label, x + 12, y, ok ? 0xFF8A8F98 : 0xFF20242B, false);
-			y += 14;
+			int top = y;
+			for (var line : font.split(ok ? label.copy().withStyle(ChatFormatting.STRIKETHROUGH) : label, w - 12)) {
+				g.text(font, line, x + 12, y, ok ? 0xFF8A8F98 : 0xFF20242B, false);
+				y += 10;
+			}
+			Talianu.hover(g, font, label, x + 12, top, w - 12, y - top);
+			y += 4;
 		}
 		return y - start;
 	}

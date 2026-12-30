@@ -97,13 +97,18 @@ public final class PopulationDirector {
 				plan(all.get(cursor++ % all.size()), clock, places, census, true);
 			}
 		}
+		long t1 = System.nanoTime();
 		List<Resident> far = Paesani.near(city);
 		if (far != province) {
 			province = far;
 			provinceCursor = 0;
 			fresh = true; // those who have just been made are where they have to be, and do not set out for it now
 		}
+		long t2 = System.nanoTime();
 		for (int i = 0; i < Math.max(cfg.simulationSlice, far.size() / 8) && !far.isEmpty(); i++) {
+			if (i % 8 == 7 && System.nanoTime() - t2 > INITIAL_PLAN_BUDGET_NANOS) {
+				break; // the others at the next second: a town of two thousand is not planned in one go
+			}
 			Resident r = far.get(provinceCursor++ % far.size());
 			Paesani.Gente home = Paesani.of(r.id());
 			if (home != null) {
@@ -116,7 +121,9 @@ public final class PopulationDirector {
 				fresh = false;
 			}
 		}
+		long t3 = System.nanoTime();
 		rebuildGrid(all, far, clock);
+		long t4 = System.nanoTime();
 		List<ServerPlayer> players = city.players();
 		despawn(city, players, cfg, clock);
 		if (!players.isEmpty()) {
@@ -132,14 +139,18 @@ public final class PopulationDirector {
 		TrapaniConfig.Performance perf = TrapaniConfig.get().performance;
 		if (dt > perf.tickBudgetWarnMillis * 1_000_000L && ticks - lastBudgetWarning >= 20 * 60) {
 			lastBudgetWarning = ticks;
-			it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Popolazione: esecuzione di {} ms oltre il budget di {} ms ({} cittadini attivi)",
-					String.format(java.util.Locale.ROOT, "%.2f", dt / 1e6), perf.tickBudgetWarnMillis, active.size());
+			it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Popolazione: esecuzione di {} ms oltre il budget di {} ms ({} cittadini attivi): citta' {}, chi c'e' in provincia {}, i loro piani {}, griglia {}, comparse {}",
+					ms(dt), perf.tickBudgetWarnMillis, active.size(), ms(t1 - t0), ms(t2 - t1), ms(t3 - t2), ms(t4 - t3), ms(t0 + dt - t4));
 		}
 		if (perf.telemetry && runs % 60 == 0) {
 			it.trapanimafia.TrapaniMafiaMod.LOGGER.info("Popolazione: {} attivi, media {} ms, max {} ms, {} comparsi, {} rimossi",
 					active.size(), String.format(java.util.Locale.ROOT, "%.2f", totalRunNanos / 1e6 / runs),
 					String.format(java.util.Locale.ROOT, "%.2f", maxRunNanos / 1e6), spawned, despawned);
 		}
+	}
+
+	private static String ms(long nanos) {
+		return String.format(java.util.Locale.ROOT, "%.1f", nanos / 1e6);
 	}
 
 	private long lastBudgetWarning = Long.MIN_VALUE / 2;

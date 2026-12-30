@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.attrezzi;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
@@ -15,7 +16,6 @@ import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -68,7 +68,7 @@ public final class ConsorzioAgrario {
 				ConsorzioAgrario.tasto(p, action.split(":"));
 			}
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 60 == 23 && aperto(CityCalendar.day(level.getOverworldClockTime()), CityCalendar.hour(level.getOverworldClockTime()))) {
 				dietro(level);
 			}

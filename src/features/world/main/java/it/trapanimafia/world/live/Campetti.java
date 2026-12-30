@@ -3,6 +3,7 @@ package it.trapanimafia.world.live;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.arredi.MultiArredoBlock;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityTerrain;
@@ -14,7 +15,6 @@ import it.trapanimafia.world.city.Polygon2;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -77,7 +77,7 @@ public final class Campetti {
 
 	public static void init() {
 		Saved.DONE.identifier();
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 17 && !given.isEmpty()) {
 				tick(level);
 			}

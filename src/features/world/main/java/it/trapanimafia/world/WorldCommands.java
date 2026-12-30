@@ -49,7 +49,7 @@ final class WorldCommands {
 					.executes(c -> goPlace(c, kind))));
 		}
 		// the comuni on the map, by name (phase 12)
-		go.then(Commands.literal("vista").then(Commands.argument("punto", com.mojang.brigadier.arguments.StringArgumentType.word())
+		go.then(Commands.literal("vista").then(Commands.argument("punto", net.minecraft.commands.arguments.StringArgument.word())
 				.suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, ctx, builder) -> {
 					for (it.trapanimafia.world.guide.Viste.Vista v : it.trapanimafia.world.guide.Viste.tutte()) {
 						if (v.id().startsWith(builder.getRemaining())) {
@@ -64,15 +64,12 @@ final class WorldCommands {
 					p.sendSystemMessage(Rifinitura.stato(p.level().getServer()));
 					return 1;
 				}))
-				.then(Commands.argument("raggio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16)).executes(c -> rifinisci(c, p -> Rifinitura.intorno(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "raggio")))))
-				.then(Commands.literal("annulla").then(Commands.argument("raggio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16)).executes(c -> rifinisci(c, p -> Rifinitura.annulla(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "raggio")))))));
+				.then(Commands.argument("raggio", net.minecraft.commands.arguments.IntegerArgument.integer(1, 16)).executes(c -> rifinisci(c, p -> Rifinitura.intorno(p, net.minecraft.commands.arguments.IntegerArgument.getInteger(c, "raggio")))))
+				.then(Commands.literal("annulla").then(Commands.argument("raggio", net.minecraft.commands.arguments.IntegerArgument.integer(1, 16)).executes(c -> rifinisci(c, p -> Rifinitura.annulla(p, net.minecraft.commands.arguments.IntegerArgument.getInteger(c, "raggio")))))));
 		go.then(Commands.literal("comune").then(Commands.argument("nome", net.minecraft.commands.arguments.StringArgument.greedyString())
 				.suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, ctx, builder) -> {
-					for (String n : COMUNI.keySet()) {
-						if (n.startsWith(builder.getRemaining().toLowerCase(Locale.ROOT))) {
-							builder.suggest(n);
-						}
-					}
+					String q = CityPlaces.norm(builder.getRemaining());
+					it.trapanimafia.core.provincia.Comuni.all().stream().filter(k -> CityPlaces.norm(k.nome()).contains(q)).forEach(k -> builder.suggest(k.nome()));
 					return builder.buildFuture();
 				}))
 				.executes(WorldCommands::goComune)));
@@ -222,18 +219,16 @@ final class WorldCommands {
 	 * {@code /trapani vai via <nome> [civico]}, {@code piazza <nome>}, {@code quartiere <nome>}: to the door of that
 	 * house number (standing in the street, facing it), to the middle of a square or of a neighbourhood.
 	 */
-	/** The comuni that are on the map (phase 12), by the place that stands for each: the rest of the province is in the «Provincia» app, by coach or train. */
-	static final java.util.Map<String, String> COMUNI = java.util.Map.of("trapani", "Centro", "erice", "Erice", "valderice", "Valderice", "paceco", "Paceco",
-			"misiliscemi", "Guarrato");
-
+	/** To any of the comuni of the province, by its name: Trapani is reached on its Corso, the others in the middle of their town. */
 	private static int goComune(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim().toLowerCase(Locale.ROOT);
-		String quarter = COMUNI.get(query);
-		if (quarter == null) {
+		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim(), q = CityPlaces.norm(query);
+		it.trapanimafia.core.provincia.Comuni.Profilo town = it.trapanimafia.core.provincia.Comuni.all().stream()
+				.filter(k -> !q.isEmpty() && (CityPlaces.norm(k.nome()).startsWith(q) || CityPlaces.norm(k.id().replace('_', ' ')).equals(q))).findFirst().orElse(null);
+		if (town == null) {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.go.comune_lontano", query));
 			return 0;
 		}
-		return goPlace(c, "quartiere", quarter);
+		return town.id().equals("trapani") ? goPlace(c, "via", TrapaniWorld.ARRIVAL_STREET) : goGuide(c, "paese", town.nome());
 	}
 
 	/** Only for who runs the server, in the city. */
@@ -249,7 +244,7 @@ final class WorldCommands {
 	/** To where a photograph was taken, looking the same way, with the link to it. */
 	private static int vista(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
 		ServerPlayer p = c.getSource().getPlayerOrException();
-		it.trapanimafia.world.guide.Viste.Vista v = it.trapanimafia.world.guide.Viste.di(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "punto"));
+		it.trapanimafia.world.guide.Viste.Vista v = it.trapanimafia.world.guide.Viste.di(net.minecraft.commands.arguments.StringArgument.getString(c, "punto"));
 		if (v == null || !canTeleport(c.getSource())) {
 			c.getSource().sendFailure(Component.translatable(v == null ? "trapani_mafia.vista.quale" : "trapani_mafia.world.go.disabled"));
 			return 0;
@@ -318,6 +313,10 @@ final class WorldCommands {
 
 	/** {@code /trapani vai meta <id>} and {@code /trapani vai posto <name or number>}: what the guide of the phone asks for. */
 	private static int goGuide(CommandContext<CommandSourceStack> c, String kind) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		return goGuide(c, kind, net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim());
+	}
+
+	private static int goGuide(CommandContext<CommandSourceStack> c, String kind, String query) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
 		if (!canTeleport(c.getSource())) {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.go.disabled"));
 			return 0;
@@ -327,7 +326,6 @@ final class WorldCommands {
 		if (city == null) {
 			return 0;
 		}
-		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim();
 		String language = player.clientInformation().language();
 		Guida.Found f = Guida.byId(city, kind + ":" + query, language);
 		if (f != null && kind.equals("paese")) {

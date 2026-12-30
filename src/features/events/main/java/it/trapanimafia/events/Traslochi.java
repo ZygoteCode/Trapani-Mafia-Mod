@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -27,7 +28,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityFeatures;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -177,7 +177,7 @@ public final class Traslochi implements DialogueOptions.Provider {
 		Programme.register(Traslochi::duty);
 		FurgoneEntity.use = (p, van) -> it.trapanimafia.events.traslochi.TraslocoMio.usa(p, van) || useVan(p, van);
 		it.trapanimafia.events.traslochi.TraslocoMio.register();
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				return;
 			}

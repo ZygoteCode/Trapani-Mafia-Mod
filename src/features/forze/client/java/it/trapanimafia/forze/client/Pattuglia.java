@@ -2,6 +2,7 @@ package it.trapanimafia.forze.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.client.cielo.AereiRenderer;
 import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.live.cielo.Volo.Aereo;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
@@ -55,7 +55,7 @@ final class Pattuglia {
 
 	static void register() {
 		LevelRenderEvents.COLLECT_SUBMITS.register(Pattuglia::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(Pattuglia::tick);
+		RiparoClient.ogni(Pattuglia::tick);
 	}
 
 	/** A place of the figures in the world. */

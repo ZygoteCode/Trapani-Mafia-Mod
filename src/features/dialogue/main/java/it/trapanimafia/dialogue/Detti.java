@@ -1,6 +1,6 @@
 package it.trapanimafia.dialogue;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.TrapaniCommands;
@@ -84,12 +84,12 @@ final class Detti implements DialogueOptions.Provider {
 		DialogueOptions.register(new Detti());
 		// the gestures of the player, for who is about
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("gesto")
-				.then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
+				.then(Commands.argument("quale", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 					for (String g : GESTURES) {
 						b.suggest(g);
 					}
 					return b.buildFuture();
-				}).executes(c -> gesture(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quale"))))));
+				})).executes(c -> gesture(c.getSource().getPlayerOrException(), StringArgument.getString(c, "quale"))))));
 	}
 
 	static final List<String> GESTURES = List.of("nzu", "carciofo", "saluto");

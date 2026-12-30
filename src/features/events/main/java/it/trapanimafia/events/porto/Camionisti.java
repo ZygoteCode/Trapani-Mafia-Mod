@@ -3,6 +3,7 @@ package it.trapanimafia.events.porto;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
@@ -28,7 +29,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -72,7 +72,7 @@ public final class Camionisti implements DialogueOptions.Provider {
 	public static void register() {
 		DialogueOptions.register(new Camionisti());
 		Programme.register(Camionisti::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 9) {
 				tick(server);
 			}

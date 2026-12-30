@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.events.EventsFeature;
 import it.trapanimafia.events.basket.PalloneEntity;
@@ -18,7 +19,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Campetti;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -82,7 +82,7 @@ public final class Partita {
 			return out;
 		});
 		Paesani.register(Partita::pubblico);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}

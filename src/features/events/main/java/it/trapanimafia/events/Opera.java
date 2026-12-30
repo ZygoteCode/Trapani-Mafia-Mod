@@ -1,6 +1,7 @@
 package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.residents.model.Activity;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.city.CityFeatures.Road;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.signals.Premises;
 import it.trapanimafia.world.signals.Premises.Spot;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -46,7 +46,7 @@ final class Opera {
 		Programme.register(Opera::duty);
 		NewsDesk.addSpecial(day -> night(day) ? "trapani_mafia.news.special.opera"
 				: CityCalendar.cycleDay(day) == it.trapanimafia.world.live.Fairs.COMIX_DAY ? "trapani_mafia.news.special.comix" : null);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % PIECE == 0) {
 				sing(level);
 			}

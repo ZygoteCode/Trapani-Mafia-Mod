@@ -2,6 +2,7 @@ package it.trapanimafia.provincia.politica;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Ruolo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.provincia.Comuni;
@@ -26,7 +27,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -69,7 +69,7 @@ public final class SindacoInGiro implements DialogueOptions.Provider {
 			RUOLI.clear();
 			SINDACI.clear();
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 7) {
 				tick(level);
 			}

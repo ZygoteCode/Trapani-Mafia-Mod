@@ -2,6 +2,7 @@ package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
@@ -27,7 +28,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.signals.Incroci;
 import it.trapanimafia.world.signals.Incroci.Incrocio;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
@@ -109,7 +109,7 @@ final class VigileUrbano implements DialogueOptions.Provider {
 				? whistle(city, p) : InteractionResult.PASS);
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city
 				&& entity instanceof VehicleEntity v ? check(city, p, v) : InteractionResult.PASS);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 5 == 2 && !SHIFTS.isEmpty()) {
 				tick(server);
 			}

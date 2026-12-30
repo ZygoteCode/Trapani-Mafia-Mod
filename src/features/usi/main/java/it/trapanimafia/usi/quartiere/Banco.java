@@ -5,6 +5,7 @@ import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.core.ShopCommittee;
 import it.trapanimafia.core.TrapaniConfig;
@@ -43,7 +44,6 @@ import it.trapanimafia.world.guide.Orari;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -132,7 +132,7 @@ public final class Banco implements DialogueOptions.Provider {
 		Botteghe.altro(K + "tasto.clienti", "clienti");
 		SetUps.register((SetUps.Around) (day, x0, z0, side) -> locandine(day, x0, z0, side));
 		TrapaniEvents.PURCHASE_MADE.register((player, ref, cents) -> compera(player, ref));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 33) {
 				passa(level);
 			}

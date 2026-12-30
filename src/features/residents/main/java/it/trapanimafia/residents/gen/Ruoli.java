@@ -34,7 +34,7 @@ public final class Ruoli {
 
 	/** The same census when nothing is missing, else another one put right. */
 	public static Census settle(Census c, CityData data) {
-		return militari(ragioniera(maresciallo(c, data)));
+		return nessunoManca(banco(corsia(militari(ragioniera(maresciallo(c, data))), data), data), data);
 	}
 
 	/** Gives the town its Mimma: somebody no player knows, without a husband, with a child of school age at home. She keeps her surname, that is her child's too, and her home. */
@@ -77,6 +77,108 @@ public final class Ruoli {
 				}
 				free.remove(r);
 				r.setWork(new Resident.Work(Profession.MILITARE.name(), zone.x(0, 20), zone.z(0, 20), 0, zone.nome() == null ? "Aeroporto militare" : zone.nome()));
+			}
+		}
+		return c;
+	}
+
+	/** How many nurses there are among the two thousand of the census, and at most how many butchers. */
+	private static final int NURSES = 12, BUTCHERS = 5;
+
+	/**
+	 * The hospital and the clinics have their nurses. Until 30 December 2026 there was none: a place of the map gave work to the first trade that names it, and for a hospital that is the doctors; the wards were staffed with
+	 * whoever was free. Neighbours without a shop or an office of their own, whom no player knows; also in the worlds saved before.
+	 */
+	private static Census corsia(Census c, CityData data) {
+		List<Poi> wards = data == null ? List.of() : data.pois().stream().filter(p -> p.kind() == PoiKind.HOSPITAL || p.kind() == PoiKind.CLINIC).sorted(Comparator.comparing((Poi p) -> p.kind() != PoiKind.HOSPITAL).thenComparingLong(Poi::osmRef)).toList();
+		if (wards.isEmpty() || c.residents().stream().anyMatch(r -> r.alive && r.profession() == Profession.INFERMIERE)) {
+			return c;
+		}
+		List<Resident> free = c.residents().stream().filter(r -> r.alive && r.faction.isEmpty() && r.relationCount() == 0 && !c.roles().containsValue(r.id()) && r.identity().age() >= 23 && r.identity().age() < 63
+						&& suits(r, Profession.INFERMIERE) && (r.profession() == Profession.OPERAIO || r.profession() == Profession.DISOCCUPATO || r.profession() == Profession.IMPIEGATO && !r.work().hasPlace()))
+				.sorted(Comparator.comparingLong((Resident r) -> it.trapanimafia.world.gen.CityHash.mix(r.id().getLeastSignificantBits() ^ 0x1CF3L))).limit(NURSES).toList();
+		long hospitals = Math.max(1, wards.stream().filter(p -> p.kind() == PoiKind.HOSPITAL).count());
+		for (int k = 0; k < free.size(); k++) { // three in four in the hospitals, the others in the clinics
+			Poi at = wards.get((int) (k % 4 < 3 || wards.size() == hospitals ? k % hospitals : hospitals + k / 4 % (wards.size() - hospitals)));
+			String name = data.string(at.name());
+			free.get(k).setWork(new Resident.Work(Profession.INFERMIERE.name(), at.blockX(), at.blockZ(), at.osmRef(), name == null ? "" : name));
+		}
+		return c;
+	}
+
+	/** The trades a town cannot do without, whatever the dice of its world have said: which, how many at least, and where they work. Without a place on the map there is no job, but for who writes for the newspaper. */
+	private record Almeno(Profession job, int many, PoiKind... at) {
+	}
+
+	private static final Almeno[] SERVONO_SEMPRE = {new Almeno(Profession.MAGISTRATO, 2, PoiKind.COURTHOUSE), new Almeno(Profession.MEDICO, 3, PoiKind.HOSPITAL, PoiKind.CLINIC, PoiKind.DOCTORS), new Almeno(Profession.GIORNALISTA, 2),
+			new Almeno(Profession.AVVOCATO, 2, PoiKind.LAWYER, PoiKind.NOTARY), new Almeno(Profession.FARMACISTA, 2, PoiKind.PHARMACY), new Almeno(Profession.PANETTIERE, 2, PoiKind.BAKERY), new Almeno(Profession.PASTICCERE, 1, PoiKind.PASTRY),
+			new Almeno(Profession.PESCIVENDOLO, 1, PoiKind.FISHMONGER), new Almeno(Profession.FRUTTIVENDOLO, 1, PoiKind.GREENGROCER, PoiKind.MARKETPLACE), new Almeno(Profession.TABACCAIO, 1, PoiKind.TOBACCO),
+			new Almeno(Profession.PARRUCCHIERE, 1, PoiKind.HAIRDRESSER, PoiKind.BEAUTY), new Almeno(Profession.MECCANICO, 1, PoiKind.CAR_REPAIR), new Almeno(Profession.ARTIGIANO, 1, PoiKind.CRAFT), new Almeno(Profession.PORTUALE, 2, PoiKind.FERRY_TERMINAL, PoiKind.MARINA),
+			new Almeno(Profession.SALINARO, 3), new Almeno(Profession.PESCATORE, 3), new Almeno(Profession.MURATORE, 2), new Almeno(Profession.OPERAIO, 3)};
+
+	/** Nobody is missing: neighbours out of work, whom no player knows, take the jobs that would have nobody. */
+	private static Census nessunoManca(Census c, CityData data) {
+		for (Almeno a : SERVONO_SEMPRE) {
+			long have = c.residents().stream().filter(r -> r.alive && r.profession() == a.job).count();
+			if (have >= a.many || data == null && a.at.length > 0) {
+				continue;
+			}
+			List<PoiKind> kinds = List.of(a.at);
+			List<Poi> where = kinds.isEmpty() ? List.of() : data.pois().stream().filter(p -> kinds.contains(p.kind()) && (p.flags() & CityEnums.FLAG_IN_COMUNE) != 0)
+					.sorted(Comparator.comparingInt((Poi p) -> kinds.indexOf(p.kind())).thenComparingLong(Poi::osmRef)).toList();
+			if (where.isEmpty() && !kinds.isEmpty()) {
+				continue;
+			}
+			List<Resident> free = c.residents().stream().filter(r -> r.alive && r.faction.isEmpty() && r.relationCount() == 0 && !c.roles().containsValue(r.id()) && r.identity().age() >= 24 && r.identity().age() < 65
+							&& suits(r, a.job) && (r.profession() == Profession.DISOCCUPATO || r.profession() == Profession.IMPIEGATO && !r.work().hasPlace()))
+					.sorted(Comparator.comparingLong((Resident r) -> it.trapanimafia.world.gen.CityHash.mix(r.id().getLeastSignificantBits() ^ 0x6A2EL * (a.job.ordinal() + 1)))).limit(a.many - have).toList();
+			it.trapanimafia.residents.sim.PlaceBook book = it.trapanimafia.residents.sim.PlaceBook.get();
+			List<it.trapanimafia.residents.sim.PlaceBook.Place> open = book == null ? List.of() : switch (a.job) { // where there is no door: the salt pans, the harbour, the yards
+				case SALINARO -> book.saltPans;
+				case PESCATORE -> book.harbour;
+				case MURATORE, OPERAIO -> book.industry;
+				default -> List.of();
+			};
+			for (int k = 0; k < free.size(); k++) {
+				if (!open.isEmpty()) {
+					var p = open.get((int) Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(free.get(k).id().getMostSignificantBits()), (long) open.size()));
+					free.get(k).setWork(new Resident.Work(a.job.name(), p.x(), p.z(), p.ref(), p.name() == null ? "" : p.name()));
+					continue;
+				}
+				Poi at = where.isEmpty() ? null : where.get(k % where.size());
+				String name = at == null ? null : data.string(at.name());
+				free.get(k).setWork(new Resident.Work(a.job.name(), at == null ? Resident.Work.NONE : at.blockX(), at == null ? Resident.Work.NONE : at.blockZ(), at == null ? 0 : at.osmRef(), name == null ? "" : name));
+			}
+		}
+		return c;
+	}
+
+	/** A town with no butcher's on its map still has its butchers, at the meat counter of the shops that sell food: one of those who work there, where there are two. The guild of the Sentenza needs them too. */
+	private static Census banco(Census c, CityData data) {
+		int made = (int) c.residents().stream().filter(r -> r.alive && r.profession() == Profession.MACELLAIO).count();
+		if (data == null || made >= 3) {
+			return c;
+		}
+		Map<Long, PoiKind> food = new HashMap<>();
+		for (Poi p : data.pois()) {
+			if (p.kind() == PoiKind.BUTCHER || p.kind() == PoiKind.SUPERMARKET || p.kind() == PoiKind.DELI || p.kind() == PoiKind.CONVENIENCE) {
+				food.put(p.osmRef(), p.kind());
+			}
+		}
+		Map<Long, List<Resident>> shops = new java.util.TreeMap<>();
+		c.residents().stream().filter(r -> r.alive && r.profession() == Profession.COMMERCIANTE && food.containsKey(r.work().poiRef())).sorted(Comparator.comparing(Resident::id))
+				.forEach(r -> shops.computeIfAbsent(r.work().poiRef(), k -> new ArrayList<>()).add(r));
+		for (PoiKind kind : new PoiKind[] {PoiKind.SUPERMARKET, PoiKind.DELI, PoiKind.CONVENIENCE}) {
+			for (Map.Entry<Long, List<Resident>> shop : shops.entrySet()) {
+				if (food.get(shop.getKey()) != kind || made >= BUTCHERS) {
+					continue;
+				}
+				Resident who = shop.getValue().size() < 2 && made >= 3 ? null : shop.getValue().stream().filter(r -> r.faction.isEmpty() && r.relationCount() == 0 && !c.roles().containsValue(r.id()) && suits(r, Profession.MACELLAIO)).findFirst().orElse(null);
+				if (who != null) {
+					Resident.Work w = who.work();
+					who.setWork(new Resident.Work(Profession.MACELLAIO.name(), w.x(), w.z(), w.poiRef(), w.placeName()));
+					made++;
+				}
 			}
 		}
 		return c;

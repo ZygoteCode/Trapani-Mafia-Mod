@@ -2,6 +2,7 @@ package it.trapanimafia.justice;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniEvents;
 import it.trapanimafia.core.TrapaniIds;
@@ -18,7 +19,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -93,7 +93,7 @@ public final class JusticeFeature implements ModInitializer {
 		MissionsFeature.registerTicker("lavori_utilita", JusticeFeature::serviceTick);
 		MissionsFeature.registerTicker("obbligo_firma", JusticeFeature::signatureTick);
 
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 11) {
 				JusticeService.tick(server);
 			}

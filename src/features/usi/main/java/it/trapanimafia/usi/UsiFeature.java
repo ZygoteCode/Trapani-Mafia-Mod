@@ -1,10 +1,10 @@
 package it.trapanimafia.usi;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.dialogue.DialogueOptions;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.sounds.SoundEvent;
 
 /** The uses of the furniture: the last of the features, because a counter sells, a desk reports and a blackboard opens a case. */
@@ -47,13 +47,13 @@ public final class UsiFeature implements ModInitializer {
 		Sogni.register();
 		Usi.register();
 		DialogueOptions.register(new Guantiera());
-		ServerTickEvents.END_SERVER_TICK.register(Tavolino::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Vecchi::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Biliardi::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Cucina::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Banchi::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Mobili::tick);
-		ServerTickEvents.END_SERVER_TICK.register(Salina::tick);
+		Riparo.server(Tavolino::tick);
+		Riparo.server(Vecchi::tick);
+		Riparo.server(Biliardi::tick);
+		Riparo.server(Cucina::tick);
+		Riparo.server(Banchi::tick);
+		Riparo.server(Mobili::tick);
+		Riparo.server(Salina::tick);
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> Cucina.clear());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Tavolino.clear();

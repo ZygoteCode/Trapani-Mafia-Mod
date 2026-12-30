@@ -1,9 +1,9 @@
 package it.trapanimafia.forze.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.forze.Schizzo;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -39,7 +39,7 @@ public final class Schizzi {
 			}
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> TUTTI.clear());
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (!mc.isPaused()) {
 				ora++;
 				TUTTI.removeIf(u -> ora - u.nato > DURA);

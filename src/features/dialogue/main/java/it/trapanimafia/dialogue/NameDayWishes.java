@@ -1,13 +1,13 @@
 package it.trapanimafia.dialogue;
 
 import it.trapanimafia.core.NameDays;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.phone.PhoneData;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.RoutinePlanner;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -34,7 +34,7 @@ public final class NameDayWishes {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 0) {
 				for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 					remind(p, false);

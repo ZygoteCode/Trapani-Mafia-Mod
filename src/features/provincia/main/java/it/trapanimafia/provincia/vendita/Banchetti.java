@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.provincia.BancoMercato;
@@ -22,7 +23,6 @@ import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -81,7 +81,7 @@ public final class Banchetti {
 			DATI.di(server).forEach((k, v) -> TUTTI.put(k, GSON.fromJson(v, Banchetto.class)));
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TUTTI.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 61 && !TUTTI.isEmpty()) {
 				vive(server);
 			}

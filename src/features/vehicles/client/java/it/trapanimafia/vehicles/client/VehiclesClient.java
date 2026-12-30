@@ -1,5 +1,6 @@
 package it.trapanimafia.vehicles.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.VehicleType;
 import it.trapanimafia.vehicles.VehiclesFeature;
@@ -20,8 +21,8 @@ public final class VehiclesClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		it.trapanimafia.vehicles.VehicleEntity.inclinato = it.trapanimafia.client.mesh.Assetto::sposta;
 		Autoradio.register();
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(Motori::tick);
-		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(Motori::tick);
+		RiparoClient.ogni(mc -> {
 			while (HORN.consumeClick()) {
 				if (mc.player != null && mc.player.getVehicle() instanceof it.trapanimafia.vehicles.VehicleEntity
 						&& net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.canSend(it.trapanimafia.vehicles.Clacson.Suona.TYPE)) {

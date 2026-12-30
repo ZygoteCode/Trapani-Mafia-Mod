@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.core.provincia.Comuni;
@@ -28,7 +29,6 @@ import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -124,7 +124,7 @@ public final class Orti implements DialogueOptions.Provider {
 			ORTI.clear();
 			DETTI.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 200 == 167 && !ORTI.isEmpty()) {
 				vive(server);
 			}

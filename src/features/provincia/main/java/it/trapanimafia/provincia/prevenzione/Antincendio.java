@@ -137,8 +137,9 @@ public record Antincendio(long estintori, boolean cartelli, long pratica, boolea
 		return new Antincendio(estintori, cartelli, day, false, polizza, visita, diffida, danno, quando, rapporto, ultimo);
 	}
 
+	/** A policy of today does not cover the fire of yesterday. */
 	Antincendio assicura(boolean on) {
-		return new Antincendio(estintori, cartelli, pratica, certificato, on, visita, diffida, danno, quando, rapporto, ultimo);
+		return new Antincendio(estintori, cartelli, pratica, certificato, on, visita, diffida, on && !polizza ? 0 : danno, quando, on && !polizza ? -1 : rapporto, ultimo);
 	}
 
 	Antincendio chiede(long day) {

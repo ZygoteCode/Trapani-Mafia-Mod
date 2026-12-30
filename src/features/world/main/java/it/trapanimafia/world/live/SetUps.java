@@ -4,13 +4,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.StradaBlock;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -234,7 +234,7 @@ public final class SetUps {
 		TrapaniMafiaMod.LOGGER.debug("Allestimenti salvati in {}", Saved.STANDING.identifier());
 		// the first time the doors, the beaches and the streets of the whole city are gone through: half a second, not in a tick of the game
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> ready = java.util.concurrent.CompletableFuture.runAsync(() -> of(0), net.minecraft.util.Util.backgroundExecutor()));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && ++ticks % 2 == 0) {
 				tick(level);
 			}

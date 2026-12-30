@@ -4,6 +4,7 @@ import it.trapanimafia.arredi.AccendibileBlock;
 import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.Granata;
 import it.trapanimafia.phone.NewsDesk;
@@ -11,7 +12,6 @@ import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -94,7 +94,7 @@ public final class TeleDrepano {
 
 	static void register() {
 		Tocco.on(TeleDrepano::tocca, "televisore", "tv_tubo");
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 9) {
 				gol(level);
 			}

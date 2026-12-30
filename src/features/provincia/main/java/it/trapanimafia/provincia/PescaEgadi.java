@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Fermate;
 import it.trapanimafia.realestate.Pagine;
@@ -15,7 +16,6 @@ import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -62,7 +62,7 @@ public final class PescaEgadi {
 		pescato = AttachmentRegistry.create(TrapaniIds.id("pescato_egadi"), b -> b.persistent(Pescato.CODEC).copyOnDeath());
 		UseItemCallback.EVENT.register((player, level, hand) -> player instanceof ServerPlayer p && level instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL
 				&& p.getItemInHand(hand).getItem() instanceof FishingRodItem && p.fishing == null && !lancia(city, p) ? InteractionResult.FAIL : InteractionResult.PASS);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 10 == 3) {
 				for (ServerPlayer p : level.players()) {
 					guarda(level, p);

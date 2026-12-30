@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
@@ -30,7 +31,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.gen.OurPlaces;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -158,7 +158,7 @@ public final class Autoscuola implements DialogueOptions.Provider {
 		PATENTE = TrapaniItems.register("patente_guida", Item::new, new Item.Properties().stacksTo(1));
 		DialogueOptions.register(new Autoscuola());
 		Programme.register(Autoscuola::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (!DRIVES.isEmpty()) {
 				tick(server);
 			}

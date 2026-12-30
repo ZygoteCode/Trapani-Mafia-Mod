@@ -1,11 +1,11 @@
 package it.trapanimafia.usi.calcetto;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.chiesa.Solidale;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -101,7 +101,7 @@ public final class CalcettoGioco {
 		PayloadTypeRegistry.clientboundPlay().register(Campo.TYPE, Campo.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Mano.TYPE, Mano.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Mano.TYPE, (q, context) -> mano(context.player(), q));
-		ServerTickEvents.END_SERVER_TICK.register(CalcettoGioco::tick);
+		Riparo.server(CalcettoGioco::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> TAVOLI.clear());
 	}
 

@@ -1,5 +1,6 @@
 package it.trapanimafia.dialogue;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.dialogue.net.DialoguePayloads;
 import it.trapanimafia.residents.ResidentHooks;
@@ -34,7 +35,7 @@ public final class DialogueFeature implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(DialoguePayloads.Ask.TYPE, (payload, context) -> Chiedi.ask(context.player(), payload.entityId(), payload.text()));
 
 		DialogueOptions.register(new CoreOptions());
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				MarketCries.tick(level);
 			}

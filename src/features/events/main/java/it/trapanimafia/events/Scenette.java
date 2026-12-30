@@ -1,12 +1,12 @@
 package it.trapanimafia.events;
 
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -128,7 +128,7 @@ final class Scenette {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(Scenette::tick);
+		Riparo.server(Scenette::tick);
 	}
 
 	/** Whether two residents are neighbours: their doors near each other. */

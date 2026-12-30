@@ -1,5 +1,6 @@
 package it.trapanimafia.provincia.fuoco;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.personaggi.PersonaggiFeature;
 import it.trapanimafia.personaggi.fauna.AnimaleEntity;
@@ -7,7 +8,6 @@ import it.trapanimafia.personaggi.fauna.AnimaleEntity.Atto;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -166,7 +166,7 @@ public final class PilotaDrone {
 		ServerPlayNetworking.registerGlobalReceiver(Voce.TYPE, (v, context) -> context.server().execute(() -> dice(context.player(), v)));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> server.execute(() -> VOLI.stream().filter(o -> handler.player.getUUID().equals(o.chi)).forEach(o -> o.chi = null)));
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> VOLI.clear());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && !VOLI.isEmpty()) {
 				tick(level);
 			}

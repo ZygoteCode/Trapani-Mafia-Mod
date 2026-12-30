@@ -1,5 +1,6 @@
 package it.trapanimafia.investigation.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.Talianu;
 import com.mojang.blaze3d.platform.InputConstants;
 import it.trapanimafia.investigation.CaseGenerator;
@@ -9,7 +10,6 @@ import it.trapanimafia.investigation.InvestigationService;
 import it.trapanimafia.phone.client.PhoneApps;
 import it.trapanimafia.phone.client.PhoneClient;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
@@ -24,7 +24,7 @@ public final class InvestigationClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			while (BOARD.consumeClick()) {
 				if (mc.player != null && mc.gui.screen() == null) {
 					mc.gui.setScreen(new BoardScreen());

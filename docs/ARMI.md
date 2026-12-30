@@ -22,7 +22,7 @@ Un modulo intero che si può spegnere: licenze, uffici, termini, luoghi e conseg
 | `gunShops` | armerie | sì |
 | `holsters` | foderi degli agenti | sì |
 | `protections` | protezioni | sì |
-| `harmToPeople` | danno alle persone | **no**; si scrive solo a mano, nessun livello lo tocca |
+| `harmToPeople` | danno alle persone | **no**; si scrive solo a mano nel file: nessun livello lo tocca, nessun comando lo accende |
 | `schoolMode` | — | no; con questa o con quella del gioco non c'è niente del modulo |
 | `soundPercent` | volume dei colpi | 100; con gli effetti ridotti mai più di metà |
 

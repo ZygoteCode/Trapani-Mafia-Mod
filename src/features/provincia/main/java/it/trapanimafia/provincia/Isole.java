@@ -2,6 +2,7 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Fermate;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -51,7 +51,7 @@ public final class Isole implements DialogueOptions.Provider {
 		DialogueOptions.register(new Isole());
 		Paesani.register(Isole::alMolo);
 		SetUps.register(Isole::casse);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 60 == 27) {
 				for (ServerPlayer p : level.players()) {
 					Comuni.Profilo c = Comuni.at(p.getX(), p.getZ());

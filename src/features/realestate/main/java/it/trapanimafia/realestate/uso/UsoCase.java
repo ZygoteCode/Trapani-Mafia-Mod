@@ -3,6 +3,7 @@ package it.trapanimafia.realestate.uso;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.PhoneService;
@@ -17,7 +18,6 @@ import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.world.TrapaniWorld;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -58,7 +58,7 @@ public final class UsoCase {
 				UsoCase.tasto(p, about, action);
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 41) {
 				passa(server);
 			}
@@ -316,7 +316,7 @@ public final class UsoCase {
 			if (f.soldi() > 0) {
 				EconomyService.earn(p, f.soldi(), true, "trapani_mafia.ledger.casa_affitti", o.label());
 			} else if (f.soldi() < 0) {
-				EconomyService.pay(p, -f.soldi(), f.che().startsWith("multa") ? "trapani_mafia.ledger.casa_multa" : "trapani_mafia.ledger.casa_deposito", o.label());
+				EconomyService.owe(p, -f.soldi(), f.che().startsWith("multa") ? "trapani_mafia.ledger.casa_multa" : "trapani_mafia.ledger.casa_deposito", o.label()); // a deposit goes back to whom it belongs, also when it has been spent
 			}
 			if (told++ >= 6) {
 				continue;

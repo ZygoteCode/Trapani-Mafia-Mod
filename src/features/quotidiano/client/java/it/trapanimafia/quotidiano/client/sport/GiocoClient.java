@@ -1,6 +1,7 @@
 package it.trapanimafia.quotidiano.client.sport;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.quotidiano.QuotidianoSuoni;
@@ -10,7 +11,6 @@ import it.trapanimafia.quotidiano.sport.Filo.Mossa;
 import it.trapanimafia.quotidiano.sport.Filo.Palla;
 import it.trapanimafia.quotidiano.sport.Filo.Quadro;
 import it.trapanimafia.quotidiano.sport.Filo.Tasto;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -59,7 +59,7 @@ public final class GiocoClient {
 			ora = null;
 			CampiDisegnati.clear();
 		}));
-		ClientTickEvents.END_CLIENT_TICK.register(GiocoClient::tick);
+		RiparoClient.ogni(GiocoClient::tick);
 		ClientPreAttackCallback.EVENT.register((mc, player, clicks) -> gioca());
 		// while one plays the other hand has something else to do than open doors
 		UseItemCallback.EVENT.register((player, level, hand) -> level.isClientSide() && gioca() ? InteractionResult.FAIL : InteractionResult.PASS);

@@ -1,6 +1,7 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniEvents;
 import it.trapanimafia.core.TrapaniIds;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.geo.TrapaniGrid;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -517,7 +517,7 @@ public final class CivicFeature implements ModInitializer {
 				seize(officer, faction, homeX, homeZ, false);
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 61) {
 				ServerLevel city = TrapaniWorld.level(server);
 				if (city != null) {
@@ -580,7 +580,7 @@ public final class CivicFeature implements ModInitializer {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> BANDI_DETTI.clear());
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
 		it.trapanimafia.core.Presidi.near = (x, z) -> presidio(x, z);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 1200 == 3) {
 				refreshPresidi(server);
 			}

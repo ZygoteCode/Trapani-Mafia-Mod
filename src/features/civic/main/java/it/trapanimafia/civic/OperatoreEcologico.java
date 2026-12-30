@@ -1,12 +1,12 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
 import it.trapanimafia.vehicles.CompattatoreEntity;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
@@ -105,7 +105,7 @@ final class OperatoreEcologico {
 				&& player instanceof ServerPlayer p && level instanceof ServerLevel city ? start(city, p) : InteractionResult.PASS);
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city
 				? gesture(city, p, hit.getBlockPos()) : InteractionResult.PASS);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 13 && !SHIFTS.isEmpty()) {
 				tick(server);
 			}

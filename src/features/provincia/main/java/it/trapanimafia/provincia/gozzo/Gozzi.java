@@ -6,6 +6,7 @@ import it.trapanimafia.arredi.ArrediFeature;
 import it.trapanimafia.arredi.GozzoEntity;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -25,7 +26,6 @@ import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -130,7 +130,7 @@ public final class Gozzi implements DialogueOptions.Provider {
 			AL_LAVORO.clear();
 			VARI.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (!VARI.isEmpty()) {
 				scivola(server);
 			}

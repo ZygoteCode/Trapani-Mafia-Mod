@@ -1,8 +1,9 @@
 package it.trapanimafia.armi;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
@@ -11,7 +12,6 @@ import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -122,7 +122,7 @@ public final class ArmiFeature implements ModInitializer {
 		Strada.register();
 		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Lascia.TYPE, (m, context) -> Sparo.lascia(context.player(), m.yaw(), m.pitch()));
 		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Carica.TYPE, (m, context) -> InMano.ricarica(context.player()));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				InMano.tick(level, level.getGameTime());
 				Selvatici.tick(level, level.getGameTime());
@@ -246,15 +246,15 @@ public final class ArmiFeature implements ModInitializer {
 				c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.forze.stato." + (on ? "acceso" : written && TrapaniConfig.get().weapons.enabled ? "scuola" : "spento"), Component.translatable(p.key())).withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GRAY), false);
 			}
 			return 1;
-		}).then(Commands.literal("livello").then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
+		}).then(Commands.literal("livello").then(Commands.argument("quale", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 			for (Parte.Livello l : Parte.Livello.values()) {
 				b.suggest(l.name().toLowerCase(java.util.Locale.ROOT));
 			}
 			return b.buildFuture();
-		}).executes(c -> {
-			Parte.Livello l = java.util.Arrays.stream(Parte.Livello.values()).filter(x -> x.name().equalsIgnoreCase(StringArgumentType.getString(c, "quale"))).findFirst().orElse(null);
+		})).executes(c -> {
+			Parte.Livello l = java.util.Arrays.stream(Parte.Livello.values()).filter(x -> x.name().equalsIgnoreCase(StringArgument.getString(c, "quale"))).findFirst().orElse(null);
 			if (l == null) {
-				c.getSource().sendFailure(Component.translatable("trapani_mafia.forze.stato.nessuno", StringArgumentType.getString(c, "quale")));
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.forze.stato.nessuno", StringArgument.getString(c, "quale")));
 				return 0;
 			}
 			l.scrivi(TrapaniConfig.get().weapons);
@@ -262,37 +262,43 @@ public final class ArmiFeature implements ModInitializer {
 			Interruttori.cambia(c.getSource().getServer());
 			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.armi.livello.ora", Component.translatable(l.key())), true);
 			return 1;
-		}))).then(Commands.literal("documento").then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
+		}))).then(Commands.literal("documento").then(Commands.argument("quale", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 			for (Documento d : Documento.values()) {
 				b.suggest(d.id());
 			}
 			return b.buildFuture();
-		}).executes(c -> {
+		})).executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			for (Documento d : Documento.values()) {
-				if (d.id().equals(StringArgumentType.getString(c, "quale"))) {
+				if (d.id().equals(StringArgument.getString(c, "quale"))) {
 					Carte.salva(p, Carte.di(p).rilascia(d, Carte.giorno(p)));
 					c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.armi.documento.dato", Component.translatable(d.key())), true);
 					return 1;
 				}
 			}
 			return 0;
-		}))).then(Commands.literal("suono").then(Commands.argument("cento", IntegerArgumentType.integer(0, 100)).executes(c -> {
-			TrapaniConfig.get().weapons.soundPercent = IntegerArgumentType.getInteger(c, "cento");
+		}))).then(Commands.literal("suono").then(Commands.argument("cento", IntegerArgument.integer(0, 100)).executes(c -> {
+			TrapaniConfig.get().weapons.soundPercent = IntegerArgument.getInteger(c, "cento");
 			TrapaniConfig.salva();
 			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.armi.suono", TrapaniConfig.get().weapons.soundPercent), true);
 			return 1;
-		}))).then(Commands.argument("parte", StringArgumentType.word()).suggests((c, b) -> {
+		}))).then(Commands.argument("parte", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 			for (Parte p : Parte.values()) {
-				b.suggest(p.id());
+				if (p.daComando(true)) {
+					b.suggest(p.id());
+				}
 			}
 			return b.buildFuture();
-		}).then(Commands.argument("acceso", BoolArgumentType.bool()).executes(c -> {
-			String id = StringArgumentType.getString(c, "parte");
-			boolean on = BoolArgumentType.getBool(c, "acceso");
+		})).then(Commands.argument("acceso", BooleanArgument.bool()).executes(c -> {
+			String id = StringArgument.getString(c, "parte");
+			boolean on = BooleanArgument.getBool(c, "acceso");
 			Parte p = Parte.di(id);
 			if (p == null) {
 				c.getSource().sendFailure(Component.translatable("trapani_mafia.forze.stato.nessuno", id));
+				return 0;
+			}
+			if (!p.daComando(on)) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.armi.persone.a_mano"));
 				return 0;
 			}
 			p.scrivi(TrapaniConfig.get().weapons, on);

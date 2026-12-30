@@ -4,9 +4,9 @@ import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.HolyWeek;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.TrapaniIds;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -52,7 +52,7 @@ public final class CalendarSync {
 				ServerPlayNetworking.send(handler.player, now(server));
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 != 11) {
 				return;
 			}

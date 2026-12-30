@@ -1,6 +1,6 @@
 package it.trapanimafia.phone;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.TrapaniCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -35,8 +35,8 @@ public final class Scambio {
 					ask(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "giocatore"));
 					return 1;
 				}))
-				.then(Commands.literal("accetta").then(Commands.argument("chi", StringArgumentType.word()).executes(c -> {
-					accept(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chi"));
+				.then(Commands.literal("accetta").then(Commands.argument("chi", StringArgument.word()).executes(c -> {
+					accept(c.getSource().getPlayerOrException(), StringArgument.getString(c, "chi"));
 					return 1;
 				})))));
 	}

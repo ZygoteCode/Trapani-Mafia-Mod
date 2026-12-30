@@ -59,7 +59,7 @@ Comunicazione senza dipendenze circolari:
 
 ### Quello che si salva, e il cambio d'era (v0.11.0, fase 32-bis)
 
-Tutto quello che la mod salva sta in un elenco, `sessione/salvati.txt`: 278 voci, ognuna con che cosa è. `luogo`: posti sul terreno. `casa`: case, campi, botteghe, che si ritrovano da sé. `persona`: tutto il resto. Chi aggiunge qualcosa lo scrive lì (`SalvatiTest`, `TRAPANI_SALVATI=1` lo fa trovare con un punto interrogativo). Un `luogo` si dichiara nel codice con `Era.luogo(...)`, se serve con la funzione che lo restituisce senza i posti.
+Tutto quello che la mod salva sta in un elenco, `sessione/salvati.txt`: 279 voci, ognuna con che cosa è. `luogo`: posti sul terreno. `casa`: case, campi, botteghe, che si ritrovano da sé. `persona`: tutto il resto. Chi aggiunge qualcosa lo scrive lì (`SalvatiTest`, `TRAPANI_SALVATI=1` lo fa trovare con un punto interrogativo). Un `luogo` si dichiara nel codice con `Era.luogo(...)`, se serve con la funzione che lo restituisce senza i posti.
 
 I `luogo` si azzerano solo quando la città non ha più nessun pezzo salvato, cioè quando qualcuno l'ha buttata per rifarla: finché i pezzi ci sono, quelle cose sono ancora per strada. Prima di azzerare, e quando la mod sposta il terreno o le case della mappa (`Era.ADESSO` sale di uno), i file dei giocatori si copiano in `<mondo>/trapani_mafia/ere/`, con il segno «fatto» per ultimo. `EraTest` si accorge da solo se la mappa è stata rifatta e chiede di decidere. Il resto in [STRADE_VERE.md](STRADE_VERE.md).
 

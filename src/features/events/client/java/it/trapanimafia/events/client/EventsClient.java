@@ -330,6 +330,7 @@ public final class EventsClient implements ClientModInitializer {
 		OutdoorsAutotest.add(steps);
 		FigureAutotest.add(steps);
 		ClientAutotest.scenario("city", steps);
+		TappetoAutotest.register();
 	}
 
 	private static int[] millAt;

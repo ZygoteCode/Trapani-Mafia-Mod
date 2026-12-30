@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.personaggi.CitizenAccessories;
@@ -16,7 +17,6 @@ import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.guide.Luoghi;
 import it.trapanimafia.world.signals.Premises;
 import it.trapanimafia.world.signals.Premises.Spot;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -57,7 +57,7 @@ final class AulaConsiliare {
 	}
 
 	static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 23) {
 				tick(level);
 			}

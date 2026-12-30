@@ -1,5 +1,6 @@
 package it.trapanimafia.world.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.CityRepository;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.route.Directions.Turn;
 import it.trapanimafia.world.route.DirectionsText;
 import it.trapanimafia.world.route.GrandeVia;
 import it.trapanimafia.world.route.StreetGraph;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -154,7 +154,7 @@ public final class Navigator {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (++ticks % 4 == 0) {
 				tick(mc);
 			}

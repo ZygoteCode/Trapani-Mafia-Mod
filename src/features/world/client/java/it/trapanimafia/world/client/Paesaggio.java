@@ -1,5 +1,6 @@
 package it.trapanimafia.world.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.DailyEvents;
@@ -9,7 +10,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.geo.TrapaniGrid;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -45,7 +45,7 @@ public final class Paesaggio {
 	}
 
 	public static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(Paesaggio::tick);
+		RiparoClient.ogni(Paesaggio::tick);
 	}
 
 	private static List<double[]> mills() {

@@ -2,6 +2,7 @@ package it.trapanimafia.forze.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.client.mare.NaviRenderer;
 import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.live.mare.Nave;
 import it.trapanimafia.world.live.mare.Viaggio;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -62,7 +62,7 @@ final class Costa {
 	static void register() {
 		ModelLayerRegistry.registerModelLayer(VUOTO, () -> LayerDefinition.create(new MeshDefinition(), 16, 16));
 		LevelRenderEvents.COLLECT_SUBMITS.register(Costa::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(Costa::tick);
+		RiparoClient.ogni(Costa::tick);
 	}
 
 	private static Corpo<Lampi> corpo(Minecraft mc, String mesh) {

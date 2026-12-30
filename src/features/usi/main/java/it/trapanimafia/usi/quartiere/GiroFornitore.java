@@ -4,6 +4,7 @@ import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.Oggi;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
@@ -24,7 +25,6 @@ import it.trapanimafia.world.live.OpenGround;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -83,7 +83,7 @@ public final class GiroFornitore implements DialogueOptions.Provider {
 			return at == null || CityCalendar.weekday(day) == 6 ? List.of() : List.of(new SetUps.SetUp("ingrosso/casse", at[0], at[1], DALLE - 0.3, ALLE, () -> new Pieces().add("pallet", at[0], at[2] + 1, at[1], 0)
 					.add("cassetta_frutta_arance", at[0], at[2] + 2, at[1], 0).add("cassetta_frutta_pomodori", at[0] + 1, at[2] + 1, at[1], 1).add("pila_scatoloni", at[0] + 2, at[2] + 1, at[1], 2).blocks()));
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 10 == 4) {
 				passa(level);
 			}

@@ -5,7 +5,6 @@ import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
@@ -58,7 +57,7 @@ public final class Talianu {
 	}
 
 	static void init() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			while (KEY.consumeClick()) {
 				if (active() && mc.player != null) {
 					toggle();

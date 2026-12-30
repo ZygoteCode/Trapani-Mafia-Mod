@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.treno;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -9,7 +10,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.client.funivia.FuniviaRenderer;
 import it.trapanimafia.world.live.treno.Convoglio;
 import it.trapanimafia.world.live.treno.Treni;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -54,7 +54,7 @@ public final class TreniRenderer {
 	public static void register() {
 		ModelLayerRegistry.registerModelLayer(CAR, TrenoMesh::carrozza);
 		LevelRenderEvents.COLLECT_SUBMITS.register(TreniRenderer::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(TreniRenderer::listen);
+		RiparoClient.ogni(TreniRenderer::listen);
 	}
 
 	private static void submit(LevelSubmitContext context) {

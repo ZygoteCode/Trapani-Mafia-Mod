@@ -1,5 +1,6 @@
 package it.trapanimafia.missions;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniEvents;
 import it.trapanimafia.core.TrapaniIds;
@@ -25,7 +26,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -79,7 +79,7 @@ public final class MissionsFeature implements ModInitializer {
 		});
 		TrapaniEvents.ROLE_CHOSEN.register(MissionsFeature::onRoleChosen);
 		TrapaniEvents.PLAYER_ARRESTED.register(MissionsFeature::onArrested);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 7) {
 				for (ServerPlayer p : level.players()) {
 					tick(level, p);

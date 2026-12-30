@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.events.EventsFeature;
@@ -25,7 +26,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -85,7 +85,7 @@ public final class TraslocoMio {
 				TraslocoMio.tasto(p, about, action);
 			}
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 10 == 6) {
 				passa(level);
 			}

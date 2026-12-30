@@ -2,8 +2,8 @@ package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Granata;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.phone.NewsDesk;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +29,7 @@ final class Partite {
 			Granata.Partita p = Granata.of(sunday);
 			return "trapani_mafia.news.special.granata." + p.outcome() + "." + p.opponent();
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 100 == 23) {
 				tick(level);
 			}

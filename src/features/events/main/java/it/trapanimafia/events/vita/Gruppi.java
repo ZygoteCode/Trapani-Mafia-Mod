@@ -6,6 +6,7 @@ import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.NomiBloccati;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.phone.PhoneService;
@@ -19,7 +20,6 @@ import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -138,7 +138,7 @@ final class Gruppi implements Pagine.Libro {
 			PROSSIMA.clear();
 			NUMERI.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 17 && ResidentsFeature.census() != null) {
 				server.getPlayerList().getPlayers().forEach(Gruppi::tick);
 			}

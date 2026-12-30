@@ -3,6 +3,7 @@ package it.trapanimafia.usi.quartiere;
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.personaggi.Accessorio;
@@ -20,7 +21,6 @@ import it.trapanimafia.world.city.CityFeatures.Lot;
 import it.trapanimafia.world.live.OpenGround;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -91,7 +91,7 @@ public final class Centro {
 				Centro.tasto(p, action);
 			}
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 11) {
 				gente(level);
 			}

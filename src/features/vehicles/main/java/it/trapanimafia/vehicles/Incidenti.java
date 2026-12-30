@@ -3,6 +3,7 @@ package it.trapanimafia.vehicles;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.core.TrapaniSounds;
@@ -25,7 +26,6 @@ import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -163,7 +163,7 @@ public final class Incidenti implements DialogueOptions.Provider {
 		DialogueOptions.register(new Incidenti());
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> player instanceof ServerPlayer sp && entity instanceof VehicleEntity v && note(sp, v)
 				? InteractionResult.SUCCESS : InteractionResult.PASS);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 10 == 7) {
 				tick(server);
 			}

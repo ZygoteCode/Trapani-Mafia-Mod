@@ -131,6 +131,11 @@ public final class Impresa {
 
 	/** Somebody comes in with their money. */
 	public boolean entra(String who, String name, long day) {
+		return entra(who, name, day, ingresso());
+	}
+
+	/** @param paid what they have really paid: between the asking and the answer the till may have grown */
+	public boolean entra(String who, String name, long day, long paid) {
 		if (!attiva() || forma() == Forma.INDIVIDUALE || di(who) || societa.altri.size() >= Societa.SOCI - 1 || !teste() && societa.quota(chi, chi, false) <= Societa.PARTE) {
 			return false;
 		}
@@ -138,7 +143,7 @@ public final class Impresa {
 		s.chi = who;
 		s.nome = name;
 		s.dal = day;
-		cassa += ingresso();
+		cassa += paid;
 		if (!teste()) { // everybody gives up a little of theirs
 			societa.altri.forEach(o -> o.quota = o.quota * (100 - Societa.PARTE) / 100);
 			s.quota = Societa.PARTE;

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.dialogue.Dialogue;
@@ -24,7 +25,6 @@ import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.guide.Portami;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -60,7 +60,7 @@ final class PaccoDaGiu implements DialogueOptions.Provider {
 	static void register() {
 		box = TrapaniItems.register("pacco_da_giu", Item::new, new Item.Properties().stacksTo(1));
 		DialogueOptions.register(new PaccoDaGiu());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 37) {
 				tick(server);
 			}

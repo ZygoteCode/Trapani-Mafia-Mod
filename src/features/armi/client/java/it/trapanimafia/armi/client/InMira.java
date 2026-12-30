@@ -6,12 +6,12 @@ import it.trapanimafia.armi.ArmiSuoni;
 import it.trapanimafia.armi.Carica;
 import it.trapanimafia.armi.Catalogo.Arma;
 import it.trapanimafia.armi.Messaggi;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.TrapaniKeys;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.forze.Mira;
 import it.trapanimafia.provincia.client.Tela;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -77,7 +77,7 @@ public final class InMira {
 			sicura = 0;
 			punti = null;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(InMira::tick);
+		RiparoClient.ogni(InMira::tick);
 		LevelRenderEvents.COLLECT_SUBMITS.register(context -> respira(Minecraft.getInstance()));
 		ClientPreAttackCallback.EVENT.register((mc, player, clicks) -> {
 			ItemStack held = player.getMainHandItem();

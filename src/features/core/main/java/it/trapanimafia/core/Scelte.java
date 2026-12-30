@@ -1,7 +1,7 @@
 package it.trapanimafia.core;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -88,8 +88,8 @@ public final class Scelte {
 
 	static void register() {
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("scelta")
-				.then(Commands.argument("token", StringArgumentType.word()).then(Commands.argument("n", IntegerArgumentType.integer(0, 9)).executes(c -> {
-					answer(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "token"), IntegerArgumentType.getInteger(c, "n"));
+				.then(Commands.argument("token", StringArgument.word()).then(Commands.argument("n", IntegerArgument.integer(0, 9)).executes(c -> {
+					answer(c.getSource().getPlayerOrException(), StringArgument.getString(c, "token"), IntegerArgument.getInteger(c, "n"));
 					return 1;
 				})))));
 	}

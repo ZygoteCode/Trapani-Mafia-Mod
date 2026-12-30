@@ -1,6 +1,7 @@
 package it.trapanimafia.investigation;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Ruolo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -16,7 +17,6 @@ import it.trapanimafia.residents.gen.NameBank;
 import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -47,7 +47,7 @@ final class Revisione implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Revisione());
 		NewsDesk.addSpecial(day -> acquitted == day ? "trapani_mafia.news.special.revisione" : null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 23) {
 				tick(server);
 			}

@@ -7,6 +7,7 @@ import it.trapanimafia.arredi.BandieraBlock;
 import it.trapanimafia.arredi.InsegnaBlock;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
@@ -24,7 +25,6 @@ import it.trapanimafia.world.live.LotLife.Piece;
 import it.trapanimafia.world.live.LotLife.Tenants;
 import it.trapanimafia.world.live.LotLife.Thing;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -112,7 +112,7 @@ public final class TownLife {
 	}
 
 	public static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && TrapaniConfig.get().townLife.enabled) {
 				INSTANCE.tick(level);
 			}

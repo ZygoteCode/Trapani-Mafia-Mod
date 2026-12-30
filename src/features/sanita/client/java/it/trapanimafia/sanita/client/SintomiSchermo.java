@@ -1,5 +1,6 @@
 package it.trapanimafia.sanita.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.provincia.client.Tela;
@@ -9,7 +10,6 @@ import it.trapanimafia.sanita.ModelloSalute;
 import it.trapanimafia.sanita.SaluteServer.Sintomi;
 import it.trapanimafia.sanita.SaluteServer.Stacco;
 import it.trapanimafia.sanita.Svenimento;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -62,7 +62,7 @@ final class SintomiSchermo {
 			striscia = 0;
 			buio = buioPrima = 0;
 		}));
-		ClientTickEvents.END_CLIENT_TICK.register(SintomiSchermo::tick);
+		RiparoClient.ogni(SintomiSchermo::tick);
 		HudElementRegistry.addFirst(TrapaniIds.id("sanita_sintomi"), g -> hud(g, false));
 		HudElementRegistry.addLast(TrapaniIds.id("sanita_stacco"), g -> hud(g, true));
 	}

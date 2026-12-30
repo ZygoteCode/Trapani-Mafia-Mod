@@ -3,6 +3,7 @@ package it.trapanimafia.civic;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.dialogue.Conversation;
 import it.trapanimafia.factions.FactionsFeature;
@@ -16,7 +17,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.signals.Linee;
 import it.trapanimafia.world.signals.Righe;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -111,7 +111,7 @@ public final class PianoComune {
 			Righe.cycle = false;
 			PistaFardella.forget();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 57) {
 				vote(server);
 			}

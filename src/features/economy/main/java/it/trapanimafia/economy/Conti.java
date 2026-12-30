@@ -3,9 +3,9 @@ package it.trapanimafia.economy;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.shop.Conto;
 import it.trapanimafia.phone.PhoneService;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,9 +23,10 @@ final class Conti {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 600 == 377 && CityCalendar.hour(server.overworld().getOverworldClockTime()) >= 9 && CityCalendar.hour(server.overworld().getOverworldClockTime()) < 20) {
 				server.getPlayerList().getPlayers().forEach(Conti::ricorda);
+				server.getPlayerList().getPlayers().forEach(Debiti::riscuote);
 			}
 		});
 	}

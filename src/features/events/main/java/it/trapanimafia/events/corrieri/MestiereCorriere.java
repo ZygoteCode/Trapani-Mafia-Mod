@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -30,7 +31,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.gen.OurPlaces;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -91,7 +91,7 @@ public final class MestiereCorriere implements DialogueOptions.Provider {
 		}
 	}
 
-	static final AttachmentType<Turno> TURNO = AttachmentRegistry.create(TrapaniIds.id("giro_corriere"), b -> b.persistent(Turno.CODEC));
+	static final AttachmentType<Turno> TURNO = AttachmentRegistry.create(TrapaniIds.id("giro_corriere"), b -> b.persistent(Turno.CODEC).copyOnDeath());
 
 	/** Server -> client: the doors still to do, as x, z pairs, for the pins of the map. */
 	public record Segni(List<Integer> coords) implements CustomPacketPayload {
@@ -126,7 +126,7 @@ public final class MestiereCorriere implements DialogueOptions.Provider {
 		PayloadTypeRegistry.clientboundPlay().register(Segni.TYPE, Segni.CODEC);
 		DialogueOptions.register(new MestiereCorriere());
 		Programme.register(MestiereCorriere::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 10 == 6) {
 				tick(server);
 			}

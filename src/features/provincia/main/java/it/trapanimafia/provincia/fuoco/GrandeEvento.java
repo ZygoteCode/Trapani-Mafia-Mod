@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.fuoco;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
@@ -179,7 +180,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 
 	static void register() {
 		ultimo = new DelMondo<>("grande_incendio", Codec.LONG, -1L);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (ora != null && level.dimension() == TrapaniWorld.LEVEL && ora.drone.inVolo(level.getGameTime() - 2)) {
 				drone(level, ora);
 			}
@@ -209,12 +210,12 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 				}
 			}
 		});
-		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("grande_incendio").requires(TrapaniCommands.ADMIN).then(Commands.argument("bosco", StringArgumentType.word()).suggests((c, b) -> {
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("grande_incendio").requires(TrapaniCommands.ADMIN).then(Commands.argument("bosco", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 			Bosco.tutti().forEach(w -> b.suggest(w.id()));
 			return b.buildFuture();
-		}).executes(c -> {
+		})).executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
-			Bosco w = Bosco.di(StringArgumentType.getString(c, "bosco"));
+			Bosco w = Bosco.di(StringArgument.getString(c, "bosco"));
 			boolean ok = w != null && ora == null && !cerca && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL;
 			if (ok) {
 				comincia((ServerLevel) p.level(), w, 3, CityCalendar.day(p.level().getOverworldClockTime()), p.getRandom().nextLong());

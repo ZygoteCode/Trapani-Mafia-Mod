@@ -3,6 +3,7 @@ package it.trapanimafia.world.client.funivia;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.TerrainModel;
@@ -101,7 +102,7 @@ public final class FuniviaRenderer {
 		ModelLayerRegistry.registerModelLayer(layer("binari"), FuniviaMesh::binari);
 		LevelRenderEvents.COLLECT_SUBMITS.register(FuniviaRenderer::submit);
 		ClientTickEvents.START_CLIENT_TICK.register(FuniviaRenderer::clock);
-		ClientTickEvents.END_CLIENT_TICK.register(FuniviaRenderer::listen);
+		RiparoClient.ogni(FuniviaRenderer::listen);
 		Funivia.clientClock = FuniviaRenderer::now;
 	}
 

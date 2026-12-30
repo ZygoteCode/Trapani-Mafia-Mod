@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TerraRitrovata;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.phone.NewsDesk;
@@ -13,7 +14,6 @@ import it.trapanimafia.provincia.podere.Campagna;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -59,7 +59,7 @@ public final class Bilancio {
 			tutto = saved.isEmpty() ? new Ritrovata() : GSON.fromJson(saved, Ritrovata.class);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> tutto = new Ritrovata());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			long day = CityCalendar.day(server.overworld().getOverworldClockTime());
 			if (server.getTickCount() % 400 != 211 || tutto.giorno == day) {
 				return;

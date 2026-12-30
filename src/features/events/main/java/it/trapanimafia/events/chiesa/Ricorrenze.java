@@ -3,6 +3,7 @@ package it.trapanimafia.events.chiesa;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.events.EventsFeature;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.guide.Messe.Comunita;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -65,7 +65,7 @@ public final class Ricorrenze {
 			PRESENTI.clear();
 			CONTATI.clear();
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 10 == 7) {
 				tick(level);
 			}

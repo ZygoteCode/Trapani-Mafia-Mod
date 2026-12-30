@@ -3,6 +3,7 @@ package it.trapanimafia.world;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scrittura;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
@@ -13,7 +14,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
@@ -128,7 +128,7 @@ public final class Rifinitura {
 				IN_ATTESA.add(chunk.getPos().pack());
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % OGNI == 1 && (pronto != null || !IN_ATTESA.isEmpty())) {
 				ServerLevel city = server.getLevel(TrapaniWorld.LEVEL);
 				if (city != null) {

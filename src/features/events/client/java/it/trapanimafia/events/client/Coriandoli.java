@@ -1,8 +1,8 @@
 package it.trapanimafia.events.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.residents.gen.Quartiere;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
@@ -18,7 +18,7 @@ final class Coriandoli {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(Coriandoli::tick);
+		RiparoClient.ogni(Coriandoli::tick);
 	}
 
 	private static void tick(Minecraft mc) {

@@ -1,6 +1,7 @@
 package it.trapanimafia.events.vita;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.phone.PhoneData;
@@ -12,7 +13,6 @@ import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -38,7 +38,7 @@ public final class Compleanni implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Compleanni());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> RICORDATO.clear());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 43) {
 				server.getPlayerList().getPlayers().forEach(Compleanni::ricorda);
 			}

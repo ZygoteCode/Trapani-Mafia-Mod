@@ -1,6 +1,7 @@
 package it.trapanimafia.personaggi.giornale;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.personaggi.Accessorio;
@@ -83,7 +84,7 @@ public final class Gazzetta {
 		PayloadTypeRegistry.clientboundPlay().register(Pagina.TYPE, Pagina.CODEC);
 		STAMPATA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE, TrapaniIds.id("gazzetta"),
 				net.minecraft.core.component.DataComponentType.<Pagina>builder().persistent(Pagina.SAVED).networkSynchronized(Pagina.CODEC).build());
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 13) {
 				server.getPlayerList().getPlayers().forEach(Gazzetta::stampa);
 			}

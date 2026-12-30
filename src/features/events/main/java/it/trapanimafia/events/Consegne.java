@@ -3,10 +3,11 @@ package it.trapanimafia.events;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import net.minecraft.core.UUIDUtil;
 import java.util.ArrayList;
 import java.util.concurrent.ConcurrentHashMap;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.economy.EconomyService;
@@ -21,7 +22,6 @@ import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -75,14 +75,14 @@ final class Consegne {
 		orders = new DelMondo<>("consegne", Ordine.CODEC.listOf(), List.of());
 		Programme.register(Consegne::duty);
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("ordina")
-				.then(Commands.argument("piatto", StringArgumentType.word()).suggests((c, b) -> {
+				.then(Commands.argument("piatto", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 					MENU.keySet().forEach(b::suggest);
 					return b.buildFuture();
-				}).executes(c -> {
-					order(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "piatto"));
+				})).executes(c -> {
+					order(c.getSource().getPlayerOrException(), StringArgument.getString(c, "piatto"));
 					return 1;
 				}))));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 37 && !orders.di(server).isEmpty()) {
 				tick(server);
 			}
@@ -153,6 +153,7 @@ final class Consegne {
 				if (p != null) { // who is away has the money back when they are here again
 					left.remove(o);
 					DOVE.remove(o.rider);
+					orders.salva(server, List.copyOf(left));
 					EconomyService.earn(p, o.cents, false, "trapani_mafia.ledger.consegna_rimborso", "trapani_mafia.controparte.consegne");
 					p.sendSystemMessage(Component.translatable("trapani_mafia.consegne.mancata").withStyle(ChatFormatting.GRAY));
 				}

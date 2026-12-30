@@ -3,6 +3,7 @@ package it.trapanimafia.events;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import net.minecraft.core.UUIDUtil;
 import java.util.ArrayList;
 import it.trapanimafia.core.CityCalendar;
@@ -16,7 +17,6 @@ import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -53,7 +53,7 @@ final class Amicizia implements DialogueOptions.Provider {
 	static void register() {
 		loans = new DelMondo<>("prestiti_amici", Prestito.CODEC.listOf(), List.of());
 		DialogueOptions.register(new Amicizia());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 400 == 357) {
 				tick(server);
 			}

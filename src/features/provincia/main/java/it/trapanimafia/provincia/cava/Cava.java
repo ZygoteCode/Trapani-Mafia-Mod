@@ -3,6 +3,7 @@ package it.trapanimafia.provincia.cava;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.Oggi;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.core.provincia.Tempo;
@@ -33,7 +34,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -114,8 +114,8 @@ public final class Cava implements DialogueOptions.Provider {
 	}
 
 	public static void register() {
-		FILO_SUONO = TrapaniSounds.register("filo_diamantato");
-		BAGNA = TrapaniSounds.register("spruzzo_parete");
+		FILO_SUONO = TrapaniSounds.register("filo_diamantato_1");
+		BAGNA = TrapaniSounds.register("spruzzo_parete_1");
 		PayloadTypeRegistry.clientboundPlay().register(Leggi.TYPE, Leggi.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Tagli.TYPE, Tagli.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Tagli.TYPE, (q, context) -> taglia(context.player(), q.numeri()));
@@ -123,7 +123,7 @@ public final class Cava implements DialogueOptions.Provider {
 		SetUps.register(Cava::arredo);
 		Soste.register(day -> lavora(day) ? List.of(new Soste.Sosta(VehicleType.PIANALE, 1, CAMION[0], CAMION[1], (float) CAMION[2], false, "", APRE, CHIUDE)) : List.of());
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> LETTURE.remove(handler.player.getUUID()));
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 13) {
 				tick(level);
 			}

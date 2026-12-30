@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
@@ -26,7 +27,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -110,7 +110,7 @@ public final class Imprese {
 			ALLO_SPORTELLO.clear();
 			Uffici.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 87 && !IMPRESE.isEmpty()) {
 				vive(server);
 			}
@@ -380,7 +380,7 @@ public final class Imprese {
 				one.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(price)).withStyle(ChatFormatting.RED));
 				return;
 			}
-			if (i.entra(chi(one), one.getGameProfile().name(), giorno(one))) {
+			if (i.entra(chi(one), one.getGameProfile().name(), giorno(one), price)) {
 				padroni(one.level().getServer(), i).forEach(all -> all.sendSystemMessage(Component.translatable(K + "msg.socio_nuovo", one.getGameProfile().name(), i.nome).withStyle(ChatFormatting.GREEN)));
 				salva(one.level().getServer());
 			} else {

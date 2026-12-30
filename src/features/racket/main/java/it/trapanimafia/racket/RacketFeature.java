@@ -1,5 +1,6 @@
 package it.trapanimafia.racket;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniEvents;
 import it.trapanimafia.core.TrapaniIds;
@@ -10,7 +11,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
@@ -51,7 +51,7 @@ public final class RacketFeature implements ModInitializer {
 			}
 		});
 		// a job a day, in daylight, for members of an organisation
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 != 61) {
 				return;
 			}

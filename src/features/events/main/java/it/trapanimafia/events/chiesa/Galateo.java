@@ -1,6 +1,7 @@
 package it.trapanimafia.events.chiesa;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.chiesa.Parrocchie.Chiesa;
 import it.trapanimafia.phone.PhoneService;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.guide.Messe;
 import it.trapanimafia.world.guide.Messe.Comunita;
 import it.trapanimafia.world.guide.Orari;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
@@ -71,7 +71,7 @@ public final class Galateo {
 			p.sendOverlayMessage(Component.translatable(PaginaParrocchia.K + "galateo.mani").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.FAIL;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 10 == 3) {
 				for (ServerPlayer p : level.players()) {
 					passi(p, level);

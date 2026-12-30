@@ -1,6 +1,7 @@
 package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Trombe;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -12,7 +13,6 @@ import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityRepository;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -37,7 +37,7 @@ final class TrombaMarina {
 	static void register() {
 		Programme.register(TrombaMarina::duty);
 		NewsDesk.addSpecial(day -> day == seen + 1 ? "trapani_mafia.news.special.tromba" : null);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 13) {
 				tick(level);
 			}

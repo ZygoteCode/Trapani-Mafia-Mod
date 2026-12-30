@@ -2,6 +2,7 @@ package it.trapanimafia.world.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import it.trapanimafia.client.Picture;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.TrapaniKeys;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.CityPlaces;
@@ -9,7 +10,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.map.MapView;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
@@ -48,7 +48,7 @@ public final class MiniMap {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			while (KEY.consumeClick()) {
 				zoom = (zoom + 1) % (ZOOMS.length + 1);
 				if (mc.player != null && zoom == ZOOMS.length) {

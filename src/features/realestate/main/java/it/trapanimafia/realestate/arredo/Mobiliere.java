@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.personaggi.Accessorio;
@@ -17,7 +18,6 @@ import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -65,7 +65,7 @@ public final class Mobiliere {
 				Mobiliere.tasto(p, about, action);
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 60 == 37) {
 				passa(server);
 			}

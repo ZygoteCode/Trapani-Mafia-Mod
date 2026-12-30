@@ -1,11 +1,11 @@
 package it.trapanimafia.events.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -66,7 +66,7 @@ public final class Musica {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (mc.level == null || mc.player == null || mc.level.getGameTime() % 10 != 0) {
 				if (mc.level == null) {
 					stopAll(mc);

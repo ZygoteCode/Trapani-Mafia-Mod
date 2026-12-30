@@ -10,7 +10,9 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 ## Stato del progetto (v0.10.0; v0.11.0 in corso)
 
-**Ultima fase chiusa nel codice, ancora da vedere nel gioco**: strade vere (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)); prima ancora la vita di tutti i giorni (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)), la notte di San Silvestro (fase 31, [docs/SILVESTRO.md](docs/SILVESTRO.md)), le droghe e le dipendenze (fase 30, [docs/OMBRE.md](docs/OMBRE.md)), le armi civili (fase 29, [docs/ARMI.md](docs/ARMI.md)) e le forze armate (fase 28, [docs/FORZE.md](docs/FORZE.md)). Resta la 33, il collaudo nel gioco ([roadmap](docs/ROADMAP.md)).
+**Adesso: il collaudo dentro il gioco** (fase 33, [docs/COLLAUDO.md](docs/COLLAUDO.md)), l'ultima. Il gioco è acceso, si guarda e si corregge.
+
+**Ultima fase chiusa nel codice**: strade vere (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)); prima ancora la vita di tutti i giorni (fase 32, [docs/QUOTIDIANO.md](docs/QUOTIDIANO.md)), la notte di San Silvestro (fase 31, [docs/SILVESTRO.md](docs/SILVESTRO.md)), le droghe e le dipendenze (fase 30, [docs/OMBRE.md](docs/OMBRE.md)), le armi civili (fase 29, [docs/ARMI.md](docs/ARMI.md)) e le forze armate (fase 28, [docs/FORZE.md](docs/FORZE.md)). ([roadmap](docs/ROADMAP.md))
 
 **Strade vere** (fase 32-bis, [docs/STRADE_VERE.md](docs/STRADE_VERE.md)): i blocchi del mondo restano dove sono, cambia come si disegnano. Le facciate storte del Corso corrono dritte sulla loro linea vera, con finestre, balconi e cornici in fila; una via sotto Erice è una salita e non una scaletta, per gli occhi, per i piedi e per le ruote. Tutt'e due in prova su un tratto, finché non si sono viste nel gioco. Dappertutto, invece, i mezzi puntano il muso in su con chi c'è a bordo, e intonaci, tufo, asfalto e basole hanno un disegno largo quattro metri. In più una prova che entra in ogni casa a piedi, fino all'ultimo piano e fino al banco, e il cambio d'era: se si butta la città per rifarla con la mappa nuova, si azzera solo quello che era rimasto per strada, dopo una copia.
 

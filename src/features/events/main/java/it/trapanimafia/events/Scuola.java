@@ -2,6 +2,7 @@ package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DailyEvents;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Profession;
@@ -11,7 +12,6 @@ import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -66,7 +66,7 @@ final class Scuola implements it.trapanimafia.dialogue.DialogueOptions.Provider 
 			return g.pupils().contains(id) ? new it.trapanimafia.personaggi.Accessorio[] {it.trapanimafia.personaggi.Accessorio.CAPPELLINO_ROSSO, null}
 					: new it.trapanimafia.personaggi.Accessorio[] {null, it.trapanimafia.personaggi.Accessorio.OPUSCOLO};
 		};
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 20 == 17) {
 				tick(server);
 			}

@@ -6,6 +6,7 @@ import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -28,7 +29,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -122,7 +122,7 @@ public final class Quartiere implements DialogueOptions.Provider {
 			p.sendOverlayMessage(t(good ? "cucito" : "cucito_male").withStyle(good ? ChatFormatting.GREEN : ChatFormatting.GOLD));
 			return InteractionResult.SUCCESS_SERVER;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 25) {
 				passa(level);
 			}

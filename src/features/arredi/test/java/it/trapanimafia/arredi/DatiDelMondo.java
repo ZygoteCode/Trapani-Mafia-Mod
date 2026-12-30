@@ -1,6 +1,12 @@
 package it.trapanimafia.arredi;
 
 import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.CustomSuggestion;
+import net.minecraft.server.permissions.PermissionProviderCheck;
+import com.mojang.brigadier.tree.CommandNode;
+import com.mojang.brigadier.tree.ArgumentCommandNode;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -29,6 +35,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.Optional;
 
 /** Loads the data of a world as the game does when one is opened: the pack of the game and that of the mod, the dimension, the biomes, the tags, what falls when a block breaks; and the commands. In the process of {@link Avvio}. */
@@ -70,7 +78,34 @@ final class DatiDelMondo {
 		if (tree.getRoot().getChildren().isEmpty()) {
 			wrong.add("no command");
 		}
+		tree.getRoot().getChildren().forEach(n -> argomenti(n, "/" + n.getName(), new HashSet<>(), wrong));
 		return wrong;
+	}
+
+	/** The game takes only its own kinds of argument: with one of the library no world opens (30 December 2026: twenty of them, and the mod started all the same). */
+	private static void argomenti(CommandNode<CommandSourceStack> n, String way, Set<CommandNode<?>> seen, List<String> wrong) {
+		if (!seen.add(n)) {
+			return;
+		}
+		if (n instanceof ArgumentCommandNode<?, ?> a) {
+			try {
+				SerializableArgument.castOrThrow(a.getType());
+				if (a.getCustomSuggestions() != null) {
+					CustomSuggestion.castOrThrow(a.getCustomSuggestions());
+				}
+			} catch (RuntimeException e) {
+				wrong.add(way + ": " + e.getMessage());
+			}
+		}
+		if (n.getRequirement() != null && !(n.getRequirement() instanceof PermissionProviderCheck<?>) && n.getCommand() != null && !libero(n)) {
+			wrong.add(way + ": who may use it is not said as the game wants");
+		}
+		n.getChildren().forEach(c -> argomenti(c, way + " " + c.getName(), seen, wrong));
+	}
+
+	/** Whether anybody may use it: what a builder is born with. */
+	private static boolean libero(CommandNode<CommandSourceStack> n) {
+		return n.getRequirement().getClass() == Commands.literal("x").build().getRequirement().getClass() || n.getRequirement().getClass() == Commands.argument("x", StringArgument.word()).build().getRequirement().getClass();
 	}
 
 	private static void guarda(ReloadableServerResources managers, LayeredRegistryAccess<RegistryLayer> registries, List<String> wrong) {

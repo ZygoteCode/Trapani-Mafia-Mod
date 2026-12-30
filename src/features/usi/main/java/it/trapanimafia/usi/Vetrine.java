@@ -1,6 +1,6 @@
 package it.trapanimafia.usi;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.NomiBloccati;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
@@ -72,8 +72,8 @@ final class Vetrine {
 					write(c.getSource().getPlayerOrException(), "");
 					return 1;
 				})
-				.then(Commands.argument("testo", StringArgumentType.greedyString()).executes(c -> {
-					write(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "testo"));
+				.then(Commands.argument("testo", StringArgument.greedyString()).executes(c -> {
+					write(c.getSource().getPlayerOrException(), StringArgument.getString(c, "testo"));
 					return 1;
 				}))));
 	}

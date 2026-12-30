@@ -1,12 +1,12 @@
 package it.trapanimafia.vehicles.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.Giro;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.vehicles.Radio;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.VehicleType;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -105,7 +105,7 @@ public final class Autoradio {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (mc.player == null || mc.level == null) {
 				VOCI.clear();
 				mine = false;

@@ -2,6 +2,7 @@ package it.trapanimafia.events.vita;
 
 import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.factions.FactionsFeature;
@@ -26,7 +27,6 @@ import it.trapanimafia.world.live.OpenGround;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -104,7 +104,7 @@ public final class Festicciola {
 			MANGIATA.clear();
 			PROPRIE.clear();
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				tick(level);
 			}
@@ -242,8 +242,17 @@ public final class Festicciola {
 		}
 	}
 
+	/** When a player last had their presents: the day of one's birthday can be put right on the phone, the year still has only one. */
+	private static final it.trapanimafia.core.Oggi REGALI = new it.trapanimafia.core.Oggi("compleanno_mio");
+
 	/** The candles of a player are out: a present, and the envelope of the grandmother. */
 	private static void regalo(ServerPlayer p) {
+		long day = CityCalendar.day(p.level().getOverworldClockTime());
+		if (REGALI.getOrDefault(p.getUUID(), -999) + CityCalendar.CYCLE > day) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.compleanno.tuo.gia").withStyle(ChatFormatting.GRAY));
+			return;
+		}
+		REGALI.put(p.getUUID(), day);
 		String gift = List.of("trapani_mafia:pupo", "trapani_mafia:torrone", "trapani_mafia:ciondolo_corallo", "minecraft:book").get(p.getRandom().nextInt(4));
 		ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(gift)));
 		if (!p.getInventory().add(stack)) {

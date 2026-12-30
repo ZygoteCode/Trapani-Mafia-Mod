@@ -2,6 +2,7 @@ package it.trapanimafia.factions;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniEvents;
@@ -18,7 +19,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -132,7 +132,7 @@ public final class FactionsFeature implements ModInitializer {
 			province(server);
 		});
 		// a day in the province: alliances, networks, once a cycle an operation; the news tell it
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 37) {
 				ProvinceWorld.State s = province(server);
 				long day = RoutinePlanner.day(server.overworld().getOverworldClockTime());
@@ -144,7 +144,7 @@ public final class FactionsFeature implements ModInitializer {
 		it.trapanimafia.phone.NewsDesk.addSpecial(day -> ProvinceWorld.news(provinceNow, day));
 		it.trapanimafia.phone.NewsDesk.photographer(FactionsFeature::photograph);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> provinceNow = null);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			long clock = server.overworld().getOverworldClockTime();
 			if (Math.floorMod(clock, 24000L) == 0 && server.overworld().getAttached(RELATIONS) != null) {
 				server.overworld().setAttached(RELATIONS, FactionWorld.drift(server.overworld().getAttached(RELATIONS),
@@ -275,7 +275,7 @@ public final class FactionsFeature implements ModInitializer {
 		List<UUID> family = new ArrayList<>();
 		String familyName = assignFamily(player, family);
 		Profile profile = new Profile(true, role, faction == null ? "" : faction.id(), 0, Map.copyOf(rep), 0, List.copyOf(family),
-				familyName, List.of());
+				familyName, current.flags()); // what was written on them before stays: a debt with the fund is still a debt
 		setProfile(player, profile);
 		introduceFamily(player, family);
 		switch (role) {

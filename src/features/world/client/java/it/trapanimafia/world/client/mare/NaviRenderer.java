@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.mare;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
@@ -11,7 +12,6 @@ import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.live.mare.Nave;
 import it.trapanimafia.world.live.mare.Navigazione;
 import it.trapanimafia.world.live.mare.Viaggio;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -90,7 +90,7 @@ public final class NaviRenderer {
 		}
 		ModelLayerRegistry.registerModelLayer(WAKE, NaviMesh::scia);
 		LevelRenderEvents.COLLECT_SUBMITS.register(NaviRenderer::submit);
-		ClientTickEvents.END_CLIENT_TICK.register(NaviRenderer::tick);
+		RiparoClient.ogni(NaviRenderer::tick);
 	}
 
 	/** The models, baked again when the game has loaded its resources again. */

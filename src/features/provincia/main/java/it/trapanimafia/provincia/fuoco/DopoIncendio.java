@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.Oggi;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
@@ -27,7 +28,6 @@ import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -73,7 +73,7 @@ public final class DopoIncendio {
 	static void register() {
 		aree = new DelMondo<>("aree_bruciate", Area.CODEC.listOf(), List.of());
 		piante = new DelMondo<>("rimboschimento", Codec.unboundedMap(Codec.STRING, Codec.LONG), Map.of());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 23) {
 				tick(level);
 			}

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
@@ -30,7 +31,6 @@ import it.trapanimafia.world.guide.Orari;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -117,7 +117,9 @@ public final class Commissioni implements DialogueOptions.Provider {
 	}
 
 	/** When the last box of somebody left: not another one for a week. */
-	private static final java.util.Map<String, Long> FATTI_GIU = new java.util.HashMap<>();
+	private static final it.trapanimafia.core.Oggi FATTI_GIU = new it.trapanimafia.core.Oggi("commissione_giu");
+	/** Who has been helped today, whoever did it: they need nothing else until tomorrow. */
+	private static final it.trapanimafia.core.Oggi AIUTATI = new it.trapanimafia.core.Oggi("commissione_fatta");
 
 	static boolean spedito(UUID mother, long day) {
 		return day - FATTI_GIU.getOrDefault(mother.toString(), Long.MIN_VALUE / 2) < 7;
@@ -130,7 +132,7 @@ public final class Commissioni implements DialogueOptions.Provider {
 		PayloadTypeRegistry.serverboundPlay().register(Chiedi.TYPE, Chiedi.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Chiedi.TYPE, (c, context) -> chiede(context.player(), c));
 		DialogueOptions.register(new Commissioni());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 9) {
 				for (ServerPlayer p : List.copyOf(level.players())) {
 					Commissione c = p.getAttached(IN_CORSO);
@@ -170,7 +172,7 @@ public final class Commissioni implements DialogueOptions.Provider {
 			return;
 		}
 		long clock = npc.level().getOverworldClockTime();
-		if (bisogno(s, Comuni.of(town), r, CityCalendar.day(clock), CityCalendar.hour(clock)) != null) {
+		if (AIUTATI.getOrDefault(r.id(), -1) != CityCalendar.day(clock) && bisogno(s, Comuni.of(town), r, CityCalendar.day(clock), CityCalendar.hour(clock)) != null) {
 			out.add(new DialogueOptions.Option("commissione", Component.translatable(KEY + "opzione"), 27));
 		}
 	}
@@ -184,7 +186,7 @@ public final class Commissioni implements DialogueOptions.Provider {
 		}
 		Comuni.Profilo c = Comuni.of(town);
 		long clock = npc.level().getOverworldClockTime(), day = CityCalendar.day(clock);
-		String kind = bisogno(s, c, r, day, CityCalendar.hour(clock));
+		String kind = AIUTATI.getOrDefault(r.id(), -1) == day ? null : bisogno(s, c, r, day, CityCalendar.hour(clock));
 		if (kind == null) {
 			return null;
 		}
@@ -378,6 +380,8 @@ public final class Commissioni implements DialogueOptions.Provider {
 		int k = r == null ? 0 : r.identity().index() % 3;
 		if (c.tipo().equals(GIU)) {
 			FATTI_GIU.put(c.persona(), day);
+		} else if (r != null) {
+			AIUTATI.put(r.id(), day);
 		}
 		if (r != null) {
 			r.relation(p.getUUID()).changeAffinity(14);

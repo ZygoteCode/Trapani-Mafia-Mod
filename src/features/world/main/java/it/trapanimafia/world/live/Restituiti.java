@@ -3,6 +3,7 @@ package it.trapanimafia.world.live;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityRepository;
@@ -19,7 +20,6 @@ import it.trapanimafia.world.signals.Premises;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -73,7 +73,7 @@ public final class Restituiti {
 	public static void init() {
 		Saved.DONE.identifier();
 		Premises.open(Restituiti::people);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 13 && !given.isEmpty()) {
 				tick(level);
 			}

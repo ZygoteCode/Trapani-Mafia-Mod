@@ -1,12 +1,12 @@
 package it.trapanimafia.events.client;
 
 import it.trapanimafia.arredi.AccendibileBlock;
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.TeleDrepano;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.client.StagioniClient;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -23,7 +23,7 @@ final class Canali {
 	}
 
 	static void register() {
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (mc.level == null || mc.player == null || mc.level.dimension() != TrapaniWorld.LEVEL) {
 				if (!on.isEmpty()) {
 					on = "";

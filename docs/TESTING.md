@@ -9,6 +9,8 @@ Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra:
 
 | Classe | Cosa verifica |
 |---|---|
+| `FileDelGiocoTest` | quello che il gioco rifiuta o rovina quando legge i file della mod: modelli più lunghi di tre blocchi o colori presi fuori dal disegno, disegni dei blocchi con lati che il sedici non divide, oggetti creati prima del tempo |
+| `DebitiTest` | chi deve restituire dà quello che ha, mai di più |
 | `UtmTest` | proiezione WGS84 → UTM 33N contro valori di riferimento calcolati con **PROJ 9.5.1** (pyproj) entro 1 mm; ritorno inverso entro 1 cm; origine della griglia; orientamento degli assi |
 | `Polygon2Test` | poligoni con cortili (fori), intersezioni di scansione, distanza dai bordi, area, baricentro |
 | `CityDataIOTest` | andata e ritorno del formato binario (edifici, lotti, strade, aree, POI, mura, maschera terra/mare); rifiuto di file estranei |
@@ -249,6 +251,10 @@ Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra:
 | `SilvestroPostiTest` | sul suolo come lo costruisce il generatore, con alberi, lampioni e muri: il palco trova posto in tutte e otto le piazze, l'avviso del sindaco nei tre comuni che hanno un'ordinanza, il resto nei tre giorni attorno alla piazza, a San Pietro e in spiaggia, e niente sta sopra qualcos'altro |
 | `TempoTest` | tre ore e poi cinque, una volta sola; mezz'ora è una pausa, a piedi torna prima; un'ora in tasca; i sette giorni; ogni app del telefono ha qui il suo nome; i venti euro in 4.096 strade (tre risposte, o nessuno): sei scene, al massimo 42 giorni; in tutta la mod niente su cui scommettere e nessun soldo che arrivi per caso |
 | `./gradlew controllaJar` | i due file della mod aperti e guardati: niente del secondo nel primo |
+
+## Il gioco acceso, comandato riga per riga
+
+`tools/gioco.py` accende il gioco su uno schermo nascosto e gli fa fare quello che si scrive: le parti dello scenario, le prove a tappeto, le fotografie. Come si usa, che cosa si è trovato e che cosa resta: [COLLAUDO.md](COLLAUDO.md).
 
 ## Test d'integrazione nel client reale — `.\gradlew.bat runAutotestCity`
 

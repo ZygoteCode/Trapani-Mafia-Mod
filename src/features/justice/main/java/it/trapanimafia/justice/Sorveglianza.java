@@ -1,13 +1,13 @@
 package it.trapanimafia.justice;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
 import it.trapanimafia.missions.Mission;
 import it.trapanimafia.missions.MissionsFeature;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -27,7 +27,7 @@ final class Sorveglianza {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 400 == 211) {
 				tick(server);
 			}

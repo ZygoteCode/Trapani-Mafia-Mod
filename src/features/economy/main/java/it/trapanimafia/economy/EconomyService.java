@@ -57,6 +57,11 @@ public final class EconomyService {
 		return true;
 	}
 
+	/** Something that has to be given back, like a deposit: what there is at once, the rest as soon as there is some. @return what is still owed */
+	public static long owe(ServerPlayer player, long cents, String reason, String counterparty) {
+		return cents <= 0 ? 0 : Debiti.deve(player, cents, reason, counterparty);
+	}
+
 	public static void earn(ServerPlayer player, long cents, boolean toBank, String reason, String counterparty) {
 		if (cents <= 0) {
 			return;

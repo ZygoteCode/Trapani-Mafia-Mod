@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -15,7 +16,6 @@ import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.CityTerrain;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -75,7 +75,7 @@ public final class Acqua implements DialogueOptions.Provider {
 			return k == 0 ? "trapani_mafia.news.special.acqua_allerta" : k == TurniIdrici.ALERT ? "trapani_mafia.news.special.acqua_turni"
 					: k == TurniIdrici.ALERT + TurniIdrici.TURNS ? "trapani_mafia.news.special.acqua_rientro" : null;
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 100 == 61) {
 				tick(level);
 			}

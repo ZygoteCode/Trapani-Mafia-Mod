@@ -1,5 +1,6 @@
 package it.trapanimafia.ombre.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.ombre.Messaggi.Gira;
 import it.trapanimafia.ombre.OmbreSuoni;
@@ -7,7 +8,6 @@ import it.trapanimafia.ombre.Riprese;
 import it.trapanimafia.provincia.client.Tela;
 import it.trapanimafia.realestate.compra.Disegno;
 import it.trapanimafia.realestate.compra.Disegno.Forma;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -32,7 +32,7 @@ final class Cinema {
 			context.client().getSoundManager().play(SimpleSoundInstance.forLocalAmbience(s.ticks() > 50 ? OmbreSuoni.STACCO_LUNGO : OmbreSuoni.STACCO, 1, 0.9f));
 		}));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(() -> gira = null));
-		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+		RiparoClient.ogni(mc -> {
 			if (gira != null && (mc.gui.screen() instanceof PauseScreen || ++gone > gira.ticks())) {
 				gira = null;
 			}

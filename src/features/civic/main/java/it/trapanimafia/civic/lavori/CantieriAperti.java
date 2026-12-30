@@ -5,6 +5,7 @@ import it.trapanimafia.civic.edilizia.CantiereEdile;
 import it.trapanimafia.civic.edilizia.Ponteggi;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.core.TrapaniSounds;
@@ -30,7 +31,6 @@ import it.trapanimafia.world.live.SensiAlternati;
 import it.trapanimafia.world.live.SensiAlternati.Lavoro;
 import it.trapanimafia.world.live.SensiAlternati.Sito;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -124,7 +124,7 @@ public final class CantieriAperti implements DialogueOptions.Provider {
 			TrafficDirector.favoured = -1;
 		});
 		UseItemCallback.EVENT.register((player, level, hand) -> player instanceof ServerPlayer p && level instanceof ServerLevel city && p.getItemInHand(hand).is(PALETTA) ? change(city, p) : InteractionResult.PASS);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 5 == 1) {
 				tick(server);
 			}

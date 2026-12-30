@@ -1,6 +1,7 @@
 package it.trapanimafia.justice;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.factions.Faction;
@@ -12,7 +13,6 @@ import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -52,7 +52,7 @@ public final class Programma implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new Programma());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 41) {
 				tick(server);
 			}

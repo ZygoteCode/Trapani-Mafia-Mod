@@ -1,6 +1,7 @@
 package it.trapanimafia.events.chiesa;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
@@ -27,7 +28,6 @@ import it.trapanimafia.world.guide.Messe;
 import it.trapanimafia.world.guide.Messe.Tipo;
 import it.trapanimafia.world.guide.Orari;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -85,7 +85,7 @@ public final class Cerimonie implements DialogueOptions.Provider {
 		});
 		Programme.register(Cerimonie::duty);
 		DialogueOptions.register(new Cerimonie());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 13) {
 				tick(level);
 			}

@@ -1,6 +1,7 @@
 package it.trapanimafia.justice;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
@@ -16,7 +17,6 @@ import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -53,7 +53,7 @@ final class Borseggi implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Borseggi());
 		Programme.register(Borseggi::duty);
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 40 == 29) {
 				tick(server);
 			}

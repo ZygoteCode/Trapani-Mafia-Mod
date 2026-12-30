@@ -1,5 +1,6 @@
 package it.trapanimafia.vehicles;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.vehicles.net.TaxiPayloads;
 import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.TrapaniCommands;
@@ -140,7 +141,7 @@ public final class VehiclesFeature implements ModInitializer {
 				KEYS.put(kind, TrapaniItems.register("chiavi_" + kind.id(), p -> new VehicleKeyItem(p, kind), new Item.Properties().stacksTo(1)));
 			}
 		}
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				TrafficDirector.get().tick(level);
 				TaxiService.tick(level);

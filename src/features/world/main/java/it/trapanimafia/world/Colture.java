@@ -1,9 +1,9 @@
 package it.trapanimafia.world;
 
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.core.provincia.Tempo;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -87,7 +87,7 @@ public final class Colture {
 		MURETTO_SECCO = block("muretto_secco", Muretto::new, stone(MapColor.SAND).forceSolidOn());
 		MURO_SECCO_LAVICO = block("muro_secco_lavico", Block::new, stone(MapColor.COLOR_BLACK));
 		MURETTO_SECCO_LAVICO = block("muretto_secco_lavico", Muretto::new, stone(MapColor.COLOR_BLACK).forceSolidOn());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 0) {
 				day(it.trapanimafia.core.CityCalendar.day(level.getOverworldClockTime()));
 			}

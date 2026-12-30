@@ -190,6 +190,17 @@ class AziendaTest {
 		assertTrue(large > plain * 1.5 && office < plain && idle < 0, "an office is for who has something to sell");
 	}
 
+	/** Asked when the till was empty, answered when it was full: what goes in is what has been paid, not a cent more [NC3-350]. */
+	@Test
+	void aPartnerPutsInWhatTheyPaid() {
+		Impresa i = aperta(Forma.SRL, 3);
+		i.cassa = 0;
+		long price = i.ingresso();
+		i.cassa = 500_000;
+		assertTrue(i.ingresso() > price && i.entra("b", "Vito", 40, price));
+		assertEquals(500_000 + price, i.cassa);
+	}
+
 	@Test
 	void theParts() {
 		Impresa i = aperta(Forma.SRL, 3);

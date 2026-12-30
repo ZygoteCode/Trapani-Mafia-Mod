@@ -9,6 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.NewsDesk;
@@ -26,7 +27,6 @@ import it.trapanimafia.world.live.OpenGround;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
 import it.trapanimafia.world.signals.Sensi;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
@@ -213,7 +213,7 @@ final class Velocita {
 		TrafficDirector.passo = (x, z, day, hour) -> before.at(x, z, day, hour) * freno(x, z);
 		Tocco.on(Velocita::tocca, "autovelox", "autovelox_coperto");
 		NewsDesk.addSpecial(day -> day == dati().dal && accesi(day) ? "trapani_mafia.news.special.autovelox" : null);
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 2 == 1) {
 				tick(level);
 			}

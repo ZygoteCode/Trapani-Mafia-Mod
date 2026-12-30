@@ -2,6 +2,15 @@
 
 ## 0.11.0 — in corso
 
+### Il gioco acceso davvero (fase 33, in corso)
+- **La mod riparte**: con l'ultimo codice il mondo non si apriva più. Adesso sì, ed è stata guardata dentro il gioco, strada per strada.
+- **Una cosa che si rompe non rompe più tutto.** Se un banco, una coda o un cittadino sbagliano, si fermano loro; la tua serata continua.
+- **Da lontano i muri non sfarfallano più.**
+- **Infermieri in corsia, macellai al banco**, un giornalista in ogni città: prima capitava che non ci fosse nessuno. Vale anche per il tuo mondo.
+- **Soldi puliti**: quindici modi per farsi pagare due volte la stessa cosa, chiusi. E la caparra dell'inquilino gli torna, anche se l'hai già spesa.
+- **`/trapani vai comune`** porta in tutti e venticinque i comuni della provincia.
+- **Telefono più leggibile**: nomi, numeri e date non si accavallano più.
+
 ### Strade vere (fase 32-bis)
 - **I muri storti corrono dritti.** Sul Corso, tra la Cattedrale e il mare, niente più scalini nelle facciate: finestre, balconi e cornici stanno in fila come nella via vera. Il tuo mondo non cambia di un blocco, cambia come si disegna. È una prova: se ti piace, si allarga a tutta la città.
 - **Si sale davvero.** Una via sotto Erice non è più una scaletta: è una salita, per gli occhi, per i piedi e per le ruote. Anche questa in prova.

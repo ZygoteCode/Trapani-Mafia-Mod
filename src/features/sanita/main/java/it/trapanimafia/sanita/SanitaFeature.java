@@ -1,6 +1,7 @@
 package it.trapanimafia.sanita;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniEvents;
 import it.trapanimafia.phone.PhoneService;
@@ -10,7 +11,6 @@ import it.trapanimafia.world.live.SetUps;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,7 +64,7 @@ public final class SanitaFeature implements ModInitializer {
 		it.trapanimafia.vehicles.Soste.register(Donatori::parcheggio);
 		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().filter(p -> !TurnoMezzo.fuori(p.sosta()[0], p.sosta()[1])).map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
 				(float) p.sosta()[2], false, "", 0, 24)).toList());
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				Soccorsi.tick(level);
 				Accoglienza.tick(level);
@@ -137,13 +137,13 @@ public final class SanitaFeature implements ModInitializer {
 				numero(p);
 			}
 		});
-		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("salute").requires(TrapaniCommands.ADMIN).then(Commands.argument("condizione", StringArgumentType.word()).suggests((c, b) -> {
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("salute").requires(TrapaniCommands.ADMIN).then(Commands.argument("condizione", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> {
 			Condizione.tutte().stream().filter(Condizione::tutti).forEach(o -> b.suggest(o.id()));
 			b.suggest("niente");
 			return b.buildFuture();
-		}).executes(c -> {
+		})).executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
-			String what = StringArgumentType.getString(c, "condizione");
+			String what = StringArgument.getString(c, "condizione");
 			if (what.equals("niente")) {
 				SaluteServer.metti(p, SaluteServer.di(p).guarita());
 				SaluteServer.dici(p);

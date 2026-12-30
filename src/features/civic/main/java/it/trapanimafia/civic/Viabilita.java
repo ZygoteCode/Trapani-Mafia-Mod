@@ -1,6 +1,7 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -12,7 +13,6 @@ import it.trapanimafia.vehicles.ProfiloTraffico;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -41,7 +41,7 @@ final class Viabilita {
 	}
 
 	static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 23) {
 				tick(level);
 			}

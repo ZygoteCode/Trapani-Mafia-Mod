@@ -1,7 +1,8 @@
 package it.trapanimafia.silvestro;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.Riparo;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.TrapaniCommands;
@@ -14,7 +15,6 @@ import it.trapanimafia.silvestro.Catalogo.Prodotto;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.ChatFormatting;
@@ -118,7 +118,7 @@ public final class SilvestroFeature implements ModInitializer {
 			Annali.cambia(p, Diario::scottato);
 			Bilancio.segna(p.level().getServer(), Libretto.giorno(p), Bilancio.Che.SCOTTATO, 1);
 		});
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL || ResidentsFeature.census() == null) {
 				return;
 			}
@@ -212,25 +212,25 @@ public final class SilvestroFeature implements ModInitializer {
 			return 1;
 		})));
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("silvestro").requires(TrapaniCommands.ADMIN).executes(c -> dice(c.getSource()))
-				.then(Commands.literal("ordinanza").then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> b.suggest("vera").suggest("spenta").buildFuture()).executes(c -> {
-					String which = StringArgumentType.getString(c, "quale");
+				.then(Commands.literal("ordinanza").then(Commands.argument("quale", StringArgument.word()).suggests(TrapaniCommands.suggerisce((c, b) -> b.suggest("vera").suggest("spenta").buildFuture())).executes(c -> {
+					String which = StringArgument.getString(c, "quale");
 					if (!which.equals("vera") && !which.equals("spenta")) {
 						return 0;
 					}
 					TrapaniConfig.get().newYear.ordinance = which;
 					TrapaniConfig.salva();
 					return dice(c.getSource());
-				}))).then(Commands.literal("notte_tranquilla").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
-					TrapaniConfig.get().newYear.quietNight = BoolArgumentType.getBool(c, "si");
+				}))).then(Commands.literal("notte_tranquilla").then(Commands.argument("si", BooleanArgument.bool()).executes(c -> {
+					TrapaniConfig.get().newYear.quietNight = BooleanArgument.getBool(c, "si");
 					TrapaniConfig.salva();
 					c.getSource().getServer().getPlayerList().getPlayers().forEach(Libretto::manda); // their screens too
 					return dice(c.getSource());
-				}))).then(Commands.literal("spettacolo").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
-					TrapaniConfig.get().newYear.show = BoolArgumentType.getBool(c, "si");
+				}))).then(Commands.literal("spettacolo").then(Commands.argument("si", BooleanArgument.bool()).executes(c -> {
+					TrapaniConfig.get().newYear.show = BooleanArgument.getBool(c, "si");
 					TrapaniConfig.salva();
 					return dice(c.getSource());
-				}))).then(Commands.literal("data_vera").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
-					TrapaniConfig.get().events.realNewYear = BoolArgumentType.getBool(c, "si");
+				}))).then(Commands.literal("data_vera").then(Commands.argument("si", BooleanArgument.bool()).executes(c -> {
+					TrapaniConfig.get().events.realNewYear = BooleanArgument.getBool(c, "si");
 					TrapaniConfig.salva();
 					return dice(c.getSource());
 				})))));

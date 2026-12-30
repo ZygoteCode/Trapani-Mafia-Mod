@@ -1,11 +1,11 @@
 package it.trapanimafia.world.live.mare;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.Colture;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.Porti;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +22,7 @@ public final class Sbarco {
 	}
 
 	public static void register() {
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 9) {
 				for (ServerPlayer p : level.players()) {
 					if (!p.isSpectator() && level.getBlockState(p.blockPosition().below()).is(Colture.PONTE_NAVE)) {

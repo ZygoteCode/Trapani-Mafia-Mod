@@ -1,5 +1,6 @@
 package it.trapanimafia.silvestro.client;
 
+import it.trapanimafia.client.RiparoClient;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.SanSilvestro;
@@ -9,7 +10,6 @@ import it.trapanimafia.silvestro.SilvestroSuoni;
 import it.trapanimafia.silvestro.Spettacolo;
 import it.trapanimafia.silvestro.Spettacolo.Tiro;
 import it.trapanimafia.world.client.EffettiClient;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -55,7 +55,7 @@ final class Notte {
 			tiri = List.of();
 			festa = rado = null;
 		});
-		ClientTickEvents.END_CLIENT_TICK.register(Notte::tick);
+		RiparoClient.ogni(Notte::tick);
 	}
 
 	private static void tick(Minecraft mc) {

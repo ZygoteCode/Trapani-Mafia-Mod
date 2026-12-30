@@ -1,6 +1,7 @@
 package it.trapanimafia.quotidiano;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.quotidiano.sportelli.CartaItem;
 import it.trapanimafia.quotidiano.sportelli.Sportelli;
@@ -18,7 +19,6 @@ import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.world.item.Item;
 
 /**
@@ -60,7 +60,7 @@ public final class QuotidianoFeature implements ModInitializer {
 		Studi.register();
 		Serate.register();
 		Calendario.register();
-		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+		Riparo.mondo(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL || ResidentsFeature.census() == null) {
 				return;
 			}

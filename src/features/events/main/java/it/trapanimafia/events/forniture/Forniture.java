@@ -2,6 +2,7 @@ package it.trapanimafia.events.forniture;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.TrapaniSounds;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -24,7 +25,6 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityFeatures;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -92,7 +92,7 @@ public final class Forniture implements DialogueOptions.Provider {
 	public static void register() {
 		DialogueOptions.register(new Forniture());
 		ShopStock.refill = (shop, day) -> day == today && UNSIGNED.contains(shop) ? Rifornimenti.share(FRESH.contains(shop), false) : 1.0;
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (!UNLOADING.isEmpty()) {
 				drive(server);
 			}

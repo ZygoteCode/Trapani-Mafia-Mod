@@ -1,12 +1,12 @@
 package it.trapanimafia.events.porto;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.events.EventsFeature;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -55,7 +55,7 @@ public final class PortoMerci {
 	}
 
 	public static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(PortoMerci::tick);
+		Riparo.server(PortoMerci::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			LORRIES.clear();
 			DONE.clear();

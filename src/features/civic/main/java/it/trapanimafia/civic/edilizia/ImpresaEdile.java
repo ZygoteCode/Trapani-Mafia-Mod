@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
@@ -21,7 +22,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.SetUps;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -70,7 +70,7 @@ public final class ImpresaEdile implements DialogueOptions.Provider {
 				ImpresaEdile.tasto(p, action);
 			}
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 60 == 41) {
 				tick(server);
 			}
@@ -231,6 +231,7 @@ public final class ImpresaEdile implements DialogueOptions.Provider {
 			return;
 		}
 		Map<String, Appalto> all = new HashMap<>(now.aperti);
+		stato.salva(server, new Stato(now.aperti, due)); // the days are counted before anybody is paid
 		for (long d = Math.max(now.contato + 1, due - 60); d <= due; d++) {
 			for (Map.Entry<String, Appalto> e : List.copyOf(all.entrySet())) {
 				Appalto a = e.getValue();

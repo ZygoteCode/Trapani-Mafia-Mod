@@ -3,6 +3,7 @@ package it.trapanimafia.provincia;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.ModLang;
+import it.trapanimafia.core.Riparo;
 import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.core.provincia.Allerte.Allerta;
 import it.trapanimafia.core.provincia.Allerte.Livello;
@@ -12,7 +13,6 @@ import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.fuoco.Rischio;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,7 +40,7 @@ public final class AllerteMeteo implements DialogueOptions.Provider {
 		java.util.function.LongPredicate before = DailyEvents.schoolShut;
 		DailyEvents.schoolShut = day -> Allerte.scuoleChiuse(day) || before.test(day);
 		DialogueOptions.register(new AllerteMeteo());
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Riparo.server(server -> {
 			if (server.getTickCount() % 100 == 57) {
 				avvisa(server);
 			}
