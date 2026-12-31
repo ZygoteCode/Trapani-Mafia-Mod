@@ -1,6 +1,14 @@
-# Pubblicazione su Modrinth e CurseForge (fase 33)
+# Pubblicazione (fase 33)
 
-Questa pagina prepara la pubblicazione: i testi, le categorie, i file e i controlli. **Caricare la mod è un passo del proprietario del progetto**, con i suoi account: niente viene pubblicato da solo, mentre il repository è pubblico per scelta del proprietario dal 20 dicembre 2026.
+## Su GitHub
+
+Il repository è pubblico per scelta del proprietario dal 20 dicembre 2026, e la **v0.11.0** è la prima versione pubblicata, il 31 dicembre 2026, con il suo sì: [https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0). Il rilascio contiene un file solo, `trapani-mafia-0.11.0.jar`. Il secondo, «Ombre» (18+), non c'è: aspetta una decisione a parte.
+
+Come si fa: i controlli qui sotto, il jar provato come lo ha chi lo scarica (`python tools/gioco.py --rilascio avvia`, [COLLAUDO.md](COLLAUDO.md)), il commit, `gh release create v<versione> build/libs/trapani-mafia-<versione>.jar --target main`, e poi il file riscaricato e confrontato.
+
+## Su Modrinth e CurseForge
+
+Quello che segue prepara la pubblicazione lì: i testi, le categorie, i file e i controlli. **Caricarla è un passo del proprietario del progetto**, con i suoi account.
 
 ## Il file da caricare
 

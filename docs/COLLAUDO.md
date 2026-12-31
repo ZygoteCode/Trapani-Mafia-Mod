@@ -178,8 +178,12 @@ Ci si è arrivati in due volte. Il primo giro, trentatré parti, aveva trovato a
 
 Poi la rassegna di tutto quello che si monta in strada in ventotto giorni, le creature piccole da vicino, la pioggia, la notte, e due giorni di gioco a tutta velocità.
 
+## Il file come lo ha chi lo scarica
+
+`python tools/gioco.py --rilascio avvia` accende il gioco come lo ha un giocatore: il Minecraft ufficiale, Fabric Loader, gli argomenti che passa il launcher, e nella cartella `mods` due file soltanto, il jar in `build/libs` e Fabric API. Niente del progetto è a portata di mano, e le parti che valgono solo in sviluppo sono spente. Si fa prima di ogni rilascio. La v0.11.0, il 31 dicembre: dodici parti, 1.805 controlli, nessun errore. Sei con i 4 GB che il launcher dà al gioco su un computer da 16, sei con i 2 GB di uno da 8: anche lì si gioca, a 174 fotogrammi al secondo con una RTX 2060.
+
 ## Che cosa resta
 
-Quello che aspetta il proprietario: il **server dedicato** con la prova di carico (serve l'EULA di Minecraft), i **GameTest** di Fabric, il siciliano riletto da chi lo parla a Trapani, i **muri dritti e le salite** in tutta la provincia ([STRADE_VERE.md](STRADE_VERE.md)), l'uscita della v0.11.0.
+Quello che aspetta il proprietario: il **server dedicato** con la prova di carico (serve l'EULA di Minecraft), i **GameTest** di Fabric, il siciliano riletto da chi lo parla a Trapani, i **muri dritti e le salite** in tutta la provincia ([STRADE_VERE.md](STRADE_VERE.md)).
 
 Due limiti che si conoscono: diciotto case su 1.066 non si salgono fino all'ultimo piano ([STRADE_VERE.md](STRADE_VERE.md), la prova di camminata), e con le salite dappertutto il pianterreno accanto ai portoni resta a scalini.

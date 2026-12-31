@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.11.0 — completa, da pubblicare
+## 0.11.0 — 2026-12-31
+
+La prima versione pubblicata: [scaricala da qui](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0).
 
 ### Il gioco acceso davvero (fase 33)
 - **La mod riparte**: con l'ultimo codice il mondo non si apriva più. Adesso sì, ed è stata guardata dentro il gioco, strada per strada.

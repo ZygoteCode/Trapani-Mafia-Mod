@@ -262,6 +262,7 @@ Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra:
 | `SerateTest` | tre film di otto scene, ogni battuta in ogni posto; sessanta corse in tre modi (chi amministra il fiato batte chi parte a tutta, che batte chi cammina); il percorso vero sul lungomare, sempre all'asciutto; un corteo per ogni chiesa della città; la vasca solo di domenica; la gita |
 | `SilvestroPostiTest` | sul suolo come lo costruisce il generatore, con alberi, lampioni e muri: il palco trova posto in tutte e otto le piazze, l'avviso del sindaco nei tre comuni che hanno un'ordinanza, il resto nei tre giorni attorno alla piazza, a San Pietro e in spiaggia, e niente sta sopra qualcos'altro |
 | `TempoTest` | tre ore e poi cinque, una volta sola; mezz'ora è una pausa, a piedi torna prima; un'ora in tasca; i sette giorni; ogni app del telefono ha qui il suo nome; i venti euro in 4.096 strade (tre risposte, o nessuno): sei scene, al massimo 42 giorni; in tutta la mod niente su cui scommettere e nessun soldo che arrivi per caso |
+| `python tools/gioco.py --rilascio avvia` | il gioco acceso con il jar vero, il Minecraft ufficiale e gli argomenti del launcher, su uno schermo che nessuno vede ([COLLAUDO.md](COLLAUDO.md)) |
 | `./gradlew controllaJar` | i due file della mod aperti e guardati: niente del secondo nel primo |
 
 ## Il gioco acceso, comandato riga per riga

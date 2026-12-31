@@ -4,6 +4,9 @@
     python tools/gioco.py fai "vai -500 ~ 200 90 0; pronto; foto corso"      (or: fai -f file)
     python tools/gioco.py fine
 
+With --rilascio before the word (python tools/gioco.py --rilascio avvia ...) it is the mod as who downloads it has it: the official client, Fabric Loader, the arguments of the launcher, and in
+the folder «mods» two files, the jar in build/libs and Fabric API. It lives in run/prova-jar.
+
 «avvia» stays until the game closes; it needs the classes (gradlew clientClasses) and the file that «gradlew runAutotestCity» leaves in build/loom-cache/argFiles. Without --parti the whole
 scenario runs, then the game waits for lines; with --parti "" it only waits. --ferma-se: a command asked every fifteen seconds; when it fails the game is told to close.
 «fai» adds lines and waits until they are done; it prints what the game has said meanwhile. The lines are done by Regia.java:
@@ -18,8 +21,10 @@ scenario runs, then the game waits for lines; with --parti "" it only waits. --f
 """
 import argparse
 import ctypes
+import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -75,6 +80,45 @@ def command(a):
     return subprocess.list2cmdline([str(x) for x in line])
 
 
+def rilascio(a):
+    """The command of the launcher, with what a player has: nothing of the project is on the class path."""
+    loom = Path.home() / ".gradle" / "caches" / "fabric-loom"
+    version = re.search(r"^minecraft_version\s*=\s*(\S+)", (ROOT / "gradle.properties").read_text(encoding="utf-8"), re.M)[1]
+    ours = re.search(r"^mod_version\s*=\s*(\S+)", (ROOT / "gradle.properties").read_text(encoding="utf-8"), re.M)[1]
+    dev = (ROOT / "build" / "loom-cache" / "argFiles" / "runAutotestCity").read_text(encoding="utf-8").split("\n", 1)[1].replace('"', "").strip().split(";")
+    api = next(p for p in dev if re.search(r"[\\/]fabric-api-[^\\/]*\.jar$", p))
+    not_there = re.compile(r"net\.fabricmc\.fabric-api|[\\/](dev-launch-injector|fabric-log4j-util|mixinextras-fabric|minecraft-clientOnly|minecraft-common)-[^\\/]*$")
+    libraries = [p for p in dev if p.endswith(".jar") and not p.startswith(str(ROOT)) and not not_there.search(p)] + [str(loom / version / "minecraft-client.jar")]
+    mods = RUN / "mods"
+    shutil.rmtree(mods, ignore_errors=True)
+    mods.mkdir(parents=True)
+    for jar in (ROOT / "build" / "libs" / f"trapani-mafia-{ours}.jar", Path(api)):
+        shutil.copy2(jar, mods / jar.name)
+    arguments = json.loads((loom / version / "mojang_minecraft_info.json").read_text(encoding="utf-8"))["arguments"]
+    line = [java()]
+    for part in arguments["jvm"] + arguments["default-user-jvm"]:
+        rules = part.get("rules", []) if isinstance(part, dict) else []
+        if any(r["os"].get("arch") == "x86" or "max" in r["os"].get("versionRange", {}) for r in rules) or rules and all(r["os"].get("name") != "windows" for r in rules):
+            continue
+        value = part if isinstance(part, str) else part["value"]
+        line += [value] if isinstance(value, str) else value
+    if a.memoria != 4:  # another machine: the launcher gives a quarter of the memory, and four gigabytes at the most
+        line = [x for x in line if not str(x).startswith(("-XX:ErgoHeapSizeLimit", "-XX:MaxRAMPercentage"))] + [f"-Xmx{a.memoria}G"]
+    said = {"natives_directory": str(RUN / "natives"), "launcher_name": "prova", "launcher_version": "1", "classpath": ";".join(libraries)}
+    line = [re.sub(r"\$\{(\w+)\}", lambda m: said[m[1]], str(x)) for x in line]
+    config = (ROOT / ".gradle" / "loom-cache" / "launch.cfg").read_text(encoding="utf-8")
+    index, assets = (re.search(rf"^\t--{k}\n\t(.*)$", config, re.M)[1] for k in ("assetIndex", "assetsDir"))
+    line += [f"-XX:ActiveProcessorCount={a.processori}", "-Dtrapani.autotest=city", f"-Dtrapani.autotest.regia={LINES}", f"-Dtrapani.autotest.parti={a.parti or ''}"]
+    if a.mondo:
+        line.append(f"-Dtrapani.autotest.mondo={a.mondo}")
+    line += ["net.fabricmc.loader.impl.launch.knot.KnotClient", "--version", version, "--accessToken", "0", "--assetIndex", index, "--assetsDir", assets, "--gameDir", str(RUN), "--width", str(a.largo),
+             "--height", str(a.alto), "--username", "TrapaniQA"]
+    (RUN / "comando.txt").write_text("\n".join(line[1:]), encoding="utf-8")
+    # too long for a command line of Windows: Java reads it from a file
+    (RUN / "java.args").write_text("\n".join('"' + x.replace("\\", "\\\\") + '"' for x in line[1:]), encoding="utf-8")
+    return subprocess.list2cmdline([str(line[0]), f"@{RUN / 'java.args'}"])
+
+
 def avvia(a):
     user32, kernel32 = ctypes.WinDLL("user32", use_last_error=True), ctypes.WinDLL("kernel32", use_last_error=True)
     user32.CreateDesktopW.restype = wintypes.HANDLE
@@ -94,7 +138,7 @@ def avvia(a):
         sys.exit("no hidden desktop: the game is not started on the one in use")
     start, made = Startup(desktop=DESKTOP), Process()
     start.cb = ctypes.sizeof(start)
-    if not kernel32.CreateProcessW(None, ctypes.create_unicode_buffer(command(a)), None, None, False, 0x08000000, None, str(RUN), ctypes.byref(start), ctypes.byref(made)):
+    if not kernel32.CreateProcessW(None, ctypes.create_unicode_buffer(rilascio(a) if a.rilascio else command(a)), None, None, False, 0x08000000, None, str(RUN), ctypes.byref(start), ctypes.byref(made)):
         sys.exit(f"the game did not start: error {ctypes.get_last_error()}")
     print("game", made.pid, flush=True)
     asked = time.time()
@@ -134,6 +178,7 @@ def fai(a):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--rilascio", action="store_true", help="the jar in build/libs as who downloads it has it, in run/prova-jar")
     sub = p.add_subparsers(dest="what", required=True)
     s = sub.add_parser("avvia")
     s.add_argument("--mondo")
@@ -152,6 +197,10 @@ def main():
     s.add_argument("--largo", type=int, default=400)
     sub.add_parser("fine")
     a = p.parse_args()
+    if a.rilascio:
+        global RUN, LINES, LOG
+        RUN = ROOT / "run" / "prova-jar"
+        LINES, LOG = RUN / "regia.txt", RUN / "logs" / "latest.log"
     if a.what == "fine":
         with LINES.open("a", encoding="utf-8") as f:
             f.write("fine\n")

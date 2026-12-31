@@ -15,9 +15,9 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 *Foto fatte dentro il gioco il 30 dicembre 2026: nessun ritocco, nessuno shader.*
 
-**Indice:** [Stato del progetto](#stato-del-progetto-v0110-completa-da-pubblicare) · [Requisiti](#requisiti) · [Installazione](#installazione) · [Come si gioca](#come-si-gioca) · [Comandi](#comandi) · [Configurazione](#configurazione) · [Multiplayer](#multiplayer) · [Il repository](#il-repository) · [Compilazione](#compilazione) · [Sviluppo](#sviluppo) · [Documentazione](#documentazione) · [Crediti e licenze](#crediti-e-licenze)
+**Indice:** [Stato del progetto](#stato-del-progetto-v0110) · [Requisiti](#requisiti) · [Installazione](#installazione) · [Come si gioca](#come-si-gioca) · [Comandi](#comandi) · [Configurazione](#configurazione) · [Multiplayer](#multiplayer) · [Il repository](#il-repository) · [Compilazione](#compilazione) · [Sviluppo](#sviluppo) · [Documentazione](#documentazione) · [Crediti e licenze](#crediti-e-licenze)
 
-## Stato del progetto (v0.11.0 completa, da pubblicare)
+## Stato del progetto (v0.11.0)
 
 **Il collaudo dentro il gioco è finito** (fase 33, [docs/COLLAUDO.md](docs/COLLAUDO.md), 31 dicembre 2026), e con lui la roadmap. Il gioco acceso, guardato e corretto parte per parte: si sale di nuovo su funivia, aliscafo e treno, i Misteri hanno i loro portatori, le piazze si riempiono quando ci arrivi, `/trapani vai comune` porta proprio in piazza, e **la città si vede da lontano**, casa per casa, da Erice alle saline. Ventotto fotografie vere stanno accanto alla stessa vista nel gioco: da lì vengono il municipio col suo portone, San Martino rosa a Erice, la passeggiata della Torre di Ligny, il grande ficus della Villa. E niente scatti: si va in un paese mai visto senza che il gioco si fermi. Aspettano una decisione il server dedicato (serve l'EULA di Minecraft) e l'uscita della v0.11.0.
 
@@ -155,7 +155,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 **Le versioni, una riga ciascuna** (tutto il resto nel [CHANGELOG](CHANGELOG.md))
 
-- **v0.11.0**, completa e da pubblicare: tutta la provincia, il siciliano dappertutto, arredi e personaggi fatti in Blockbench, le fasi 9-33 della roadmap.
+- **v0.11.0**, la [prima pubblicata](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases) (31 dicembre 2026): tutta la provincia, il siciliano dappertutto, arredi e personaggi fatti in Blockbench, le fasi 9-33 della roadmap.
 - **v0.10.0**: la lettera sigillata per un gruppo della provincia, e il caso «La rete» per investigatori e giornalisti.
 - **v0.9.0**: sette gruppi immaginari nella provincia, con alleanze che cambiano e operazioni delle forze dell'ordine.
 - **v0.8.0**: gli adesivi all'alba contro il pizzo; mai un'attività vera tra i beni confiscati.
@@ -233,7 +233,7 @@ La roadmap completa è in [docs/ROADMAP.md](docs/ROADMAP.md). Gli studi da cui n
 ## Installazione
 
 1. Installa Fabric Loader per Minecraft 26.4.
-2. Copia il jar della mod (compilalo con `.\gradlew.bat build`: lo trovi in `build/libs/`; i rilasci compilati stanno nella cartella locale `dist/`, che non è nel repository) e Fabric API nella cartella `mods`.
+2. Scarica `trapani-mafia-0.11.0.jar` dalla [pagina dei rilasci](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases) e mettilo nella cartella `mods` insieme a [Fabric API](https://modrinth.com/mod/fabric-api). Chi preferisce compilarlo da sé usa `.\gradlew.bat build`: il file esce in `build/libs/`.
 3. Avvia il gioco, crea un mondo e digita `/trapani entra`.
 
 ## Come si gioca
