@@ -13,6 +13,7 @@ import it.trapanimafia.world.guide.Atlante;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.SplittableRandom;
 
 /**
@@ -58,7 +59,7 @@ public final class Stormi {
 	private record Made(CityData data, long day, List<Stormo> flocks) {
 	}
 
-	private static volatile Made made;
+	private static final Map<Long, Made> FENICOTTERI = new java.util.concurrent.ConcurrentHashMap<>(), ALTRI_STORMI = new java.util.concurrent.ConcurrentHashMap<>();
 
 	private Stormi() {
 	}
@@ -76,10 +77,27 @@ public final class Stormi {
 
 	/** Every flock of a day, the same for whoever asks. */
 	public static List<Stormo> of(CityData data, long day) {
-		Made m = made;
-		if (m == null || m.data != data || m.day != day) {
-			m = new Made(data, day, make(data, day));
-			made = m;
+		return delGiorno(FENICOTTERI, data, day, Stormi::make);
+	}
+
+	/** The same at once, whoever asks: for who wants to be taken to them now, on a day that has only just begun. */
+	public static List<Stormo> subito(CityData data, long day) {
+		FENICOTTERI.computeIfPresent(day, (d, made) -> made.data == data ? made : null);
+		return FENICOTTERI.computeIfAbsent(day, d -> new Made(data, d, make(data, d))).flocks;
+	}
+
+	/** Those of a day. The game does not wait for them, a tenth of a second the first time: they are worked out aside, and meanwhile there are those of before (phase 33). */
+	private static List<Stormo> delGiorno(Map<Long, Made> known, CityData data, long day, java.util.function.BiFunction<CityData, Long, List<Stormo>> make) {
+		Made old = known.get(day);
+		if (old != null && old.data != data) {
+			known.remove(day, old); // of another map
+		}
+		Made m = it.trapanimafia.world.Preparativi.aparte(known, day, d -> new Made(data, d, make.apply(data, d)));
+		if (m == null) {
+			return known.values().stream().filter(o -> o.data == data).max(java.util.Comparator.comparingLong((Made o) -> o.day)).map(o -> o.flocks).orElse(List.of());
+		}
+		if (known.size() > 4) {
+			known.keySet().removeIf(d -> d != day);
 		}
 		return m.flocks;
 	}
@@ -111,43 +129,40 @@ public final class Stormi {
 		return List.copyOf(out);
 	}
 
-	private static volatile Made others;
-
 	/** The egrets, the spoonbills, the avocets and the stilts of a day (phase 15): in small groups by the embankments, where the water is a palm deep, so that one sees them from the road. */
 	public static List<Stormo> altri(CityData data, long day) {
-		Made m = others;
-		if (m == null || m.data != data || m.day != day) {
-			SaltPans pans = SaltPans.of(data);
-			List<Stormo> out = new ArrayList<>();
-			int month = it.trapanimafia.core.provincia.Tempo.mese(day);
-			for (Specie kind : Specie.values()) {
-				if (kind == Specie.FENICOTTERO) {
-					continue;
-				}
-				SplittableRandom rng = new SplittableRandom(CityHash.mix(day * 6151 + kind.ordinal() * 977L + 0x7A4L));
-				List<Pan> basins = new ArrayList<>();
-				for (Pan p : pans.all()) {
-					if (p.kind() != Basin.CRUST && p.kind() != Basin.DRY && !(p.whole() && p.mapped()) && p.size() >= kind.vasca) {
-						basins.add(p);
-					}
-				}
-				int wanted = GRUPPI * kind.presenza(month) / 100, made = 0;
-				for (int tries = 0; made < wanted && tries < 2500 && !basins.isEmpty(); tries++) {
-					Polygon2 s = basins.get(rng.nextInt(basins.size())).shape();
-					double u = rng.nextDouble(), x = (s.minX + rng.nextDouble() * (s.maxX - s.minX)) / 10, z = (s.minZ + rng.nextDouble() * (s.maxZ - s.minZ)) / 10;
-					int birds = kind.da + (int) ((kind.a - kind.da + 1) * u * u);
-					double r = 0.7 * radius(birds);
-					// near enough to the bank to be seen, and with water all round
-					if (apart(out, x, z, 22) && clear(pans, x, z, r + kind.riva) && !clear(pans, x, z, r + kind.riva + 14)) {
-						out.add(new Stormo(ALTRI * (kind.ordinal()) + made, x, z, r, birds, kind));
-						made++;
-					}
+		return delGiorno(ALTRI_STORMI, data, day, Stormi::fai);
+	}
+
+	private static List<Stormo> fai(CityData data, long day) {
+		SaltPans pans = SaltPans.of(data);
+		List<Stormo> out = new ArrayList<>();
+		int month = it.trapanimafia.core.provincia.Tempo.mese(day);
+		for (Specie kind : Specie.values()) {
+			if (kind == Specie.FENICOTTERO) {
+				continue;
+			}
+			SplittableRandom rng = new SplittableRandom(CityHash.mix(day * 6151 + kind.ordinal() * 977L + 0x7A4L));
+			List<Pan> basins = new ArrayList<>();
+			for (Pan p : pans.all()) {
+				if (p.kind() != Basin.CRUST && p.kind() != Basin.DRY && !(p.whole() && p.mapped()) && p.size() >= kind.vasca) {
+					basins.add(p);
 				}
 			}
-			m = new Made(data, day, List.copyOf(out));
-			others = m;
+			int wanted = GRUPPI * kind.presenza(month) / 100, made = 0;
+			for (int tries = 0; made < wanted && tries < 2500 && !basins.isEmpty(); tries++) {
+				Polygon2 s = basins.get(rng.nextInt(basins.size())).shape();
+				double u = rng.nextDouble(), x = (s.minX + rng.nextDouble() * (s.maxX - s.minX)) / 10, z = (s.minZ + rng.nextDouble() * (s.maxZ - s.minZ)) / 10;
+				int birds = kind.da + (int) ((kind.a - kind.da + 1) * u * u);
+				double r = 0.7 * radius(birds);
+				// near enough to the bank to be seen, and with water all round
+				if (apart(out, x, z, 22) && clear(pans, x, z, r + kind.riva) && !clear(pans, x, z, r + kind.riva + 14)) {
+					out.add(new Stormo(ALTRI * (kind.ordinal()) + made, x, z, r, birds, kind));
+					made++;
+				}
+			}
 		}
-		return m.flocks;
+		return List.copyOf(out);
 	}
 
 	/** The basins flamingos feed in: the cold ones and the pink ones, large enough to be far from everybody. */

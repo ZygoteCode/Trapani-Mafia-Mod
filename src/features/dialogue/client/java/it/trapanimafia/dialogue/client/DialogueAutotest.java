@@ -26,6 +26,26 @@ final class DialogueAutotest {
 
 	static void register() {
 		List<Step> steps = new ArrayList<>();
+		// on the main street, at eleven of a morning: whoever comes first there is somebody to talk to
+		steps.add(ctx -> {
+			ctx.mc.gui.setScreen(null);
+			ctx.onServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "time set 5000");
+				int[] at = it.trapanimafia.world.CityRepository.get().streetMidpoint(it.trapanimafia.world.TrapaniWorld.ARRIVAL_STREET);
+				player.teleportTo(it.trapanimafia.world.TrapaniWorld.level(server), at[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(at[0] + 0.5, at[1] + 0.5), at[1] + 0.5, Set.of(), 90f, 0f, true);
+			});
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(20));
+		steps.add(ctx -> {
+			boolean[] somebody = new boolean[1];
+			ctx.onServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				somebody[0] = !player.level().getEntitiesOfClass(CittadinoEntity.class, player.getBoundingBox().inflate(80), e -> e.resident() != null).isEmpty();
+			});
+			return somebody[0] || ctx.stepTicks > 600;
+		});
 		steps.add(ctx -> {
 			ctx.onServer(server -> {
 				ctx.check(DialogueLibrary.get().lineCount() >= 100, "dialogue lines loaded from data packs: " + DialogueLibrary.get().lineCount());

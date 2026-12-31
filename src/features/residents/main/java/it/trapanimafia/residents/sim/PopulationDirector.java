@@ -53,6 +53,8 @@ public final class PopulationDirector {
 	/** The clock at the last run: when it jumps (a night slept through, a command) everybody is already where they have to be. */
 	private long lastClock = Long.MIN_VALUE;
 	private static final int LEAP = 200;
+	/** Whether the clock has leapt, and nobody has been set in their new place yet. */
+	private boolean leapt;
 
 	// telemetry
 	public long spawned, despawned, lastRunNanos, maxRunNanos, runs, totalRunNanos;
@@ -88,6 +90,7 @@ public final class PopulationDirector {
 			initCursor = 0;
 			provinceCursor = 0;
 			fresh = !province.isEmpty();
+			leapt = true;
 		}
 		lastClock = clock;
 		if (!planned) {
@@ -104,7 +107,9 @@ public final class PopulationDirector {
 			passNanos += System.nanoTime() - t0;
 			planned = initCursor >= all.size();
 			if (planned) {
-				it.trapanimafia.TrapaniMafiaMod.LOGGER.info("Popolazione: {} programmi da capo in {} passi, {} ms di lavoro", all.size(), passTicks, ms(passNanos));
+				int[] many = {all.size(), passTicks};
+				String took = ms(passNanos);
+				scrive(() -> it.trapanimafia.TrapaniMafiaMod.LOGGER.info("Popolazione: {} programmi da capo in {} passi, {} ms di lavoro", many[0], many[1], took));
 			}
 		} else if (second) {
 			for (int i = 0; i < cfg.simulationSlice && !all.isEmpty(); i++) {
@@ -162,15 +167,20 @@ public final class PopulationDirector {
 		TrapaniConfig.Performance perf = TrapaniConfig.get().performance;
 		if (dt > perf.tickBudgetWarnMillis * 1_000_000L && ticks - lastBudgetWarning >= 20 * 60) {
 			lastBudgetWarning = ticks;
-			it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Popolazione: esecuzione di {} ms oltre il budget di {} ms ({} cittadini attivi): citta' {}, chi c'e' in provincia {}, i loro piani {}, griglia {}, uscite {}, comparse {}, posti {}, discorsi {}{}",
-					ms(dt), perf.tickBudgetWarnMillis, active.size(), ms(t1 - t0), ms(t2 - t1), ms(t3 - t2), ms(t4 - t3), ms(t5 - t4), ms(t6 - t5), ms(t7 - t6), ms(t0 + dt - t7),
-					slow == null || slowFor < 3_000_000 ? "" : "; " + ms(slowFor) + " ms solo per " + slow.fullName() + " (" + slow.activity + " a " + slow.targetX + " " + slow.targetZ + (slow.journey == null ? "" : ", in cammino") + ")");
+			Object[] said = {ms(dt), perf.tickBudgetWarnMillis, active.size(), ms(t1 - t0), ms(t2 - t1), ms(t3 - t2), ms(t4 - t3), ms(t5 - t4), ms(t6 - t5), ms(t7 - t6), ms(t0 + dt - t7),
+					slow == null || slowFor < 3_000_000 ? "" : "; " + ms(slowFor) + " ms solo per " + slow.fullName() + " (" + slow.activity + " a " + slow.targetX + " " + slow.targetZ + (slow.journey == null ? "" : ", in cammino") + ")"};
+			scrive(() -> it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Popolazione: esecuzione di {} ms oltre il budget di {} ms ({} cittadini attivi): citta' {}, chi c'e' in provincia {}, i loro piani {}, griglia {}, uscite {}, comparse {}, posti {}, discorsi {}{}", said));
 		}
 		if (perf.telemetry && runs % 60 == 0) {
 			it.trapanimafia.TrapaniMafiaMod.LOGGER.info("Popolazione: {} attivi, media {} ms, max {} ms, {} comparsi, {} rimossi",
 					active.size(), String.format(java.util.Locale.ROOT, "%.2f", totalRunNanos / 1e6 / runs),
 					String.format(java.util.Locale.ROOT, "%.2f", maxRunNanos / 1e6), spawned, despawned);
 		}
+	}
+
+	/** The log is written aside: where the disk is busy a line of it held the whole game up for a tenth of a second (phase 33). */
+	private static void scrive(Runnable line) {
+		Util.backgroundExecutor().execute(line);
 	}
 
 	private static String ms(long nanos) {
@@ -337,9 +347,12 @@ public final class PopulationDirector {
 	}
 
 	private void arrivals(List<ServerPlayer> players) {
+		// a night slept through is a journey, too: when one opens the eyes the town is where it is at that hour
+		boolean later = leapt && planned;
+		leapt &= !later;
 		for (ServerPlayer p : players) {
 			Vec3 before = lastSeen.put(p.getUUID(), p.position());
-			if (before == null || before.distanceToSqr(p.position()) > BROUGHT * BROUGHT) {
+			if (later || before == null || before.distanceToSqr(p.position()) > BROUGHT * BROUGHT) {
 				arrived.put(p.getUUID(), p.level().getGameTime());
 			}
 		}
@@ -412,8 +425,11 @@ public final class PopulationDirector {
 				candidates.set(i, candidates.get(j));
 				candidates.set(j, t);
 			}
-			// a stall with nobody behind it is seen at once: who sells comes before who walks by, the nearest first
-			candidates.sort(java.util.Comparator.comparingDouble(c -> c.onDuty && c.activity == Activity.WORK ? Math.hypot(c.targetX - player.getX(), c.targetZ - player.getZ()) : 1000));
+			// a stall, or a counter, with nobody behind it is seen at once: who sells comes before who walks by, the nearest first
+			candidates.sort(java.util.Comparator.comparingDouble(c -> {
+				double far = c.activity == Activity.WORK ? Math.hypot(c.targetX - player.getX(), c.targetZ - player.getZ()) : 1000;
+				return c.onDuty || c.work().poiRef() != 0 && far < INDOORS ? far : 1000;
+			}));
 			looking = candidates.size();
 			for (Resident c : candidates) {
 				slowest(c);
@@ -450,10 +466,14 @@ public final class PopulationDirector {
 						continue; // the stalls are still coming up, or every place is taken
 					}
 					pos = spot == null ? spawnPosition(city, c) : loaded(city, spot) ? Seating.beside(city, spot) : null;
+					if (pos == null && spot != null && spot.seat() && c.activity == Activity.WORK && loaded(city, spot)) {
+						pos = new BlockPos(spot.x(), spot.y(), spot.z()); // shut in between the desk and the wall: they are at their place already
+					}
 				}
-				boolean seen = pos == null || !unobserved(players, pos, cfg);
-				if (seen && pos != null && c.journey == null && (spot == null ? c.activity.outdoors() : gathering(c.targetX, c.targetZ) != null)) {
-					// one already stands before the stage, or looks along the street: who has to be there comes on foot from round the corner
+				boolean within = spot != null && gathering(c.targetX, c.targetZ) == null;
+				boolean seen = pos == null || !unobserved(city, players, pos, within ? DENTRO : cfg.minSpawnDistance);
+				if (seen && pos != null && c.journey == null && (spot == null ? c.activity.outdoors() : !within || c.activity == Activity.WORK && Turni.propri(c, RoutinePlanner.day(clock)))) {
+					// one already stands before the stage, or at the counter, or looks along the street: who has to be there comes on foot from round the corner
 					pos = spot == null ? aside(city, players, c.targetX, c.targetZ, cfg) : aside(city, players, spot.x(), spot.z(), cfg);
 					seen = pos == null;
 				}
@@ -587,18 +607,37 @@ public final class PopulationDirector {
 				&& feet.getFluidState().isEmpty();
 	}
 
-	/** Whether somebody can appear there: not before one's eyes, unless one has only just got there oneself, and the town is still being set. */
-	private boolean unobserved(List<ServerPlayer> players, BlockPos pos, TrapaniConfig.Population cfg) {
+	/** How near somebody may appear behind a wall, where nobody sees them: who serves in a shop is there when one opens the door. */
+	private static final int DENTRO = 6;
+
+	/** Whether one sees somebody who stands there: their chest or their head, through a window too. */
+	private static boolean sees(ServerLevel city, Vec3 eye, Vec3 feet) {
+		for (double high : new double[] {1.1, 1.7}) {
+			if (city.clip(new net.minecraft.world.level.ClipContext(eye, feet.add(0, high, 0), net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE,
+					net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether somebody can appear there: not before one's eyes, unless one has only just got there oneself, and the town is still being set.
+	 *
+	 * @param near nearer than this never, if one has been there for a while
+	 */
+	private boolean unobserved(ServerLevel city, List<ServerPlayer> players, BlockPos pos, int near) {
 		Vec3 p = Vec3.atBottomCenterOf(pos);
 		for (ServerPlayer player : players) {
 			Vec3 eye = player.getEyePosition();
 			Vec3 d = p.subtract(eye);
 			double dist = d.length();
 			boolean setting = justArrived(player);
-			if (dist < (setting ? NEAR_YOU : cfg.minSpawnDistance)) {
+			if (dist < (setting ? NEAR_YOU : near)) {
 				return false;
 			}
-			if (!setting && dist < 36 && player.getLookAngle().dot(d.scale(1.0 / dist)) > 0.55) {
+			boolean before = dist < TrapaniConfig.get().population.minSpawnDistance || player.getLookAngle().dot(d.scale(1.0 / dist)) > 0.55;
+			if (!setting && dist < 36 && before && sees(city, eye, p)) {
 				return false;
 			}
 		}
@@ -614,7 +653,7 @@ public final class PopulationDirector {
 				continue;
 			}
 			BlockPos pos = new BlockPos(px, it.trapanimafia.world.CityTerrain.standY(px, pz), pz);
-			if (walkable(city, pos) && unobserved(players, pos, cfg)) {
+			if (walkable(city, pos) && unobserved(city, players, pos, cfg.minSpawnDistance)) {
 				return pos;
 			}
 		}

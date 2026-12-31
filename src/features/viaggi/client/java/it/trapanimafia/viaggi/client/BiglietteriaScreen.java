@@ -92,7 +92,8 @@ public final class BiglietteriaScreen extends Screen {
 			g.centeredText(font, Component.literal(Money.format(k == 0 ? view.oneWay() : view.both())), x + 50, y + 20, 0xFFFFE9A8);
 		}
 		if (System.currentTimeMillis() - bought < 1800) {
-			g.centeredText(font, Component.translatable("trapani_mafia.funivia.stampa"), left + W / 2, top + 112, GREEN);
+			Component said = Component.translatable("trapani_mafia.funivia.stampa");
+			g.text(font, said, left + (W - font.width(said)) / 2, top + 112, GREEN, false);
 		}
 		super.extractRenderState(g);
 	}

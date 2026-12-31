@@ -72,7 +72,16 @@ public final class GitaScreen extends Screen {
 		if (island.equals("cous_cous") && mx >= left + 10 && mx < left + 160 && my >= top + foot && my < top + foot + 32) {
 			return 4; // the contest
 		}
-		return mx >= left + W - 120 && mx < left + W - 10 && my >= top + foot && my < top + foot + 32 ? 3 : -1;
+		return mx >= left + W - 10 - wide() && mx < left + W - 10 && my >= top + foot && my < top + foot + 32 ? 3 : -1;
+	}
+
+	private String where() {
+		return it.trapanimafia.viaggi.Rotte.nome(choice() ? island : verso);
+	}
+
+	/** How wide the button to get off is: as much as the name of the place asks for, and no less than it always was. */
+	private int wide() {
+		return verso.isEmpty() ? 110 : Math.max(110, font.width(where()) + 14);
 	}
 
 	@Override
@@ -145,13 +154,14 @@ public final class GitaScreen extends Screen {
 			int x = left + 10 + k * 68, yy = top + foot;
 			boolean on = Gite.ISLANDS.get(k).equals(island);
 			g.fill(x, yy, x + 64, yy + 18, on ? SEA : k == over ? 0xFFB8C8DC : 0xFFDCE2EA);
-			g.centeredText(font, Component.translatable("trapani_mafia.egadi.isola." + Gite.ISLANDS.get(k)), x + 32, yy + 5, on ? 0xFFFFFFFF : INK);
+			Component name = Component.translatable("trapani_mafia.egadi.isola." + Gite.ISLANDS.get(k));
+			g.text(font, name, x + 32 - font.width(name) / 2, yy + 5, on ? 0xFFFFFFFF : INK, on); // dark words have no shadow
 		}
-		g.fill(left + W - 120, top + foot, left + W - 10, top + foot + 32, over == 3 ? 0xFF2C70BC : SEA);
-		g.centeredText(font, Component.translatable(verso.isEmpty() ? "trapani_mafia.egadi.torna" : "trapani_mafia.provincia.scendi"), left + W - 65, top + foot + (verso.isEmpty() ? 12 : 7), 0xFFFFFFFF);
+		int wide = wide(), middle = left + W - 10 - wide / 2;
+		g.fill(left + W - 10 - wide, top + foot, left + W - 10, top + foot + 32, over == 3 ? 0xFF2C70BC : SEA);
+		g.centeredText(font, Component.translatable(verso.isEmpty() ? "trapani_mafia.egadi.torna" : "trapani_mafia.provincia.scendi"), middle, top + foot + (verso.isEmpty() ? 12 : 7), 0xFFFFFFFF);
 		if (!verso.isEmpty()) {
-			String where = it.trapanimafia.viaggi.Rotte.nome(choice() ? island : verso);
-			g.centeredText(font, where.length() > 18 ? where.substring(0, 17) + "." : where, left + W - 65, top + foot + 18, 0xFFCFE0F4);
+			g.centeredText(font, where(), middle, top + foot + 18, 0xFFCFE0F4);
 		}
 		super.extractRenderState(g);
 	}

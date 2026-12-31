@@ -73,9 +73,17 @@ final class EgadiAutotest {
 				return false;
 			}
 			ctx.check(away, "out of the harbour, the day on the Egadi begins");
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(50)); // the page is drawn, and read: whether the words lie on one another
+		steps.add(ctx -> {
 			ctx.screenshot("165-una-giornata-alle-egadi");
-			if (away) {
-				ctx.mc.gui.screen().onClose();
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(5));
+		steps.add(ctx -> {
+			if (ctx.mc.gui.screen() instanceof GitaScreen page) {
+				page.onClose();
 			}
 			return true;
 		});

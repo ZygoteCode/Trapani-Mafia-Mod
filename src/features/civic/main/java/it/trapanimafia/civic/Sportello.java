@@ -136,7 +136,7 @@ final class Sportello {
 			VISITS.remove(v);
 			Resident who = ResidentsFeature.resident(v.volunteer());
 			String name = who == null ? "" : who.fullName();
-			caller.sendSystemMessage(Component.translatable("trapani_mafia.numeri.antiracket.arrivato", name).withStyle(ChatFormatting.GREEN));
+			caller.sendSystemMessage(Component.translatable("trapani_mafia.numeri.antiracket.arriva" + (who != null && who.identity().female() ? "ta" : "to"), name).withStyle(ChatFormatting.GREEN));
 			Long shop = nearShop(v.x(), v.z());
 			if (shop != null && !Committee.member(shop) && Committee.join(server, shop)) {
 				Resident keeper = Committee.staffedShops().get(shop);

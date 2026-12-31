@@ -236,10 +236,10 @@ final class GuideApp implements PhoneApps.App {
 		for (Guida.Found f : shown) {
 			int row = y;
 			PlaceIcon.of(f).draw(g, x, y + 2, f.colour());
-			g.text(font, font.plainSubstrByWidth(Places.name(f).getString(), w - 36), x + 20, y + 1, Places.INK, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, Places.name(f).getString(), w - 36), x + 20, y + 1, Places.INK, false);
 			Component state = f.poi() == null ? null : Places.hours(f);
 			String what = Places.what(f).getString();
-			g.text(font, font.plainSubstrByWidth(what, w - 36), x + 20, y + 11, Places.GREY, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, what, w - 36), x + 20, y + 11, Places.GREY, false);
 			if (state != null && !Places.open(f)) {
 				// what is shut says so in a glance
 				g.fill(x + 11, y + 13, x + 17, y + 19, 0xFFF4F1EA);
@@ -268,7 +268,7 @@ final class GuideApp implements PhoneApps.App {
 			g.fill(x, y, x + 3, y + 22, 0xFF000000 | colour);
 			Talianu.text(g, font, Component.translatable(v.key()).withStyle(ChatFormatting.BOLD), x + 7, y + 2, Places.INK, false);
 			String when = now[1] >= v.from() ? Component.translatable("trapani_mafia.oggi.fino", Orari.clock(v.to())).getString() : Component.translatable("trapani_mafia.oggi.dalle", Orari.clock(v.from())).getString();
-			g.text(font, font.plainSubstrByWidth(v.where() == null ? when : when + " · " + Places.far(v.where()).getString(), w - 10), x + 7, y + 12, Places.GREY, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, v.where() == null ? when : when + " · " + Places.far(v.where()).getString(), w - 10), x + 7, y + 12, Places.GREY, false);
 			if (v.where() != null) {
 				buttons.add(new Button(0, y - start, w, y - start + 22, () -> {
 					page = v.where();
@@ -309,7 +309,7 @@ final class GuideApp implements PhoneApps.App {
 		CityRepository.Loaded city = CityRepository.ready((int) Math.floor(f.x()), (int) Math.floor(f.z()));
 		String street = city == null ? "" : Guida.street(city, f.x(), f.z());
 		if (!street.isEmpty() && !street.equals(f.name())) {
-			g.text(font, font.plainSubstrByWidth(street, w), x, y, 0xFF4A5260, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, street, w), x, y, 0xFF4A5260, false);
 			y += 13;
 		}
 		if (f.meta() != null) {

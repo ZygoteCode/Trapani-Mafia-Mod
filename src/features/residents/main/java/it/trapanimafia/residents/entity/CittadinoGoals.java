@@ -200,6 +200,10 @@ final class CittadinoGoals {
 			if (!place.seat() && d < 1.1) {
 				// the last step is a straight one
 				npc.getNavigation().stop();
+				if (npc.getY() > place.y() + 0.9 && ++tries > 20) { // on top of the counter they have climbed over: they get down behind it
+					npc.snapTo(place.x() + 0.5, place.y(), place.z() + 0.5, npc.getYRot(), 0f);
+					tries = 0;
+				}
 				npc.getMoveControl().setWantedPosition(place.x() + 0.5, place.y(), place.z() + 0.5, 0.6);
 				return;
 			}
@@ -229,6 +233,8 @@ final class CittadinoGoals {
 		private static final java.util.Map<Long, java.util.UUID> TAKEN = new java.util.HashMap<>();
 		private final CittadinoEntity npc;
 		private int cooldown;
+		/** Whether they have sat down, by themselves or because somebody has asked them to. */
+		private boolean settled;
 		private it.trapanimafia.world.signals.Benches.Bench bench;
 		private int seat;
 		private int approach;
@@ -298,6 +304,7 @@ final class CittadinoGoals {
 		public void start() {
 			approach = 0;
 			sitting = 0;
+			settled = false;
 			walk();
 		}
 
@@ -309,6 +316,10 @@ final class CittadinoGoals {
 		public boolean canContinueToUse() {
 			if (bench == null || npc.panicTicks > 0 || npc.following() != null || npc.activity() != Activity.PASSEGGIATA) {
 				return false;
+			}
+			if (npc.seated() && !settled) { // somebody else has made them sit, on their way here: they stay (phase 33)
+				settled = true;
+				sitting = 600;
 			}
 			return npc.seated() ? sitting > 0 : approach < 400;
 		}
@@ -323,6 +334,7 @@ final class CittadinoGoals {
 			double dx = npc.getX() - (bench.seatX(seat) + 0.5), dz = npc.getZ() - (bench.seatZ(seat) + 0.5);
 			if (dx * dx + dz * dz < 2.2 * 2.2) {
 				if (npc.sitOn(bench, seat)) {
+					settled = true;
 					sitting = 600 + npc.getRandom().nextInt(1400);
 				} else {
 					approach = Integer.MAX_VALUE; // the bench is gone: give up

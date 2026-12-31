@@ -3911,6 +3911,13 @@ public final class CityChunkBuilder {
 	 * jumping (NC-9).
 	 */
 	private void stepSlabs() {
+		boolean flat = true;
+		for (int i = 1; i < lift.length && flat; i++) {
+			flat = lift[i] == lift[0];
+		}
+		if (flat) {
+			return; // nothing climbs here
+		}
 		for (int lz = 0; lz < 16; lz++) {
 			for (int lx = 0; lx < 16; lx++) {
 				int i = (lz + M) * W + lx + M;
@@ -3918,7 +3925,7 @@ public final class CityChunkBuilder {
 					continue;
 				}
 				int level = GROUND + lift[i];
-				if (slope(x0 + lx, z0 + lz, i, level) || rampa(x0 + lx, z0 + lz, i, level)) {
+				if (zoccolo(x0 + lx, z0 + lz, i, level) || slope(x0 + lx, z0 + lz, i, level) || rampa(x0 + lx, z0 + lz, i, level)) {
 					continue;
 				}
 				Direction up = openGround(i - W) && lift[i - W] == lift[i] + 1 ? Direction.NORTH
@@ -3967,32 +3974,155 @@ public final class CityChunkBuilder {
 		return area[i] >= 0 && data.areas().get(area[i]).kind() == AreaKind.PARKING && !erice(i) && (road[i] < 0 || data.roads().get(road[i]).kind() == RoadKind.SERVICE);
 	}
 
+	/** Whether a column is of a street, or of a car park: what a carriageway climbs to. */
+	private boolean carreggiata(int i) {
+		return openGround(i) && (road[i] >= 0 || carPark(i));
+	}
+
 	/**
 	 * A carriageway that climbs a block does it in three pieces, a quarter of a block each time, before the step; nothing else stands on it.
 	 *
 	 * @return whether the column is the carriageway of a street, climbing or not: its steps are no business of the half slabs
 	 */
 	private boolean slope(int x, int z, int i, int level) {
-		if (!it.trapanimafia.world.StradaBlock.low(getRaw(x, level, z))) {
+		BlockState paving = getRaw(x, level, z);
+		if (!it.trapanimafia.world.StradaBlock.low(paving)) {
 			return false;
 		}
+		int piece = getRaw(x, level + 1, z).isAir() ? pezzo(i, true) : -1;
+		if (piece >= 0) {
+			setRaw(x, level, z, it.trapanimafia.world.StradaBlock.at(paving, it.trapanimafia.world.StradaBlock.WHOLE));
+			setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(it.trapanimafia.world.Materiali.asphalted(paving) ? asfalto : paving, piece));
+			architrave(x, z, i, level);
+			GenerationStats.stepSlabs.incrementAndGet();
+		}
+		return true;
+	}
+
+	/** The piece of slope of a column: straight before the step, round the corner of it, or between two others that would leave it in a hole; -1 for none. */
+	private int pezzo(int i, boolean cars) {
+		int piece = salita(i, cars);
+		return piece >= 0 ? piece : conca(i);
+	}
+
+	/** The same from the lie of the land alone, whatever is beside it: so high is the piece, or -1. */
+	private int salita(int i, boolean cars) {
+		java.util.function.IntPredicate street = cars ? this::carreggiata : this::openGround;
 		for (int far = 1; far <= 3; far++) {
 			for (Direction d : SIDES) {
-				int step = d.getStepX() + d.getStepZ() * W, up = i + far * step;
-				boolean same = openGround(up) && (road[up] >= 0 || carPark(up)) && lift[up] == lift[i] + 1;
+				int step = d.getStepX() + d.getStepZ() * W;
+				boolean same = street.test(i + far * step) && lift[i + far * step] == lift[i] + 1;
 				for (int k = 1; k < far && same; k++) {
-					same = openGround(i + k * step) && (road[i + k * step] >= 0 || carPark(i + k * step)) && lift[i + k * step] == lift[i];
+					same = street.test(i + k * step) && lift[i + k * step] == lift[i];
 				}
-				if (same && getRaw(x, level + 1, z).isAir()) {
-					BlockState paving = getRaw(x, level, z);
-					setRaw(x, level, z, it.trapanimafia.world.StradaBlock.at(paving, it.trapanimafia.world.StradaBlock.WHOLE));
-					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(it.trapanimafia.world.Materiali.asphalted(paving) ? asfalto : paving, 3 - far));
-					architrave(x, z, i, level);
-					GenerationStats.stepSlabs.incrementAndGet();
-					return true;
+				// off the carriageway a whole slope or none: the foot of it on ground as low as this
+				for (int k = 1; !cars && k <= 3 - far && same; k++) {
+					same = openGround(i - k * step) && lift[i - k * step] == lift[i];
+				}
+				if (same) {
+					return 3 - far;
 				}
 			}
 		}
+		return ventaglio(i, street, !cars);
+	}
+
+	private static final int[] ACCANTO = {-1, 1, -W, W};
+
+	/**
+	 * A column between two slopes that face each other, or in the corner of two that are well over it: along the edge of a street neither the carriageway nor the pavement had a piece for it, and
+	 * it was a trench a block wide (phase 33). It is raised as high as the lower of the two.
+	 */
+	private int conca(int i) {
+		double[] over = new double[4];
+		boolean[] slope = new boolean[4];
+		for (int k = 0; k < 4; k++) {
+			int j = i + ACCANTO[k];
+			if (openGround(j) && Math.abs(lift[j] - lift[i]) <= 1) {
+				int piece = salita(j, bassa(j));
+				slope[k] = piece >= 0;
+				over[k] = lift[j] - lift[i] + (piece + 1) / 4.0;
+			}
+		}
+		double high = 0;
+		for (int a = 0; a < 4; a++) {
+			for (int b = a + 1; b < 4; b++) {
+				double both = slope[a] || slope[b] ? Math.min(over[a], over[b]) : 0;
+				high = Math.max(high, both >= (a / 2 == b / 2 ? 0.2 : 0.6) ? both : 0);
+			}
+		}
+		return high < 0.2 ? -1 : Math.clamp(Math.round(high * 4) - 1, 0, 2);
+	}
+
+	/** Whether a column is laid as low as a carriageway, by the map. */
+	private boolean bassa(int i) {
+		return carPark(i) || road[i] >= 0 && carriageway(data.roads().get(road[i])) && onFoot[i] < 0 && !erice(i);
+	}
+
+	/** Round the corner of a terrace, the nearest first: how far it is one way and the other, and the piece of slope that goes there. */
+	private static final int[][] VENTAGLIO = {{1, 1, 2}, {1, 2, 1}, {2, 1, 1}, {2, 2, 0}, {1, 3, 0}, {3, 1, 0}};
+
+	/**
+	 * The corner of a terrace, that is not straight ahead of any side: the slope goes round it like a fan. Between the two slopes there was a pit three quarters of a block deep, in every
+	 * square that climbs (phase 33).
+	 *
+	 * @param street whether a column is paved as this one is
+	 * @param foot   whether the slopes beside it are laid only where they have their whole foot
+	 * @return how high the piece is there, -1 for none
+	 */
+	private int ventaglio(int i, java.util.function.IntPredicate street, boolean foot) {
+		java.util.function.IntPredicate low = j -> street.test(j) && lift[j] == lift[i];
+		for (int[] c : VENTAGLIO) {
+			for (int s = 0; s < 4; s++) {
+				int ux = (s & 1) == 0 ? 1 : -1, uz = (s & 2) == 0 ? W : -W, a = c[0], b = c[1], corner = i + a * ux + b * uz;
+				boolean same = street.test(corner) && lift[corner] == lift[i] + 1;
+				for (int k = 1; k <= a && same; k++) {
+					same = low.test(i + k * ux) && (k == a || low.test(i + b * uz + k * ux));
+				}
+				for (int k = 1; k <= b && same; k++) {
+					same = low.test(i + k * uz) && (k == b || low.test(i + a * ux + k * uz));
+				}
+				for (int k = 1; foot && k <= 3 - b && same; k++) {
+					same = low.test(i + a * ux - k * uz);
+				}
+				for (int k = 1; foot && k <= 3 - a && same; k++) {
+					same = low.test(i + b * uz - k * ux);
+				}
+				if (same) {
+					return c[2];
+				}
+			}
+		}
+		return -1;
+	}
+
+	private static boolean lampione(BlockState state) {
+		String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+		return name.startsWith("lampione_");
+	}
+
+	/**
+	 * A lamp post half way up a slope stood in a hole: the slope went up all round it, and its own flag stayed as low as the foot of the climb. It has a plinth of the same paving, as those of
+	 * the streets that climb have (phase 33).
+	 */
+	private boolean zoccolo(int x, int z, int i, int level) {
+		BlockState paving = getRaw(x, level, z);
+		if (!(paving.getBlock() instanceof it.trapanimafia.world.StradaBlock) || !lampione(getRaw(x, level + 1, z)) || pezzo(i, bassa(i)) < 1) {
+			return false;
+		}
+		int top = 1;
+		while (top < 10 && lampione(getRaw(x, level + top + 1, z))) {
+			top++;
+		}
+		if (!getRaw(x, level + top + 1, z).isAir()) {
+			return false; // under a balcony, or a branch
+		}
+		for (int k = top; k >= 1; k--) {
+			setRaw(x, level + k + 1, z, getRaw(x, level + k, z));
+		}
+		BlockState whole = it.trapanimafia.world.StradaBlock.at(paving, it.trapanimafia.world.StradaBlock.WHOLE);
+		setRaw(x, level, z, whole);
+		setRaw(x, level + 1, z, whole);
 		return true;
 	}
 
@@ -4006,27 +4136,15 @@ public final class CityChunkBuilder {
 		if (!(paving.getBlock() instanceof it.trapanimafia.world.StradaBlock) || road[i] >= 0 && data.roads().get(road[i]).kind() == RoadKind.STEPS || !getRaw(x, level + 1, z).isAir()) {
 			return false;
 		}
-		for (int far = 1; far <= 3; far++) {
-			for (Direction d : SIDES) {
-				int step = d.getStepX() + d.getStepZ() * W;
-				boolean same = openGround(i + far * step) && lift[i + far * step] == lift[i] + 1;
-				for (int k = 1; k < far && same; k++) {
-					same = openGround(i + k * step) && lift[i + k * step] == lift[i];
-				}
-				// a whole slope or none: the foot of it on ground as low as this
-				for (int k = 1; k <= 3 - far && same; k++) {
-					same = openGround(i - k * step) && lift[i - k * step] == lift[i];
-				}
-				if (same) {
-					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(paving, 3 - far));
-					architrave(x, z, i, level);
-					GenerationStats.stepSlabs.incrementAndGet();
-					return true;
-				}
-			}
+		int piece = pezzo(i, false);
+		if (piece >= 0) {
+			setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(paving, piece));
+			architrave(x, z, i, level);
+			GenerationStats.stepSlabs.incrementAndGet();
 		}
-		return false;
+		return piece >= 0;
 	}
+
 
 	/** Unbuilt land that follows the streets (not the rocks below the ramparts, which keep the sea level). */
 	private boolean openGround(int i) {

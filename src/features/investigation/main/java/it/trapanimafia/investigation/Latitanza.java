@@ -161,6 +161,11 @@ final class Latitanza implements DialogueOptions.Provider {
 	}
 
 	/** The boss as the papers name him: the leader of his organisation. */
+	/** The ending of the sentences that are written apart for a woman: Donna Concetta. */
+	private static String lei(Capo capo) {
+		return capo == Capo.CONCETTA ? "_lei" : "";
+	}
+
 	static String name(Capo capo) {
 		Faction f = of(capo);
 		return f == null ? capo.name() : f.leader();
@@ -215,7 +220,7 @@ final class Latitanza implements DialogueOptions.Provider {
 			escapedDay = day;
 			for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 				if ("forze_ordine".equals(FactionsFeature.profile(p).role())) {
-					PhoneService.notify(p, Component.translatable("trapani_mafia.latitanza.squadra"), "catturandi", Component.translatable("trapani_mafia.latitanza.fuga", Component.literal(name(runner))));
+					PhoneService.notify(p, Component.translatable("trapani_mafia.latitanza.squadra"), "catturandi", Component.translatable("trapani_mafia.latitanza.fuga" + lei(runner), Component.literal(name(runner))));
 				}
 			}
 			return;
@@ -256,7 +261,7 @@ final class Latitanza implements DialogueOptions.Provider {
 			ResidentsFeature.markDirty();
 		}
 		for (ServerPlayer other : server.getPlayerList().getPlayers()) {
-			other.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.preso", Component.literal(name(capo)), day - d.since()).withStyle(ChatFormatting.GRAY));
+			other.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.preso" + lei(capo), Component.literal(name(capo)), day - d.since()).withStyle(ChatFormatting.GRAY));
 		}
 	}
 

@@ -106,12 +106,16 @@ public record Negozio(String id, String nome, String chi, int x, int z, String p
 		return aperto(day, 10) ? new double[] {9, 13, 16, 19.5} : new double[0];
 	}
 
+	private SetUps.SetUp insegna(Fronte f, int high) {
+		return f.allestisce("quartiere/" + id + "/insegna", 1, (at, y) -> new Pieces().add("insegna_bandiera_" + id, at.x(), y + high, at.z(), f.verso()));
+	}
+
 	/** The sign over the street, the windows while it is open, what stands beside the door, one thing more. */
 	public List<SetUps.SetUp> cose(Fronte f, long day) {
 		List<SetUps.SetUp> out = new ArrayList<>(it.trapanimafia.realestate.bottega.Serrande.vetrina("quartiere/" + id + "/aperta", f, id, ore(day)));
 		boolean hung = pezzo.startsWith("quadro_");
 		out.add(f.allestisce("quartiere/" + id, 1, (at, y) -> new Pieces().add(pezzo, at.x(), hung ? y + 1 : y, at.z(), f.verso())));
-		out.add(f.allestisce("quartiere/" + id + "/insegna", 1, (at, y) -> new Pieces().add("insegna_bandiera_" + id, at.x(), y + 2, at.z(), f.verso())));
+		out.add(insegna(f, 2).oppure(insegna(f, 3))); // over the lamp, where beside the door there is no room
 		if (!altro.isEmpty()) {
 			out.add(f.allestisce("quartiere/" + id + "/altro", 2, (at, y) -> new Pieces().add(altro, at.x(), y, at.z(), f.verso())));
 		}

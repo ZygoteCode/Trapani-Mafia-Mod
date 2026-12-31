@@ -213,7 +213,7 @@ public final class Premises {
 				benches(monument, y, guests);
 			}
 			if (bd.osmRef() != PiantaPronto.OSM) { // who works there and who waits there is told by the shifts of the hospital (phase 27)
-				monument.posts().forEach(p -> posts.add(new Spot(p[0], y, p[1], p[2], false)));
+				monument.posts().forEach(p -> posts.add(lavora(monument, p, y)));
 				monument.guests().forEach(p -> guests.add(new Spot(p[0], y, p[1], p[2], p[3] == 1)));
 			}
 		} else if (Facades.grammar(bd.kind())) {
@@ -230,8 +230,8 @@ public final class Premises {
 					add(posts, in.trade != Trade.COURT ? in.posts : in.posts.stream().sorted(java.util.Comparator.comparingInt(p -> {
 						var room = in.at(p[0], p[1], 0);
 						return room != null && room.use == it.trapanimafia.world.gen.interior.Use.SHOP ? 0 : 1;
-					})).toList(), y, false);
-					add(guests, in.customers, y, true);
+					})).toList(), in, y, false);
+					add(guests, in.customers, in, y, true);
 				}
 			}
 		} else if (bd.kind().isReligious()) {
@@ -251,15 +251,29 @@ public final class Premises {
 			var room = rooms.get(in.at(p[0], p[1], 0));
 			return room != null && kinds.contains(room.stanza());
 		};
-		add(posts, in.posts.stream().filter(p -> is.test(p, java.util.Set.of(Ospedale.Stanza.AMBULATORIO, Ospedale.Stanza.UFFICIO, Ospedale.Stanza.MEDICI))).toList(), y, false);
-		add(guests, in.customers.stream().filter(p -> is.test(p, java.util.Set.of(Ospedale.Stanza.ATRIO, Ospedale.Stanza.CUP, Ospedale.Stanza.BAR, Ospedale.Stanza.PRELIEVI, Ospedale.Stanza.ATTESA))).toList(), y, true);
+		add(posts, in.posts.stream().filter(p -> is.test(p, java.util.Set.of(Ospedale.Stanza.AMBULATORIO, Ospedale.Stanza.UFFICIO, Ospedale.Stanza.MEDICI))).toList(), in, y, false);
+		add(guests, in.customers.stream().filter(p -> is.test(p, java.util.Set.of(Ospedale.Stanza.ATRIO, Ospedale.Stanza.CUP, Ospedale.Stanza.BAR, Ospedale.Stanza.PRELIEVI, Ospedale.Stanza.ATTESA))).toList(), in, y, true);
 	}
 
-	private static void add(List<Spot> out, List<int[]> places, int y, boolean seats) {
+	/** One of the places of who works in a building drawn by hand, as {@link #plan} gives it. */
+	public static Spot lavora(Monument monument, int[] post, int y) {
+		return lavora(post[0], y, post[1], post[2], monument.plan(post[0], post[1], new Column()).get(1));
+	}
+
+	/** The place of who works at a desk is its chair, and they sit on it; behind a counter one stands. Until phase 33 the clerks and the judges stood on their chairs. */
+	private static Spot lavora(int x, int y, int z, int way, String block) {
+		if (block == null || !block.startsWith("trapani_mafia:sedia_")) {
+			return new Spot(x, y, z, way, false);
+		}
+		int at = block.indexOf("facing=") + 7;
+		return new Spot(x, y, z, at < 7 ? way : "nesw".indexOf(block.charAt(at)), true);
+	}
+
+	private static void add(List<Spot> out, List<int[]> places, Interior in, int y, boolean seats) {
 		for (int[] p : places) {
 			int row = seats ? p[4] : p[3];
 			if (row == 0) {
-				out.add(new Spot(p[0], y, p[1], p[2], seats && p[3] == 1));
+				out.add(seats ? new Spot(p[0], y, p[1], p[2], p[3] == 1) : lavora(p[0], y, p[1], p[2], in.block(p[0], p[1], row + 1)));
 			}
 		}
 	}

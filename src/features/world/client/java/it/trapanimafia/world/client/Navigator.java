@@ -235,6 +235,9 @@ public final class Navigator {
 			if (made != null) {
 				walk = made;
 				at = -1;
+			} else if (walk != null) { // one has left the old way, and there is no other: from an island only the direction
+				walk = null;
+				at = -1;
 			}
 		}, mc);
 	}
@@ -366,7 +369,7 @@ public final class Navigator {
 		}
 		Component rest = w == null ? Component.translatable("trapani_mafia.nav.working")
 				: Component.translatable("trapani_mafia.nav.rest", DirectionsText.distance(left), Integer.toString(minutes(left, w.driving)));
-		g.text(font, font.plainSubstrByWidth(goal.name.getString(), textWidth - font.width(rest) - 8), x + 42, y + h - 12, 0xFFB8C0CC, false);
+		g.text(font, it.trapanimafia.client.Corto.di(font, goal.name.getString(), textWidth - font.width(rest) - 8), x + 42, y + h - 12, 0xFFB8C0CC, false);
 		g.text(font, rest, x + width - 5 - font.width(rest), y + h - 12, 0xFF8FB7F2, false);
 		// how much of it is done
 		double all = w == null ? 1 : w.path.metres();

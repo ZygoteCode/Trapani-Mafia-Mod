@@ -40,15 +40,14 @@ final class Licenze {
 	private Licenze() {
 	}
 
-	/** Where whoever has the window stands. */
+	/** Where whoever has the window sits. */
 	static Premises.Spot posto() {
 		if (posto == null) {
 			CityRepository.Loaded city = CityRepository.get();
 			for (int b = 0; b < city.data().buildings().size(); b++) {
 				if (city.data().buildings().get(b).osmRef() == QUESTURA) {
 					Monument m = Monument.ofBuilding(city.data(), b);
-					int[] at = m.posts().get(1);
-					posto = new Premises.Spot(at[0], m.level(city.data(), city.index()) + 1, at[1], at[2], false);
+					posto = Premises.lavora(m, m.posts().get(1), m.level(city.data(), city.index()) + 1);
 				}
 			}
 		}

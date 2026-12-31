@@ -70,9 +70,9 @@ public final class Racconto<T> {
 		return in.say(KEY + "opera." + voce + "." + oggetto, Comuni.of(comune).nome());
 	}
 
-	/** «47 min», «7 h 30». */
+	/** «47 min», «7 h 30», «3 h». */
 	public static String durata(int minutes) {
-		return minutes < 100 ? minutes + " min" : String.format(Locale.ROOT, "%d h %02d", minutes / 60, minutes % 60);
+		return minutes < 100 ? minutes + " min" : minutes % 60 == 0 ? minutes / 60 + " h" : String.format(Locale.ROOT, "%d h %02d", minutes / 60, minutes % 60);
 	}
 
 	/** «2.716» from the digits of a number. */

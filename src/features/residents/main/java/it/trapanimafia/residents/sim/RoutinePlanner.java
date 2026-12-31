@@ -45,7 +45,7 @@ public final class RoutinePlanner {
 	 */
 	public static Activity activity(Resident r, long clockTime) {
 		Activity a = plannedActivity(r, clockTime);
-		if (a == Activity.WORK && r.work().poiRef() != 0) { // the shop is shut for holidays, for rest, for a mourning (phase 22 [CO-2])
+		if (a == Activity.WORK && r.work().poiRef() != 0 && !Turni.propri(r, day(clockTime))) { // the shop is shut for holidays, for rest, for a mourning (phase 22 [CO-2])
 			it.trapanimafia.world.city.CityFeatures.Poi shop = it.trapanimafia.world.guide.Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z());
 			if (shop != null && it.trapanimafia.world.guide.Bottega.chiusa(shop.kind(), shop.osmRef(), day(clockTime))) {
 				a = hour(clockTime) >= 10 && hour(clockTime) < 12 || hour(clockTime) >= 17.5 ? Activity.PASSEGGIATA : Activity.HOME;
@@ -76,6 +76,13 @@ public final class RoutinePlanner {
 		boolean male = !r.identity().female();
 		int age = r.identity().age();
 
+		if (Turni.alBanco(r, day, hour(clockTime))) {
+			return Activity.WORK; // before the sleep: the pub shuts at two
+		}
+		boolean own = Turni.propri(r, day); // when they work the place has just said
+		if (own && h >= 6 && h < 13.5 && Turni.diNotte(r, day)) {
+			return Activity.SLEEP;
+		}
 		if (job.schedule() != Profession.Schedule.BAKERY && job.schedule() != Profession.Schedule.FISHING
 				&& job.schedule() != Profession.Schedule.SHIFT && (h >= 23.5 || h < 6.5)) {
 			if (saturday && age >= 16 && age < 40 && h >= 23.5 && roll(r, day, 1) < 50) {
@@ -167,7 +174,7 @@ public final class RoutinePlanner {
 				return h >= 11.5 && h < 16 ? Activity.LUNCH : h >= 19.5 && h < 21.5 && roll(r, day, 35) < 55 ? Activity.BAR : h >= 22 ? Activity.SLEEP : Activity.HOME;
 			}
 			case BAKERY -> {
-				if (h >= 3 && h < 11) {
+				if (!own && h >= 3 && h < 11) {
 					return Activity.WORK;
 				}
 				if (h >= 13 && h < 17) {
@@ -176,7 +183,7 @@ public final class RoutinePlanner {
 				if (h >= 17 && h < 20 && roll(r, day, 14) < 50) {
 					return Activity.BAR;
 				}
-				return h >= 20.5 || h < 3 ? Activity.SLEEP : Activity.HOME;
+				return h >= 20.5 || h < (own ? 6.5 : 3) ? Activity.SLEEP : Activity.HOME;
 			}
 			case SHIFT -> {
 				int shift = (int) Math.floorMod(r.id().getLeastSignificantBits() + day, 3L);
@@ -198,20 +205,19 @@ public final class RoutinePlanner {
 				return h >= 13 && h < 16 ? Activity.LUNCH : Activity.HOME;
 			}
 			case SHOP_EARLY -> {
-				boolean morning = Math.floorMod(r.id().getMostSignificantBits(), 2L) == 0;
-				if (morning ? (h >= 6 && h < 14) : (h >= 14 && h < 22)) {
+				if (!own && Math.floorMod(r.id().getMostSignificantBits(), 2L) == 0 ? h >= 6 && h < 14 : !own && h >= 14 && h < 22) {
 					return Activity.WORK;
 				}
 				return h >= 13 && h < 16 ? Activity.LUNCH : (h >= 18 && h < 20 && roll(r, day, 16) < 40 ? Activity.PASSEGGIATA : Activity.HOME);
 			}
 			case RESTAURANT -> {
-				if ((h >= 11 && h < 15) || (h >= 19 && h < 23.5)) {
+				if (!own && ((h >= 11 && h < 15) || (h >= 19 && h < 23.5))) {
 					return sunday && roll(r, day, 17) < 20 ? Activity.HOME : Activity.WORK;
 				}
 				return h >= 0 && h < 9 ? Activity.SLEEP : Activity.HOME;
 			}
 			case MARKET -> {
-				if (!sunday && h >= 5.5 && h < 13) {
+				if (!own && !sunday && h >= 5.5 && h < 13) {
 					return Activity.WORK;
 				}
 				if (h >= 13 && h < 16) {
@@ -220,7 +226,7 @@ public final class RoutinePlanner {
 				return h >= 16.5 && h < 19 && roll(r, day, 18) < 50 ? Activity.BAR : Activity.HOME;
 			}
 			case SCHOOL -> {
-				if (!sunday && h >= 8 && h < 13.5) {
+				if (!sunday && h >= 8 && h < 13.5 || Turni.guardia(r, day, hour(clockTime))) {
 					return Activity.WORK;
 				}
 				if (h >= 13.5 && h < 16) {
@@ -236,8 +242,11 @@ public final class RoutinePlanner {
 					return h >= 11 && h < 13 && roll(r, day, 21) < 50 ? Activity.PASSEGGIATA
 							: h >= 13 && h < 16.5 ? Activity.LUNCH : h >= 18 && h < 21 && roll(r, day, 22) < 60 ? Activity.PASSEGGIATA : Activity.HOME;
 				}
-				if ((h >= 8.5 && h < 13) || (h >= 16.5 && h < 20)) {
+				if (!own && ((h >= 8.5 && h < 13) || (h >= 16.5 && h < 20))) {
 					return Activity.WORK;
+				}
+				if (own && (h >= 10 && h < 12 || h >= 17.5 && h < 19.5) && roll(r, day, 58) < 55) {
+					return Activity.PASSEGGIATA; // the day of rest, or the other half of the day
 				}
 				if (h >= 13 && h < 16.5) {
 					return Activity.LUNCH;
@@ -259,6 +268,9 @@ public final class RoutinePlanner {
 				return h >= 13 && h < 15 ? Activity.LUNCH : Activity.HOME;
 			}
 			case OFFICE -> {
+				if (Turni.guardia(r, day, hour(clockTime))) {
+					return Activity.WORK;
+				}
 				if (sunday || saturday) {
 					if (h >= 10 && h < 12.5) {
 						return roll(r, day, 24) < 40 ? Activity.BAR : roll(r, day, 25) < 40 ? Activity.MARKET : Activity.HOME;

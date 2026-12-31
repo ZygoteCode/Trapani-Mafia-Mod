@@ -133,7 +133,8 @@ public final class BoardScreen extends Screen {
 		}
 		Component title = InvestigationService.title(current);
 		g.fill(left + 8, top + 6, left + PANEL_W - 8, top + 28, PAPER);
-		g.centeredText(font, title.copy().withStyle(ChatFormatting.BOLD), left + PANEL_W / 2, top + 9, INK);
+		Component bold = title.copy().withStyle(ChatFormatting.BOLD);
+		g.text(font, bold, left + (PANEL_W - font.width(bold)) / 2, top + 9, INK, false); // ink on paper has no shadow
 		Component status = Component.translatable("trapani_mafia.case.board.status." + current.status(), current.victimName(),
 				current.found(), current.leads().size());
 		g.centeredText(font, status, left + PANEL_W / 2, top + 19, MUTED);
@@ -294,7 +295,8 @@ public final class BoardScreen extends Screen {
 		List<Suspect> cards = current.suspects();
 		int n = cards.size();
 		g.fill(left + 8, top + 4, left + PANEL_W - 8, top + 26, PAPER);
-		g.centeredText(font, InvestigationService.title(current).copy().withStyle(ChatFormatting.BOLD), left + PANEL_W / 2, top + 7, INK);
+		Component bold = InvestigationService.title(current).copy().withStyle(ChatFormatting.BOLD);
+		g.text(font, bold, left + (PANEL_W - font.width(bold)) / 2, top + 7, INK, false);
 		Component networkStatus = Component.translatable("trapani_mafia.case.board.network.status." + current.status(), current.found(),
 				current.leads().size(), selected.size());
 		g.centeredText(font, networkStatus, left + PANEL_W / 2, top + 17, MUTED);

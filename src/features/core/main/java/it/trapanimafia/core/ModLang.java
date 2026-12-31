@@ -103,7 +103,7 @@ public final class ModLang {
 	/** A key with plain arguments in a language (arguments that are keys of the mod are not translated here). */
 	public static String text(String code, String key, Object... args) {
 		String pattern = raw(code, key);
-		return format(pattern == null ? key : pattern, args);
+		return format(code, pattern == null ? key : pattern, args);
 	}
 
 	/**
@@ -129,7 +129,7 @@ public final class ModLang {
 			for (int i = 0; i < args.length; i++) {
 				resolved[i] = args[i] instanceof Component arg ? text(code, arg) : args[i];
 			}
-			out.append(format(pattern, resolved));
+			out.append(format(t.getKey().startsWith("trapani_mafia.") ? code : null, pattern, resolved));
 		} else if (contents instanceof PlainTextContents p) {
 			out.append(p.text());
 		}
@@ -143,12 +143,20 @@ public final class ModLang {
 	 * percent sign; a missing argument leaves an empty string, an unknown conversion stays as written.
 	 */
 	public static String format(String pattern, Object... args) {
+		return format(null, pattern, args);
+	}
+
+	/** The same in a language of the mod, where what follows a number that is one is in the singular ({@link Singolare}). */
+	static String format(String code, String pattern, Object[] args) {
 		Matcher m = FORMAT.matcher(pattern);
 		StringBuilder out = new StringBuilder();
 		int next = 0;
 		int from = 0;
+		boolean one = false;
 		while (m.find()) {
-			out.append(pattern, from, m.start());
+			String words = pattern.substring(from, m.start());
+			out.append(one ? Singolare.dopo(code, words) : words);
+			one = false;
 			from = m.end();
 			String conv = m.group(2);
 			if ("%".equals(conv)) {
@@ -156,13 +164,20 @@ public final class ModLang {
 			} else if ("s".equals(conv)) {
 				int index = m.group(1) != null ? Integer.parseInt(m.group(1)) - 1 : next++;
 				if (index >= 0 && index < args.length && args[index] != null) {
-					out.append(args[index]);
+					String arg = String.valueOf(args[index]);
+					one = arg.equals("1");
+					if (one) {
+						String before = Singolare.prima(code, out.toString());
+						out.setLength(0);
+						out.append(before);
+					}
+					out.append(arg);
 				}
 			} else {
 				out.append(m.group());
 			}
 		}
-		out.append(pattern, from, pattern.length());
+		out.append(one ? Singolare.dopo(code, pattern.substring(from)) : pattern.substring(from));
 		return out.toString();
 	}
 }

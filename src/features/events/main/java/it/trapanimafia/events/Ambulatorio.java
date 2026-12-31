@@ -48,7 +48,7 @@ public final class Ambulatorio implements DialogueOptions.Provider {
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
 		if ((r.profession() == Profession.MEDICO || r.profession() == Profession.INFERMIERE) && !altrove.test(r.id())) {
-			out.add(new DialogueOptions.Option("visita", Component.translatable("trapani_mafia.ambulatorio.chiedi"), 12));
+			out.add(new DialogueOptions.Option("visita", Component.translatable("trapani_mafia.ambulatorio.chiedi" + (r.profession() == Profession.INFERMIERE ? "_infermiere" : r.identity().female() ? "_dottoressa" : "")), 12));
 		}
 	}
 

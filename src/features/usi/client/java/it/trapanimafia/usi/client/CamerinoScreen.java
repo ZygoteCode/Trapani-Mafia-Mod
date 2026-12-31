@@ -89,7 +89,7 @@ public final class CamerinoScreen extends Screen {
 			boolean on = m.equals(addosso.get(dove(m))), over = g.mouseX() >= x && g.mouseX() < x + w && g.mouseY() >= y && g.mouseY() < y + ROW - 1;
 			g.fill(x, y, x + w, y + ROW - 1, on ? 0xFFF6D98A : over ? 0xFFF5EEDD : 0xFFDDD2BA);
 			g.item(stack(m), x + 1, y + 1);
-			g.text(font, font.plainSubstrByWidth(stack(m).getHoverName().getString(), w - 74), x + 20, y + 6, m.resto() > 0 ? INK : GREY, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, stack(m).getHoverName().getString(), w - 74), x + 20, y + 6, m.resto() > 0 ? INK : GREY, false);
 			boolean sale = m.cents() < m.intero();
 			String price = Money.format(m.cents());
 			g.text(font, price, x + w - font.width(price) - 3, y + (sale ? 10 : 6), sale ? RED : INK, false);

@@ -1,6 +1,6 @@
 # Gli arredi si usano (v0.11.0)
 
-Un clic su un arredo, in piedi e senza blocchi in mano, fa quello che farebbe la cosa vera. Accovacciati, o con un blocco in mano, l'arredo torna a essere solo un blocco. La feature è `usi`, l'ultima in ordine: un bancone vende, uno sportello apre l'app del Comune, una lavagna apre l'indagine. Scritto e provato senza il gioco; da guardare nel gioco alla prossima esecuzione dell'autotest (passi 131-142).
+Un clic su un arredo, in piedi e senza blocchi in mano, fa quello che farebbe la cosa vera. Accovacciati, o con un blocco in mano, l'arredo torna a essere solo un blocco. La feature è `usi`, l'ultima in ordine: un bancone vende, uno sportello apre l'app del Comune, una lavagna apre l'indagine. Provato nel gioco il 30 dicembre 2026 (`parte Usi`).
 
 Ogni pezzo riceve il suo uso con `Usi.on(uso, "nome", "famiglia_*")`; un uso che non ha niente da rispondere lascia passare il clic a chi viene dopo (la sedia, il blocco). `UsiTest` controlla che ogni nome sia un blocco vero, che nessuno abbia due usi e che ogni frase sia scritta.
 

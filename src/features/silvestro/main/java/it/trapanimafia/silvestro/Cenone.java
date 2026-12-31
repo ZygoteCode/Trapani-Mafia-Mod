@@ -190,9 +190,7 @@ final class Cenone implements DialogueOptions.Provider {
 			salva(p, v = looking.join());
 			PhoneService.notify(p, Component.literal(nome(v)), v.chi, Component.translatable(T + "sms." + (int) Math.floorMod(seme(v.x, v.z), 3L), via(v.x, v.z)));
 			Agenda.segna(p, day, 20.5, T + "agenda", nome(v));
-			if (p.containerMenu == p.inventoryMenu && !p.isPassenger()) {
-				Pagine.mostra(p, KIND + ":");
-			}
+			Pagine.quandoVuole(p, KIND + ":");
 		}
 	}
 

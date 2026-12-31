@@ -335,6 +335,6 @@ public final class GiocoClient {
 	}
 
 	private static String taglia(Font font, String s, int wide) {
-		return font.width(s) <= wide ? s : font.plainSubstrByWidth(s, wide - 6) + "…";
+		return it.trapanimafia.client.Corto.di(font, s, wide);
 	}
 }

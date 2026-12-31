@@ -6,6 +6,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import it.trapanimafia.client.test.ClientAutotest;
+import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.client.test.ClientAutotest.Context;
 import it.trapanimafia.client.test.ClientAutotest.Step;
 import it.trapanimafia.client.test.Scritte;
@@ -71,10 +72,21 @@ final class TappetoAutotest {
 
 		static void register() {
 			List<Step> steps = new ArrayList<>();
+			String[] before = new String[4];
 			steps.add(ctx -> {
 				LINES.clear();
 				ctx.mc.gui.setScreen(null);
 				ctx.onServer(s -> {
+					var g = TrapaniConfig.get().graphics;
+					before[0] = g.trueWalls;
+					before[1] = g.trueSlopes;
+					before[2] = g.wideMaterials ? "larghi" : "piccoli";
+					TrapaniConfig.salva();
+					try {
+						before[3] = java.nio.file.Files.readString(TrapaniConfig.path());
+					} catch (java.io.IOException e) {
+						ctx.fail("the options cannot be read: " + e);
+					}
 					go(s, -529.5, 199.5, 285f, 2f);
 					run(s, "time set 4000");
 				});
@@ -138,8 +150,20 @@ final class TappetoAutotest {
 				}
 				return false;
 			});
+			// some of them change the options, how the walls are drawn as well: they go back to what they were
 			steps.add(ctx -> {
 				ctx.mc.gui.setScreen(null);
+				ctx.onServer(s -> {
+					for (String line : List.of("trapani disegno muri " + before[0], "trapani disegno salite " + before[1], "trapani disegno materiali " + before[2])) {
+						s.getCommands().performPrefixedCommand(player(s).createCommandSourceStack(), line);
+					}
+					try {
+						java.nio.file.Files.writeString(TrapaniConfig.path(), before[3]);
+					} catch (java.io.IOException e) {
+						ctx.fail("the options cannot be written: " + e);
+					}
+					TrapaniConfig.load();
+				});
 				return true;
 			});
 			ClientAutotest.scenario("city", steps);

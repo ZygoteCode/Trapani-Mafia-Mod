@@ -22,6 +22,15 @@ La provincia perde ogni anno quarantuno giovani laureati su mille. In una casa s
 
 ## Routine (`RoutinePlanner`)
 
+**Chi lavora in un posto segue i suoi orari** (`Turni`, fase 33). Un negozio, un bar, un forno, un albergo, una banca hanno il loro orario del giorno (`Bottega`); chi ci lavora c'è quando è aperto, e il censimento lo numera tra i colleghi:
+- fino a nove ore e mezza di apertura ci sono tutti, con la pausa del negozio; la domenica una volta per uno;
+- oltre, si danno il cambio: dopo la pausa lunga se c'è, se no a metà giornata; in un albergo tre turni, la notte compresa;
+- al forno uno impasta dalle tre alle undici e l'altro serve finché è aperto; chi vende frutta e pesce comincia alle cinque e mezza, dopo l'asta;
+- chi è solo resta finché è aperto; di sabato e a pranzo in banca, alla Posta e al museo c'è metà degli impiegati;
+- al mercato del giovedì va prima chi lascia un collega in negozio, e nessuno fa la spesa mentre tocca a lui.
+
+`TurniTest` guarda due città intere a ogni mezz'ora: nessun posto aperto è senza nessuno (di notte, l'albergatore solo dorme).
+
 Dalla v0.4.0, nei giorni di scirocco la controra dura fino alle 18: tra le 12:30 e le 18 chi andrebbe a passeggio, a fare la spesa o in visita resta a casa (vedi [EVENTS.md](EVENTS.md)).
 
 Ore del giorno dal clock dell'overworld (tick 0 = 06:00), sfasamento personale ±40 minuti, scelte giornaliere deterministiche. Esempi: bar al mattino per impiegati e pensionati, **controra** 13–16:30, negozi 8:30–13 e 16:30–20, passeggiata serale sul Corso e sul lungomare, messa domenicale per gli anziani, pescatori in mare dalle 3:30, panettieri dalle 3, turni di polizia e infermieri a rotazione, sabato sera fuori per i giovani.

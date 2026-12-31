@@ -6,9 +6,9 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 
 `python tools/gioco.py avvia` accende il gioco **su uno schermo tutto suo, che nessuno vede**: niente finestre sul computer di chi lavora, sei processori, quattro giga, trenta fotogrammi. Resta acceso e fa quello che gli si scrive, una riga alla volta (`python tools/gioco.py fai "vai -529 ~ 199; pronto; foto corso"`): così una sola accensione basta per cento prove. Con `--ferma-se` si spegne da solo quando il computer serve ad altro.
 
-- **Le parti dello scenario** (`parte City`, `parte Viste`, `parte Monumenti`, `parte Events`, …): i controlli scritti fase per fase. `runAutotestCity` le fa tutte di fila. Ognuna si regge da sola, in qualunque ordine: rimette in moto l'orologio, sceglie il suo giorno e la sua ora, parte da dove le serve.
+- **Le parti dello scenario** (`parte City`, `parte Stanze`, `parte Viste`, `parte Monumenti`, `parte Events`, …): i controlli scritti fase per fase. `runAutotestCity` le fa tutte di fila. Ognuna si regge da sola, in qualunque ordine: rimette in moto l'orologio, sceglie il suo giorno e la sua ora, parte da dove le serve.
 - **Le prove a tappeto**: `parte Comandi` (ogni comando con ogni parola che suggerisce), `parte Telefono` (ogni app, da cima a fondo), `parte Mestieri` (uno per mestiere, nei suoi vestiti), `parte Chiacchiere` (a chiunque s'incontra si chiede tutto quello che offre).
-- **La rassegna**: `cose 0 28` (tutto quello che si monta in strada nei ventotto giorni, un genere per volta), `blocchi`, `creature` (le piccole da vicino, i mezzi da lontano).
+- **La rassegna**: `cose 0 28` (tutto quello che si monta in strada nei ventotto giorni, un genere per volta, chiesto giorno per giorno), `blocchi`, `creature` (le piccole da vicino, i mezzi da lontano).
 - **I giri**: i venticinque comuni con i tempi, le piazze di pomeriggio, la pioggia, la notte, due giorni di gioco a tutta velocità.
 - **Sempre accese**: ogni parola della mod senza traduzione e ogni pezzo che si guasta contano come errori.
 
@@ -22,6 +22,8 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 **E poi**, ognuno con la prova che adesso lo prenderebbe:
 | Difetto | Correzione | Prova |
 |---|---|---|
+| **Pioveva dentro le case.** Da Minecraft 26.4 che cosa è solido non lo dice più la forma di un blocco ma un elenco, e nessuno dei nostri ci stava: l'acqua passava dai tetti, sull'asfalto le gocce non rimbalzavano, lo scirocco entrava in salotto, i gabbiani non si posavano sui tetti | 1.041 blocchi solidi nell'elenco, scritto dai blocchi stessi; i pezzi di mondo già fatti si correggono da soli quando si caricano (`Altezze`) | `SolidiTest`; `parte Stanze` guarda che ogni stanza abbia un tetto |
+| Alla fine di un viaggio, in corriera, treno o nave, si scendeva dove capitava: a Castellammare nel pianterreno della casa accanto. Per il gioco sulle strade non c'era terreno (lo stesso elenco) | si scende alla palina: trentasette fermate, la più lontana a tre blocchi e mezzo | `ArriviTest`, `parte Tappe` |
 | Sette modelli fuori dai limiti del gioco: vetrine e pattino invisibili, tre oggetti in mano senza forma | rimisurati, anche nei progetti Blockbench e nei generatori | `FileDelGiocoTest` |
 | Dieci disegni di misura strana toglievano a **tutti** i blocchi le copie per la distanza: muri che sfarfallano da lontano | allargati (`tools/sedici.py`) | `FileDelGiocoTest` |
 | Due suoni della cava mai sentiti | nome giusto | `AvvioTest` |
@@ -29,7 +31,7 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | `/trapani armi persone true` accendeva il danno alle persone, che per regola si scrive solo a mano nel file | da comando si può solo spegnere | `ArmiBaseTest` |
 | `/trapani vai comune trapani` non trovava la strada | tutti e venticinque i comuni, per nome | `parte Comandi` |
 | In città nessuno era infermiere o macellaio; in un mondo su tre nemmeno giornalista, in altri nessun magistrato o salinaro | c'è sempre qualcuno, anche nei mondi già cominciati | `RuoliTest` |
-| Nel telefono nomi e numeri accavallati, righe tagliate, «per per la pioggia» | vanno a capo | `parte Telefono` |
+| Nel telefono nomi e numeri accavallati (nel catalogo dei pacchi il prezzo stava sopra il nome), righe tagliate, «per per la pioggia» | vanno a capo | `parte Telefono` |
 | **Nessuno poteva salire** su quello che non si salva col mondo: niente portatori sotto i Misteri, niente funivia, aliscafo, treno, barella, elicottero, gommone. Era così da quando esistono | un aggancio solo, per i mezzi di oggi e di domani (`EntityMixin`) | `MixinTest`, `parte Events`, `parte Funivia`, `parte Treno` |
 | Nelle finestre a scelta l'ultimo pulsante compariva due volte e il tasto Esc lo premeva da solo: con l'usuraio voleva dire accettare | 72 domande rilette una per una: Esc chiude senza danno, chi guida viene interrogato quando si ferma | lo scenario legge ogni finestra |
 | Due abitanti morti soffocati in un muro montato dove stavano | la gente e gli animali della mod non si fanno male con la città: ne escono (`Incolumi`) | lo scenario conta i morti |
@@ -44,7 +46,7 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | Uno stormo di fenicotteri nato a metà restava a metà | si completa mentre lo stagno compare | `parte Events` |
 | Scritte che uscivano dai pulsanti e dalle pagine, una sull'altra | si stringono o vanno a capo | ogni pagina aperta viene letta da `Scritte` |
 | L'elicottero del 118 non arrivava mai: nasceva a 190 blocchi, dove il gioco non muove più niente, e restava lì | avanza anche da lontano | giro dell'ospedale |
-| Finestre e pagine che si aprivano da sole davanti a chi cammina: il voto del Comune, la lettera della prefettura, il cane smarrito | una riga in chat con «[Rispondi]» o «[Apri]», buona per un giorno (`Scelte.quandoVuole`, `Pagine.quandoVuole`) | a occhio |
+| Finestre e pagine che si aprivano da sole davanti a chi cammina: il voto del Comune, la lettera della prefettura, il cane smarrito, la calza della Befana, l'invito al cenone, il furbo della fila | una riga in chat con «[Rispondi]» o «[Apri]», buona per un giorno (`Scelte.quandoVuole`, `Pagine.quandoVuole`) | a occhio |
 | Lo schermo del conto alla rovescia scriveva sette quadratini: il carattere delle lampadine aveva solo le cifre. Senza virgola anche i prezzi del benzinaio | le lettere, i due punti, la virgola | `LuminoseTest` |
 | La piazza di San Silvestro mezza vuota, i fuochi piccoli come polvere | sessanta persone intorno a chi gioca invece di quaranta; una scintilla lontana resta un punto di luce | giro di San Silvestro |
 | I lampioni alti facevano luce per aria e non per terra | una parte della luce scende (`aTerra`) | a occhio |
@@ -52,7 +54,7 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | Chi doveva comparire davanti agli occhi non compariva mai: i musicisti non salivano sul palco se il pubblico era già lì, i crocieristi mancavano dal Corso | arriva a piedi da dietro l'angolo | `parte Events` |
 | Chi racconta la storia di un luogo quel giorno era all'asta del pesce | tocca a chi è libero, giorno per giorno | `parte Events` |
 | Un albero nato dove il giardiniere aveva messo una margherita restava per aria | il tronco si fa posto tra erba, fiori e siepi | `parte City` |
-| L'ambulante col motocarro spesso non passava | prova più strade prima di rinunciare | `parte Events` |
+| L'ambulante col motocarro spesso non passava | prova più strade prima di rinunciare, anche dai lati, sempre fuori dallo sguardo | `parte Events` |
 | Nel Bastione Conca abitava gente, con il portoncino di legno nel muro | nei castelli e nei bastioni non abita nessuno | `MonumentsTest` |
 | `/trapani vai comune …` in nove paesi su ventiquattro metteva dentro una casa: la mappa conosce un paese da un punto, non dalla sua piazza | si arriva nella piazza che ha un nome, la più vicina al municipio e alla chiesa madre, o dove si vede più lontano; mai con un lampione in faccia (`InPiazza`) | `InPiazzaTest` |
 | Una chioma ad altezza d'uomo chiudeva la passeggiata di tramontana | sopra strade e passeggiate una chioma sta più in alto di chi passa | `parte City` |
@@ -61,8 +63,21 @@ Dal 15 dicembre 2026 il gioco non era più stato acceso: diciassette fasi scritt
 | Il mondo di prova chiedeva «parametri sperimentali» a ogni apertura | era il mondo piatto dei test del gioco, non la mod: adesso il collaudo ne fa uno come quelli di chi gioca, e controlla che la domanda non ci sia | ogni avvio |
 | Due postierle su cinque nelle mura di Erice non si attraversavano: sotto l'architrave passava un sentiero in salita, e chi andava a piedi non ci stava | dove il sentiero sale l'architrave è un blocco più in alto (`CityChunkBuilder.architrave`) | `PostierleTest`, `parte City` |
 | In tribunale i giudici stavano in piedi tra i banchi del pubblico: il gioco li mandava a due passi dal punto della sede, dove nessuno ha un posto | siedono al banco, sotto «La legge è uguale per tutti» (`Sedi.duty`) | `parte City` |
+| Chi lavora a una scrivania stava in piedi sulla propria sedia: impiegati, insegnanti, e due magistrati saliti sul banco della Corte | il posto di chi lavora è la sedia, e ci si siede (`Premises.lavora`) | `PremisesTest`, `parte City` |
+| Si entrava in un bar e il bancone poteva restare vuoto finché si restava: il gioco non fa comparire nessuno davanti agli occhi, né a meno di quattordici blocchi, e non sapeva che dietro un muro non si vede | dietro un muro si può; chi serve viene prima di chi passeggia; se ci sei già dentro arriva a piedi dalla strada; e una notte passata dormendo vale come un arrivo (`PopulationDirector.sees`) | `parte Stanze` |
+| **Posti aperti senza nessuno.** I negozi hanno i loro orari dalla fase 22, ma chi ci lavora seguiva quelli del mestiere: i forni vuoti ogni pomeriggio, i supermercati metà del tempo, gli alberghi l'83%, un bar su quattro mezza giornata, i pub proprio di notte | chi lavora in un posto segue i suoi orari e si dà il cambio con i colleghi; nessuno va al mercato mentre tocca a lui (`Turni`) | `TurniTest`, `parte City` |
 | Alla Posta e dal tabaccaio la bolletta si chiamava con una sigla, e così `/trapani famiglia` dopo un finale | le parole giuste | `parte Fogli`, `parte Comandi`, `NomiSenzaParoleTest` |
 | Nella giornata alle Egadi il racconto finiva sotto i pulsanti | la pagina si allunga con il testo | `parte Egadi` |
+| Nelle piazze in pendenza, agli angoli dei terrazzi e lungo i marciapiedi, restavano buche profonde tre quarti di blocco: la rampa andava dritta e non girava | la rampa gira l'angolo a ventaglio, e una striscia bassa tra due rampe si riempie (`CityChunkBuilder.ventaglio`, `conca`): in cinque piazze ne restano 9 su 14.231 mattonelle | `VentaglioTest` |
+| Nelle vie in salita un lampione stava in una buca: il selciato saliva tutto intorno e la sua mattonella no | ha uno zoccolo dello stesso selciato (`CityChunkBuilder.zoccolo`) | `VentaglioTest` |
+| Chi arrivava in un posto tutto d'un colpo, col treno o con `/trapani vai`, poteva trovare la strada senza la festa, il banchetto, il cantiere del giorno: il gioco cercava il posto prima che il terreno accanto ci fosse, e ci rinunciava fino al giorno dopo | si riprova ogni secondo finché il terreno arriva (`SetUps`) | `cose 0 28` |
+| Dopo aver dormito gli autobus passavano vuoti: a bordo sale chi è in viaggio, e dopo un salto dell'orologio risultano tutti arrivati | salgono quelli che lavorano o studiano lontano da casa, lungo la linea (`Passeggeri`) | `parte Bus` |
+| La famiglia nuova arrivava con il furgone la mattina di Pasqua, e chi partiva per il Nord se ne andava il 31 dicembre | giorni 10 e 24 per chi arriva, 13 e 20 per chi parte; mai in un giorno di festa (`Traslochi.festa`) | `TraslochiTest`, `parte Vicini` |
+| «fra 1 giorni», «1 punti», «Restano 1 scatoloni»: 691 frasi in italiano, e altrettante in siciliano e in inglese, dicono il numero e poi il plurale | con uno la parola va al singolare, e il verbo con lei (`Singolare`, un elenco di parole per lingua) | `SingolareTest` legge ogni frase |
+| Nei primi diciannove giorni di un mondo il Torneo dei paesi era una pagina di zeri | chi comincia trova il campionato a metà, com'è a gennaio | `TorneoTest` |
+| Nomi di squadre, di posti e di paesi tagliati a metà parola | interi dove si può, altrimenti alla fine di una parola e con i puntini (`Corto`) | `parte Tappe` |
+| Una volontaria era «volontario», una latitante «un uomo solo», un'infermiera «Dottore» | ognuna con le sue parole | a occhio |
+| Il navigatore, su un'isola, diceva «Sei arrivato» in una via di Trapani: strada non ce n'è, e teneva l'ultima | senza strada mostra la direzione | `parte Egadi` |
 | Attorno a Garibaldi c'erano spezzoni di ringhiera, di traverso sui gradini | il monumento ha la sua, aperta dove si sale | `parte Monumenti` |
 | Erbacce dentro i container, un marcapiano sopra l'arco del Vescovado, un pluviale nella fontana di Saturno, pali della luce davanti ai portoni | ognuno sta dove c'è posto | `parte Monumenti` |
 
@@ -84,7 +99,7 @@ Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che 
 
 | Quando | Prima | Adesso |
 |---|---|---|
-| Andare in un paese mai visto (`/trapani vai`, treno, aliscafo) | tutti fermi per 4 secondi | si arriva in 0,5–0,7 s, quando il posto è pronto, e il gioco non si ferma (`Arrivo`) |
+| Andare in un paese mai visto (`/trapani vai`, treno, aliscafo) | tutti fermi per 4 secondi | si arriva in un secondo circa (da 0,4 a 3,7: la tabella qui sotto), quando il posto è pronto, e intanto il gioco non si ferma (`Arrivo`) |
 | Leggere un riquadro della provincia | 551 ms, spesso mentre si gioca | 60–110 ms, letto prima di arrivarci (`CityRepository.intorno`) |
 | Mezzanotte, il giorno che cambia | quattro scatti da 65 a 105 ms | nessuno: chi monta le cose del giorno risponde un po' alla volta (`SetUps.raccogli`) |
 | Una persona seduta che resta indietro | fino a 456 ms: il gioco ricaricava il pezzo di mondo per farla alzare | niente |
@@ -93,7 +108,10 @@ Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che 
 | Il primo sguardo a una nave, a un aereo, a una statua | un fotogramma da 70 a 280 ms | il modello si costruisce da parte (`Aparte`) |
 | Il primo viaggio di un mondo nuovo | 1,8 s: dopo il salto il gioco guardava ancora il blocco sotto i piedi del posto lasciato, e aspettava che tornasse | chi va lontano dimentica il terreno di prima (`EntityMixin`): vale anche per `/tp` e per chi scende dal treno |
 | Aprire un mondo già cominciato | 1,8 s fermi nei primi passi, per disporre i posti di tutti i parcheggi | si fa dietro la schermata del caricamento, più parcheggi insieme |
-| Arrivare vicino a un tavolo da gioco, a una palestra, a un viale da potare | da 90 a 725 ms, ad aspettare il pezzo di mondo accanto | si guarda solo quello che c'è già (`Arrivo.intorno`) |
+| Le cose del giorno rimaste in piedi in un paese lontano | ricontrollate ogni secondo, una per una fra novemila: niente in un mondo giovane, fino a 280 ms dopo quattrocento soste | chi è lontano aspetta com'è, gli altri si trovano per nome (`SetUps.qui`) |
+| Una riga nel registro del gioco, col disco occupato | un decimo di secondo fermo dentro il passo del server | la popolazione scrive da parte |
+| Essere fermati e portati in centrale, o davanti al carcere | da 790 a 910 ms: si aspettava la strada di un posto lontano | chi è ricercato ha già pronte le due centrali, chi è fermo la strada del carcere (`Arrivo.prepara`) |
+| Arrivare vicino a un tavolo da gioco, a una palestra, a un viale da potare, dove il comitato attacca gli adesivi, a una colonia di gatti, a un ufficio postale | da 90 a 890 ms, ad aspettare il pezzo di mondo accanto | si guarda solo quello che c'è già (`Arrivo.intorno`) |
 
 **I venticinque comuni** [NC3-322]. Un mondo appena nato, un viaggio dopo l'altro con `/trapani vai comune`, quindici secondi in ogni piazza, il 30 dicembre alle 21:49. Quello che si aspetta è il paese che si costruisce, e intanto si continua a giocare: tornandoci bastano da 70 a 320 millesimi. Le fermate sono pause di Java, del salvataggio o del gioco che scrive i pezzi di mondo lasciati; una sola era un conto nostro, quella di Buseto, ed è stata tolta dopo la misura (la Villa Margherita, cercata la prima volta che qualcuno la chiedeva). Scheda RTX 2060, con un altro programma che la usava.
 
@@ -125,7 +143,7 @@ Uno strumento nuovo guarda che cosa fanno il server e il disegno ogni volta che 
 | Valderice | 0,4 s | 106 ms | 373 | 2,0 ms |
 | Vita | 1,2 s | nessuna | 781 | 2,5 ms |
 
-**La batteria intera dei test**, il 30 dicembre alle 18: 1.988 prove, tutte verdi (una sola rossa, un elenco da riscrivere, subito rifatta).
+**La batteria intera dei test**, il 31 dicembre sull'ultima versione: 2.003 prove, nessuna rossa. Una sola è saltata: misura il tempo di un pezzo di mondo e si accende a richiesta.
 
 A regime il server lavora tre millesimi e mezzo per passo su cinquanta, con quaranta persone in strada.
 
@@ -147,11 +165,21 @@ A regime il server lavora tre millesimi e mezzo per passo su cinquanta, con quar
 - Muri dritti, salite, luce di sera sul Corso, gente al bar di notte, pioggia.
 - 93 fogli da leggere, 310 comandi, 111 domande diverse, ogni app del telefono, un cittadino per mestiere.
 - 1.707 blocchi posati a mano e cento creature e mezzi, senza un errore.
+- Tutto quello che si monta in strada nei ventotto giorni dell'anno: 403 generi di cose, dal banco del pesce ai cordoni di San Silvestro, andati a vedere uno per uno. Quattro non c'erano: un'insegna e due lenzuoli adesso il posto ce l'hanno; la quarta era una salina dove il raccolto non aveva ancora fatto mucchi.
+- Due giorni di gioco a tutta velocità, e un mondo chiuso e riaperto.
+- Un trasloco che arriva e uno che parte, il 112, lo sportello antiracket, il pranzo dalla mamma, i bambini con le stelline (`parte Vicini`); ogni pagina dell'app Provincia, i venticinque comuni uno per uno, un viaggio in corriera e uno con la nave della notte (`parte Tappe`).
+- La pioggia, dalla finestra di una casa: fuori.
 
-## Il giro completo, la sera del 30 dicembre
+## Il giro completo
 
-Trentadue parti di fila in un mondo nuovo, dalle 22:49 alle 23:43. **Ventisette senza un errore**: City (194 passi), Viste, Dialogue, NameDay, Guide, Messaging, Province, Gameplay, Justice, Investigation, NetworkCase, Vehicle, Bus, Taxi, Racket, ProvinceLetter, RealEstate, Memoria, Events (249 passi), Personaggi, Civic, Arredi, Usi, Telefono, Mestieri, Chiacchiere, TrapaniMafia. Monumenti (500 passi) era a zero alle 21:38. **Cinque da rifare**: Egadi, Funivia e Treno (la prova aveva un limite troppo corto, o sceglieva il lunedì mattina, quando la funivia è chiusa), Fogli e Comandi (le parole mancanti). Tutto corretto e compilato, non ancora riprovato nel gioco.
+**Trentasette parti, 2.370 controlli, nessun errore**: la mattina del 31 dicembre, sull'ultima versione, di fila e in un mondo nuovo come quelli di chi gioca (69 minuti). Parte per parte: [reports/test-report.md](../reports/test-report.md).
+
+Ci si è arrivati in due volte. Il primo giro, trentatré parti, aveva trovato ancora quattro difetti (nel catalogo dei pacchi il prezzo sopra il nome, i fenicotteri cercati dove erano ieri, gli autobus vuoti dopo una dormita, il registro che fermava il gioco) e quattro prove che si fidavano del caso. Restavano tre cose mai viste nel gioco: i traslochi, il telefono che risponde, la provincia a tappe. Andandole a vedere è venuto fuori il più grosso di tutti, che nessuna prova aveva saputo dire: **pioveva dentro le case**. Corretto quello, si è rifatto tutto da capo.
+
+Poi la rassegna di tutto quello che si monta in strada in ventotto giorni, le creature piccole da vicino, la pioggia, la notte, e due giorni di gioco a tutta velocità.
 
 ## Che cosa resta
 
-Rifare quelle cinque parti e Viste, dove cinque punti di vista si sono spostati; guardare il banco dei giudici; la rassegna dei ventotto giorni e delle creature piccole; pioggia e notte; due giorni di gioco a tutta velocità; la batteria intera dei test sull'ultima versione, e da lì il rapporto della v0.11.0 (`tools/rapporto.py`: in `reports` c'è ancora quello della v0.10.0). Poi il server dedicato e i GameTest, che aspettano il sì del proprietario.
+Quello che aspetta il proprietario: il **server dedicato** con la prova di carico (serve l'EULA di Minecraft), i **GameTest** di Fabric, il siciliano riletto da chi lo parla a Trapani, i **muri dritti e le salite** in tutta la provincia ([STRADE_VERE.md](STRADE_VERE.md)), l'uscita della v0.11.0.
+
+Due limiti che si conoscono: diciotto case su 1.066 non si salgono fino all'ultimo piano ([STRADE_VERE.md](STRADE_VERE.md), la prova di camminata), e con le salite dappertutto il pianterreno accanto ai portoni resta a scalini.

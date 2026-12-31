@@ -57,8 +57,8 @@ import java.util.UUID;
  * those who left say how they are doing. Nobody's origin says what they do or what they believe.
  */
 public final class Traslochi implements DialogueOptions.Provider {
-	/** The days of the cycle: who arrives, who leaves. */
-	static final int[] ARRIVE = {9, 24}, LEAVE = {13, 27};
+	/** The days of the cycle: who arrives (two Thursdays: not on the ninth, which is Easter), who leaves (two Sundays, everybody at home to say goodbye; not on the last, which is New Year's Eve). */
+	static final int[] ARRIVE = {10, 24}, LEAVE = {13, 20};
 	/** The morning of the move: the census changes at seven, the van comes at nine and leaves at one. */
 	static final double WRITE = 7, START = 9, END = 13;
 	/** How long the van takes to go out of sight, in hours of the game, and how fast it goes, in blocks per hour. */
@@ -192,12 +192,17 @@ public final class Traslochi implements DialogueOptions.Provider {
 
 	static boolean arrivalDay(long day) {
 		int c = CityCalendar.cycleDay(day);
-		return c == ARRIVE[0] || c == ARRIVE[1];
+		return (c == ARRIVE[0] || c == ARRIVE[1]) && !festa(day);
 	}
 
 	static boolean departureDay(long day) {
 		int c = CityCalendar.cycleDay(day);
-		return c == LEAVE[0] || c == LEAVE[1];
+		return (c == LEAVE[0] || c == LEAVE[1]) && !festa(day);
+	}
+
+	/** Whether a day is a feast on which nobody loads a van; with the real calendar of Easter or of New Year they come when they come. */
+	static boolean festa(long day) {
+		return CityCalendar.holiday(day) || CityCalendar.solemn(day) || it.trapanimafia.core.SanSilvestro.vigilia(day);
 	}
 
 	// ------------------------------------------------------------------ who arrives
@@ -421,6 +426,12 @@ public final class Traslochi implements DialogueOptions.Provider {
 			return new Scene(day, false, r.home().doorX(), r.home().doorZ(), Set.of(r.id()), parents, null);
 		}
 		return null;
+	}
+
+	/** Today's move, for the autotest: the van, its rear, the front door, as x and z; null when nobody moves today or there is no street for the van. */
+	public static double[] oggi() {
+		Scene s = scene;
+		return s == null || s.van() == null ? null : new double[] {s.van().x(), s.van().z(), s.van().rearX(), s.van().rearZ(), s.doorX() + 0.5, s.doorZ() + 0.5};
 	}
 
 	/** Where the van parks for a door (RoadWalk.park). */

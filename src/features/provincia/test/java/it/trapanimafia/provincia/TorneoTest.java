@@ -14,6 +14,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The tournament of the towns (phase 20 [PV-28]). */
 class TorneoTest {
+	/** A world begins in January: the tournament is under way, with its tables and its next round; it used to be a page of noughts for nineteen days (phase 33). */
+	@Test
+	void aNewWorldFindsItUnderWay() {
+		for (long day = 0; day < 20; day++) {
+			long season = Torneo.stagione(day);
+			int done = Torneo.giocati(day, 8), next = Torneo.prossimo(day, 8);
+			assertTrue(done >= 3, "rounds over on day " + day + ": " + done);
+			assertEquals(12, Torneo.turno(season, Math.min(4, done - 1)).size());
+			assertTrue(Torneo.classifica(season, 0, done).getFirst().punti() > 0, "somebody leads on day " + day);
+			assertTrue(next < 0 || Torneo.quando(season, next) >= day && Torneo.quando(season, next) - day <= 8, "the next round is near on day " + day);
+		}
+	}
+
 	@Test
 	void everybodyMeetsEverybody() {
 		Set<String> all = new HashSet<>();
@@ -21,7 +34,7 @@ class TorneoTest {
 		assertEquals(Comuni.all().size() - 1, all.size(), "every town but the city");
 		Map<String, Integer> champions = new HashMap<>();
 		int goals = 0, matches = 0, derbies = 0;
-		for (long season = 0; season < 40; season++) {
+		for (long season = Torneo.PRIMA; season < 39; season++) {
 			Map<String, Set<String>> met = new HashMap<>();
 			for (int t = 0; t < 5; t++) {
 				Set<String> playing = new HashSet<>();

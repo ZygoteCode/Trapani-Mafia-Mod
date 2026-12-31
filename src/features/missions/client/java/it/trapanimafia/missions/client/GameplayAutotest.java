@@ -171,14 +171,19 @@ final class GameplayAutotest {
 			});
 			return true;
 		});
-		// buy from a barista at work, if one is on duty nearby; at noon, for the arancine come out of the fryer at eleven
+		// buy from a barista at work, if one is on duty nearby; at noon, for the arancine come out of the fryer at eleven. The pubs are shut then, and who works there is at home
+		steps.add(ctx -> {
+			ctx.onServer(s -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set " + (Math.floorDiv(s.overworld().getOverworldClockTime(), 24000L) * 24000 + 6000)));
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(60));
 		steps.add(ctx -> {
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
-				s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set " + (Math.floorDiv(s.overworld().getOverworldClockTime(), 24000L) * 24000 + 6000));
 				CittadinoEntity bar = null;
 				for (var r : ResidentsFeature.census().residents()) {
-					if (r.profession() == Profession.BARISTA && r.activity == Activity.WORK && r.work().hasPlace()) {
+					var shop = r.profession() == Profession.BARISTA && r.activity == Activity.WORK && r.work().hasPlace() ? it.trapanimafia.world.guide.Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z()) : null;
+					if (shop != null && (shop.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.BAR || shop.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.CAFE)) {
 						p.teleportTo(TrapaniWorld.level(s), r.work().x() + 0.5, it.trapanimafia.world.CityTerrain.standY(r.work().x() + 0.5, r.work().z() + 2.5), r.work().z() + 2.5, Set.of(), 180f, 0f, true);
 						bar = ResidentsFeature.director().materializeAt(TrapaniWorld.level(s), r,
 								new net.minecraft.core.BlockPos(r.work().x(), it.trapanimafia.world.CityTerrain.standY(r.work().x(), r.work().z()), r.work().z()), 600);

@@ -150,7 +150,7 @@ public final class Ambulanti {
 		}
 		boolean free = switch (r.profession()) {
 			case PENSIONATO, CASALINGO, DISOCCUPATO -> Programme.roll(r, day, 71) < 58;
-			default -> r.profession().schedule() == Profession.Schedule.SHOP_EARLY && Programme.roll(r, day, 71) < 22;
+			default -> r.profession().schedule() == Profession.Schedule.SHOP_EARLY && !Turni.alBanco(r, day, hour) && Programme.roll(r, day, 71) < 40;
 		};
 		double from = Mercati.APRE + 0.5 + Programme.roll(r, day, 72) / 100.0 * 3.8;
 		List<Fair.Lane> lanes = m.fiera().lanes();

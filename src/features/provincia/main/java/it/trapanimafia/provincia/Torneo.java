@@ -23,6 +23,8 @@ public final class Torneo {
 			Map.entry("san_vito_lo_capo", "Scirocco Vitese"), Map.entry("marsala", "Stella dello Stagnone"), Map.entry("petrosino", "Zibibbo Petrosino"), Map.entry("mazara_del_vallo", "Porto Canale"), Map.entry("campobello_di_mazara", "Tufo Campobello"), Map.entry("castelvetrano", "Pane Nero"),
 			Map.entry("favignana", "Tonnara Azzurra"), Map.entry("alcamo", "Melone d'Inverno"), Map.entry("castellammare_del_golfo", "Vela del Golfo"), Map.entry("calatafimi_segesta", "Colonna Dorica"), Map.entry("buseto_palizzolo", "Bosco Buseto"), Map.entry("vita", "Vigna Vita"),
 			Map.entry("salemi", "Rocca Normanna"), Map.entry("partanna", "Nocellara Partanna"), Map.entry("santa_ninfa", "Grotte Santa Ninfa"), Map.entry("gibellina", "Aratro Gibellina"), Map.entry("salaparuta", "Botte Salaparuta"), Map.entry("poggioreale", "Doppio Poggioreale"), Map.entry("pantelleria", "Vento Perpetuo"));
+	/** The first season there has been: the one that is under way when a world begins, in January; who arrives finds a tournament, and not a page of noughts (phase 33). */
+	static final int PRIMA = -1;
 	/** The days of the season, counted from the first of October (day 20 of the cycle): five rounds, the semifinals, the final. */
 	private static final int[] GIORNATE = {20, 23, 27, 30, 34, 38, 41};
 	/** The kick-off, the interval and the final whistle, in hours. */
@@ -123,7 +125,7 @@ public final class Torneo {
 	/** The matches of a round of a season. */
 	public static List<Gara> turno(long season, int turn) {
 		List<Gara> out = new ArrayList<>();
-		if (season < 0) {
+		if (season < PRIMA) {
 			return out;
 		}
 		if (turn < 5) {
@@ -181,7 +183,7 @@ public final class Torneo {
 	/** The round played on a day, or -1. */
 	public static int turno(long day) {
 		long season = stagione(day);
-		for (int t = 0; season >= 0 && t < GIORNATE.length; t++) {
+		for (int t = 0; season >= PRIMA && t < GIORNATE.length; t++) {
 			if (giorno(season, t) == day) {
 				return t;
 			}
@@ -193,7 +195,7 @@ public final class Torneo {
 	public static int giocati(long day, double hour) {
 		long season = stagione(day);
 		int n = 0;
-		for (int t = 0; season >= 0 && t < GIORNATE.length; t++) {
+		for (int t = 0; season >= PRIMA && t < GIORNATE.length; t++) {
 			long d = giorno(season, t);
 			n += d < day || d == day && hour >= FINE ? 1 : 0;
 		}

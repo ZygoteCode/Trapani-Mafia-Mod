@@ -16,6 +16,11 @@ Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra:
 | `CityDataIOTest` | andata e ritorno del formato binario (edifici, lotti, strade, aree, POI, mura, maschera terra/mare); rifiuto di file estranei |
 | `BundledCityDataTest` | dati inclusi nel jar: confine comunale, terra/mare, monumenti principali, vie reali (Corso Vittorio Emanuele, Via Garibaldi, Via Torrearsa, Via Fardella, Lungomare Dante Alighieri, Via Trenta Gennaio), edifici del centro storico, lotti con porta sul perimetro, indice spaziale, le vie che passano sotto le case (almeno cinque, mai segnate come gallerie) |
 | `NomiSenzaParoleTest` | dove il codice compone un nome pezzo per pezzo («trapani_mafia.abitare.voce.» e poi il tipo di bolletta) esistono parole che cominciano così |
+| `SolidiTest` | ogni blocco della mod che ferma chi cammina è negli elenchi di Minecraft (`blocks_motion…`): da lì il gioco sa dov'è il terreno e che cosa ferma la pioggia. `TRAPANI_SOLIDI=1` li riscrive |
+| `ArriviTest` | alla fine di ogni viaggio, in tutte le trentasette fermate della provincia, si scende accanto alla palina e mai dentro un edificio |
+| `SingolareTest` | «1 giorno» e non «1 giorni», nelle tre lingue; ogni parola che si conta ha il suo singolare in `singolari.json` |
+| `VentaglioTest` | nelle piazze in pendenza la rampa gira gli angoli dei terrazzi: meno di una buca ogni mille mattonelle in cinque piazze vere; e nessun lampione sta in una buca |
+| `TurniTest` | in due città intere, a ogni mezz'ora di quattro giorni diversi, ogni posto aperto ha qualcuno: negozi, bar, forni, ristoranti, alberghi, banche, musei; come ci si dà il cambio; e nessun barista è al mercato mentre tocca a lui |
 | `PostierleTest` | nella città costruita si passa a piedi da tutte le postierle delle mura di Erice, anche dove il sentiero sale |
 | `InPiazzaTest` | chi va in un paese arriva all'aperto in tutti i ventiquattro, nella piazza che ha un nome quando c'è (la Repubblica a Marsala e a Mazara, Cavour a Pantelleria, Alicia a Salemi), e guarda dove si vede più lontano |
 | `RitocchiTest` | quello che le fotografie correggono nella mappa: la strada della Torre di Ligny lastricata tra due parapetti, il grande ficus della Villa al suo posto e senza altri alberi addosso |

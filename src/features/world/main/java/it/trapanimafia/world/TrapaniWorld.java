@@ -46,6 +46,7 @@ public final class TrapaniWorld implements ModInitializer {
 		Colture.register();
 		TerrainEra.register();
 		Rifinitura.register();
+		Altezze.register();
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, TrapaniIds.id("city"), TrapaniChunkGenerator.CODEC);
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, TrapaniIds.id("trapani"), it.trapanimafia.world.gen.TrapaniBiomeSource.CODEC);
 		TrapaniCommands.contribute(WorldCommands::register);

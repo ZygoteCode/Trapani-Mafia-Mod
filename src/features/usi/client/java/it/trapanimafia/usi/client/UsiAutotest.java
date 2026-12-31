@@ -376,6 +376,28 @@ final class UsiAutotest {
 		steps.add(ClientAutotest.waitTicks(500));
 		for (String piece : new String[] {"tavolo_carte", "biliardo"}) {
 			boolean cards = piece.equals("tavolo_carte");
+			steps.add(ctx -> { // some afternoons nobody sits at that table: then somebody is asked to
+				ctx.onServer(s -> {
+					ServerPlayer p = player(s);
+					BlockPos table = cards ? find(s, piece, 16) : null;
+					if (table == null || !p.level().getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, new net.minecraft.world.phys.AABB(table).inflate(2.2),
+							it.trapanimafia.residents.entity.CittadinoEntity::seated).isEmpty()) {
+						return;
+					}
+					var director = it.trapanimafia.residents.ResidentsFeature.director();
+					var who = it.trapanimafia.residents.ResidentsFeature.census().residents().stream().filter(r -> r.alive && r.identity().age() >= 60 && director.entityOf(r.id()) == null).findFirst().orElseThrow();
+					for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+						BlockPos chair = table.relative(d);
+						if (it.trapanimafia.residents.sim.Seating.height(p.level().getBlockState(chair)) > 0) {
+							director.placeAt((net.minecraft.server.level.ServerLevel) p.level(), who, new it.trapanimafia.world.signals.Premises.Spot(chair.getX(), chair.getY(), chair.getZ(), 0, true), 1200);
+							ctx.log("nobody at the table: " + who.fullName() + " is asked to sit there");
+							break;
+						}
+					}
+				});
+				return true;
+			});
+			steps.add(ClientAutotest.waitTicks(cards ? 40 : 1));
 			steps.add(ctx -> {
 				ctx.onServer(s -> {
 					BlockPos table = find(s, piece, 16);

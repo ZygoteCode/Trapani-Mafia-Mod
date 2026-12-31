@@ -94,7 +94,7 @@ public final class RicettarioScreen extends Screen {
 	}
 
 	private String fit(String text, int most) {
-		return font.width(text) <= most ? text : font.plainSubstrByWidth(text, most - font.width("…")) + "…";
+		return it.trapanimafia.client.Corto.di(font, text, most);
 	}
 
 	@Override

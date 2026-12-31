@@ -1,6 +1,6 @@
 # Strade vere (fase 32-bis)
 
-Da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md): [NC2-12], [NC2-13], [NC2-14], [NC2-15], [NC2-23], [NC2-29]. Tocca il disegno di tutto il mondo: perciò muri e salite partono **in prova**, su un tratto solo, e si allargano quando il proprietario li ha visti nel gioco. Niente di quello che è scritto qui è stato ancora visto nel gioco: le figure sono fatte fuori, con gli stessi blocchi e le stesse regole.
+Da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md): [NC2-12], [NC2-13], [NC2-14], [NC2-15], [NC2-23], [NC2-29]. Tocca il disegno di tutto il mondo: perciò muri e salite partono **in prova**, su un tratto solo, e si allargano quando il proprietario li ha visti nel gioco. Visto nel gioco il 30 e 31 dicembre 2026, sul tratto in prova e con `tutto`: le facciate stanno in fila, le piazze in pendenza sono un piano solo. Lo stesso posto prima e dopo, a Marsala, Pantelleria, Partanna e in piazza Garibaldi: [le fotografie](../reports/strade-vere/prima-e-dopo.jpg). Le buche a triangolo agli angoli non ci sono più, e i lampioni in salita poggiano su uno zoccolo (`VentaglioTest`; un mondo già cominciato li ha dove la città è ancora da costruire). **Con `tutto` restano da limare**: accanto ai portoni il pianterreno resta a scalini, sotto un piano di sopra dritto; e nei pezzi di mondo nuovi una decina di prove sui posti lungo i muri chiede di cercarli di nuovo.
 
 ## Che cosa si vede
 

@@ -159,7 +159,6 @@ final class CityAutotest {
 		addHorizon(steps);
 		addGoAndHud(steps);
 		addSeaWalls(steps);
-		addInteriors(steps);
 		addTerrain(steps);
 		addTrees(steps);
 		ClientAutotest.scenario("city", steps);
@@ -180,6 +179,9 @@ final class CityAutotest {
 			});
 		}
 		ClientAutotest.parte("city", "Viste", views);
+		List<Step> rooms = new ArrayList<>();
+		addInteriors(rooms);
+		ClientAutotest.parte("city", "Stanze", rooms);
 		List<Step> monuments = new ArrayList<>();
 		addMonuments(monuments);
 		ClientAutotest.parte("city", "Monumenti", monuments);
@@ -982,6 +984,27 @@ final class CityAutotest {
 				if (seen[0] == null) {
 					return;
 				}
+				if (kept) { // one comes along the street, and does not fall out of the sky: who serves is to be there when one opens the door
+					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+					player.getAbilities().flying = false;
+					player.onUpdateAbilities();
+					for (int k = 0; k < 64; k++) {
+						int far = 30 - k / 16 * 3, px = x + (int) Math.round(Math.cos(k * Math.PI / 8) * far), pz = z + (int) Math.round(Math.sin(k * Math.PI / 8) * far);
+						if (it.trapanimafia.world.CityTerrain.land(city.data(), px, pz) && !it.trapanimafia.world.CityTerrain.built(city.data(), city.index(), px, pz)) {
+							player.teleportTo(TrapaniWorld.level(server), px + 0.5, it.trapanimafia.world.CityTerrain.standY(px, pz), pz + 0.5, Set.of(), (float) Math.toDegrees(Math.atan2(px - x, z - pz)), 0f, true);
+							break;
+						}
+					}
+				}
+			});
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(kept ? 200 : 1));
+		steps.add(ctx -> {
+			if (seen[0] == null) {
+				return true;
+			}
+			ctx.onServer(server -> {
 				var columns = seen[0].columns(inside[0]);
 				double mx = columns.stream().mapToInt(c -> c[0]).average().orElse(x) + 0.5, mz = columns.stream().mapToInt(c -> c[1]).average().orElse(z) + 0.5;
 				int[] from = seen[0].entryX(inside[0]) == Integer.MIN_VALUE ? columns.getFirst() : new int[] {seen[0].entryX(inside[0]), seen[0].entryZ(inside[0])};
@@ -993,7 +1016,7 @@ final class CityAutotest {
 			});
 			return true;
 		});
-		steps.add(ClientAutotest.waitTicks(kept ? 500 : 200));
+		steps.add(ClientAutotest.waitTicks(kept ? 300 : 200));
 		steps.add(ctx -> {
 			ctx.screenshot(name);
 			ctx.onServer(server -> {
@@ -1001,7 +1024,8 @@ final class CityAutotest {
 					return;
 				}
 				ServerLevel level = TrapaniWorld.level(server);
-				int asked = 0, there = 0, row = inside[0].plot.floors[seen[0].storey];
+				int asked = 0, there = 0;
+				final int row = inside[0].plot.floors[seen[0].storey];
 				for (int[] c : seen[0].columns(inside[0])) {
 					for (int y = 1; y <= 2; y++) {
 						String block = inside[0].block(c[0], c[1], row + y);
@@ -1014,15 +1038,18 @@ final class CityAutotest {
 					}
 				}
 				ctx.check(asked >= 3 && there >= asked * 98 / 100, name + ": the furniture of the plan stands there: " + there + " of " + asked + " blocks");
+				long wet = seen[0].columns(inside[0]).stream().filter(c -> level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c[0], c[1]) <= level0[0] + row + 2).count();
+				ctx.check(wet == 0, name + ": it does not rain in here: " + wet + " columns without a roof");
 				if (kept) {
 					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 					var people = level.getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, player.getBoundingBox().inflate(24), e -> e.place() != null && inside[0].at(e.place().x(), e.place().z(), seen[0].storey) == seen[0]); // in this room, not in the offices beside it
 					long settled = people.stream().filter(it.trapanimafia.residents.entity.CittadinoEntity::inPlace).count(), seated = people.stream().filter(e -> e.place().seat() && e.seated()).count();
-					if (settled == 0) { // who should be there, and what they do instead
+					if (people.stream().noneMatch(e -> e.activity() == it.trapanimafia.residents.model.Activity.WORK && e.inPlace())) { // who should be there, and what they do instead
 						ctx.log(name + ": " + it.trapanimafia.residents.ResidentsFeature.census().residents().stream().filter(r -> r.alive && Math.hypot(r.work().x() - player.getX(), r.work().z() - player.getZ()) < 45).limit(8)
 								.map(r -> r.fullName() + " " + r.profession() + " " + r.activity + " a " + r.targetX + " " + r.targetZ + (r.onDuty ? " di turno" : "")).toList() + "; " + it.trapanimafia.residents.ResidentsFeature.director().comparse());
 					}
-					ctx.check(settled >= 1, name + ": who serves and who comes have their place: " + people.size() + " with one, " + settled + " in it, " + seated + " sitting");
+					long serving = people.stream().filter(e -> e.activity() == it.trapanimafia.residents.model.Activity.WORK && e.inPlace()).count();
+					ctx.check(serving >= 1, name + ": who serves is there: " + serving + "; " + people.size() + " with a place, " + settled + " in it, " + seated + " sitting");
 				}
 			});
 			return true;

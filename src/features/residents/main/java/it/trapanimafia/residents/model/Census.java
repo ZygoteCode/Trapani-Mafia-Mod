@@ -49,6 +49,31 @@ public final class Census {
 		for (Resident r : this.residents) {
 			byId.put(r.id(), r);
 		}
+		turni();
+	}
+
+	/** Who does the same job in the same place. */
+	private record Posto(long ref, Profession job) {
+	}
+
+	/**
+	 * Numbers those who work together, in an order that is always the same: by it one relieves the other ({@link it.trapanimafia.residents.sim.Turni}). Left to chance, as it was, one bar in four had
+	 * nobody behind the counter for half of every day.
+	 */
+	private void turni() {
+		Map<Posto, List<Resident>> places = new HashMap<>();
+		for (Resident r : residents) {
+			if (r.alive && r.work().poiRef() != 0) {
+				places.computeIfAbsent(new Posto(r.work().poiRef(), r.profession()), k -> new ArrayList<>()).add(r);
+			}
+		}
+		for (List<Resident> staff : places.values()) {
+			staff.sort(java.util.Comparator.comparing(Resident::id));
+			for (int k = 0; k < staff.size(); k++) {
+				staff.get(k).colleghi = staff.size();
+				staff.get(k).turno = k;
+			}
+		}
 	}
 
 	/** Somebody new in the town: a child born here (phase 16). */
@@ -57,12 +82,14 @@ public final class Census {
 			residents.add(r);
 			byId.put(r.id(), r);
 			changes++;
+			turni();
 		}
 	}
 
 	/** Somebody has gone, or does something else for a living. */
 	public synchronized void changed() {
 		changes++;
+		turni();
 	}
 
 	public int changes() {

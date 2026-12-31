@@ -327,10 +327,13 @@ public final class EventsClient implements ClientModInitializer {
 		addScirocco(steps);
 		addFleet(steps);
 		TownAutotest.add(steps);
-		OutdoorsAutotest.add(steps);
+		List<Step> outdoors = new ArrayList<>(); // a part of its own: boards, beach, flamingos, gulls
+		OutdoorsAutotest.add(outdoors);
+		ClientAutotest.parte("city", "Aperto", outdoors);
 		FigureAutotest.add(steps);
 		ClientAutotest.scenario("city", steps);
 		TappetoAutotest.register();
+		ViciniAutotest.register();
 	}
 
 	private static int[] millAt;

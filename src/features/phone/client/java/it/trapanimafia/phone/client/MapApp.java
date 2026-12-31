@@ -386,8 +386,8 @@ final class MapApp implements PhoneApps.App {
 		g.fill(x, y, x + w, y + 44, 0xF5FFFFFF);
 		g.fill(x, y, x + w, y + 1, 0x60202428);
 		PlaceIcon.of(chosen).draw(g, x + 3, y + 5, chosen.colour());
-		g.text(font, font.plainSubstrByWidth(Places.name(chosen).getString(), w - 26), x + 23, y + 5, Places.INK, false);
-		g.text(font, font.plainSubstrByWidth(Places.what(chosen).getString(), w - 26), x + 23, y + 15, Places.GREY, false);
+		g.text(font, it.trapanimafia.client.Corto.di(font, Places.name(chosen).getString(), w - 26), x + 23, y + 5, Places.INK, false);
+		g.text(font, it.trapanimafia.client.Corto.di(font, Places.what(chosen).getString(), w - 26), x + 23, y + 15, Places.GREY, false);
 		int third = (w - 8) / 3;
 		Places.button(g, font, Component.translatable("trapani_mafia.guida.guidami"), x + 2, y + 27, third, 14, Places.GREEN);
 		if (!chosen.id().startsWith("punto")) {

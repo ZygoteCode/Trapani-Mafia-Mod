@@ -316,7 +316,8 @@ public final class CivicClient implements ClientModInitializer {
 				});
 				steps.add(ClientAutotest.waitTicks(20));
 				steps.add(ctx -> {
-					var open = calls.calls().stream().filter(c -> c.phase().equals("bando")).toList();
+					// there may be others: an investigation of before has had something seized too
+					var open = calls.calls().stream().filter(c -> c.phase().equals("bando") && (phased == null || c.id() == phased.id())).toList();
 					ctx.check(!open.isEmpty(), "the Comune's app lists the open call for projects: " + open.stream().map(CivicFeature.Call::label).toList());
 					ctx.screenshot("53-app-comune-bando");
 					if (!open.isEmpty()) {

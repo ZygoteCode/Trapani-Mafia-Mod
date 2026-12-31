@@ -91,7 +91,7 @@ final class ProvinciaApp implements PhoneApps.App {
 	private static final int INK = 0xFF20242B, GREY = 0xFF6A7480, SOFT = 0xFF4A5260, HEAD = 0xFF3E6B8A, GOOD = 0xFF2E7D4F, BAD = 0xFFA33A2B, GOLD = 0xFF8A6D3B, LINK = 0xFF2F5FA8;
 	private static final String KEY = "trapani_mafia.provincia.";
 
-	private enum Pagina {
+	enum Pagina {
 		MAPPA, STRADE, ORARI, AGENDA, RACCOLTI, TORNEO, GIORNALI, CONSORZIO, COMUNI
 	}
 
@@ -101,9 +101,9 @@ final class ProvinciaApp implements PhoneApps.App {
 
 	private static volatile StatoProvincia state;
 	private final List<Tocco> touches = new ArrayList<>();
-	private Pagina page = Pagina.MAPPA;
+	Pagina page = Pagina.MAPPA;
 	/** What the map is coloured by: null the zones. */
-	private Problema theme;
+	Problema theme;
 	/** The comune whose page is open, or null. */
 	private String open;
 	private boolean council;
@@ -180,7 +180,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		touches.add(new Tocco(x0 - left, y0 - top, x1 - left, y1 - top, does));
 	}
 
-	private void show(String comune) {
+	void show(String comune) {
 		open = comune;
 		council = false;
 	}
@@ -287,7 +287,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		for (Comuni.Profilo c : Comuni.all().stream().filter(o -> !o.isola()).sorted(java.util.Comparator.comparingInt((Comuni.Profilo o) -> -Presidi.minuti(o, posts))).limit(8).toList()) {
 			int from = y, minutes = Presidi.minuti(c, posts), bar = 52;
 			Component much = Component.literal(minutes + "'");
-			g.text(font, font.plainSubstrByWidth(c.nome(), w - bar - 24), x, y, INK, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, c.nome(), w - bar - 24), x, y, INK, false);
 			g.text(font, much, x + w - bar - 4 - font.width(much), y, SOFT, false);
 			g.fill(x + w - bar, y + 2, x + w, y + 7, 0xFFD6DCE2);
 			g.fill(x + w - bar, y + 2, x + w - bar + Math.min(bar, Math.max(1, bar * minutes / 32)), y + 7, minutes >= 20 ? 0xFFC9705E : minutes >= Presidi.LONTANO ? 0xFFE0A93E : 0xFF6FAE86);
@@ -302,7 +302,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = wrap(g, font, Component.translatable("trapani_mafia.al_mare.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		for (Comuni.Profilo c : Comuni.all().stream().sorted(java.util.Comparator.comparingInt((Comuni.Profilo c) -> -Folla.di(c, s.giorno))).limit(8).toList()) {
 			int from = y, much = Folla.di(c, s.giorno), bar = 52;
-			g.text(font, font.plainSubstrByWidth(c.nome(), w - bar - 4), x, y, INK, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, c.nome(), w - bar - 4), x, y, INK, false);
 			g.fill(x + w - bar, y + 2, x + w, y + 7, 0xFFD6DCE2);
 			g.fill(x + w - bar, y + 2, x + w - bar + Math.max(1, bar * much / 135), y + 7, much >= Folla.PIENO ? 0xFFC9705E : much >= 55 ? 0xFFE0A93E : 0xFF6FAE86);
 			y += 11;
@@ -325,7 +325,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		for (Riga r : shown) {
 			int from = y, middle = x + w - 58, wide = (int) Math.min(34, Math.abs(r.change()) * 1.9);
 			boolean down = r.change() < 0;
-			g.text(font, font.plainSubstrByWidth(r.town().nome(), w - 98), x, y, INK, false);
+			g.text(font, it.trapanimafia.client.Corto.di(font, r.town().nome(), w - 98), x, y, INK, false);
 			Component much = Component.literal(String.format(Locale.ITALY, "%+.1f%%", r.change()));
 			g.text(font, much, x + w - font.width(much), y, down ? BAD : GOOD, false);
 			g.fill(down ? middle - wide : middle - 34, y + 2, down ? middle : middle - 34 + wide, y + 7, down ? 0xFFC9705E : 0xFF6FAE86);
@@ -506,7 +506,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		int done = Torneo.giocati(s.giorno, hour()), next = Torneo.prossimo(s.giorno, hour());
 		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		y = wrap(g, font, Component.translatable(key + "intro"), x, y, w, GREY) + 2;
-		if (season > 0 && next == 0 || season > 0 && done < 7) {
+		if (season >= 0 && done < 7) {
 			y = wrap(g, font, Component.translatable(key + "campione", Torneo.squadra(Torneo.vince(Torneo.turno(season - 1, 6).getFirst()))), x, y, w, GOLD) + 2;
 		} else if (done == 7) {
 			y = wrap(g, font, Component.translatable(key + "vinto", Torneo.squadra(Torneo.vince(Torneo.turno(season, 6).getFirst()))).withStyle(ChatFormatting.BOLD), x, y, w, GOLD) + 2;
@@ -517,18 +517,24 @@ final class ProvinciaApp implements PhoneApps.App {
 				break; // who plays is not known yet
 			}
 			long in = Torneo.quando(season, t) - s.giorno;
-			Component when = in == 0 ? Component.translatable(key + "oggi") : in > 0 ? Component.translatable(key + "tra", in) : Component.translatable(key + "fa", -in);
+			Component when = Math.abs(in) <= 1 ? Component.translatable(key + (in == 0 ? "oggi" : in > 0 ? "domani" : "ieri")) : in > 0 ? Component.translatable(key + "tra", in) : Component.translatable(key + "fa", -in);
 			y = wrap(g, font, Component.translatable(key + (t == 6 ? "finale" : t == 5 ? "semifinali" : "giornata"), t + 1).append(" · ").append(when).withStyle(ChatFormatting.BOLD), x, y + 2, w, INK);
 			for (Torneo.Gara m : Torneo.turno(season, t)) {
 				int[] now = m.punteggio(hour());
 				boolean live = in == 0 && hour() >= Torneo.INIZIO && !past;
-				Component score = past ? Component.literal(m.golCasa() + " - " + m.golOspiti()) : live ? Component.literal(now[0] + " - " + now[1]) : Component.literal("-");
 				int from = y;
-				g.text(font, Component.literal(font.plainSubstrByWidth(Torneo.squadra(m.casa()), w / 2 - 20)), x, y, m.derby() ? HEAD : INK, false);
-				g.text(font, score, x + w / 2 - font.width(score) / 2, y, live ? GOOD : SOFT, false);
-				String other = font.plainSubstrByWidth(Torneo.squadra(m.ospiti()), w / 2 - 20);
-				g.text(font, Component.literal(other), x + w - font.width(other), y, m.derby() ? HEAD : INK, false);
-				y += 10;
+				int[] goals = past ? new int[] {m.golCasa(), m.golOspiti()} : now;
+				for (int k = 0; k < 2; k++) { // a line for each team, with its whole name; who has lost is paler
+					int ink = past && goals[k] < goals[1 - k] ? GREY : m.derby() ? HEAD : INK;
+					g.text(font, Component.literal(Torneo.squadra(k == 0 ? m.casa() : m.ospiti())), x + 5, y, ink, false);
+					if (past || live) {
+						String scored = String.valueOf(goals[k]);
+						g.text(font, Component.literal(scored), x + w - font.width(scored), y, live ? GOOD : ink, false);
+					}
+					y += 10;
+				}
+				g.fill(x, from, x + 2, y - 2, m.derby() ? HEAD : 0xFFD6DCE2);
+				y += 3;
 				touch(x, from, x + w, y, () -> show(m.casa()));
 			}
 		}

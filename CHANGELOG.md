@@ -1,20 +1,21 @@
 # Changelog
 
-## 0.11.0 — in corso
+## 0.11.0 — completa, da pubblicare
 
-### Il gioco acceso davvero (fase 33, in corso)
+### Il gioco acceso davvero (fase 33)
 - **La mod riparte**: con l'ultimo codice il mondo non si apriva più. Adesso sì, ed è stata guardata dentro il gioco, strada per strada.
 - **Una cosa che si rompe non rompe più tutto.** Se un banco, una coda o un cittadino sbagliano, si fermano loro; la tua serata continua.
 - **Da lontano i muri non sfarfallano più.**
 - **Infermieri in corsia, macellai al banco**, un giornalista in ogni città: prima capitava che non ci fosse nessuno. Vale anche per il tuo mondo.
 - **Soldi puliti**: quindici modi per farsi pagare due volte la stessa cosa, chiusi. E la caparra dell'inquilino gli torna, anche se l'hai già spesa.
 - **`/trapani vai comune`** porta in tutti e venticinque i comuni della provincia, e proprio in piazza: la Repubblica a Marsala, Cavour a Pantelleria. Prima capitava di finire in una cucina.
-- **Telefono più leggibile**: nomi, numeri e date non si accavallano più. E ogni app ha la sua icona, non due lettere.
+- **Telefono più leggibile**: nomi, prezzi e date non si accavallano più, nemmeno nel catalogo dei pacchi. E ogni app ha la sua icona, non due lettere.
 - **La città si vede da lontano.** Sali a Erice: Trapani è tutta lì sotto, casa per casa, con le saline rosa e le Egadi. Di notte si accendono le finestre.
 - **Si sale a bordo.** Funivia, aliscafo, treno, barella: prima si restava a terra. E sotto i Misteri adesso c'è chi li porta.
 - **Arrivi in piazza e la gente c'è.** Al concerto, al mercato, davanti al pescivendolo.
 - **Chi parla con te ti ascolta**: non torna al bancone a metà discorso.
 - **Il tasto Esc chiude, e basta.** Prima in certe finestre rispondeva al posto tuo.
+- **Non piove più in casa.** L'acqua passava dai tetti; adesso si ferma lì, e sull'asfalto le gocce rimbalzano. Vale anche per il tuo mondo.
 - **Piove meglio**: a mezzogiorno un temporale è grigio, non è notte.
 - **Nessuno resta più chiuso in un muro.**
 - **Il viale delle Palme ha le palme.** E dietro le Mura non c'è più il buco nell'asfalto.
@@ -23,16 +24,23 @@
 - **San Silvestro in piazza**: la folla sotto il palco, il conto alla rovescia che si legge, i fuochi sul mare che si vedono da tutta la città.
 - **Di notte i lampioni fanno luce per terra.**
 - **L'elicottero del 118 arriva davvero** sulla piazzola del Sant'Antonio Abate.
-- **Nessuna finestra ti si apre più in faccia.** Il Comune che ti chiede un parere, una lettera, un cane smarrito: una riga in chat, e apri quando vuoi.
+- **Nessuna finestra ti si apre più in faccia.** Il Comune che ti chiede un parere, una lettera, un cane smarrito, l'invito al cenone: una riga in chat, e apri quando vuoi.
 - **Il municipio è il municipio**: portone alto due piani, balcone con le bandiere, persiane marroni, il nome sotto il cornicione. Come nella foto.
 - **San Martino, a Erice, è rosa**, con l'orologio in cima. E alla Torre di Ligny si arriva su una passeggiata lastricata, tra due parapetti bassi.
 - **Il grande ficus della Villa** ha il tronco che si merita: cinque metri, e le radici che scendono dai rami.
-- **Dormi, ti svegli, e la città è già in piedi.** Prima le strade restavano vuote per quasi un minuto.
+- **Dormi, ti svegli, e la città è già in piedi.** Prima le strade restavano vuote per quasi un minuto. E il primo autobus ha già gente a bordo.
 - **Le mura di Erice si attraversano**: due passaggi su cinque erano troppo bassi per starci in piedi.
 - **Aprire il mondo e fare il primo viaggio non dà più lo scatto** di quasi due secondi.
-- **In tribunale i giudici siedono al loro banco**, non più tra il pubblico.
+- **Le piazze in pendenza non hanno più buche** agli angoli e lungo i marciapiedi.
+- **In tribunale i giudici siedono al loro banco**, non più tra il pubblico. E impiegati e insegnanti si siedono alla scrivania, invece di salire sulla sedia.
+- **Se è aperto, c'è qualcuno.** Il forno di pomeriggio, il supermercato all'ora di pranzo, il pub a mezzanotte, l'albergo di notte: prima capitava di entrare e non trovare nessuno. Adesso chi ci lavora si dà il cambio.
 - **Alla Posta e dal tabaccaio la bolletta ha il suo nome**, non una sigla. E l'indirizzo in alto non finisce più sotto il navigatore.
 - **Sul palco c'è chi suona**, anche se eri lì ad aspettare dal pomeriggio.
+- **Scendi dal treno e la festa in strada c'è.** Prima, arrivando di colpo, a volte la perdevi per tutto il giorno.
+- **La corriera ti lascia alla fermata**, non più nel salotto di qualcuno. Lo stesso il treno e la nave.
+- **Il Torneo dei paesi è già cominciato** quando arrivi: classifica, risultati, prossima giornata. E le squadre hanno il nome intero.
+- **Nessuno trasloca più a Pasqua** o la notte di San Silvestro.
+- **«Fra 1 giorno»**, non più «fra 1 giorni»: in italiano, in siciliano e in inglese.
 
 ### Strade vere (fase 32-bis)
 - **I muri storti corrono dritti.** Sul Corso, tra la Cattedrale e il mare, niente più scalini nelle facciate: finestre, balconi e cornici stanno in fila come nella via vera. Il tuo mondo non cambia di un blocco, cambia come si disegna. È una prova: se ti piace, si allarga a tutta la città.

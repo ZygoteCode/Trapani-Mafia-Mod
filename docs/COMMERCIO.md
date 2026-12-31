@@ -3,7 +3,7 @@
 Le regole pure stanno in `usi/quartiere`, `usi/sera` e `realestate/bottega`; la parte del server nelle classi `Quartiere`, `Banco`, `Serate`, `Locali`, `Centro`, `Sportelli`. Niente è stato visto nel gioco: le immagini sono disegni fatti fuori.
 
 ## Le serrande
-- **Orari** [CO-1…CO-9]: `world/guide/Bottega` (v0.11.0).
+- **Orari** [CO-1…CO-9]: `world/guide/Bottega` (v0.11.0). Chi ci lavora li segue e si dà il cambio: `residents/sim/Turni` (fase 33, [NPC_SIMULATION.md](NPC_SIMULATION.md)).
 - **Che c'è dietro una serranda senza nome** (`Serrande`, 25 dicembre 2026): poco meno di metà delle serrande abbassate della città nasconde una bottega di uno di undici mestieri, le altre un garage. Negli orari del mestiere la serranda lascia il posto a una vetrina larga tre blocchi (`bottega_aperta_*`, `tools/gen_vetrine_aperte.py`); quando chiude, la serranda torna com'era (`SetUps`). Vale anche per i paesi, dove quali restano chiuse lo dice la demografia.
 - **Gli anni** (`Ricambio`): un anno è un ciclo di 28 giorni. In centro chiudono circa cinque botteghe su cento e riaprono 32 vuote su cento; fuori 3,5 e 42. Sei giorni prima di chiudere c'è la liquidazione, sei giorni prima di aprire il foglio sulla serranda. I numeri sono di gioco.
 - **L'affitto commerciale** (`Contratto`, `Locali`): sei anni e altri sei, recesso con sei mesi di preavviso, come dice la legge 392 del 1978; tre mesi di deposito; se il proprietario non rinnova (una volta su sei) avvisa un anno prima e paga diciotto mesi di canone per l'avviamento. Da 8 a 14 € al metro al mese in città, da 4 a 6 nei paesi, in scala di gioco. Otto mestieri tra cui scegliere; i clienti all'inizio sono pochi.

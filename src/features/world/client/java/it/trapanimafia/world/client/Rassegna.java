@@ -71,7 +71,7 @@ final class Rassegna {
 
 	/** What kind of thing it is, by its name: without the numbers and the towns. */
 	private static String genere(String id) {
-		String s = id.replace(SetUps.FAR, "");
+		String s = id.replace(SetUps.FAR, "").replaceAll("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", "#"); // whose party it is does not matter
 		for (String c : Comuni.IDS) {
 			s = s.replaceAll("(?<![a-z_])" + c + "(?![a-z_])", "comune");
 		}
@@ -115,33 +115,83 @@ final class Rassegna {
 		}
 	}
 
+	/** Whether the ground about the player has come and is drawn: a picture taken before is one of the sky. */
+	private static boolean disegnato(Context c, int r) {
+		if (c.mc.player == null || c.mc.level == null) {
+			return false;
+		}
+		int cx = c.mc.player.chunkPosition().x(), cz = c.mc.player.chunkPosition().z();
+		for (int x = cx - r; x <= cx + r; x++) {
+			for (int z = cz - r; z <= cz + r; z++) {
+				if (!c.mc.level.getChunkSource().hasChunk(x, z)) {
+					return false;
+				}
+			}
+		}
+		return c.mc.levelRenderer.hasRenderedAllSections();
+	}
+
+	/** In the order of the hours, and at the same hour from one to the nearest: the world is not to be made twice. */
+	private static void ordina(List<Cosa> all) {
+		List<Cosa> left = new ArrayList<>(all);
+		all.clear();
+		while (!left.isEmpty()) {
+			Cosa from = all.isEmpty() ? left.getFirst() : all.getLast();
+			Cosa next = left.stream().min(Comparator.comparingDouble(Cosa::hour).thenComparingDouble(c -> Math.hypot(c.what.x() - from.what.x(), c.what.z() - from.what.z()))).orElseThrow();
+			left.remove(next);
+			all.add(next);
+		}
+	}
+
 	/** One of each kind of thing that is put up in the city on some days of the cycle: whether it goes up, and how it looks. */
 	static Step cose(Context ctx, int from, int to, String only) {
-		List<Cosa> all = new ArrayList<>();
+		List<Cosa> all = new ArrayList<>(); // those of the day one is on
 		Pattern wanted = only == null ? null : Pattern.compile(only);
-		ctx.onServer(s -> {
-			long base = Math.floorDiv(CityCalendar.day(s.overworld().getOverworldClockTime()), (long) CityCalendar.CYCLE) * CityCalendar.CYCLE + CityCalendar.CYCLE;
-			for (long d = from; d < to; d++) {
-				Map<String, SetUps.SetUp> today = new HashMap<>();
-				for (SetUps.SetUp u : SetUps.of(base + d)) {
-					String kind = genere(u.id());
-					if ((wanted == null ? !VISTI.contains(kind) : wanted.matcher(kind).find()) && !today.containsKey(kind)) {
-						today.put(kind, u);
-						VISTI.add(kind);
-					}
-				}
-				long day = base + d;
-				today.forEach((k, u) -> all.add(new Cosa(day, u, k)));
-			}
-		});
-		all.sort(Comparator.comparingLong(Cosa::day).thenComparingDouble(Cosa::hour));
-		ctx.log("[REGIA] cose: " + all.size() + " generi nei giorni " + from + "-" + (to - 1));
-		int[] at = new int[5]; // which, the phase, since when, how many are up, how long without a ground
+		long[] base = {Long.MIN_VALUE};
+		int[] at = new int[7]; // which, the phase, since when, how many are up, how long without a ground, the day, how many there have been
+		at[5] = from - 1;
 		return c -> {
 			c.stepTicks = 0;
-			if (at[0] >= all.size()) {
-				c.log("[REGIA] cose montate " + at[3] + " di " + all.size());
-				return true;
+			if (at[0] >= all.size() && at[1] == 0) { // the next day. What there is in the streets depends on how the province is, too: who puts it up is asked on that very day
+				if (++at[5] >= to) {
+					c.log("[REGIA] cose montate " + at[3] + " di " + at[6]);
+					return true;
+				}
+				c.onServer(s -> {
+					if (base[0] == Long.MIN_VALUE) {
+						base[0] = Math.floorDiv(CityCalendar.day(s.overworld().getOverworldClockTime()), (long) CityCalendar.CYCLE) * CityCalendar.CYCLE + CityCalendar.CYCLE;
+					}
+					run(s, "time set " + ((base[0] + at[5]) * 24_000 + 2_000));
+				});
+				at[1] = 4;
+				at[2] = 0;
+				return false;
+			}
+			if (at[1] == 4) {
+				if (++at[2] >= 40 && at[2] % 10 == 0) {
+					c.onServer(s -> {
+						long day = base[0] + at[5];
+						List<SetUps.SetUp> today = SetUps.oggi(day);
+						if (today == null && at[2] < 600) {
+							return; // somebody has not said yet
+						}
+						all.clear();
+						Map<String, SetUps.SetUp> kinds = new HashMap<>();
+						for (SetUps.SetUp u : today == null ? List.<SetUps.SetUp>of() : today) {
+							String kind = genere(u.id());
+							if ((wanted == null ? !VISTI.contains(kind) : wanted.matcher(kind).find()) && !kinds.containsKey(kind)) {
+								kinds.put(kind, u);
+								VISTI.add(kind);
+							}
+						}
+						kinds.forEach((k, u) -> all.add(new Cosa(day, u, k)));
+						ordina(all);
+						at[6] += all.size();
+						at[0] = at[1] = at[2] = 0;
+						c.log("[REGIA] cose del giorno " + (at[5] + 1) + ": " + all.size() + " generi nuovi" + (today == null ? ", nessuno ha risposto" : ""));
+					});
+				}
+				return false;
 			}
 			Cosa now = all.get(at[0]);
 			at[2]++;
@@ -153,11 +203,11 @@ final class Rassegna {
 				});
 				at[1] = 1;
 				at[2] = 0;
-			} else if (at[1] == 1 && at[2] % 5 == 0 && at[2] >= 25) {
+			} else if (at[1] == 1 && at[2] % 5 == 0 && at[2] >= 10) {
 				c.onServer(s -> {
 					ServerLevel level = TrapaniWorld.level(s);
 					if (!level.hasChunk(now.what.x() + 16 >> 4, now.what.z() + 16 >> 4) || !level.hasChunk(now.what.x() - 16 >> 4, now.what.z() - 16 >> 4)) {
-						at[2] = 24; // the ground is not made yet
+						at[2] = 9; // the ground is not made yet
 						if (++at[4] > 200) {
 							c.fail("nessun terreno per " + now.what.id());
 							at[0]++;
@@ -185,12 +235,24 @@ final class Rassegna {
 						at[2] = 0;
 						at[3]++;
 					} else if (at[2] > 140) {
+						if (now.what.blocks().get().isEmpty() && now.what.others().stream().allMatch(o -> o.get().isEmpty())) {
+							c.log("[REGIA] niente da montare oggi: " + now.what.id()); // the harvest has only just begun
+							at[0]++;
+							at[1] = at[2] = 0;
+							return;
+						}
+						if (!SetUps.previsto(now.what.id())) {
+							c.log("[REGIA] non e' piu' di oggi: " + now.what.id());
+							at[0]++;
+							at[1] = at[2] = 0;
+							return;
+						}
 						c.fail(String.format(Locale.ROOT, "non montata: %s il giorno %d alle %.1f a %d %d", now.what.id(), Math.floorMod(now.day, (long) CityCalendar.CYCLE) + 1, now.hour(), now.what.x(), now.what.z()));
 						at[0]++;
 						at[1] = at[2] = 0;
 					}
 				});
-			} else if (at[1] == 2 && at[2] >= 22) {
+			} else if (at[1] == 2 && at[2] >= 10 && (at[2] >= 160 || disegnato(c, 2))) {
 				foto(c, "cosa-" + String.format(Locale.ROOT, "%02d", Math.floorMod(now.day, (long) CityCalendar.CYCLE) + 1) + "-" + nome(now.kind));
 				at[1] = 3;
 				at[2] = 0;
@@ -325,6 +387,8 @@ final class Rassegna {
 					}
 					c.log("[REGIA] creature-" + String.format(Locale.ROOT, "%03d", at[0]) + ": " + names);
 				});
+			} else if (at[0] == 0 && at[1] == 2 && c.mc.gui.screen() != null) {
+				at[1] = 1; // the first world is still on its way
 			} else if (at[1] == 40) {
 				foto(c, "creature-" + String.format(Locale.ROOT, "%03d", at[0]));
 			} else if (at[1] == 43) {

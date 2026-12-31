@@ -66,6 +66,7 @@ final class JusticeAutotest {
 			ctx.mc.gui.setScreen(null);
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
+				p.setAttached(JusticeFeature.JUSTICE, JusticeData.EMPTY); // a clean record, in a world that has seen this before too
 				s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set 13000");
 				int[] at = CityRepository.get().streetMidpoint(TrapaniWorld.ARRIVAL_STREET);
 				p.teleportTo(TrapaniWorld.level(s), at[0] + 0.5, it.trapanimafia.world.CityTerrain.standY(at[0] + 0.5, at[1] + 0.5), at[1] + 0.5, Set.of(), -90f, 0f, true);

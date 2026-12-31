@@ -80,6 +80,19 @@ public final class JusticeService {
 		int h = Math.clamp(heat, 0, 5);
 		if (profile.heat() != h) {
 			FactionsFeature.setProfile(p, profile.withHeat(h));
+			if (h > 0 && profile.heat() == 0 && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL) {
+				centrali(p, city);
+			}
+		}
+	}
+
+	/** The stations somebody who is wanted may be taken to are asked for in advance: at the arrest nobody waits for them (phase 33). */
+	private static void centrali(ServerPlayer p, ServerLevel city) {
+		for (Profession corps : new Profession[] {Profession.POLIZIOTTO, Profession.CARABINIERE}) {
+			Poi station = Places.custodia(p.getX(), p.getZ(), corps);
+			if (station != null) {
+				it.trapanimafia.world.Arrivo.prepara(city, station.blockX(), station.blockZ());
+			}
 		}
 	}
 
@@ -246,6 +259,9 @@ public final class JusticeService {
 			if (heat <= 0) {
 				continue;
 			}
+			if (city.getGameTime() % 100 < 20) {
+				centrali(p, city);
+			}
 			Resident officer = Pursuit.tick(city, p, heat);
 			if (officer != null && FERMI.stream().anyMatch(f -> f.ferma(p, officer))) {
 				continue; // they are still talking
@@ -299,6 +315,7 @@ public final class JusticeService {
 		for (Poi next : new Poi[] {court, prison}) { // where one may have to go next
 			if (next != null) {
 				it.trapanimafia.world.Arrivo.prepara(city, next.blockX(), next.blockZ());
+				Traduzione.prepara(city, next.blockX(), next.blockZ());
 			}
 		}
 		if (d.pending().isEmpty()) {

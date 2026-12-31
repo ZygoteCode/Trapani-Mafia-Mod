@@ -58,29 +58,52 @@ final class Arrivi {
 		}
 	}
 
+	/** The columns about a stop: the blocks, and the first free one over the highest thing that stops who walks. */
+	interface Colonne {
+		int alto(int x, int z);
+
+		BlockState blocco(BlockPos at);
+	}
+
 	/** The nearest free spot under the open sky, on something dry: loads the ground there. */
 	static Vec3 spot(ServerLevel level, int x, int z) {
+		int[] at = posto(new Colonne() {
+			@Override
+			public int alto(int cx, int cz) {
+				level.getChunk(cx >> 4, cz >> 4);
+				return level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz);
+			}
+
+			@Override
+			public BlockState blocco(BlockPos at) {
+				return level.getBlockState(at);
+			}
+		}, level, x, z);
+		double cx = at[0] + 0.5, cz = at[1] + 0.5;
+		return new Vec3(cx, at[0] == x && at[1] == z ? CityTerrain.standY(cx, cz) : CityTerrain.surfaceY(level, cx, cz), cz);
+	}
+
+	/** The column of that spot, {x, z}; the stop itself when there is none for twenty blocks. */
+	static int[] posto(Colonne world, net.minecraft.world.level.BlockGetter level, int x, int z) {
 		for (int r = 0; r <= 22; r++) {
 			for (int dx = -r; dx <= r; dx++) {
 				for (int dz = -r; dz <= r; dz++) {
 					if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
 						continue;
 					}
-					int cx = x + dx, cz = z + dz;
-					level.getChunk(cx >> 4, cz >> 4);
-					int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz);
+					int cx = x + dx, cz = z + dz, top = world.alto(cx, cz);
 					if (Math.abs(top - 1 - CityTerrain.streetY(cx, cz)) > 1) {
 						continue; // a roof, a wall, a boat shed
 					}
 					BlockPos at = new BlockPos(cx, top, cz);
-					BlockState ground = level.getBlockState(at.below());
-					if (ground.getFluidState().isEmpty() && !ground.getCollisionShape(level, at.below()).isEmpty() && level.getBlockState(at).getCollisionShape(level, at).isEmpty()
-							&& level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()) {
-						return new Vec3(cx + 0.5, CityTerrain.surfaceY(level, cx + 0.5, cz + 0.5), cz + 0.5);
+					BlockState ground = world.blocco(at.below());
+					if (ground.getFluidState().isEmpty() && !ground.getCollisionShape(level, at.below()).isEmpty() && world.blocco(at).getCollisionShape(level, at).isEmpty()
+							&& world.blocco(at.above()).getCollisionShape(level, at.above()).isEmpty()) {
+						return new int[] {cx, cz};
 					}
 				}
 			}
 		}
-		return new Vec3(x + 0.5, CityTerrain.standY(x + 0.5, z + 0.5), z + 0.5);
+		return new int[] {x, z};
 	}
 }

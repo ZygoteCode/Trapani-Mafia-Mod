@@ -77,7 +77,8 @@ def main():
              "Data: %s · Minecraft %s, Fabric Loader %s, Fabric API %s, Java 25, Windows 11. Scritto da `tools/rapporto.py` dai risultati veri. I report delle versioni precedenti sono in [archivio](archivio)."
              % (datetime.date.today().isoformat(), prop("minecraft_version"), prop("loader_version"), prop("fabric_api_version") if "fabric_api_version" in open(os.path.join(ROOT, "gradle.properties"), encoding="utf-8").read() else ""), "",
              "## Riepilogo", "", "| Livello | Esito | Dettagli |", "|---|---|---|",
-             "| Test JUnit | %s %d/%d | %d classi, %d falliti, %d saltati |" % ("✅" if not bad else "❌", n - bad, n, len(tests), bad, skipped)]
+             "| Test JUnit | %s %d/%d | %d classi, %d falliti, %d saltati%s |" % ("✅" if not bad else "❌", n - bad - skipped, n, len(tests), bad, skipped,
+                                                                                 " (" + ", ".join("`%s`" % k.split(".")[-1] for k, t in sorted(tests.items()) if t[3]) + ": si accendono a richiesta)" if skipped else "")]
     if parts:
         lines.append("| Scenario nel gioco vero | %s %d controlli, %d falliti | %d parti, %d minuti di gioco |" % ("✅" if not wrong else "🟡", good + wrong, wrong, len(parts), sum(x["secondi"] for x in parts.values()) // 60))
     lines += ["| %s | ⏳ non eseguito | %s |" % tuple(x.strip() for x in m.split(":", 1)) for m in a.mancanti]
@@ -96,7 +97,7 @@ def main():
         lines += ["", "Classi con test falliti: " + ", ".join("`%s`" % k.split(".")[-1] for k in failed) + "."]
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
-    print("rapporto: %d test, %d falliti; %d parti nel gioco, %d controlli, %d falliti -> %s" % (n, bad, len(parts), good + wrong, wrong, os.path.relpath(a.out, ROOT)))
+    print("rapporto: %d test, %d falliti, %d saltati; %d parti nel gioco, %d controlli, %d falliti -> %s" % (n, bad, skipped, len(parts), good + wrong, wrong, os.path.relpath(a.out, ROOT)))
 
 
 if __name__ == "__main__":

@@ -123,9 +123,9 @@ public final class Ambulante {
 		way = CompletableFuture.supplyAsync(() -> about(data, x, z, behind), Util.backgroundExecutor()).exceptionally(error -> List.of());
 	}
 
-	/** The first way there is, of those that come from behind or a little from the side: not every street goes straight on. */
+	/** The first way there is, of those that come from behind or from a side, out of one's sight: not every street goes straight on. */
 	private static List<double[]> about(CityRepository.Loaded data, double x, double z, double behind) {
-		for (double off : new double[] {0, 0.6, -0.6, 1.1, -1.1}) {
+		for (double off : new double[] {0, 0.6, -0.6, 1.1, -1.1, 1.6, -1.6, 2, -2}) {
 			List<double[]> path = round(data, x, z, behind + off);
 			if (path.size() > 1) {
 				return path;

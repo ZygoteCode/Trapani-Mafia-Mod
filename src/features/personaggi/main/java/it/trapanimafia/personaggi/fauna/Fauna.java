@@ -199,6 +199,10 @@ public final class Fauna {
 		List<Stormo> close = new ArrayList<>();
 		List<Stormo> all = new ArrayList<>(Stormi.of(data.data(), day));
 		all.addAll(Stormi.altri(data.data(), day));
+		if (hour > 21) { // those of tomorrow are placed in the evening, aside: at midnight they are there
+			Stormi.of(data.data(), day + 1);
+			Stormi.altri(data.data(), day + 1);
+		}
 		for (Stormo s : all) {
 			double[] at = MOVED.getOrDefault(s.number(), new double[] {s.x(), s.z()});
 			if (nearest(people, at[0], at[1]) < NEAR && FLOCKS.stream().noneMatch(f -> f.of.number() == s.number() && f.day == day)) {
@@ -581,7 +585,7 @@ public final class Fauna {
 	/** Where one sees the nearest flock of the day from: dry ground as near to it as it bears, {x, z, yaw}; null when there is none. */
 	public static double[] lookout(CityRepository.Loaded data, long day, double x, double z) {
 		Stormo best = null;
-		for (Stormo s : Stormi.of(data.data(), day)) {
+		for (Stormo s : Stormi.subito(data.data(), day)) {
 			best = best == null || Math.hypot(s.x() - x, s.z() - z) < Math.hypot(best.x() - x, best.z() - z) ? s : best;
 		}
 		if (best == null) {

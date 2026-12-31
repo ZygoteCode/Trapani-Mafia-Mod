@@ -222,8 +222,8 @@ final class Gatti {
 				if (gone != null) {
 					gone.gatti.forEach(g -> g.passo.corpo.discard());
 				}
-			} else if (!COLONIE.containsKey(m.id())) {
-				COLONIE.put(m.id(), nasce(city, m));
+			} else if (!COLONIE.containsKey(m.id()) && it.trapanimafia.world.Arrivo.ce(city, (int) at.x() - 12, (int) at.z() - 12, (int) at.x() + 12, (int) at.z() + 12)) {
+				COLONIE.put(m.id(), nasce(city, m)); // once the ground they lie about on is there
 			}
 		}
 	}

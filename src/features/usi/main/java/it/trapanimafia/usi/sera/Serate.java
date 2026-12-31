@@ -593,14 +593,18 @@ public final class Serate implements DialogueOptions.Provider {
 
 	// ------------------------------------------------------------------ the pact
 
+	private static SetUps.SetUp lenzuolo(Posto p, int high) {
+		var f = p.fronte();
+		return f.allestisce("sera/" + p.id() + "/lenzuolo", 3, (at, y) -> new it.trapanimafia.world.live.Pieces().add("lenzuolo_silenzio", at.x(), y + high, at.z(), f.verso()));
+	}
+
 	/** The sheets on the fronts about the pubs: where a wall is free, over the heads. */
 	private static List<SetUps.SetUp> lenzuola(Rumore r) {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		int left = r.lenzuola();
 		for (Posto p : dove()) {
 			if (p.tipo() == Tipo.PUB && left-- > 0) {
-				var f = p.fronte();
-				out.add(f.allestisce("sera/" + p.id() + "/lenzuolo", 3, (at, y) -> new it.trapanimafia.world.live.Pieces().add("lenzuolo_silenzio", at.x(), y + 3, at.z(), f.verso())));
+				out.add(lenzuolo(p, 3).oppure(lenzuolo(p, 4)).oppure(lenzuolo(p, 5)));
 			}
 		}
 		return out;

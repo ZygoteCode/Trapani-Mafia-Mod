@@ -63,6 +63,14 @@ public final class SetUps {
 			return new SetUp(id, x, z, from, to, blocks, List.of(), true);
 		}
 
+		/** The same thing, that where it finds no room goes where another one would. */
+		public SetUp oppure(SetUp other) {
+			List<Supplier<Map<BlockPos, BlockState>>> all = new ArrayList<>(others);
+			all.add(other.blocks);
+			all.addAll(other.others);
+			return new SetUp(id, x, z, from, to, blocks, List.copyOf(all), loose);
+		}
+
 		/** The same as it is, some steps this way or that where its own place is taken by a tree or a pole, on ground a block higher or lower too: the nearest first. For what does not stand by a street. */
 		public SetUp vicino(int reach) {
 			List<int[]> steps = new ArrayList<>();
@@ -201,10 +209,14 @@ public final class SetUps {
 	/** The things of today by the square of the city they are in: only those about the players are looked at. */
 	private static Map<Long, List<SetUp>> today = Map.of();
 	private static final int CELL = 128;
-	private static Set<String> names = new HashSet<>();
+	/** The things of today by their name. */
+	private static Map<String, SetUp> names = new HashMap<>();
 	private static long day = Long.MIN_VALUE;
 	/** What found its place taken today: not asked again. */
 	private static final Set<String> refused = new HashSet<>();
+	/** What has found no place yet, because the ground about it had not come: when it is tried again, and how many times it has been. Who arrives all at once found the street empty for the whole day (phase 33). */
+	private static final Map<String, int[]> aspetta = new HashMap<>();
+	private static final int RIPROVA = 20, VOLTE = 30;
 	private static int ticks;
 	private static java.util.concurrent.CompletableFuture<Void> ready = java.util.concurrent.CompletableFuture.completedFuture(null);
 
@@ -245,8 +257,19 @@ public final class SetUps {
 			found.clear();
 			day = raccolta = Long.MIN_VALUE;
 			refused.clear();
+			aspetta.clear();
 			raised = removed = 0;
 		});
+	}
+
+	/** The things of a day of the whole city, once everybody has said what there is; null before that. For the reviews in the game. */
+	public static List<SetUp> oggi(long now) {
+		return day != now ? null : today.values().stream().flatMap(List::stream).toList();
+	}
+
+	/** Whether a thing is one of today's: what depends on how the town is may be over since somebody asked for it. */
+	public static boolean previsto(String id) {
+		return names.containsKey(id);
 	}
 
 	/** Whether a thing is up now. */
@@ -275,14 +298,14 @@ public final class SetUps {
 		if (raccolta != Long.MIN_VALUE) {
 			raccolte.add(s);
 		}
-		if (today instanceof HashMap<Long, List<SetUp>> some && names.add(s.id())) {
+		if (today instanceof HashMap<Long, List<SetUp>> some && names.putIfAbsent(s.id(), s) == null) {
 			some.computeIfAbsent(cell(Math.floorDiv(s.x(), CELL), Math.floorDiv(s.z(), CELL)), k -> new ArrayList<>()).add(s);
 		}
 	}
 
 	/** What was added is over before its hour: it comes down within the second. */
 	public static void toglie(String id) {
-		if (names.remove(id) && today instanceof HashMap<Long, List<SetUp>> some) {
+		if (names.remove(id) != null && today instanceof HashMap<Long, List<SetUp>> some) {
 			some.values().forEach(l -> l.removeIf(s -> s.id().equals(id)));
 			if (id.startsWith(FAR)) { // one of those asked for square by square: the mud somebody has shovelled away
 				found.values().forEach(l -> l.removeIf(s -> s.id().equals(id)));
@@ -363,10 +386,11 @@ public final class SetUps {
 			day = now;
 			raccolta = Long.MIN_VALUE;
 			refused.clear();
+			aspetta.clear();
 			List<SetUp> all = raccolte;
-			names = new HashSet<>();
+			names = new HashMap<>();
 			for (SetUp s : all) {
-				names.add(s.id());
+				names.putIfAbsent(s.id(), s);
 			}
 			today = cells(all);
 			found.clear();
@@ -380,8 +404,11 @@ public final class SetUps {
 		if (ticks % 20 == 0) {
 			for (Iterator<Map.Entry<String, Up>> it = standing.entrySet().iterator(); it.hasNext(); ) {
 				Map.Entry<String, Up> e = it.next();
+				if (!qui(city, e.getValue())) {
+					continue; // left behind in another town: it waits there as it is
+				}
 				if (e.getValue().day() != now && e.getValue().sempre()) { // midnight: what is there day and night stays, if today it is the same
-					if (asking && e.getKey().startsWith(FAR) && !names.contains(e.getKey())) {
+					if (asking && e.getKey().startsWith(FAR) && !names.containsKey(e.getKey())) {
 						continue; // nobody has said yet what is there today
 					}
 					if (ancora(city, e.getKey(), e.getValue())) {
@@ -390,7 +417,7 @@ public final class SetUps {
 						continue;
 					}
 				}
-				if (e.getValue().due(now, hour) || !names.contains(e.getKey()) && !(asking && e.getKey().startsWith(FAR))) {
+				if (e.getValue().due(now, hour) || !names.containsKey(e.getKey()) && !(asking && e.getKey().startsWith(FAR))) {
 					List<Placed> left = takeDown(city, e.getValue().blocks());
 					if (left.isEmpty()) {
 						it.remove();
@@ -409,7 +436,12 @@ public final class SetUps {
 			if (n >= AT_ONCE) {
 				break;
 			}
-			if (hour < s.from() || hour >= s.to() || standing.containsKey(s.id()) || refused.contains(s.id()) || !near(city, s)) {
+			if (hour < s.from() || hour >= s.to() || standing.containsKey(s.id()) || refused.contains(s.id()) || !near(city, s)
+					|| !it.trapanimafia.world.Arrivo.ce(city, s.x(), s.z())) {
+				continue;
+			}
+			int[] again = aspetta.get(s.id());
+			if (again != null && ticks < again[0]) {
 				continue;
 			}
 			Map<BlockPos, BlockState> blocks = s.blocks().get();
@@ -417,13 +449,21 @@ public final class SetUps {
 				continue;
 			}
 			n++;
-			blocks = s.fitting(city, m -> loaded(city, m));
+			boolean[] away = new boolean[1];
+			blocks = s.fitting(city, m -> {
+				boolean here = loaded(city, m);
+				away[0] |= !here;
+				return here;
+			});
 			if (blocks == null) {
-				if (!cede(standing, names, s.blocks().get().keySet(), now, hour)) {
+				if (away[0] && (again == null || again[1] < VOLTE)) {
+					aspetta.put(s.id(), new int[] {ticks + RIPROVA, again == null ? 1 : again[1] + 1}); // some of its places cannot be looked at yet
+				} else if (!cede(standing, names.keySet(), s.blocks().get().keySet(), now, hour)) {
 					refused.add(s.id());
 				}
 				continue;
 			}
+			aspetta.remove(s.id());
 			if (inTheWay(city, blocks)) {
 				continue; // somebody stands there: as soon as they move
 			}
@@ -529,7 +569,7 @@ public final class SetUps {
 			}
 			out.addAll(theirs);
 		}
-		out.forEach(s -> names.add(s.id()));
+		out.forEach(s -> names.put(s.id(), s));
 		found.put(square, out);
 		return out;
 	}
@@ -548,12 +588,14 @@ public final class SetUps {
 		return out;
 	}
 
+	/** Whether there is anything of it to be looked at now. In a long life one leaves hundreds of things behind, all over the province, and they are gone through every second. */
+	private static boolean qui(ServerLevel city, Up up) {
+		return up.blocks().isEmpty() || it.trapanimafia.world.Arrivo.ce(city, BlockPos.of(up.blocks().getFirst().pos())) || it.trapanimafia.world.Arrivo.ce(city, BlockPos.of(up.blocks().getLast().pos()));
+	}
+
 	/** Whether something that stands since yesterday is, block by block, what is to stand there today; and nobody has broken it. */
 	private static boolean ancora(ServerLevel city, String id, Up up) {
-		if (!names.contains(id)) {
-			return false;
-		}
-		SetUp s = java.util.stream.Stream.concat(today.values().stream(), found.values().stream()).flatMap(List::stream).filter(t -> t.id().equals(id)).findFirst().orElse(null);
+		SetUp s = names.get(id);
 		if (s == null || s.loose() || s.from() != up.from() || s.to() != up.to()) {
 			return false;
 		}

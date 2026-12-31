@@ -203,6 +203,8 @@ public final class Resident {
 	public Activity activity = Activity.HOME;
 	public int targetX, targetZ;
 	public long lastPlannedTick = Long.MIN_VALUE;
+	/** Which one of those who do the same job in the same place they are, from 0, and how many they are: the census says so ({@link Census}), each time somebody comes or goes; -1 before it has. */
+	public int turno = -1, colleghi = 1;
 	/** Whether what they do now is not their habit but the day's: a stall at the market, the concert in the square. */
 	public boolean onDuty;
 	/** The walk they are on while nobody sees them, or null: they are where their activity is. */

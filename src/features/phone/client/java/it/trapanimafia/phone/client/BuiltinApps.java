@@ -228,7 +228,7 @@ final class BuiltinApps {
 				if (!t.counterparty().isEmpty()) {
 					// a counterparty may be a key, translated for whoever reads (phase 17)
 					String who = t.counterparty().startsWith("trapani_mafia.") ? Component.translatable(t.counterparty()).getString() : t.counterparty();
-					g.text(font, font.plainSubstrByWidth(who, w), x, y + 10, GREY, false);
+					g.text(font, it.trapanimafia.client.Corto.di(font, who, w), x, y + 10, GREY, false);
 					y += 10;
 				}
 				y += 14;

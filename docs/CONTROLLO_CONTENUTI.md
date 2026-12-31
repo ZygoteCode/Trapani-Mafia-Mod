@@ -64,7 +64,7 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 | Ci sono marchi veri? | No, in nessun testo della mod | `SilvestroBaseTest.whatIsNotInHere` |
 | Un botto può ferire, rompere, bruciare? | No: suono, luce e fumo. Chi gioca può scottarsi le dita, in modo lieve, e viene curato | `SilvestroBaseTest`, sul codice e sulle regole |
 | Un minorenne può comprare quello che scoppia? | No, in nessuna bottega a nessuna età sotto i 18; le luci dai 14 | `SilvestroBaseTest.theCounter`, tutte le età per tutti gli articoli |
-| I bambini accendono da soli? | No: stelline solo con un genitore a un passo, dai sei anni | `Bambini` (codice); da vedere nel gioco |
+| I bambini accendono da soli? | No: stelline solo con un genitore a un passo, dai sei anni | `Bambini`; visto nel gioco (`parte Vicini`) |
 | Si accende vicino a ospedali, chiese, scuole, erba secca? | No | `SilvestroBaseTest.whereOneMay` |
 | Chi vende merce senza etichetta ha un gruppo o un quartiere? | No: quattro posti a turno, nessun nome, e quello che vende non si accende mai | `SilvestroMappaTest.theOneWithTheBag` |
 | Lampi | Al più tre al secondo, spegnibili | `SilvestroBaseTest.whatHappensMomentByMoment` |

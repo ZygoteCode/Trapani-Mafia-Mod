@@ -268,7 +268,8 @@ public final class Posta implements DialogueOptions.Provider {
 		List<Long> placed = new ArrayList<>(city.getServer().overworld().getAttachedOrElse(CASSETTE, List.of()));
 		boolean changed = false;
 		for (Poi poi : data.data().pois()) {
-			if (poi.kind() != PoiKind.POST_OFFICE || placed.contains(poi.osmRef()) || city.getChunkSource().getChunkNow(poi.blockX() >> 4, poi.blockZ() >> 4) == null
+			if (poi.kind() != PoiKind.POST_OFFICE || placed.contains(poi.osmRef())
+					|| !it.trapanimafia.world.Arrivo.ce(city, poi.blockX() - 10, poi.blockZ() - 10, poi.blockX() + 10, poi.blockZ() + 10) // all the ground it is looked for on
 					|| city.getNearestPlayer(poi.blockX(), 64, poi.blockZ(), 56, false) == null) {
 				continue;
 			}

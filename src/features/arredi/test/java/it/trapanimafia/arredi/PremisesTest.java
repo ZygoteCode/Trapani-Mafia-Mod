@@ -49,7 +49,7 @@ class PremisesTest {
 	void everyPlaceIsWhereOneStandsOrSits() {
 		CityData data = city.data();
 		Map<PoiKind, int[]> kinds = new EnumMap<>(PoiKind.class);
-		int places = 0, kept = 0, posts = 0, seats = 0, pews = 0;
+		int places = 0, kept = 0, posts = 0, desks = 0, seats = 0, pews = 0;
 		List<String> wrong = new ArrayList<>();
 		for (Poi poi : data.pois()) {
 			Premises.Place place = Premises.plan(data, city.index(), poi);
@@ -68,13 +68,14 @@ class PremisesTest {
 				pews += s.seat() && house == null ? 1 : 0;
 			}
 			posts += place.posts().size();
+			desks += (int) place.posts().stream().filter(Premises.Spot::seat).count();
 			Monument monument = Monument.ofBuilding(data, poi.building());
 			if (monument != null && poi.kind() != PoiKind.PLACE_OF_WORSHIP) {
 				// a building drawn by hand: its own plan says what is there
 				for (Premises.Spot s : all) {
 					Column c = monument.plan(s.x(), s.z(), new Column());
 					String at = c.solid(1) ? c.get(1) : null, where = s + " of " + poi.kind() + " in " + monument.name() + ": " + at;
-					if (!c.solid(0) || c.solid(2) || s.seat() && (at == null || seat(at) <= 0 || !at.contains("facing=" + List.of("north", "east", "south", "west").get(s.way()))) || !s.seat() && at != null && seat(at) <= 0) {
+					if (!c.solid(0) || c.solid(2) || s.seat() && (at == null || seat(at) <= 0 || !at.contains("facing=" + List.of("north", "east", "south", "west").get(s.way()))) || !s.seat() && at != null) {
 						wrong.add(where);
 					}
 				}
@@ -92,12 +93,13 @@ class PremisesTest {
 				if (s.y() != CityTerrain.lotY(data, city.index(), poi.building(), lot) + 1) {
 					wrong.add("height " + where);
 				}
-				if (s.seat() ? at == null || seat(at) <= 0 || !at.contains("facing=" + List.of("north", "east", "south", "west").get(s.way())) : at != null && seat(at) <= 0) {
+				if (s.seat() ? at == null || seat(at) <= 0 || !at.contains("facing=" + List.of("north", "east", "south", "west").get(s.way())) : at != null) { // who works at a desk sits on its chair, and does not stand on it
 					wrong.add(where);
 				}
 			}
 		}
-		System.out.println(places + " places, " + kept + " with somebody who serves, " + posts + " posts, " + seats + " seats of which " + pews + " in church; wrong " + wrong.size() + " " + wrong.stream().limit(6).toList());
+		System.out.println(places + " places, " + kept + " with somebody who serves, " + posts + " posts, " + desks + " at a desk, " + seats + " seats of which " + pews + " in church; wrong " + wrong.size() + " " + wrong.stream().limit(6).toList());
+		assertTrue(desks > 30, desks + " of those who work sit at a desk");
 		assertTrue(places > 600 && kept > 560, places + " places, " + kept + " kept");
 		assertTrue(seats > 2500 && pews > 1000, seats + " seats, " + pews + " in church");
 		assertTrue(wrong.size() * 200 < posts + seats, wrong.size() + " wrong: " + wrong.stream().limit(10).toList());

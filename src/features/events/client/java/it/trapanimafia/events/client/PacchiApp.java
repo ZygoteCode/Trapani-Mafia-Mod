@@ -74,8 +74,7 @@ final class PacchiApp implements PhoneApps.App {
 			y += 2;
 		}
 		y += 6;
-		g.text(font, Component.translatable("trapani_mafia.corrieri.app.catalogo", money(490)).withStyle(ChatFormatting.BOLD), x, y, 0xFF20242B, false);
-		y += 12;
+		y += it.trapanimafia.client.Talianu.wrap(g, font, Component.translatable("trapani_mafia.corrieri.app.catalogo", money(490)).withStyle(ChatFormatting.BOLD), x, y, w, 0xFF20242B, 0xFF6B7380) + 4;
 		for (String entry : state.catalogo()) {
 			String[] parts = entry.split("\\|");
 			Identifier key = Identifier.tryParse(parts[0]);
@@ -84,15 +83,16 @@ final class PacchiApp implements PhoneApps.App {
 				continue;
 			}
 			ItemStack stack = new ItemStack(item);
-			g.item(stack, x, y - 2);
-			g.text(font, stack.getHoverName(), x + 20, y + 2, 0xFF20242B, false);
-			String price = money(Long.parseLong(parts[1]));
-			g.text(font, Component.literal(price), x + w - 70 - font.width(price), y + 2, 0xFF4A5260, false);
-			g.fill(x + w - 62, y, x + w - 2, y + 12, 0xFFB8732E);
-			g.centeredText(font, Component.translatable("trapani_mafia.corrieri.app.ordina"), x + w - 32, y + 2, 0xFFFFFFFF);
-			buttons.add(new int[] {y - start, y - start + 12});
+			int top = y;
+			g.item(stack, x, top);
+			// the name on as many lines as it takes and the price under it: beside the button there is no room for both
+			y += it.trapanimafia.client.Talianu.wrap(g, font, stack.getHoverName(), x + 20, y, w - 88, 0xFF20242B, 0xFF6B7380);
+			g.text(font, Component.literal(money(Long.parseLong(parts[1]))), x + 20, y, 0xFF4A5260, false);
+			g.fill(x + w - 62, top + 3, x + w - 2, top + 15, 0xFFB8732E);
+			g.centeredText(font, Component.translatable("trapani_mafia.corrieri.app.ordina"), x + w - 32, top + 5, 0xFFFFFFFF);
+			buttons.add(new int[] {top + 3 - start, top + 15 - start});
 			items.add(parts[0]);
-			y += 18;
+			y += 14;
 		}
 		return y - start;
 	}

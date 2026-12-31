@@ -1,6 +1,7 @@
 package it.trapanimafia.residents.gen;
 
 import it.trapanimafia.residents.model.Census;
+import it.trapanimafia.residents.model.Origine;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.city.CityData;
@@ -34,7 +35,9 @@ public final class Ruoli {
 
 	/** The same census when nothing is missing, else another one put right. */
 	public static Census settle(Census c, CityData data) {
-		return nessunoManca(banco(corsia(militari(ragioniera(maresciallo(c, data))), data), data), data);
+		Census done = nessunoManca(banco(corsia(militari(ragioniera(maresciallo(c, data))), data), data), data);
+		done.changed(); // some have changed trade on the way
+		return done;
 	}
 
 	/** Gives the town its Mimma: somebody no player knows, without a husband, with a child of school age at home. She keeps her surname, that is her child's too, and her home. */
@@ -43,7 +46,7 @@ public final class Ruoli {
 			return c;
 		}
 		Resident who = c.residents().stream().filter(r -> r.alive && r.identity().female() && r.identity().age() >= 28 && r.identity().age() <= 48 && r.faction.isEmpty() && r.family().spouse() == null && !c.roles().containsValue(r.id()))
-				.min(Comparator.comparingInt((Resident r) -> (r.relationCount() > 0 ? 8 : 0) + (figlio(c, r) == null ? 16 : 0) + (r.identity().age() < 32 || r.identity().age() > 44 ? 2 : 0) + (r.home().doorX() > 3_000 ? 1 : 0))
+				.min(Comparator.comparingInt((Resident r) -> daFuori(r) + (r.relationCount() > 0 ? 8 : 0) + (figlio(c, r) == null ? 16 : 0) + (r.identity().age() < 32 || r.identity().age() > 44 ? 2 : 0) + (r.home().doorX() > 3_000 ? 1 : 0))
 						.thenComparing(Resident::id)).orElse(null);
 		if (who == null || figlio(c, who) == null) {
 			return c;
@@ -228,6 +231,7 @@ public final class Ruoli {
 	/** The people of a town of the province: the jobs that are not for who has them change hands, as in the city. */
 	static Census inPaese(Census c) {
 		swap(c);
+		c.changed();
 		return c;
 	}
 
@@ -273,9 +277,14 @@ public final class Ruoli {
 				.min(Comparator.comparingInt(Ruoli::unfit).thenComparing(Resident::id)).orElse(null);
 	}
 
+	/** Who has a name of the story is of a family of the town: in one that has come from elsewhere they would be the only one with a Sicilian name. */
+	private static int daFuori(Resident r) {
+		return Origine.of(r.identity()) == Origine.TRAPANI ? 0 : 128;
+	}
+
 	private static int unfit(Resident r) {
 		int age = r.identity().age();
-		return (r.identity().female() ? 64 : 0) + (r.relationCount() > 0 ? 32 : 0) + (age < 40 || age > 62 ? 16 : 0) + (r.family().children().isEmpty() ? 0 : 8) + (r.family().parents().isEmpty() ? 0 : 4)
+		return daFuori(r) + (r.identity().female() ? 64 : 0) + (r.relationCount() > 0 ? 32 : 0) + (age < 40 || age > 62 ? 16 : 0) + (r.family().children().isEmpty() ? 0 : 8) + (r.family().parents().isEmpty() ? 0 : 4)
 				+ (company(r.work().placeName()) ? 0 : 1);
 	}
 

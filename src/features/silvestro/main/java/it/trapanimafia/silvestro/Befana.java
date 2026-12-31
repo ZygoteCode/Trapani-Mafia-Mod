@@ -92,7 +92,7 @@ final class Befana implements DialogueOptions.Provider {
 				p.drop(s, false, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
-		Pagine.mostra(p, KIND + ":");
+		Pagine.quandoVuole(p, KIND + ":"); // nobody has asked for it: a line, and one opens it when one likes
 	}
 
 	/** Whether she sits in the square. Pure. */

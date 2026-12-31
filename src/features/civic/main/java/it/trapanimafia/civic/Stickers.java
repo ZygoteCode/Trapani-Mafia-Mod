@@ -162,8 +162,8 @@ final class Stickers {
 		int done = 0;
 		for (int attempt = 0; attempt < 80 && done < max && placed.size() < CAP; attempt++) {
 			int px = x + random.nextInt(81) - 40, pz = z + random.nextInt(81) - 40;
-			if (city.getChunkSource().getChunkNow(px >> 4, pz >> 4) == null) {
-				continue;
+			if (!it.trapanimafia.world.Arrivo.ce(city, px - 1, pz - 1, px + 1, pz + 1)) {
+				continue; // the wall may be in the piece of world beside: nobody waits for it
 			}
 			BlockPos pos = new BlockPos(px, it.trapanimafia.world.CityTerrain.streetY(px, pz) + 2, pz);
 			for (Direction toWall : Direction.Plane.HORIZONTAL) {

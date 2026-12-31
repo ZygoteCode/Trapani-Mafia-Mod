@@ -72,7 +72,7 @@ final class Furbi {
 		e.gesture(Gesto.MANO_A_CARCIOFO);
 		int which = (int) Math.floorMod(CityHash.mix(mine.numero * 7L + a.giorno), 4L);
 		Vita.dice(e, "fila.furbo.chiede." + which);
-		Scelte.chiedi(p, Component.literal(e.resident().fullName()), Component.translatable(T + "chiede." + which), List.of(
+		Scelte.quandoVuole(p, Component.literal(e.resident().fullName()), Component.translatable(T + "chiede." + which), List.of(
 				new Scelte.Opzione(Component.translatable(T + "prego"), q -> passa(q, a, e)),
 				new Scelte.Opzione(Component.translatable(T + "numero"), q -> {
 					Vita.dice(e, "fila.furbo.scusi");

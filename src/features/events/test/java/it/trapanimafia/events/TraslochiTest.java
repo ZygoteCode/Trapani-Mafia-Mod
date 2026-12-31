@@ -79,6 +79,20 @@ class TraslochiTest {
 		}
 	}
 
+	/** Two arrivals and two departures a cycle, and none on a feast: the first one used to come on Easter morning, the last one left on New Year's Eve (phase 33). */
+	@Test
+	void nobodyMovesOnAFeast() {
+		int in = 0, out = 0;
+		for (long day = 28; day < 56; day++) {
+			boolean moves = Traslochi.arrivalDay(day) || Traslochi.departureDay(day);
+			in += Traslochi.arrivalDay(day) ? 1 : 0;
+			out += Traslochi.departureDay(day) ? 1 : 0;
+			assertTrue(!moves || !it.trapanimafia.core.CityCalendar.holiday(day) && !it.trapanimafia.core.CityCalendar.solemn(day) && it.trapanimafia.core.SanSilvestro.di(day) == it.trapanimafia.core.SanSilvestro.Fase.NIENTE, "day " + day);
+		}
+		assertEquals(2, in);
+		assertEquals(2, out);
+	}
+
 	@Test
 	void theVanParksOnTheSideOfTheDoor() {
 		int checked = 0;

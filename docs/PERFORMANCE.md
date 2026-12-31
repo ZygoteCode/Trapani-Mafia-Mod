@@ -8,7 +8,7 @@ Obiettivo: 20 TPS stabili anche con la città generata e la popolazione attiva. 
 |---|---|
 | Generazione città | funzione pura per chunk sul thread di generazione di Minecraft; dataset immutabile caricato una volta (≈ 85 ms, in parallelo all'avvio); indice spaziale a celle di 64 blocchi; nessuna scrittura dopo la generazione |
 | Dati città | file binario compresso (642 KB) invece di JSON; stringhe deduplicate; coordinate in decimetri con varint delta |
-| Popolazione | 2.000 residenti virtuali (fino a 20.000 configurabili) ma solo `maxActive` entità reali (120; 60 per giocatore); materializzazione con budget (`spawnPerSecond` = 6) |
+| Popolazione | 2.000 residenti virtuali (fino a 20.000 configurabili) ma solo `maxActive` entità reali (120; 60 per giocatore); materializzazione con budget (`spawnPerSecond` = 8), prima chi serve in un negozio entro quaranta blocchi; nessuno compare davanti agli occhi, e dietro un muro lo si guarda con due raggi |
 | Simulazione | un'esecuzione al secondo, non a ogni tick; ripianificazione a fette (`simulationSlice` = 80 residenti al secondo); griglia delle attività all'aperto ricostruita in O(n) senza scansioni delle entità |
 | Navigazione | tragitti lunghi spezzati in tappe di ~24 blocchi, ricalcolo solo quando l'NPC è fermo; NPC bloccati e fuori vista rimossi |
 | Entità | cittadini mai salvati nei chunk (niente crescita dei file del mondo); UUID = residente (niente duplicati) |

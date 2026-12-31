@@ -128,7 +128,7 @@ final class Dipendenti implements DialogueOptions.Provider {
 		Resident r = ResidentsFeature.resident(UUID.fromString(employee));
 		if (r == null || !r.alive || !EconomyService.pay(owner, WAGE, "trapani_mafia.ledger.stipendio", r.fullName())) {
 			set(s, business, null);
-			owner.sendSystemMessage(Component.translatable("trapani_mafia.dipendenti.perso", r == null ? "" : r.fullName()).withStyle(ChatFormatting.RED));
+			owner.sendSystemMessage(Component.translatable("trapani_mafia.dipendenti.pers" + (r != null && r.identity().female() ? "a" : "o"), r == null ? "" : r.fullName()).withStyle(ChatFormatting.RED));
 			return 0;
 		}
 		return income / 4;

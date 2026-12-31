@@ -4,6 +4,7 @@ import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Journey;
 import it.trapanimafia.residents.sim.PopulationDirector;
@@ -80,18 +81,22 @@ final class Passeggeri {
 		int room = TrapaniConfig.get().population.maxActive - director.activeCount();
 		int wanted = (int) Math.min(room, Math.round(bus.entity.kind().places() * crowd(CityCalendar.hour(clock), CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day))
 				* (0.5 + city.getRandom().nextDouble() * 0.7)));
-		// those who are on their way to a place along the line first, then whoever is on a long way
-		List<Resident> along = new ArrayList<>(), others = new ArrayList<>();
+		// those who are on their way to a place along the line first, then whoever is on a long way; when the clock has leapt (a night slept through) nobody is on their way
+		// any more, and those are aboard who work or learn far from home, along the line if there are any (phase 33)
+		List<Resident> along = new ArrayList<>(), others = new ArrayList<>(), late = new ArrayList<>(), away = new ArrayList<>();
 		double[] end = bus.line.at(Math.min(bus.line.length(), bus.way + 1500));
 		wanted = bus.phase == LineBuses.Phase.BAY ? (wanted + 1) / 2 : wanted; // the others are still to come
 		for (Resident r : ResidentsFeature.census().residents()) {
 			Journey j = r.journey;
 			if (r.alive && j != null && j.going(clock) && Math.hypot(j.toX - j.fromX, j.toZ - j.fromZ) > FAR && director.entityOf(r.id()) == null) {
 				(toGo(r, end[0], end[1]) < 900 ? along : others).add(r);
+			} else if (r.alive && j == null && (r.activity == Activity.WORK || r.activity == Activity.SCHOOL)
+					&& Math.hypot(r.home().doorX() - r.targetX, r.home().doorZ() - r.targetZ) > FAR && director.entityOf(r.id()) == null) {
+				(toGo(r, end[0], end[1]) < 900 ? late : away).add(r);
 			}
 		}
 		for (int k = 0; k < wanted; k++) {
-			List<Resident> from = along.isEmpty() ? others : along;
+			List<Resident> from = !along.isEmpty() ? along : !others.isEmpty() ? others : !late.isEmpty() ? late : away;
 			if (from.isEmpty()) {
 				return;
 			}

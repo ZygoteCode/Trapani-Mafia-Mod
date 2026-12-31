@@ -173,6 +173,15 @@ public final class Traduzione {
 		return true;
 	}
 
+	/** Asks for the street the walk to a place would begin in, before there is need of it. */
+	static void prepara(ServerLevel city, int px, int pz) {
+		CityRepository.Loaded data = CityRepository.get();
+		Via via = data == null ? null : verso(data, px, pz);
+		if (via != null) {
+			it.trapanimafia.world.Arrivo.prepara(city, via.punti.getFirst()[0], via.punti.getFirst()[1]);
+		}
+	}
+
 	/** Begins the walk to a place, then its door; false when there is no way to walk, or no officer free: then one is at the door at once. */
 	static boolean inizia(ServerPlayer p, ServerLevel city, int px, int pz, BlockPos door) {
 		CityRepository.Loaded data = CityRepository.get();

@@ -149,7 +149,7 @@ public final class Seating {
 		Direction ahead = Direction.fromYRot(yaw);
 		for (Direction d : new Direction[] {ahead, ahead.getClockWise(), ahead.getCounterClockWise(), ahead.getOpposite()}) {
 			BlockPos at = chair.relative(d);
-			if (PopulationDirector.walkable(level, at)) {
+			if (it.trapanimafia.world.Arrivo.ce(level, at) && PopulationDirector.walkable(level, at)) {
 				return Vec3.atBottomCenterOf(at);
 			}
 		}

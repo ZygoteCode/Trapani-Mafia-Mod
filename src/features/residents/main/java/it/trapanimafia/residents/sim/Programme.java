@@ -149,6 +149,12 @@ public final class Programme {
 				}
 			}
 		}
+		// first who leaves somebody else in the shop
+		Comparator<Resident> free = Comparator.comparingInt(r -> r.work().poiRef() == 0 || r.colleghi > 1 && r.turno > 0 ? 0 : 1);
+		fruit.sort(free);
+		fish.sort(free);
+		others.sort(free);
+		spare.sort(free.reversed());
 		for (Fair.Stall s : fair.stalls()) {
 			List<Resident> trade = s.goods().equals("pescato") ? sea : switch (s.kind()) {
 				case GREENGROCER -> fruit;
@@ -206,7 +212,7 @@ public final class Programme {
 		boolean free = switch (r.profession()) {
 			case PENSIONATO, CASALINGO, DISOCCUPATO -> roll(r, day, 1) < 62;
 			// who works in the afternoon, or is on the late shift
-			default -> r.profession().schedule() == Profession.Schedule.SHOP_EARLY && roll(r, day, 1) < 25;
+			default -> r.profession().schedule() == Profession.Schedule.SHOP_EARLY && !Turni.alBanco(r, day, hour) && roll(r, day, 1) < 45;
 		};
 		double from = 7.6 + roll(r, day, 2) / 100.0 * 3.6;
 		if (!free || hour < from || hour >= from + 1.2 + roll(r, day, 3) / 100.0) {
