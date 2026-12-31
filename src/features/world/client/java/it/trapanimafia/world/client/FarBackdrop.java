@@ -15,6 +15,7 @@ import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.Nebbia;
 import it.trapanimafia.world.Panorama;
 import it.trapanimafia.world.TrapaniWorld;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BindGroupLayouts;
@@ -31,6 +32,7 @@ import org.joml.Vector4fc;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BooleanSupplier;
 
 /**
  * Draws the far horizon behind the chunks (TF-17): the {@link Panorama} of the place where the camera is, at the end of the
@@ -67,7 +69,37 @@ public final class FarBackdrop {
 	private static GpuBuffer land, lamps;
 	private static boolean broken;
 
+	/** Whether a shader pack of Iris is on. */
+	private static BooleanSupplier pack = () -> false;
+	/** The packs put the light of the day on top of the colours, that already have it: they start this much darker. */
+	private static final float UNDER_A_PACK = 0.52f;
+
+	static {
+		if (FabricLoader.getInstance().isModLoaded("iris")) {
+			iris();
+		}
+	}
+
 	private FarBackdrop() {
+	}
+
+	/** Iris leaves out what it does not know when a shader pack is on: by the door it keeps for other mods it is told to draw the horizon with the plain colours of the pack, not with those of its sky. */
+	private static void iris() {
+		try {
+			Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi"), program = Class.forName("net.irisshaders.iris.api.v0.IrisProgram");
+			Object iris = api.getMethod("getInstance").invoke(null);
+			api.getMethod("assignPipeline", RenderPipeline.class, program).invoke(iris, PIPELINE, program.getField("BASIC").get(null));
+			java.lang.reflect.Method on = api.getMethod("isShaderPackInUse");
+			pack = () -> {
+				try {
+					return (boolean) on.invoke(iris);
+				} catch (ReflectiveOperationException e) {
+					return false;
+				}
+			};
+		} catch (ReflectiveOperationException | LinkageError e) {
+			TrapaniMafiaMod.LOGGER.warn("Iris does not take the far horizon: with a shader pack it is not drawn", e);
+		}
 	}
 
 	/** The corners of the land and of the sea being shown, 0 before the first picture (for the autotest). */
@@ -166,7 +198,7 @@ public final class FarBackdrop {
 		}
 		// as bright as the sky, never quite black, a little of the colour of the sunset on it
 		Vector3fc blue = sky.skyColor;
-		float day = Math.clamp((0.3f * blue.x() + 0.5f * blue.y() + 0.2f * blue.z()) / 0.65f, 0f, 1f), light = 0.07f + 0.93f * day;
+		float day = Math.clamp((0.3f * blue.x() + 0.5f * blue.y() + 0.2f * blue.z()) / 0.65f, 0f, 1f), light = (0.07f + 0.93f * day) * (pack.getAsBoolean() ? UNDER_A_PACK : 1);
 		Vector4fc dusk = sky.sunriseAndSunsetColor;
 		float glow = 0.35f * dusk.w() * (0.35f + 0.65f * day);
 		Vector4f colour = new Vector4f(light * (0.92f + 0.08f * day) + glow * dusk.x(), light * (0.95f + 0.05f * day) + glow * dusk.y() * 0.6f, light + glow * dusk.z() * 0.3f, (float) air);

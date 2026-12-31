@@ -26,6 +26,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class FacceNascosteTest {
 	private static final double E = 1e-4;
+	/** What hangs on a wall (tools/facce_nascoste.py, AL_MURO), but for the pictures of it in the hand. */
+	private static final java.util.regex.Pattern ON_A_WALL = java.util.regex.Pattern.compile("^(finestra|portafinestra|monofora|bifora|trifora|loggia|portale|portone|balcone|marcapiano|arco|colonne|"
+			+ "rilievo|cornic|insegna|lanterna_braccio|bottega_aperta|vetrina|rosone|persiana|tenda_perline|targa|cassetta_lettere|cassetta_postale|albo_pretorio|tabella|edicola_votiva)(_(?!.*inventario)|\\.)");
 	private static final List<Path> ASSETS = new ArrayList<>();
 	private static final Map<String, Boolean> OPAQUE = new HashMap<>();
 	private static final Map<String, JsonObject> MODELS = new HashMap<>();
@@ -109,7 +112,7 @@ class FacceNascosteTest {
 			dirs.filter(p -> p.endsWith("resources/assets")).forEach(ASSETS::add);
 		}
 		int faces = 0;
-		List<String> hidden = new ArrayList<>(), noSide = new ArrayList<>();
+		List<String> hidden = new ArrayList<>(), noSide = new ArrayList<>(), black = new ArrayList<>();
 		for (Path a : ASSETS) {
 			Path blocks = a.resolve("trapani_mafia/models/block");
 			if (!Files.exists(blocks)) {
@@ -161,8 +164,12 @@ class FacceNascosteTest {
 						}
 						if (covered) {
 							hidden.add(name);
-						} else if (Math.abs(at - (high ? 16 : 0)) < E && !face.getValue().getAsJsonObject().has("cullface") && Math.min(from[i][u], from[i][v]) > -E && Math.max(to[i][u], to[i][v]) < 16 + E) {
-							noSide.add(name);
+						} else if (!face.getValue().getAsJsonObject().has("cullface")) {
+							if (Math.abs(at - (high ? 16 : 0)) < E && Math.min(from[i][u], from[i][v]) > -E && Math.max(to[i][u], to[i][v]) < 16 + E) {
+								noSide.add(name);
+							} else if (ON_A_WALL.matcher(f.getFileName().toString()).find() && axis != 2 && (high ? at > 16 - E : at < E) && to[i][1 - axis] - from[i][1 - axis] > 0.05) {
+								black.add(name); // flat, and on the edge of its block or beyond: it has the light of the block beside, and that is the wall
+							}
 						}
 					}
 				}
@@ -172,5 +179,6 @@ class FacceNascosteTest {
 		assertTrue(faces > 100_000, "" + faces);
 		assertEquals(List.of(), hidden);
 		assertEquals(List.of(), noSide);
+		assertEquals(List.of(), black);
 	}
 }

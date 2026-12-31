@@ -75,7 +75,17 @@ class MixinTest {
 						continue;
 					}
 					AnnotationNode mixin = note(ours.visibleAnnotations, ours.invisibleAnnotations).stream().filter(a -> a.desc.endsWith("/Mixin;")).findFirst().orElseThrow();
-					for (Object t : (List<?>) valore(mixin, "value")) {
+					if (!(valore(mixin, "value") instanceof List<?> targets)) {
+						// into another mod, that may not be there or may change from one version to the next: it must never stop the game
+						boolean pseudo = note(ours.visibleAnnotations, ours.invisibleAnnotations).stream().anyMatch(a -> a.desc.endsWith("/Pseudo;"));
+						boolean loose = ours.methods.stream().flatMap(m -> note(m.visibleAnnotations, m.invisibleAnnotations).stream()).filter(a -> valore(a, "method") != null)
+								.allMatch(a -> Integer.valueOf(0).equals(valore(a, "require")));
+						if (!pseudo || !loose || !(valore(mixin, "targets") instanceof List<?> others) || others.isEmpty()) {
+							bad.add(name + ": into another mod, and able to stop the game (it wants @Pseudo, and require = 0 on every handler)");
+						}
+						continue;
+					}
+					for (Object t : targets) {
 						ClassNode target = classe(((Type) t).getClassName());
 						if (target == null) {
 							bad.add(name + ": no class " + t);

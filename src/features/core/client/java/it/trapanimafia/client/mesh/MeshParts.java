@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.trapanimafia.TrapaniMafiaMod;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -11,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.io.IOException;
@@ -100,13 +103,36 @@ public final class MeshParts {
 			for (int k = 0; k < here; k++) {
 				some.add(Direction.values()[k]);
 			}
-			ModelPart.Cube cube = new ModelPart.Cube(0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, false, 16, 16, some);
+			ModelPart.Cube cube = new Facce(some);
 			for (int k = 0; k < here; k++) {
 				cube.polygons[k] = faccia(n, (first + k) * FACE);
 			}
 			out.add(cube);
 		}
 		return out;
+	}
+
+	/**
+	 * Up to six faces that draw themselves. Sodium draws the cubes of the game in a way of its own, from the measures of the box and not from its faces: with it the statues, the cars near by, the
+	 * boats and the birds were not there at all (phase 33). A cube that has its own way of drawing it leaves alone.
+	 */
+	static final class Facce extends ModelPart.Cube {
+		private Facce(EnumSet<Direction> some) {
+			super(0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, false, 16, 16, some);
+		}
+
+		@Override
+		public void compile(PoseStack.Pose pose, VertexConsumer out, int light, int overlay, int colour) {
+			Matrix4f place = pose.pose();
+			Vector3f normal = new Vector3f(), corner = new Vector3f();
+			for (ModelPart.Polygon face : polygons) {
+				pose.transformNormal(face.normal(), normal);
+				for (ModelPart.Vertex v : face.vertices()) {
+					place.transformPosition(v.worldX(), v.worldY(), v.worldZ(), corner);
+					out.addVertex(corner.x(), corner.y(), corner.z(), colour, v.u(), v.v(), overlay, light, normal.x(), normal.y(), normal.z());
+				}
+			}
+		}
 	}
 
 	private static ModelPart.Polygon faccia(float[] n, int from) {

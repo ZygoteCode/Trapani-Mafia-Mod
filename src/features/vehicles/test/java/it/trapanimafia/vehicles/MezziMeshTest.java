@@ -55,6 +55,45 @@ class MezziMeshTest {
 		return sign;
 	}
 
+	/** What a cube gives to who draws, corner by corner. */
+	private static List<List<Object>> drawn(ModelPart.Cube cube) {
+		List<List<Object>> out = new ArrayList<>();
+		var pose = new com.mojang.blaze3d.vertex.PoseStack();
+		pose.translate(3, -1, 2);
+		pose.rotate(com.mojang.math.Axis.YP.rotationDegrees(33));
+		cube.compile(pose.last(), (com.mojang.blaze3d.vertex.VertexConsumer) java.lang.reflect.Proxy.newProxyInstance(MezziMeshTest.class.getClassLoader(),
+				new Class<?>[] {com.mojang.blaze3d.vertex.VertexConsumer.class}, (self, method, with) -> {
+					out.add(List.of(with));
+					return method.getReturnType() == void.class ? null : self;
+				}), 0xF000F0, 7, 0xFF336699);
+		return out;
+	}
+
+	/**
+	 * Our faces draw themselves, and just as the game would: what is a plain cube of the game is drawn by Sodium in its own way, from the measures of the box, and the statues and the cars were
+	 * not to be seen (phase 33).
+	 */
+	@Test
+	void theFacesDrawThemselves() throws IOException {
+		int cubes = 0;
+		for (Path file : meshes().stream().limit(12).toList()) {
+			List<ModelPart.Cube> all = new ArrayList<>();
+			it.trapanimafia.client.mesh.MeshParts.legge(com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file)).getAsJsonObject()).visit(new com.mojang.blaze3d.vertex.PoseStack(), (pose, path, k, cube) -> all.add(cube));
+			for (ModelPart.Cube c : all) {
+				assertTrue(c.getClass() != ModelPart.Cube.class, file + ": a plain cube");
+				EnumSet<Direction> sides = EnumSet.noneOf(Direction.class);
+				for (int k = 0; k < c.polygons.length; k++) {
+					sides.add(Direction.values()[k]);
+				}
+				ModelPart.Cube plain = new ModelPart.Cube(0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, false, 16, 16, sides);
+				System.arraycopy(c.polygons, 0, plain.polygons, 0, c.polygons.length);
+				assertEquals(drawn(plain), drawn(c), file.toString());
+				cubes++;
+			}
+		}
+		assertTrue(cubes > 100, "cubes: " + cubes);
+	}
+
 	/** Every mesh of the mod. */
 	private static List<Path> meshes() throws IOException {
 		List<Path> out = new ArrayList<>();

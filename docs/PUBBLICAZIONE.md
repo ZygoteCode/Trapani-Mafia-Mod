@@ -4,7 +4,7 @@
 
 Il repository è pubblico per scelta del proprietario dal 20 dicembre 2026, e la **v0.11.0** è la prima versione pubblicata, il 31 dicembre 2026, con il suo sì: [https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0). Il rilascio contiene un file solo, `trapani-mafia-0.11.0.jar`. Il secondo, «Ombre» (18+), non c'è: aspetta una decisione a parte.
 
-Come si fa: i controlli qui sotto, il jar provato come lo ha chi lo scarica (`python tools/gioco.py --rilascio avvia`, [COLLAUDO.md](COLLAUDO.md)), il commit, `gh release create v<versione> build/libs/trapani-mafia-<versione>.jar --target main`, e poi il file riscaricato e confrontato.
+Come si fa: i controlli qui sotto, il jar provato come lo ha chi lo scarica (`python tools/gioco.py --rilascio avvia`, [COLLAUDO.md](COLLAUDO.md)), da solo e con Sodium e Iris (`--con`), il commit, `gh release create v<versione> build/libs/trapani-mafia-<versione>.jar --target main`, e poi il file riscaricato e confrontato.
 
 ## Su Modrinth e CurseForge
 
@@ -14,7 +14,7 @@ Quello che segue prepara la pubblicazione lì: i testi, le categorie, i file e i
 
 - `./gradlew.bat build` produce `build/libs/trapani-mafia-<versione>.jar` (e il `-sources.jar`); le versioni rilasciate sono copiate in `dist/` (fuori dal repository).
 - `./gradlew.bat ombreJar` (gira anche con `build`) produce il **secondo file**, `trapani-mafia-ombre-<versione>.jar`: «Trapani Mafia — Ombre», 18+, da pubblicare come progetto a parte con la sua descrizione, oppure da non pubblicare affatto ([OMBRE.md](OMBRE.md)). Il file principale non ne contiene niente: lo controlla `controllaJar`.
-- Versione: `mod_version` in `gradle.properties` (oggi 0.11.0).
+- Versione: `mod_version` in `gradle.properties` (oggi 0.11.1).
 - Requisiti dichiarati in `fabric.mod.json`: Minecraft `~26.4`, Fabric Loader `>=0.20.1`, Fabric API, Java `>=25`. Lato: client e server (`environment: *`).
 - Licenza: `MIT AND ODbL-1.0` (codice e asset MIT; il database della città derivato da OpenStreetMap sotto ODbL, con le attribuzioni in `NOTICE`).
 

@@ -182,6 +182,25 @@ Poi la rassegna di tutto quello che si monta in strada in ventotto giorni, le cr
 
 `python tools/gioco.py --rilascio avvia` accende il gioco come lo ha un giocatore: il Minecraft ufficiale, Fabric Loader, gli argomenti che passa il launcher, e nella cartella `mods` due file soltanto, il jar in `build/libs` e Fabric API. Niente del progetto è a portata di mano, e le parti che valgono solo in sviluppo sono spente. Si fa prima di ogni rilascio. La v0.11.0, il 31 dicembre: dodici parti, 1.805 controlli, nessun errore. Sei con i 4 GB che il launcher dà al gioco su un computer da 16, sei con i 2 GB di uno da 8: anche lì si gioca, a 174 fotogrammi al secondo con una RTX 2060.
 
+### Con Sodium, Iris e uno shader
+
+La v0.11.0 era stata provata senza altre mod. La stessa mattina, con Sodium 0.9.4, mancavano i mezzi vicini e le statue: Sodium ridisegna i cubi delle entità dalle loro misure, e i nostri modelli sono fatti di facce libere. La v0.11.1 lo corregge. `--con <file.jar>`, dopo `avvia`, mette un'altra mod accanto alla nostra; la prova di ogni rilascio adesso comprende questa.
+
+| Che cosa si è guardato | Con Sodium e Iris | Con lo shader (Complementary Unbound 5.5.1) |
+|---|---|---|
+| Le cento creature, figure e mezzi, a sei a sei | ✅ | ✅ |
+| Garibaldi e il leone, Vittorio Emanuele, i santi del Purgatorio, Saturno | ✅ | ✅ Vittorio Emanuele |
+| Finestre, portoni, insegne del centro | ✅ | ✅ |
+| Gli alberi spogli d'inverno: Sodium legge il terreno da una sua copia, e li mostrava verdi | ✅ corretto | ✅ |
+| I muri dritti e le vie in salita | ✅ | non guardati |
+| Trapani da Erice, di giorno; le luci di notte: Iris non disegna quello che non conosce, e adesso glielo diciamo | ✅ di giorno | ✅ corretto |
+
+Gli altri shader pack non sono stati provati.
+
+### I bordi neri delle finestre
+
+Guardando le fotografie da vicino, il fianco destro di quasi ogni finestra era nero. Un lato piatto sul bordo del suo blocco prende la luce del blocco accanto, e lì c'è il muro. `tools/facce_nascoste.py` gira quei pezzi di due centesimi di grado: non si vede, e il lato torna del colore della pietra. 1.183 pezzi in 629 modelli.
+
 ## Che cosa resta
 
 Quello che aspetta il proprietario: il **server dedicato** con la prova di carico (serve l'EULA di Minecraft), i **GameTest** di Fabric, il siciliano riletto da chi lo parla a Trapani, i **muri dritti e le salite** in tutta la provincia ([STRADE_VERE.md](STRADE_VERE.md)).

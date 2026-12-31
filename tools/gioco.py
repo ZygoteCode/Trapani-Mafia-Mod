@@ -5,7 +5,7 @@
     python tools/gioco.py fine
 
 With --rilascio before the word (python tools/gioco.py --rilascio avvia ...) it is the mod as who downloads it has it: the official client, Fabric Loader, the arguments of the launcher, and in
-the folder «mods» two files, the jar in build/libs and Fabric API. It lives in run/prova-jar.
+the folder «mods» two files, the jar in build/libs and Fabric API; --con <jar> adds another. It lives in run/prova-jar.
 
 «avvia» stays until the game closes; it needs the classes (gradlew clientClasses) and the file that «gradlew runAutotestCity» leaves in build/loom-cache/argFiles. Without --parti the whole
 scenario runs, then the game waits for lines; with --parti "" it only waits. --ferma-se: a command asked every fifteen seconds; when it fails the game is told to close.
@@ -92,7 +92,7 @@ def rilascio(a):
     mods = RUN / "mods"
     shutil.rmtree(mods, ignore_errors=True)
     mods.mkdir(parents=True)
-    for jar in (ROOT / "build" / "libs" / f"trapani-mafia-{ours}.jar", Path(api)):
+    for jar in [ROOT / "build" / "libs" / f"trapani-mafia-{ours}.jar", Path(api)] + [Path(x) for x in a.con]:
         shutil.copy2(jar, mods / jar.name)
     arguments = json.loads((loom / version / "mojang_minecraft_info.json").read_text(encoding="utf-8"))["arguments"]
     line = [java()]
@@ -188,6 +188,7 @@ def main():
     s.add_argument("--largo", type=int, default=1280)
     s.add_argument("--alto", type=int, default=720)
     s.add_argument("--ferma-se")
+    s.add_argument("--con", action="append", default=[], help="with --rilascio: another jar for the folder «mods» (Sodium, Iris)")
     s.add_argument("--tieni", action="store_true", help="with the options of the mod left by the run before")
     s.add_argument("-d", action="append", default=[], help="a property for Java, name=value")
     s = sub.add_parser("fai")

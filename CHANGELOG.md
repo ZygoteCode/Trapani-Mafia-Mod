@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 — 2026-12-31
+
+- **Con Sodium e Iris si vede tutto.** Nella 0.11.0, con Sodium, da vicino sparivano auto, barche, gabbiani e statue: di Garibaldi restava la piazza. Adesso ci sono, e anche lì gli alberi si spogliano d'inverno.
+- **Con uno shader pack si vede anche la città lontana**: da Erice, Trapani di giorno e le sue luci di notte.
+- **Via i bordi neri dalle finestre.** Il fianco di finestre, portoni, vetrine e insegne ha il colore della sua pietra.
+
 ## 0.11.0 — 2026-12-31
 
 La prima versione pubblicata: [scaricala da qui](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0).
