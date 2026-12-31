@@ -155,7 +155,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 **Le versioni, una riga ciascuna** (tutto il resto nel [CHANGELOG](CHANGELOG.md))
 
-- **v0.11.1** (31 dicembre 2026): con Sodium, Iris e gli shader si vede tutto, dai mezzi alla città lontana; via i bordi neri dalle finestre.
+- **[v0.11.1](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.1)** (31 dicembre 2026): con Sodium, Iris e gli shader si vede tutto, dai mezzi alla città lontana; via i bordi neri dalle finestre.
 - **v0.11.0**, la [prima pubblicata](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases) (31 dicembre 2026): tutta la provincia, il siciliano dappertutto, arredi e personaggi fatti in Blockbench, le fasi 9-33 della roadmap.
 - **v0.10.0**: la lettera sigillata per un gruppo della provincia, e il caso «La rete» per investigatori e giornalisti.
 - **v0.9.0**: sette gruppi immaginari nella provincia, con alleanze che cambiano e operazioni delle forze dell'ordine.

@@ -2,7 +2,7 @@
 
 ## Su GitHub
 
-Il repository è pubblico per scelta del proprietario dal 20 dicembre 2026, e la **v0.11.0** è la prima versione pubblicata, il 31 dicembre 2026, con il suo sì: [https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0). Il rilascio contiene un file solo, `trapani-mafia-0.11.0.jar`. Il secondo, «Ombre» (18+), non c'è: aspetta una decisione a parte.
+Il repository è pubblico per scelta del proprietario dal 20 dicembre 2026, e la **v0.11.0** è la prima versione pubblicata, il 31 dicembre 2026, con il suo sì: [https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.0). Il rilascio contiene un file solo, `trapani-mafia-0.11.0.jar`. Lo stesso giorno, con un altro suo sì, è uscita la **v0.11.1** (Sodium, Iris e gli shader), anche lei con un file solo: [https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.1](https://github.com/ZygoteCode/Trapani-Mafia-Mod/releases/tag/v0.11.1). Il secondo, «Ombre» (18+), non c'è: aspetta una decisione a parte.
 
 Come si fa: i controlli qui sotto, il jar provato come lo ha chi lo scarica (`python tools/gioco.py --rilascio avvia`, [COLLAUDO.md](COLLAUDO.md)), da solo e con Sodium e Iris (`--con`), il commit, `gh release create v<versione> build/libs/trapani-mafia-<versione>.jar --target main`, e poi il file riscaricato e confrontato.
 
