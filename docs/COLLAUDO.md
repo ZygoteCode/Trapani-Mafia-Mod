@@ -195,7 +195,7 @@ La v0.11.0 era stata provata senza altre mod. La stessa mattina, con Sodium 0.9.
 | I muri dritti e le vie in salita | ✅ | non guardati |
 | Trapani da Erice, di giorno; le luci di notte: Iris non disegna quello che non conosce, e adesso glielo diciamo | ✅ di giorno | ✅ corretto |
 
-Gli altri shader pack non sono stati provati.
+Gli altri shader pack non sono stati provati. Con questo, dove finisce il mondo caricato e comincia quello lontano resta una striscia di foschia azzurra: è la nebbia del pack.
 
 ### I bordi neri delle finestre
 
